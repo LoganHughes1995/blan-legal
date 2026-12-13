@@ -1,0 +1,11 @@
+# Fails if someone edits a page in docs/ by hand or forgets to rebuild after changing an app file.
+name: Legal pages are up to date
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node build.mjs --check
