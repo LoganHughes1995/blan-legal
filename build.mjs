@@ -3,7 +3,7 @@
 //
 //   node build.mjs                       build every app into docs/ (the public GitHub Pages site)
 //   node build.mjs --check               build, then fail if docs/ changed (CI uses this)
-//   node build.mjs --copy <slug> <dir>   also write terms.html + privacy.html for one app into <dir>
+//   node build.mjs --copy <slug> <dir>   also write terms.html, privacy.html and legal-viewer.js for one app into <dir>
 //                                        (the copy each app bundles so the pages open offline)
 //
 // The pages are self-contained (inline CSS, no scripts, no external requests) so the same file
@@ -181,7 +181,8 @@ if (ci > 0) {
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, 'terms.html'), terms(a));
   writeFileSync(join(dir, 'privacy.html'), privacy(a));
-  console.log(`copied ${slug} terms.html + privacy.html -> ${dir}`);
+  writeFileSync(join(dir, 'legal-viewer.js'), readFileSync(join(root, 'embed', 'legal-viewer.js'), 'utf8'));
+  console.log(`copied ${slug} terms.html + privacy.html + legal-viewer.js -> ${dir}`);
 }
 
 if (process.argv.includes('--check')) {

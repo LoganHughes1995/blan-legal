@@ -4,7 +4,7 @@ export default {
   tagline: 'Step-by-step hide tanning guide, calculators and project tracker.',
   audience: 'adult',
   minorsNote: 'HideTan is intended for adults. Minors may tan hides only under the direct supervision of a parent or guardian who accepts these Terms.',
-  purchases: { model: 'paid', price: null },
+  purchases: { model: 'paid', price: 'US $7.99' },
   terms: {
     whatItIs: `<p>HideTan provides general educational information about hide tanning: step-by-step guides, calculators, timers and a project tracker. Its instructions, amounts and times are <b>starting guidelines, not guaranteed procedures</b>. Every hide, animal, climate, water supply and product is different, and results are never guaranteed.</p>
 <p>Nothing in the App is professional, medical, chemical-safety, veterinary or legal advice. Calculators and timers are planning aids based on commonly published ratios and can be wrong for your hide, water, temperature or product. HideTan is independent and is not sponsored by, paid by, endorsed by or affiliated with any manufacturer, retailer or brand it mentions.</p>`,
