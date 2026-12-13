@@ -52,6 +52,7 @@ function purchases(a) {
   const p = a.purchases || { model: 'free' };
   const stores = `Apple (App Store) or Google (Google Play) processes every payment under its own terms. We never see your card or billing details. Refund requests go to the store you bought from: Apple at reportaproblem.apple.com, Google in Google Play under Payments &amp; subscriptions. We cannot issue store refunds ourselves.`;
   const parts = [];
+  if (p.model === 'free+iap') parts.push(`<p>${a.name} is free to download. Some features need an optional in-app purchase; the store shows the price in your currency before you buy.</p>`);
   if (p.model === 'free') parts.push(`<p>${a.name} is currently free. If we add paid features later, the price will be shown before you buy and these terms will be updated first.</p>`);
   if (p.model === 'paid' || p.model === 'paid+iap') parts.push(`<p>${a.name} is a paid download${p.price ? ` (${p.price} in the U.S. at the time of writing; the store shows the current price in your currency before you buy)` : ''}.</p>`);
   if (p.model === 'paid+iap' || p.model === 'free+iap') parts.push(`<p>${p.iap}</p>`);
@@ -135,10 +136,10 @@ function privacy(a) {
   s.push(`<h2>4. Services that receive information</h2>
 ${P.thirdParties?.length ? list(P.thirdParties) : ''}
 <p>Apple, Google and our web host (GitHub Pages) deliver the App and, like any online service, may log technical information such as your IP address under their own privacy policies. We do not receive it.</p>
-<p>The App contains <b>no advertising, analytics, tracking or data-broker software</b>, and we do not sell or share your personal information, or use it for targeted advertising.</p>`);
+${P.ads || '<p>The App contains <b>no advertising, analytics, tracking or data-broker software</b>, and we do not sell or share your personal information, or use it for targeted advertising.</p>'}`);
   s.push(`<h2>5. Children</h2>${P.children || `<p>${a.name} is not directed to children under 13, and we do not knowingly collect personal information from anyone, including children. If you believe a child has sent us personal information, contact us and we will delete it.</p>`}`);
   s.push(`<h2>6. Your choices and rights</h2>
-<p>Because we do not keep personal information about you, you control your data directly on your device as described above. Depending on where you live (for example California, other U.S. states, or the EU/UK), you may have rights to know, access, correct or delete personal information and to opt out of its sale or sharing; we honor those requests, and since we hold none, the answer will normally be that there is nothing to provide. Email us to make a request. The App does not respond to "Do Not Track" signals because it does not track you.</p>`);
+<p>Because we do not keep personal information about you, you control your data directly on your device as described above. Depending on where you live (for example California, other U.S. states, or the EU/UK), you may have rights to know, access, correct or delete personal information and to opt out of its sale or sharing; we honor those requests, and since we hold none, the answer will normally be that there is nothing to provide. Email us to make a request. ${P.ads ? 'You can stop personalized ads at any time as described in section 4.' : 'The App does not respond to "Do Not Track" signals because it does not track you.'}</p>`);
   s.push(`<h2>7. Security</h2><p>Information on your device is protected by your device's own security, such as its screen lock and encryption. Connections the App makes are encrypted (HTTPS). No method of storage or transmission is perfectly secure.</p>`);
   s.push(`<h2>8. Changes</h2><p>If this policy changes, the new version will be posted in the App and at the public address above with a new effective date. If a change would let us collect information we do not collect today, we will update this policy and ask for your consent first where the law requires it.</p>`);
   s.push(`<h2>9. Contact</h2>${contact}`);

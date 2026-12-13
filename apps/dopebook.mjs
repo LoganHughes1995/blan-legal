@@ -5,10 +5,9 @@ export default {
   audience: 'adult',
   minorsNote: 'Anyone younger may use the App only under the direct supervision of a parent or guardian who accepts these Terms, and must follow all firearm laws that apply to minors.',
   purchases: {
-    model: 'paid+iap',
-    price: 'US $4.99',
-    iap: 'The <b>Hunt Sim</b> is a separate one-time, non-consumable in-app purchase (US $4.99 at the time of writing). It is not a subscription. It may change or gain features over time.',
-    testing: 'Test builds and the website version may include the Hunt Sim at no charge; that does not entitle anyone to it free in the store versions.',
+    model: 'free+iap',
+    iap: 'The free version includes the ballistic calculator and tools for one rifle. <b>DopeBook Full</b> is a one-time, non-consumable in-app purchase (US $7.99 at the time of writing) that unlocks unlimited rifles, range cards, the shot log and the Hunt Sim. It is not a subscription. Features may change or be added over time.',
+    testing: 'Test builds and the website version may include every feature at no charge; that does not entitle anyone to them free in the store versions.',
   },
   terms: {
     whatItIs: `<p>DopeBook is a rifle ballistics calculator. It produces <b>predictions</b> of bullet drop, wind drift and holds from the data you enter and from published or estimated figures (ballistic coefficients, muzzle velocities, drag models, atmosphere and weather readings) that can be wrong, incomplete or out of date. Missing data is estimated, and every estimate is a guess. A prediction is not a substitute for confirming your dope by live fire.</p>

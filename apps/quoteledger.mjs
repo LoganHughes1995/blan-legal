@@ -7,7 +7,7 @@ export default {
   minorsNote: 'QuoteLedger is a business tool for adults.',
   purchases: {
     model: 'subscription',
-    subscription: 'The store versions of QuoteLedger may require an active paid subscription, monthly or yearly, at the price shown in the store before you buy (US $9.99 per month or US $100 per year at the time of writing; prices can differ by country and can change). Payment is charged to your Apple ID or Google Play account when you confirm the purchase. Any free trial, if offered, converts to a paid subscription at its end unless you cancel before then.',
+    subscription: 'The store versions of QuoteLedger are free to download and let you create <b>two quotes</b> free, to try the App. Deleting a quote does not give back a free quote. Creating more quotes requires an active paid subscription, monthly or yearly, at the price shown in the store before you buy (US $9.99 per month or US $100 per year at the time of writing; prices can differ by country and can change). Payment is charged to your Apple ID or Google Play account when you confirm the purchase. Any free trial, if offered, converts to a paid subscription at its end unless you cancel before then.',
     testing: 'Test builds, the website version and the desktop version may be offered without a subscription; that does not entitle anyone to free use of the store versions.',
   },
   terms: {
