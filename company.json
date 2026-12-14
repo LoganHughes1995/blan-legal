@@ -1,12 +1,15 @@
 {
   "name": "BLAN Services, LLC",
   "shortName": "BLAN Services",
-  "email": "blanservicesllc@gmail.com",
+  "domain": "blanservicesllc.com",
+  "email": "blanservicesllc@blanservicesllc.com",
   "cityState": "Canton, North Carolina",
   "state": "North Carolina",
   "county": "Haywood County",
   "federalDistrict": "the Western District of North Carolina",
-  "publicBaseUrl": "https://loganhughes1995.github.io/blan-legal",
+  "publicBaseUrl": "https://blanservicesllc.com",
+  "supportResponse": "within 2 business days",
+  "admobPublisherId": "",
   "effectiveDate": "December 13, 2026",
   "copyrightYear": "2026"
 }
