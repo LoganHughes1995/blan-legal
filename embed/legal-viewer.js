@@ -5,6 +5,9 @@
  *   <script src="legal-viewer.js"></script>          (classic script: sets window.BLANLegal)
  *   BLANLegal.open('terms')   BLANLegal.open('privacy')   BLANLegal.contact()
  *   BLANLegal.links()  -> HTML for a "Terms of Use · Privacy Policy · Contact" row (buttons with data-blan-legal)
+ *   BLANLegal.gate = function (go) { ... go(); }   optional, for kids apps: runs before anything that leaves the app
+ *                      (Contact email, and web or email links inside the Terms/Privacy pages). Call go() once a
+ *                      grown-up passes the parent gate; don't call it to stay in the app.
  */
 (function () {
   var EMAIL = 'blanservicesllc@gmail.com';
@@ -34,6 +37,18 @@
     frame.src = base + name + '.html';
     frame.title = title.textContent;
     frame.style.cssText = 'flex:1;width:100%;border:0;background:#fbfaf6';
+    frame.onload = function () {
+      var doc; try { doc = frame.contentDocument; } catch (err) { return; }
+      if (!doc) return;
+      doc.addEventListener('click', function (e) {
+        var a = e.target && e.target.closest && e.target.closest('a[href]');
+        if (!a) return;
+        var href = a.getAttribute('href');
+        if (/^(terms|privacy)\.html(#.*)?$/.test(href) || href.charAt(0) === '#') return; // stays in the viewer
+        e.preventDefault();
+        leave(function () { if (/^mailto:/i.test(href)) location.href = href; else window.open(a.href, '_blank'); });
+      });
+    };
     function close() { wrap.remove(); document.removeEventListener('keydown', onKey); }
     function onKey(e) { if (e.key === 'Escape') close(); }
     done.onclick = close;
@@ -44,8 +59,14 @@
     done.focus();
   }
 
+  // Anything that leaves the app goes through the app's parent gate when it set one (kids apps).
+  function leave(go) {
+    var gate = window.BLANLegal && window.BLANLegal.gate;
+    if (typeof gate === 'function') gate(go); else go();
+  }
+
   function contact(subject) {
-    location.href = 'mailto:' + EMAIL + (subject ? '?subject=' + encodeURIComponent(subject) : '');
+    leave(function () { location.href = 'mailto:' + EMAIL + (subject ? '?subject=' + encodeURIComponent(subject) : ''); });
   }
 
   function links(appName) {
@@ -63,5 +84,5 @@
     if (what === 'contact') contact(t.getAttribute('data-blan-subject')); else open(what);
   });
 
-  window.BLANLegal = { open: open, contact: contact, links: links, email: EMAIL, publicUrl: PUBLIC };
+  window.BLANLegal = { open: open, contact: contact, links: links, email: EMAIL, publicUrl: PUBLIC, gate: null };
 })();

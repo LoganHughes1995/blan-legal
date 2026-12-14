@@ -32,7 +32,7 @@ export default {
     ],
     thirdParties: [
       '<b>Purchases (store apps, once switched on):</b> RevenueCat, a purchase-checking service working for us, receives an anonymous app-generated ID, your purchase status and store receipt, your IP address and basic technical details (app version, device model, OS). See revenuecat.com/privacy.',
-      '<b>Links to other websites:</b> a few screens link to outside websites, such as reading suggestions. Those sites have their own privacy practices.',
+      '<b>Links out:</b> Settings opens the public Terms of Use page in your browser and can start an email to us. Those use your browser and email app, which have their own privacy practices.',
     ],
   },
 };
