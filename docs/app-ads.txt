@@ -1,0 +1,2 @@
+# BLAN Services, LLC - authorized ad sellers for our apps (IAB app-ads.txt).
+# Add the AdMob publisher ID (pub-...) to company.json as admobPublisherId and rebuild.

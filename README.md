@@ -1,30 +1,74 @@
-# BLAN Services, LLC - public legal pages
+# BLAN Services, LLC - website and legal pages
 
-This public repository holds the **Terms of Use** (with safety notices and liability waiver) and **Privacy Policy**
-for every BLAN Services app. It is published with GitHub Pages at:
+This public repository is the company website, **https://blanservicesllc.com**, published with GitHub Pages from
+the `docs/` folder. It holds the home page, a page for each app (description, support and FAQ), the support page, the
+data-deletion page, website privacy, and each app's **Terms of Use** (with safety notices and liability waiver) and
+**Privacy Policy**.
 
-**https://loganhughes1995.github.io/blan-legal/**
+## What to paste into the stores
 
-| App | Terms | Privacy |
-|---|---|---|
-| AT Map | [terms](https://loganhughes1995.github.io/blan-legal/at-map/terms.html) | [privacy](https://loganhughes1995.github.io/blan-legal/at-map/privacy.html) |
-| ATUnhinged | [terms](https://loganhughes1995.github.io/blan-legal/atunhinged/terms.html) | [privacy](https://loganhughes1995.github.io/blan-legal/atunhinged/privacy.html) |
-| DopeBook | [terms](https://loganhughes1995.github.io/blan-legal/dopebook/terms.html) | [privacy](https://loganhughes1995.github.io/blan-legal/dopebook/privacy.html) |
-| HideTan | [terms](https://loganhughes1995.github.io/blan-legal/hidetan/terms.html) | [privacy](https://loganhughes1995.github.io/blan-legal/hidetan/privacy.html) |
-| SnagMap WNC | [terms](https://loganhughes1995.github.io/blan-legal/snagmap/terms.html) | [privacy](https://loganhughes1995.github.io/blan-legal/snagmap/privacy.html) |
-| QuoteLedger | [terms](https://loganhughes1995.github.io/blan-legal/quoteledger/terms.html) | [privacy](https://loganhughes1995.github.io/blan-legal/quoteledger/privacy.html) |
-| Wonder House | [terms](https://loganhughes1995.github.io/blan-legal/wonderhouse/terms.html) | [privacy](https://loganhughes1995.github.io/blan-legal/wonderhouse/privacy.html) |
+| App | Support URL and Marketing URL | Privacy Policy URL | Terms of Use (EULA) |
+|---|---|---|---|
+| AT Map | https://blanservicesllc.com/at-map/ | https://blanservicesllc.com/at-map/privacy.html | https://blanservicesllc.com/at-map/terms.html |
+| ATUnhinged | https://blanservicesllc.com/atunhinged/ | https://blanservicesllc.com/atunhinged/privacy.html | https://blanservicesllc.com/atunhinged/terms.html |
+| DopeBook | https://blanservicesllc.com/dopebook/ | https://blanservicesllc.com/dopebook/privacy.html | https://blanservicesllc.com/dopebook/terms.html |
+| HideTan | https://blanservicesllc.com/hidetan/ | https://blanservicesllc.com/hidetan/privacy.html | https://blanservicesllc.com/hidetan/terms.html |
+| SnagMap WNC | https://blanservicesllc.com/snagmap/ | https://blanservicesllc.com/snagmap/privacy.html | https://blanservicesllc.com/snagmap/terms.html |
+| QuoteLedger | https://blanservicesllc.com/quoteledger/ | https://blanservicesllc.com/quoteledger/privacy.html | https://blanservicesllc.com/quoteledger/terms.html |
+| Wonder House | https://blanservicesllc.com/wonderhouse/ | https://blanservicesllc.com/wonderhouse/privacy.html | https://blanservicesllc.com/wonderhouse/terms.html |
 
-These are the URLs to paste into App Store Connect ("Privacy Policy URL", and the EULA/Terms link in the
-app description) and Google Play Console ("Privacy policy").
+Same for every app:
+
+- **Company website** (Apple developer account, Google Play developer website, AdMob): https://blanservicesllc.com
+- **Support email:** blanservicesllc@blanservicesllc.com
+- **Google Play "Delete account URL" / Data safety deletion link:** https://blanservicesllc.com/delete-data/ (our apps have no accounts;
+  the page explains how to delete on-device data and how to ask us to delete anything a service provider holds)
+- **App Store terms:** in App Store Connect, App Information, either keep Apple's standard EULA and put the Terms
+  link at the end of the app description, or paste the terms as a custom EULA. Subscription apps (QuoteLedger) must
+  show working Terms of Use and Privacy Policy links in the description and in the purchase screen.
+- **AdMob:** once you have your AdMob publisher ID (`pub-` and 16 digits), put it in `company.json` as
+  `admobPublisherId` and rebuild; that fills in https://blanservicesllc.com/app-ads.txt, which AdMob checks.
+
+## Connecting the domain (one time)
+
+The domain is registered with Squarespace Domains and email runs on Google Workspace. Do these in order, so the
+live site never points at a domain that does not work yet:
+
+1. **Squarespace Domains** (domains.squarespace.com) &rsaquo; blanservicesllc.com &rsaquo; DNS. Delete the
+   *Squarespace Defaults* records (or any other A/CNAME records for `@` and `www`). **Keep every Google Workspace
+   record (MX, TXT for `google-site-verification` and SPF) or email stops working.** Then add:
+
+   | Host | Type | Data |
+   |---|---|---|
+   | @ | A | 185.199.108.153 |
+   | @ | A | 185.199.109.153 |
+   | @ | A | 185.199.110.153 |
+   | @ | A | 185.199.111.153 |
+   | @ | AAAA | 2606:50c0:8000::153 |
+   | @ | AAAA | 2606:50c0:8001::153 |
+   | @ | AAAA | 2606:50c0:8002::153 |
+   | @ | AAAA | 2606:50c0:8003::153 |
+   | www | CNAME | loganhughes1995.github.io |
+
+2. **GitHub, verify the domain** (stops anyone else claiming it): your profile picture &rsaquo; Settings &rsaquo;
+   Pages &rsaquo; Add a domain &rsaquo; `blanservicesllc.com`, then add the TXT record it shows in Squarespace DNS and
+   click Verify.
+3. **Merge this branch into `main`.** The `docs/CNAME` file tells GitHub Pages to serve the site at the domain.
+4. **This repository &rsaquo; Settings &rsaquo; Pages:** check that *Source* is `main` / `docs` and *Custom domain*
+   shows `blanservicesllc.com` with a green check (DNS can take up to a day). Then tick **Enforce HTTPS**.
+5. Open https://blanservicesllc.com and https://www.blanservicesllc.com. The old
+   `loganhughes1995.github.io/blan-legal/...` links redirect to the new domain automatically, so app builds that
+   still carry the old address keep working.
 
 ## How it works
 
-- `company.json` - company name, email, city/state, governing law, effective date. Change once, every page updates.
+- `company.json` - company name, domain, email, city/state, governing law, effective date, AdMob publisher ID.
+  Change once, every page updates.
 - `apps/<slug>.mjs` - what is specific to one app: what it is, safety notes, risks, purchases, data it uses.
-- `build.mjs` - one shared template. `node build.mjs` writes `docs/` (the public site).
-- `node build.mjs --copy <slug> <app-folder>` writes that app's `terms.html` and `privacy.html` into an app, so the app
-  ships an offline copy that is identical to the public one.
+  Optional `stores: { appStore, googlePlay, web }` adds download buttons to the app's page once it is live.
+- `build.mjs` - the shared templates. `node build.mjs` writes `docs/` (the public site).
+- `node build.mjs --copy <slug> <app-folder>` writes that app's `terms.html`, `privacy.html` and `legal-viewer.js`
+  into an app, so the app ships an offline copy that is identical to the public one.
 
 Never edit `docs/` by hand: the check workflow fails if it does not match `build.mjs`.
 

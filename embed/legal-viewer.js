@@ -10,8 +10,8 @@
  *                      grown-up passes the parent gate; don't call it to stay in the app.
  */
 (function () {
-  var EMAIL = 'blanservicesllc@gmail.com';
-  var PUBLIC = 'https://loganhughes1995.github.io/blan-legal/';
+  var EMAIL = 'blanservicesllc@blanservicesllc.com';
+  var PUBLIC = 'https://blanservicesllc.com/';
   var here = (document.currentScript && document.currentScript.src) || location.href;
   var base = here.slice(0, here.lastIndexOf('/') + 1);
 
