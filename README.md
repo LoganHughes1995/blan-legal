@@ -11,6 +11,7 @@ for every BLAN Services app. It is published with GitHub Pages at:
 | ATUnhinged | [terms](https://loganhughes1995.github.io/blan-legal/atunhinged/terms.html) | [privacy](https://loganhughes1995.github.io/blan-legal/atunhinged/privacy.html) |
 | DopeBook | [terms](https://loganhughes1995.github.io/blan-legal/dopebook/terms.html) | [privacy](https://loganhughes1995.github.io/blan-legal/dopebook/privacy.html) |
 | HideTan | [terms](https://loganhughes1995.github.io/blan-legal/hidetan/terms.html) | [privacy](https://loganhughes1995.github.io/blan-legal/hidetan/privacy.html) |
+| SnagMap WNC | [terms](https://loganhughes1995.github.io/blan-legal/snagmap/terms.html) | [privacy](https://loganhughes1995.github.io/blan-legal/snagmap/privacy.html) |
 | QuoteLedger | [terms](https://loganhughes1995.github.io/blan-legal/quoteledger/terms.html) | [privacy](https://loganhughes1995.github.io/blan-legal/quoteledger/privacy.html) |
 | Wonder House | [terms](https://loganhughes1995.github.io/blan-legal/wonderhouse/terms.html) | [privacy](https://loganhughes1995.github.io/blan-legal/wonderhouse/privacy.html) |
 
