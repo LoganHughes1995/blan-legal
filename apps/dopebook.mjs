@@ -35,7 +35,7 @@ export default {
     ],
     thirdParties: [
       '<b>Weather:</b> the U.S. National Weather Service (api.weather.gov), or MET Norway (api.met.no) outside the U.S., receives the coordinates of a weather request. The request carries no name, account or device ID.',
-      '<b>Purchases (store apps, once switched on):</b> RevenueCat, a purchase-checking service working for us, receives an anonymous app-generated ID, your purchase status and store receipt, your IP address and basic technical details (app version, device model, OS) to confirm whether the Hunt Sim is unlocked. See revenuecat.com/privacy.',
+      '<b>Purchases (store apps, once switched on):</b> RevenueCat, a purchase-checking service working for us, receives an anonymous app-generated ID, your purchase status and store receipt, your IP address and basic technical details (app version, device model, OS) to confirm whether DopeBook Full is unlocked. See revenuecat.com/privacy.',
     ],
   },
 };
