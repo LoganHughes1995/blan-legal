@@ -2,6 +2,50 @@ export default {
   slug: 'dopebook',
   name: 'DopeBook',
   tagline: 'Long-range rifle ballistics calculator, dope book and Hunt Sim.',
+  // Store page text (App Store / Google Play listing, Dec 15, 2026). Shown on the app's web page.
+  listing: {
+    subtitle: "Long-range dope, wind & holds",
+    short: "Rifle dope in MIL or MOA, range cards and a shot log that work offline.",
+    description: `Know your hold before you squeeze. Pick your rifle and factory load from the menus, and DopeBook gives you elevation and wind in MIL or MOA, plus the exact clicks for your scope.
+
+Made for hunters and long-range shooters who want dope they can trust without typing in a spec sheet. It works offline at the range and keeps everything on your phone.
+
+DOPE YOU CAN TRUST
+• Full point-mass trajectory solver with G1 and G7 drag
+• Accounts for air density, uphill and downhill angles, spin drift, Coriolis and powder temperature
+• Elevation and windage in MIL, MOA and clicks, plus velocity, energy, time of flight and wind per mph
+• Tested against an independent ballistics engine: within 0.03 MOA out to 1,200 yards
+
+YOUR RIFLE, ALREADY FILLED IN
+• About 90 popular rifles from Ruger, Remington, Savage, Tikka, Bergara, Browning, Winchester, Henry, Howa, CZ and more
+• About 300 factory loads from 19 brands across 39 cartridges
+• Missing data is estimated for you, and every guess is listed so you can check it
+
+SEE THE SHOT
+• Live reticle with your hold and wind bracket
+• Turret view showing where each distance lands on your elevation knob
+• Range cards you can print or share
+
+READ THE CONDITIONS
+• Local weather from free government sources fills in pressure, temperature, humidity, altitude and wind
+• Point the phone at the target for shot direction and angle, or into the wind for wind direction
+
+GET BETTER EVERY TRIP
+• Log the dope that actually hit
+• True your muzzle velocity or BC from real impacts
+
+HUNT SIM (in DopeBook Full)
+Practice the shot before the season: 20 game species, 9 hunt areas, 49 set scenarios and a steel range, solved with your own rifle and load. Uphill and downhill shots, gusting wind, mirage and range estimation included. The Hunt Sim is a practice game, not hunting advice.
+
+Free with one rifle. DopeBook Full is a one-time unlock, not a subscription: unlimited rifles, range cards, the shot log and the Hunt Sim.
+
+Ballistic solutions are predictions. Always confirm your dope with live fire.
+
+Terms of Use: https://blanservicesllc.com/dopebook/terms.html
+Privacy Policy: https://blanservicesllc.com/dopebook/privacy.html`,
+  },
+  // Paste the live store links here once each app is approved; the web page then shows download and review buttons.
+  stores: { appStore: '', googlePlay: '' },
   audience: 'adult',
   minorsNote: 'Anyone younger may use the App only under the direct supervision of a parent or guardian who accepts these Terms, and must follow all firearm laws that apply to minors.',
   purchases: {

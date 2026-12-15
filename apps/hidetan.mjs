@@ -2,6 +2,44 @@ export default {
   slug: 'hidetan',
   name: 'HideTan',
   tagline: 'Step-by-step hide tanning guide, calculators and project tracker.',
+  // Store page text (App Store / Google Play listing, Dec 15, 2026). Shown on the app's web page.
+  listing: {
+    subtitle: "Tan deer hides & furs at home",
+    short: "Step-by-step guides to tan deer hides, furs and buckskin at home. Works offline.",
+    description: `Turn your deer hide into soft leather or a hair-on rug you'll keep for years. HideTan walks you through every step, from fleshing to finishing, for the animal you have and the method that suits it.
+
+Made for hunters, trappers and homesteaders who don't want to waste a good hide. It works offline in the barn or the shop, and keeps your projects on your phone.
+
+FIND THE RIGHT METHOD
+• Pick your animal and answer up to six quick questions: hair on or off, what you want to make, chemicals or natural, time and experience
+• Get your top 3 methods, with the reasons for each
+
+11 STEP-BY-STEP METHODS
+• Salt and alum, commercial bath tans and brush-on tans
+• Brain-tan and egg-yolk buckskin, wet or dry scrape, and hair-on brain or egg tans
+• Bark (vegetable) tan, rawhide, glycerin preserving for snakes, and fish skin
+• Every step has clear instructions, tips, what to watch for, a "done when" check and safety notes, with short animated drawings where they help
+
+35 NORTH AMERICAN ANIMALS
+Deer to snakes: size, thickness, fat, difficulty, prime season, best methods, best uses, hazards and legal notes.
+
+TOOLS THAT DO THE MATH
+• 12 calculators for salt, alum, acid, bath volume and more, sized to your hide, in US or metric units
+• Step timers and reminders so you don't miss a soak
+• Track each project with a checklist, pH and temperature log and photo notes
+
+FIX IT WHEN IT GOES WRONG
+27 common problems, including hair slip, stiff spots, holes, pH drift, smells and bugs, with causes, fixes and how to prevent them.
+
+Free to start: the method finder, safety, gear, animal guide, glossary and the full Salt and Alum and Rawhide guides. HideTan Full is a one-time unlock, not a subscription: every method, all calculators, the project tracker and the troubleshooting guide.
+
+Tanning uses salt, acids and other chemicals. Follow the safety steps in the app and the product labels, and check your local hunting and trapping rules. For adults 18 and older.
+
+Terms of Use: https://blanservicesllc.com/hidetan/terms.html
+Privacy Policy: https://blanservicesllc.com/hidetan/privacy.html`,
+  },
+  // Paste the live store links here once each app is approved; the web page then shows download and review buttons.
+  stores: { appStore: '', googlePlay: '' },
   audience: 'adult',
   minorsNote: 'HideTan is intended for adults. Minors may tan hides only under the direct supervision of a parent or guardian who accepts these Terms.',
   purchases: {

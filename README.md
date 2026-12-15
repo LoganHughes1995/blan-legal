@@ -65,7 +65,12 @@ live site never points at a domain that does not work yet:
 - `company.json` - company name, domain, email, city/state, governing law, effective date, AdMob publisher ID.
   Change once, every page updates.
 - `apps/<slug>.mjs` - what is specific to one app: what it is, safety notes, risks, purchases, data it uses.
-  Optional `stores: { appStore, googlePlay, web }` adds download buttons to the app's page once it is live.
+  `listing` holds the store page text (subtitle, short description, full description) shown on the app's web page;
+  apps with a listing are featured on the home page. `stores: { appStore, googlePlay, web }` turns the "Coming soon"
+  buttons into download and review buttons: paste the store links there once each app is live, then rebuild.
+- `assets/icons/<slug>.png` - the app's icon (192 x 192), copied to the site by the build.
+- The home page, `/custom-tools/` (custom software for small businesses) and `/ideas/` (share an app idea by email)
+  are written in `build.mjs` under "website".
 - `build.mjs` - the shared templates. `node build.mjs` writes `docs/` (the public site).
 - `node build.mjs --copy <slug> <app-folder>` writes that app's `terms.html`, `privacy.html` and `legal-viewer.js`
   into an app, so the app ships an offline copy that is identical to the public one.
