@@ -58,7 +58,7 @@ body.site main{max-width:1080px}body.site{font-size:17px}
 .intro{color:var(--muted);max-width:720px;margin:0 0 6px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:14px}
 .panel{background:var(--panel);border-radius:16px;padding:20px 22px}.panel h3{margin:0 0 6px;font-size:19px}.panel p{margin:8px 0 0}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin:18px 0;padding:0;list-style:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin:18px 0;padding:0;list-style:none}
 .card{border:1px solid var(--rule);border-radius:16px;padding:18px;margin:0;display:flex;flex-direction:column;gap:8px}
 .card h3{margin:0;font-size:18px}.card p{margin:0;font-size:16px}.card .muted{font-size:14px}
 .cardlink{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--fg)}.cardlink b{display:block;font-size:19px;color:var(--accent)}
@@ -336,7 +336,7 @@ function siteIndex() {
 
 <section class="band"><h2>What we do</h2>
 <div class="two"><div class="panel"><h3>Apps that do one job well</h3>
-<p>${featured.length} apps, each built around a single job: pricing work, dialing in a rifle, tanning a hide, exploring the Appalachian Trail and sparking a kid's curiosity. No accounts, no clutter, and your information stays on your device.</p>
+<p>${['No','One','Two','Three','Four','Five','Six','Seven','Eight','Nine'][featured.length] ?? featured.length} apps, each built around a single job: pricing work, dialing in a rifle, tanning a hide, exploring the Appalachian Trail and sparking a kid's curiosity. No accounts, no clutter, and your information stays on your device.</p>
 <p><a href="#apps">See the apps &rsaquo;</a></p></div>
 <div class="panel"><h3>Custom tools for small businesses</h3>
 <p>Most businesses have a task that eats an hour a day, or a step that's easy to get wrong. We build small, focused software that takes it off your plate, shaped around the way you already work.</p>
@@ -390,7 +390,7 @@ function customToolsPage() {
 <ul class="cards tools">${tools}</ul></section>
 
 ${ql ? `<section class="band"><h2>What it looks like in practice</h2>
-<div class="feature">${appIcon(ql, 80)}<div><p><b><a href="/quoteledger/">QuoteLedger</a></b> started from exactly this kind of problem. Pricing a deck, slab or fence by hand meant measuring, looking up materials and doing the math every single time. QuoteLedger does the math from a quick sketch and hands the customer a clean PDF quote on the spot.</p>
+<div class="feature">${appIcon(ql, 80)}<div><p><b><a href="/quoteledger/">QuoteLedger</a></b> is a good example of this kind of fix. Pricing a deck, slab or fence by hand meant measuring, looking up materials and doing the math every single time. QuoteLedger does the math from a quick sketch and hands the customer a clean PDF quote on the spot.</p>
 <p>A custom tool for your business can be just as focused: one annoying job, handled well.</p></div></div></section>` : ''}
 
 <section class="band"><h2>How it works</h2>
