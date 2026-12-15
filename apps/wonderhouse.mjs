@@ -1,6 +1,6 @@
 export default {
   slug: 'wonderhouse',
-  name: 'Wonder House',
+  name: 'Wonder House: Kids Science',
   tagline: 'A playful house of discovery for kids ages 5 to 8, with real-world activities for grown-ups to share.',
   audience: 'kids',
   purchases: {
@@ -9,7 +9,7 @@ export default {
     testing: 'Test builds and the website version may include every room at no charge; that does not entitle anyone to them free in the store versions.',
   },
   terms: {
-    whatItIs: `<p>Wonder House is an educational app for children ages 5 to 8, meant to be enjoyed with a grown-up. It contains simulations (for example, mixing in the kitchen, building, gardening and games) and suggestions for real-world activities. Simulations are simplified and are not instructions to repeat in real life without an adult. Educational content is general information, not professional, medical, nutritional or safety advice.</p>
+    whatItIs: `<p>Wonder House: Kids Science is an educational app for children ages 5 to 8, meant to be enjoyed with a grown-up. It contains simulations (for example, mixing in the kitchen, building, gardening and games) and suggestions for real-world activities. Simulations are simplified and are not instructions to repeat in real life without an adult. Educational content is general information, not professional, medical, nutritional or safety advice.</p>
 <p>The App has no ads, no chat, no social features and no links out of the App for children. The grown-ups area, including the only purchase, is protected by a parent gate.</p>`,
     safetyTitle: 'real-world activities',
     safety: `<ul><li>An adult must supervise every real-world activity the App suggests, including cooking, building, crafts, gardening and outdoor play.</li>
@@ -20,7 +20,7 @@ export default {
     indemnityFocus: 'any real-world activity you or your child carry out',
   },
   privacy: {
-    summary: 'Wonder House collects no personal information from children or anyone else. Progress, badges and photos are saved only on your device. No ads, analytics, tracking, chat or social features.',
+    summary: 'Wonder House: Kids Science collects no personal information from children or anyone else. Progress, badges and photos are saved only on your device. No ads, analytics, tracking, chat or social features.',
     collect: '<p>None. The App does not ask for a name, email address, birthday, location, contacts or any other personal information, and it does not send any information about how it is used to us or to anyone else.</p>',
     device: '<p>To remember your child\'s progress the App saves discoveries, dishes, builds, badges, daily missions, saved designs, settings (such as read-aloud and sound) and any photos a grown-up adds. You can erase it all in Grown-ups &rsaquo; Erase all progress.</p>',
     permissions: [
@@ -30,6 +30,6 @@ export default {
     thirdParties: [
       '<b>Purchases:</b> the one-time unlock is sold and processed by Apple or Google. To check whether it was bought, the App asks Apple\'s or Google\'s own purchase system on the device; no information is sent to us or to any other company.',
     ],
-    children: `<p>Wonder House is designed for children ages 5 to 8. It is built to comply with the U.S. Children's Online Privacy Protection Act (COPPA), Apple's Kids Category rules and the Google Play Families Policy. Because we do not collect personal information from children, there is nothing for us to review, share or delete. If we ever add a feature that would collect personal information from children, we will update this policy first and obtain verifiable parental consent before any collection begins. Parents may contact us at any time with questions.</p>`,
+    children: `<p>Wonder House: Kids Science is designed for children ages 5 to 8. It is built to comply with the U.S. Children's Online Privacy Protection Act (COPPA), Apple's Kids Category rules and the Google Play Families Policy. Because we do not collect personal information from children, there is nothing for us to review, share or delete. If we ever add a feature that would collect personal information from children, we will update this policy first and obtain verifiable parental consent before any collection begins. Parents may contact us at any time with questions.</p>`,
   },
 };

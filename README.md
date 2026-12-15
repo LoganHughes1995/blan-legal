@@ -15,7 +15,7 @@ data-deletion page, website privacy, and each app's **Terms of Use** (with safet
 | HideTan | https://blanservicesllc.com/hidetan/ | https://blanservicesllc.com/hidetan/privacy.html | https://blanservicesllc.com/hidetan/terms.html |
 | SnagMap WNC | https://blanservicesllc.com/snagmap/ | https://blanservicesllc.com/snagmap/privacy.html | https://blanservicesllc.com/snagmap/terms.html |
 | QuoteLedger | https://blanservicesllc.com/quoteledger/ | https://blanservicesllc.com/quoteledger/privacy.html | https://blanservicesllc.com/quoteledger/terms.html |
-| Wonder House | https://blanservicesllc.com/wonderhouse/ | https://blanservicesllc.com/wonderhouse/privacy.html | https://blanservicesllc.com/wonderhouse/terms.html |
+| Wonder House: Kids Science | https://blanservicesllc.com/wonderhouse/ | https://blanservicesllc.com/wonderhouse/privacy.html | https://blanservicesllc.com/wonderhouse/terms.html |
 
 Same for every app:
 
