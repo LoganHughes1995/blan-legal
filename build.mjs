@@ -12,6 +12,7 @@
 // works on the public site and inside an app with no connection.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, copyFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -330,6 +331,9 @@ const TOOLS = [
 // The interactive BLAN logo at the top of the home page (Logan's design): four steel letter blocks with six finishes each.
 // The HTML holds a flat steel version, so it shows without JavaScript or 3D support; /blan-logo.js builds the
 // 3D blocks, buttons and effects after the page loads. Its styles (assets/blan-logo.css) are all scoped under .bxl.
+const LOGO_JS = readFileSync(join(root, 'assets', 'blan-logo.js'), 'utf8');
+// A short fingerprint of the script goes in its URL, so phones that cached an older copy fetch the new one.
+const LOGO_JS_VER = createHash('sha256').update(LOGO_JS).digest('hex').slice(0, 10);
 const LOGO_CSS = readFileSync(join(root, 'assets', 'blan-logo.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n\s*/g, '\n').trim();
 function logoBlock() {
   const face = L => `<div class="face" data-f="front"><span class="ltr">${L}</span><span class="rv tl"></span><span class="rv tr"></span><span class="rv bl"></span><span class="rv br"></span><span class="spec">01 &middot; MACHINED STEEL</span></div>`;
@@ -352,7 +356,7 @@ function logoBlock() {
 <div class="bxl-controls"><div class="btn-row" data-bx="poseRow">${finishes.map(([f, n]) => `<button type="button" class="vbtn" data-pose="${f}">${n}</button>`).join('')}<button type="button" class="vbtn" data-bx="btnShuffle">Shuffle</button><button type="button" class="vbtn spin" data-bx="btnSpin">Spin it</button></div>
 <p class="hint" data-bx="hint"><b>Drag a letter</b> to spin just that block &mdash; it stays where you leave it &middot; <b>tap</b> a letter to flip it &middot; drag the background to tilt</p></div>
 <figcaption class="bxl-cap">Engineer by Trade</figcaption></figure>
-<script src="/blan-logo.js" defer></script>`;
+<script src="/blan-logo.js?v=${LOGO_JS_VER}" defer></script>`;
 }
 
 function siteIndex() {
@@ -593,7 +597,7 @@ write(join(out, '.nojekyll'), '');
 write(join(out, 'CNAME'), C.domain + '\n');
 write(join(out, '404.html'), notFoundPage());
 write(join(out, 'favicon.svg'), FAVICON);
-write(join(out, 'blan-logo.js'), readFileSync(join(root, 'assets', 'blan-logo.js'), 'utf8'));
+write(join(out, 'blan-logo.js'), LOGO_JS);
 write(join(out, 'support', 'index.html'), supportPage());
 write(join(out, 'custom-tools', 'index.html'), customToolsPage());
 write(join(out, 'ideas', 'index.html'), ideasPage());
