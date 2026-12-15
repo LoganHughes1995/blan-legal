@@ -10,13 +10,11 @@
 //
 // The pages are self-contained (inline CSS, no scripts, no external requests) so the same file
 // works on the public site and inside an app with no connection.
-import { createRequire } from 'node:module';
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, copyFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = dirname(fileURLToPath(import.meta.url));
-const { blanFace } = createRequire(import.meta.url)('./assets/logo3d-faces.js');
 const C = JSON.parse(readFileSync(join(root, 'company.json'), 'utf8'));
 const out = join(root, 'docs');
 
@@ -50,6 +48,7 @@ body.site main{max-width:1080px}body.site{font-size:17px}
 .eyebrow{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
 .hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:36px;align-items:center;padding:40px 0 36px}
 .hero.solo{grid-template-columns:minmax(0,1fr);max-width:760px}
+.hero.withlogo{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:32px;padding-top:30px}
 .hero h1{font-size:clamp(31px,4.6vw,48px);line-height:1.1;letter-spacing:-.02em;margin:0 0 14px}
 .lead{font-size:19px;line-height:1.55;color:var(--muted);margin:6px 0 0}.actions{margin:20px 0 0}
 .iconfan{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;max-width:360px;margin:0 auto}
@@ -98,28 +97,9 @@ details{border:1px solid var(--rule);border-radius:10px;padding:8px 14px;margin:
 .afhead .pill{align-self:flex-start;white-space:nowrap}
 .afbody{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px 32px;margin-top:16px}.afbody p{margin:0 0 12px}
 .who{color:var(--muted)}.who b{color:var(--fg)}.hl{margin:0;padding-left:20px}.hl li{margin:0 0 7px;font-size:16px}
-.bllogo{--s:clamp(56px,17vw,92px);--rust:none;--grid:rgba(47,107,63,.12);position:relative;isolation:isolate;margin:0;padding:22px 16px 14px;text-align:center}
-.bllogo:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px;background-position:center;
--webkit-mask-image:radial-gradient(ellipse at center,#000 45%,transparent 75%);mask-image:radial-gradient(ellipse at center,#000 45%,transparent 75%)}
-@media (prefers-color-scheme:dark){.bllogo{--grid:rgba(255,255,255,.07)}}
-.blrow{display:flex;justify-content:center;gap:calc(var(--s)*.14);padding:calc(var(--s)*.22) 0}
-.blk{width:var(--s);height:var(--s);position:relative;perspective:700px;flex:none;border-radius:7%;touch-action:pan-y;-webkit-tap-highlight-color:transparent;outline-offset:6px}
-.blk>svg,.face{border-radius:7%;background:var(--rust),linear-gradient(150deg,#80878c 0%,#5c6267 45%,#474c50 100%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.35),inset 0 2px 3px rgba(255,255,255,.18),inset 0 -3px 6px rgba(0,0,0,.3)}
-.blk>svg{display:block;width:100%;height:100%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35),0 8px 18px rgba(0,0,0,.22)}
-.blk svg{display:block;width:100%;height:100%}
-.is3d .blk{cursor:grab}.dragging .blk{cursor:grabbing}
-.cube{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.9,.25,1.15)}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.f0{transform:translateZ(calc(var(--s)/2))}.f1{transform:rotateY(90deg) translateZ(calc(var(--s)/2))}.f2{transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
-.f3{transform:rotateY(-90deg) translateZ(calc(var(--s)/2))}.ft{transform:rotateX(90deg) translateZ(calc(var(--s)/2))}.fb{transform:rotateX(-90deg) translateZ(calc(var(--s)/2))}
-.blbar{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted);min-height:22px}
-.blread{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.02em}
-.blaxis{width:34px;height:34px;opacity:.8;flex:none}
-.blreset{background:none;border:0;padding:0;font:inherit;color:var(--accent);text-decoration:underline;cursor:pointer}
-.blnote{margin:12px auto 0;max-width:380px;font-size:14px;color:var(--muted);text-align:center}
 .ideanote{border:1px dashed var(--rule);border-radius:14px;padding:14px 18px;margin:6px 0 14px}
 .sitelinks{margin-top:34px;border-top:1px solid var(--rule);padding-top:16px}
-@media (max-width:760px){.hero{grid-template-columns:1fr;padding:26px 0 24px;gap:22px}.hero .bllogo{order:-1}.iconfan{gap:10px;max-width:none;justify-content:flex-start}.iconfan .appicon{width:56px;height:56px}.iconfan .appicon:nth-child(even){transform:none}
+@media (max-width:760px){.hero{grid-template-columns:1fr;padding:26px 0 24px;gap:22px}.hero .bxl{order:-1}.iconfan{gap:10px;max-width:none;justify-content:flex-start}.iconfan .appicon{width:56px;height:56px}.iconfan .appicon:nth-child(even){transform:none}
 .cols{grid-template-columns:1fr;gap:10px}.apphead{gap:16px}.apphead .appicon{width:76px;height:76px}.feature{flex-direction:column}
 .store{min-width:0;flex:1 1 150px}.afbody{grid-template-columns:1fr}.appfeat{padding:18px}.afhead{flex-wrap:wrap;gap:12px}.afhead .appicon{width:60px;height:60px}.band{padding:28px 0}}`;
 
@@ -347,17 +327,32 @@ const TOOLS = [
   ['Getting your tools to talk', 'Where your software allows it, move information between the programs you already use, so nobody copies it over by hand.', 'Finished jobs from your quoting tool land in the spreadsheet your bookkeeper already uses.'],
 ];
 
-// The turnable steel BLAN logo at the top of the home page. The HTML holds a flat version (front faces only),
-// so it shows without JavaScript; /logo3d.js turns each letter into a 3D block after the page loads.
+// The interactive BLAN logo at the top of the home page (Logan's design): four steel letter blocks with six finishes each.
+// The HTML holds a flat steel version, so it shows without JavaScript and with reduced motion; /blan-logo.js builds the
+// 3D blocks, buttons and effects after the page loads. Its styles (assets/blan-logo.css) are all scoped under .bxl.
+const LOGO_CSS = readFileSync(join(root, 'assets', 'blan-logo.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n\s*/g, '\n').trim();
 function logoBlock() {
-  const letters = ['B', 'L', 'A', 'N'];
-  const axis = `<svg class="blaxis" viewBox="0 0 34 34" aria-hidden="true"><path d="M8 26h20" stroke="#c0392b" stroke-width="1.6"/><path d="M8 26V6" stroke="#2f8f4e" stroke-width="1.6"/><path d="M8 26l-6 6" stroke="#2c6fb7" stroke-width="1.6"/>
-<text x="29" y="29" font-size="7" fill="currentColor">X</text><text x="10" y="8" font-size="7" fill="currentColor">Y</text><text x="1" y="24" font-size="7" fill="currentColor">Z</text></svg>`;
-  return `<figure class="bllogo" id="blanlogo" role="group" aria-label="${C.shortName} logo">
-<div class="blrow">${letters.map((L, i) => `<div class="blk" data-letter="${L}">${blanFace(L, 'rivet', 's' + i)}</div>`).join('')}</div>
-<div class="blbar">${axis}<span class="blread" aria-live="off">Drag a letter to turn it</span><button type="button" class="blreset" hidden>Reset view</button></div>
-<figcaption class="blnote">Engineer by trade. I also sketch automation concepts for work cells, built around one real problem.</figcaption></figure>
-<script src="/logo3d.js" defer></script>`;
+  const face = L => `<div class="face" data-f="front"><span class="ltr">${L}</span><span class="rv tl"></span><span class="rv tr"></span><span class="rv bl"></span><span class="rv br"></span><span class="spec">01 &middot; MACHINED STEEL</span></div>`;
+  const finishes = [['front', 'Steel'], ['right', 'Stencil'], ['back', 'Cast Iron'], ['left', 'Diamond'], ['top', 'Hazard'], ['bottom', 'Engraved']];
+  return `<style>${LOGO_CSS}</style>
+<figure class="bxl" id="blanlogo" role="group" aria-label="${C.shortName} logo">
+<div class="bxl-stage" data-bx="stage" aria-label="Interactive BLAN logo. Drag a letter block to spin it; it snaps to 90 degree detents. Drag the background to tilt the view.">
+<div class="bxl-cross"></div><span class="bxl-corner tl"></span><span class="bxl-corner tr"></span><span class="bxl-corner bl"></span><span class="bxl-corner br"></span>
+<div class="bxl-shadow" data-bx="shadow"></div><div class="bxl-sel" data-bx="sel"></div>
+<div class="bxl-flat" aria-hidden="true">${['B', 'L', 'A', 'N'].map(face).join('')}</div>
+<div class="bxl-rig"><div class="bxl-mark" data-bx="mark"></div></div>
+<canvas class="bxl-fx" data-bx="fx"></canvas><div class="bxl-hazard"></div><div class="bxl-hits" data-bx="hits"></div>
+<div class="bxl-hud tl"><div class="dwg">DWG NO. BLN-001 &middot; REV B</div><div class="tag">BLAN SERVICES, LLC &mdash; CANTON, NC</div>
+<div class="view"><span data-bx="viewName">BLAN</span><small data-bx="viewSub">FOUR BLOCKS &middot; SIX FACES EACH</small></div></div>
+<div class="bxl-hud tr bxl-live"><button type="button" class="icon-btn" data-bx="soundBtn" aria-label="Toggle sound" aria-pressed="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="waves" d="M18.2 6a9 9 0 0 1 0 12"/><line class="off-line" x1="16" y1="9" x2="22" y2="15"/><line class="off-line" x1="22" y1="9" x2="16" y2="15"/></svg></button></div>
+<div class="bxl-hud bl bxl-live" aria-hidden="true"><div class="bxl-gizmo" data-bx="gizmo"><div class="axis x"></div><div class="axis y"></div><div class="axis z"></div><div class="gizmo-dot"></div></div><div class="gizmo-cap">AXIS</div></div>
+<div class="bxl-hud br bxl-live"><div>ROT X <b data-bx="axX">+000&deg;</b></div><div>ROT Y <b data-bx="axY">+000&deg;</b></div><div><span class="status" data-bx="status">DETENT &middot; LOCKED</span></div></div>
+</div>
+<div class="bxl-controls"><div class="btn-row" data-bx="poseRow">${finishes.map(([f, n]) => `<button type="button" class="vbtn" data-pose="${f}">${n}</button>`).join('')}<button type="button" class="vbtn" data-bx="btnShuffle">Shuffle</button><button type="button" class="vbtn spin" data-bx="btnSpin">Spin it</button></div>
+<p class="hint" data-bx="hint"><b>Drag a letter</b> to spin just that block &mdash; it stays where you leave it &middot; <b>tap</b> a letter to flip it &middot; drag the background to tilt</p></div>
+<figcaption class="bxl-cap">Engineer by Trade</figcaption></figure>
+<script src="/blan-logo.js" defer></script>`;
 }
 
 function siteIndex() {
@@ -370,7 +365,7 @@ ${isLive(a) ? '<span class="pill live">In the stores</span>' : '<span class="pil
 ${a.about ? `<ul class="hl">${a.about.highlights.map(h => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}</div></li>`).join('\n');
   const tools = TOOLS.slice(0, 6).map(([t, d]) => `<li class="card tool"><h3>${t}</h3><p>${d}</p></li>`).join('\n');
   const hasOffline = ['QuoteLedger', 'DopeBook', 'HideTan', 'AT Map'].filter(n => apps.some(a => a.name === n));
-  const body = `<section class="hero"><div>
+  const body = `<section class="hero withlogo"><div>
 <p class="eyebrow">Software from ${C.cityState}</p>
 <h1>Software that handles the tedious part, so you can get back to the work.</h1>
 <p class="lead">${C.shortName} builds focused apps for the job site, the woods and the kitchen table, and custom tools that fix the small, everyday problems that slow a business down.</p>
@@ -598,7 +593,7 @@ write(join(out, '.nojekyll'), '');
 write(join(out, 'CNAME'), C.domain + '\n');
 write(join(out, '404.html'), notFoundPage());
 write(join(out, 'favicon.svg'), FAVICON);
-write(join(out, 'logo3d.js'), readFileSync(join(root, 'assets', 'logo3d-faces.js'), 'utf8').replace(/^if \(typeof module.*$/m, '') + '\n' + readFileSync(join(root, 'assets', 'logo3d.js'), 'utf8'));
+write(join(out, 'blan-logo.js'), readFileSync(join(root, 'assets', 'blan-logo.js'), 'utf8'));
 write(join(out, 'support', 'index.html'), supportPage());
 write(join(out, 'custom-tools', 'index.html'), customToolsPage());
 write(join(out, 'ideas', 'index.html'), ideasPage());
