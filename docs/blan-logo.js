@@ -2,7 +2,7 @@
    Four steel letter blocks, six finishes each. Drag a letter to spin that block (it snaps to 90 degree detents),
    tap a letter to flip it, drag the background to tilt the view, or use the finish buttons, Shuffle and Spin it.
    The page ships a flat steel version of the logo; this script turns it into the 3D one after the page loads.
-   With reduced motion it still works, just calmer. In a browser without 3D transforms the flat version stays. No libraries, no requests. */
+   With reduced motion it still works, just calmer. In a browser without 3D transforms the flat version stays. Silent: no sound. No libraries, no requests. */
 (function(){
   "use strict";
   var root = document.getElementById('blanlogo');
@@ -30,12 +30,8 @@
   var shadow  = $('shadow');
   var selEl   = $('sel');
   var hitsEl  = $('hits');
-  var viewName= $('viewName');
-  var viewSub = $('viewSub');
   var axX     = $('axX');
   var axY     = $('axY');
-  var statusEl= $('status');
-  var hint    = $('hint');
   var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); /* calmer: no intro spin, sway or embers */
 
   /* ---------- faces: each side of every block is a different trade finish ---------- */
@@ -49,8 +45,6 @@
   ];
   var POSES = {};
   FACE_DEFS.forEach(function(fd){ POSES[fd.f] = fd.pose; });
-  var FACE_NAME = {};
-  FACE_DEFS.forEach(function(fd){ FACE_NAME[fd.f] = fd.name; });
 
   var NORMALS = {
     front:[0,0,1], back:[0,0,-1], right:[1,0,0],
@@ -160,7 +154,7 @@
   var activeIdx = -1;
   var interacted = false;
   function markInteracted(){
-    if (!interacted){ interacted = true; hint.classList.add('gone'); }
+    if (!interacted){ interacted = true; }
   }
   function setActive(i){
     activeIdx = i;
@@ -213,55 +207,6 @@
       }
     }
   }
-
-  /* ---------- audio: synthesized detent clunk ---------- */
-  var AC = null, muted = false, noiseBuf = null, lastClunkAt = 0;
-  function ensureAudio(){
-    if (!AC){
-      var Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return;
-      AC = new Ctx();
-      noiseBuf = AC.createBuffer(1, AC.sampleRate * 0.25, AC.sampleRate);
-      var d = noiseBuf.getChannelData(0);
-      for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-    }
-    if (AC.state === 'suspended') AC.resume();
-  }
-  function clunkSound(){
-    if (!AC || muted) return;
-    var now = performance.now();
-    if (now - lastClunkAt < 55) return;
-    lastClunkAt = now;
-    var t = AC.currentTime;
-    var o = AC.createOscillator(), g = AC.createGain();
-    o.type = 'sine';
-    o.frequency.setValueAtTime(110, t);
-    o.frequency.exponentialRampToValueAtTime(38, t + 0.16);
-    g.gain.setValueAtTime(0.28, t);
-    g.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
-    o.connect(g); g.connect(AC.destination);
-    o.start(t); o.stop(t + 0.22);
-    var src = AC.createBufferSource(); src.buffer = noiseBuf;
-    var bp = AC.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2100; bp.Q.value = 1.1;
-    var g2 = AC.createGain();
-    g2.gain.setValueAtTime(0.16, t);
-    g2.gain.exponentialRampToValueAtTime(0.001, t + 0.07);
-    src.connect(bp); bp.connect(g2); g2.connect(AC.destination);
-    src.start(t); src.stop(t + 0.09);
-    var o2 = AC.createOscillator(), g3 = AC.createGain();
-    o2.type = 'triangle'; o2.frequency.value = 340;
-    g3.gain.setValueAtTime(0.045, t + 0.01);
-    g3.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
-    o2.connect(g3); g3.connect(AC.destination);
-    o2.start(t + 0.01); o2.stop(t + 0.3);
-  }
-  var soundBtn = $('soundBtn');
-  soundBtn.addEventListener('click', function(){
-    ensureAudio();
-    muted = !muted;
-    soundBtn.classList.toggle('muted', muted);
-    soundBtn.setAttribute('aria-pressed', String(!muted));
-  });
 
   /* ---------- particles: embers + per-block snap bursts ---------- */
   var cv = $('fx'), ctx = cv.getContext('2d');
@@ -336,10 +281,6 @@
   /* ---------- clunk feedback at one block ---------- */
   function clunkAt(c){
     burstAt(W / 2 + c.off * bsPx, H * 0.54);
-    clunkSound();
-    statusEl.classList.remove('flash');
-    void statusEl.offsetWidth;
-    statusEl.classList.add('flash');
   }
 
   /* ---------- HUD ---------- */
@@ -349,41 +290,10 @@
     var s = Math.abs(Math.round(n));
     return (n < 0 ? '-' : '+') + ('00' + s).slice(-3) + '°';
   }
-  var lastViewKey = '', lastLocked = null;
-  function updateHud(){
+    function updateHud(){
     var c = activeIdx >= 0 ? cubes[activeIdx] : null;
-    /* dominant face of the active block, group tilt folded in */
-    var f = 'front';
-    if (c){
-      var best = 'front', bz = -2;
-      for (var k in NORMALS){
-        var n = applyRz(applyRx(applyRy(NORMALS[k], c.ry), c.rx), c.rz);
-        n = applyRx(applyRy(n, gY), gX);
-        if (n[2] > bz){ bz = n[2]; best = k; }
-      }
-      f = best;
-    }
-    var key = c ? (c.letter + ':' + f) : 'none';
-    if (key !== lastViewKey){
-      lastViewKey = key;
-      if (c){
-        viewName.textContent = 'BLOCK ' + c.letter;
-        viewSub.textContent = 'FACE · ' + FACE_NAME[f];
-      } else {
-        viewName.textContent = 'BLAN';
-        viewSub.textContent = 'FOUR BLOCKS · SIX FACES EACH';
-      }
-    }
     axX.textContent = fmt(c ? c.rx : gX);
     axY.textContent = fmt(c ? c.ry : gY);
-    var locked = true;
-    for (var i = 0; i < cubes.length; i++) if (cubes[i].mode !== 'idle') locked = false;
-    if (drag) locked = false;
-    if (locked !== lastLocked){
-      lastLocked = locked;
-      statusEl.textContent = locked ? 'DETENT · LOCKED' : 'DETENT · FREE';
-      statusEl.classList.toggle('free', !locked);
-    }
   }
 
   /* ---------- render ---------- */
@@ -430,7 +340,6 @@
   /* ---------- input: per-letter drag is the star ---------- */
   var drag = null;
   stage.addEventListener('pointerdown', function(ev){
-    ensureAudio();
     var hitEl = ev.target && ev.target.closest ? ev.target.closest('.hit') : null;
     if (hitEl){
       markInteracted();
@@ -502,7 +411,7 @@
     c.hit.addEventListener('keydown', function(ev){
       if (ev.key === 'Enter' || ev.key === ' '){
         ev.preventDefault();
-        ensureAudio(); markInteracted(); setActive(i);
+        markInteracted(); setActive(i);
         stepCube(c, 0, 90);
       }
     });
@@ -513,12 +422,12 @@
   $('poseRow').addEventListener('click', function(ev){
     var btn = ev.target && ev.target.closest ? ev.target.closest('[data-pose]') : null;
     if (!btn) return;
-    ensureAudio(); markInteracted();
+    markInteracted();
     var pose = POSES[btn.getAttribute('data-pose')];
     cubes.forEach(function(c, i){ c.delay = i * 5; poseCube(c, pose); });
   });
   $('btnShuffle').addEventListener('click', function(){
-    ensureAudio(); markInteracted();
+    markInteracted();
     cubes.forEach(function(c, i){
       c.delay = i * 5;
       var fd = FACE_DEFS[Math.floor(Math.random() * FACE_DEFS.length)];
@@ -526,7 +435,7 @@
     });
   });
   $('btnSpin').addEventListener('click', function(){
-    ensureAudio(); markInteracted();
+    markInteracted();
     cubes.forEach(function(c, i){
       setTimeout(function(){
         if (c.mode === 'drag') return;
@@ -554,7 +463,7 @@
     else if (ev.key === 'ArrowUp') stepCube(c, -90, 0);
     else if (ev.key === 'ArrowDown') stepCube(c, 90, 0);
     else handled = false;
-    if (handled){ ev.preventDefault(); ensureAudio(); markInteracted(); }
+    if (handled){ ev.preventDefault(); markInteracted(); }
   });
 
   /* ---------- go ---------- */

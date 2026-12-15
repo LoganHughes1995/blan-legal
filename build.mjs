@@ -346,15 +346,12 @@ function logoBlock() {
 <div class="bxl-flat" aria-hidden="true">${['B', 'L', 'A', 'N'].map(face).join('')}</div>
 <div class="bxl-rig"><div class="bxl-mark" data-bx="mark"></div></div>
 <canvas class="bxl-fx" data-bx="fx"></canvas><div class="bxl-hazard"></div><div class="bxl-hits" data-bx="hits"></div>
-<div class="bxl-hud tl"><div class="dwg">DWG NO. BLN-001 &middot; REV B</div><div class="tag">BLAN SERVICES, LLC &mdash; CANTON, NC</div>
-<div class="view"><span data-bx="viewName">BLAN</span><small data-bx="viewSub">FOUR BLOCKS &middot; SIX FACES EACH</small></div></div>
-<div class="bxl-hud tr bxl-live"><button type="button" class="icon-btn" data-bx="soundBtn" aria-label="Toggle sound" aria-pressed="true">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="waves" d="M18.2 6a9 9 0 0 1 0 12"/><line class="off-line" x1="16" y1="9" x2="22" y2="15"/><line class="off-line" x1="22" y1="9" x2="16" y2="15"/></svg></button></div>
+<div class="bxl-hud tl"><div class="dwg">DWG NO. BLN-001 &middot; REV B</div><div class="tag">BLAN SERVICES, LLC &mdash; CANTON, NC</div></div>
 <div class="bxl-hud bl bxl-live" aria-hidden="true"><div class="bxl-gizmo" data-bx="gizmo"><div class="axis x"></div><div class="axis y"></div><div class="axis z"></div><div class="gizmo-dot"></div></div><div class="gizmo-cap">AXIS</div></div>
-<div class="bxl-hud br bxl-live"><div>ROT X <b data-bx="axX">+000&deg;</b></div><div>ROT Y <b data-bx="axY">+000&deg;</b></div><div><span class="status" data-bx="status">DETENT &middot; LOCKED</span></div></div>
+<div class="bxl-hud br bxl-live"><div>ROT X <b data-bx="axX">+000&deg;</b></div><div>ROT Y <b data-bx="axY">+000&deg;</b></div></div>
 </div>
 <div class="bxl-controls"><div class="btn-row" data-bx="poseRow">${finishes.map(([f, n]) => `<button type="button" class="vbtn" data-pose="${f}">${n}</button>`).join('')}<button type="button" class="vbtn" data-bx="btnShuffle">Shuffle</button><button type="button" class="vbtn spin" data-bx="btnSpin">Spin it</button></div>
-<p class="hint" data-bx="hint"><b>Drag a letter</b> to spin just that block &mdash; it stays where you leave it &middot; <b>tap</b> a letter to flip it &middot; drag the background to tilt</p></div>
+</div>
 <figcaption class="bxl-cap">Engineer by Trade</figcaption></figure>
 <script src="/blan-logo.js?v=${LOGO_JS_VER}" defer></script>`;
 }
