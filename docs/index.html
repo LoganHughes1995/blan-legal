@@ -64,11 +64,17 @@ body.site main{max-width:1080px}body.site{font-size:17px}
 .getit .storerow+.storerow{margin-top:4px}
 dl{margin:8px 0}dt{font-weight:600;margin-top:14px}dd{margin:2px 0 0 0}
 details{border:1px solid var(--rule);border-radius:10px;padding:8px 14px;margin:8px 0;max-width:760px}summary{cursor:pointer;font-weight:600}
+.appfeats{list-style:none;padding:0;margin:18px 0;display:grid;gap:18px}
+.appfeat{padding:22px 24px;gap:0}.afhead{display:flex;gap:16px;align-items:center}.afhead>div{flex:1}
+.afhead h3{font-size:22px}.afhead h3 a{text-decoration:none}.afhead h3 a:hover{text-decoration:underline}.afhead .sub{margin:2px 0 0;font-weight:600}.afhead .muted{margin:2px 0 0}
+.afhead .pill{align-self:flex-start;white-space:nowrap}
+.afbody{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px 32px;margin-top:16px}.afbody p{margin:0 0 12px}
+.who{color:var(--muted)}.who b{color:var(--fg)}.hl{margin:0;padding-left:20px}.hl li{margin:0 0 7px;font-size:16px}
 .ideanote{border:1px dashed var(--rule);border-radius:14px;padding:14px 18px;margin:6px 0 14px}
 .sitelinks{margin-top:34px;border-top:1px solid var(--rule);padding-top:16px}
 @media (max-width:760px){.hero{grid-template-columns:1fr;padding:26px 0 24px;gap:22px}.iconfan{gap:10px;max-width:none;justify-content:flex-start}.iconfan .appicon{width:56px;height:56px}.iconfan .appicon:nth-child(even){transform:none}
 .cols{grid-template-columns:1fr;gap:10px}.apphead{gap:16px}.apphead .appicon{width:76px;height:76px}.feature{flex-direction:column}
-.store{min-width:0;flex:1 1 150px}.band{padding:28px 0}}</style></head>
+.store{min-width:0;flex:1 1 150px}.afbody{grid-template-columns:1fr}.appfeat{padding:18px}.afhead{flex-wrap:wrap;gap:12px}.afhead .appicon{width:60px;height:60px}.band{padding:28px 0}}</style></head>
 <body class="site"><main><header class="top"><a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#2f6b3f"/><path d="M8 48 24 24l9 13 7-9 16 20z" fill="#fbfaf6"/><circle cx="46" cy="18" r="6" fill="#e8c46a"/></svg><span>BLAN Services</span></a>
 <nav class="menu" aria-label="Main"><a class="nav" href="/#apps">Apps</a><a class="nav" href="/custom-tools/">Custom tools</a><a class="nav" href="/support/">Support</a></nav></header><section class="hero"><div>
 <p class="eyebrow">Software from Canton, North Carolina</p>
@@ -86,38 +92,48 @@ details{border:1px solid var(--rule);border-radius:10px;padding:8px 14px;margin:
 <p><a href="/custom-tools/">See what we can build &rsaquo;</a></p></div></div></section>
 
 <section class="band" id="apps"><h2>The apps</h2>
-<p class="intro">Each one is coming to iPhone, iPad and Android. Tap one for the full description, price and support.</p>
-<ul class="cards"><li class="card appcard"><a class="cardlink" href="/quoteledger/"><img class="appicon" src="/icons/quoteledger.png" width="64" height="64" alt="QuoteLedger icon" loading="lazy"><span><b>QuoteLedger</b><small>Estimate jobs, send PDF quotes</small></span></a>
-<p>Price a deck, slab, roof or fence on site and send a clean PDF quote.</p>
-<p class="muted">Free to try, then subscription</p>
-<p class="cardfoot"><span class="pill">Coming soon to the App Store and Google Play</span></p></li>
-<li class="card appcard"><a class="cardlink" href="/dopebook/"><img class="appicon" src="/icons/dopebook.png" width="64" height="64" alt="DopeBook icon" loading="lazy"><span><b>DopeBook</b><small>Long-range dope, wind &amp; holds</small></span></a>
-<p>Rifle dope in MIL or MOA, range cards and a shot log that work offline.</p>
-<p class="muted">Free, with optional in-app purchase</p>
-<p class="cardfoot"><span class="pill">Coming soon to the App Store and Google Play</span></p></li>
-<li class="card appcard"><a class="cardlink" href="/hidetan/"><img class="appicon" src="/icons/hidetan.png" width="64" height="64" alt="HideTan icon" loading="lazy"><span><b>HideTan</b><small>Tan deer hides &amp; furs at home</small></span></a>
-<p>Step-by-step guides to tan deer hides, furs and buckskin at home. Works offline.</p>
-<p class="muted">Free, with optional in-app purchase</p>
-<p class="cardfoot"><span class="pill">Coming soon to the App Store and Google Play</span></p></li>
-<li class="card appcard"><a class="cardlink" href="/at-map/"><img class="appicon" src="/icons/at-map.png" width="64" height="64" alt="AT Map icon" loading="lazy"><span><b>AT Map</b><small>Funny painted map, GA to Maine</small></span></a>
-<p>A funny, hand-painted map of the whole trail, with a virtual thru-hike to join.</p>
-<p class="muted">Free, with optional in-app purchase</p>
-<p class="cardfoot"><span class="pill">Coming soon to the App Store and Google Play</span></p></li>
-<li class="card appcard"><a class="cardlink" href="/wonderhouse/"><img class="appicon" src="/icons/wonderhouse.png" width="64" height="64" alt="Wonder House: Kids Science icon" loading="lazy"><span><b>Wonder House: Kids Science</b><small>Mix, cook &amp; build at home</small></span></a>
-<p>Mix, cook and build in a pretend house, then try real science at home. Ages 5-8</p>
-<p class="muted">Free, with optional in-app purchase &middot; ages 5 to 8</p>
-<p class="cardfoot"><span class="pill">Coming soon to the App Store and Google Play</span></p></li></ul>
+<p class="intro">Each one is coming to iPhone, iPad and Android. Here's what each app does and who it's for. Tap a name for the full store description, price and support.</p>
+<ul class="appfeats"><li class="card appfeat" id="app-quoteledger"><div class="afhead"><a href="/quoteledger/" tabindex="-1" aria-hidden="true"><img class="appicon" src="/icons/quoteledger.png" width="72" height="72" alt="QuoteLedger icon" loading="lazy"></a>
+<div><h3><a href="/quoteledger/">QuoteLedger</a></h3><p class="sub">Estimate jobs, send PDF quotes</p><p class="muted">Free to try, then subscription</p></div>
+<span class="pill">Coming soon</span></div>
+<div class="afbody"><div><p>Price the job before you leave the driveway. QuoteLedger turns a few measurements into materials, labor hours and a clean customer quote you can send as a PDF on the spot.</p><p class="who"><b>Made for:</b> Contractors, handymen and side-job crews who'd rather be working than doing paperwork.</p>
+<p><a href="/quoteledger/">Full description, price and support &rsaquo;</a></p></div>
+<ul class="hl"><li>Sketch a deck, slab, roof or fence on a grid and watch the estimate update as you draw</li><li>Materials, labor, travel, tax and your target margin on one clean PDF quote</li><li>A catalog of 1,898 standard items with ballpark prices, or load your own</li><li>Win rate, profit and profit per labor hour, so you know which jobs paid</li><li>Works with no signal, and your first 2 quotes are free</li></ul></div></li>
+<li class="card appfeat" id="app-dopebook"><div class="afhead"><a href="/dopebook/" tabindex="-1" aria-hidden="true"><img class="appicon" src="/icons/dopebook.png" width="72" height="72" alt="DopeBook icon" loading="lazy"></a>
+<div><h3><a href="/dopebook/">DopeBook</a></h3><p class="sub">Long-range dope, wind &amp; holds</p><p class="muted">Free, with optional in-app purchase</p></div>
+<span class="pill">Coming soon</span></div>
+<div class="afbody"><div><p>Know your hold before you squeeze. Pick your rifle and factory load from the menus, and DopeBook gives you elevation and wind in MIL or MOA, plus the exact clicks for your scope.</p><p class="who"><b>Made for:</b> Hunters and long-range shooters who want dope they can trust without typing in a spec sheet.</p>
+<p><a href="/dopebook/">Full description, price and support &rsaquo;</a></p></div>
+<ul class="hl"><li>Pick from about 90 rifles and 300 factory loads, and every estimated value is listed so you can check it</li><li>Elevation and wind in MIL, MOA and exact scope clicks</li><li>Accounts for air density, shot angle, spin drift, Coriolis and powder temperature</li><li>Local weather fills in the conditions, and logging real hits trues up your data</li><li>Free with one rifle, and a one-time unlock adds the rest, including the Hunt Sim practice game</li></ul></div></li>
+<li class="card appfeat" id="app-hidetan"><div class="afhead"><a href="/hidetan/" tabindex="-1" aria-hidden="true"><img class="appicon" src="/icons/hidetan.png" width="72" height="72" alt="HideTan icon" loading="lazy"></a>
+<div><h3><a href="/hidetan/">HideTan</a></h3><p class="sub">Tan deer hides &amp; furs at home</p><p class="muted">Free, with optional in-app purchase</p></div>
+<span class="pill">Coming soon</span></div>
+<div class="afbody"><div><p>Turn your deer hide into soft leather or a hair-on rug you'll keep for years. HideTan walks you through every step, from fleshing to finishing, for the animal you have and the method that suits it.</p><p class="who"><b>Made for:</b> Hunters, trappers and homesteaders who don't want to waste a good hide.</p>
+<p><a href="/hidetan/">Full description, price and support &rsaquo;</a></p></div>
+<ul class="hl"><li>A method finder that suggests the best 3 methods for your animal and what you want to make</li><li>11 step-by-step methods, from salt and alum to brain-tan buckskin</li><li>35 North American animals, with difficulty, prime season, best methods and hazards</li><li>12 calculators, soak timers and a project tracker with a pH and temperature log</li><li>27 common problems, like hair slip and stiff spots, with causes and fixes</li></ul></div></li>
+<li class="card appfeat" id="app-at-map"><div class="afhead"><a href="/at-map/" tabindex="-1" aria-hidden="true"><img class="appicon" src="/icons/at-map.png" width="72" height="72" alt="AT Map icon" loading="lazy"></a>
+<div><h3><a href="/at-map/">AT Map</a></h3><p class="sub">Funny painted map, GA to Maine</p><p class="muted">Free, with optional in-app purchase</p></div>
+<span class="pill">Coming soon</span></div>
+<div class="afbody"><div><p>The whole Appalachian Trail, Springer Mountain to Katahdin, on one funny, hand-painted map. Zoom from all 14 states down to a single shelter, and meet the trail one joke at a time.</p><p class="who"><b>Made for:</b> Anyone who has hiked the Appalachian Trail, dreams about it, or just loves a good map.</p>
+<p><a href="/at-map/">Full description, price and support &rsaquo;</a></p></div>
+<ul class="hl"><li>532 real places: landmarks, shelters, water, gaps and trail towns, each with its own card</li><li>A virtual thru-hike at a real thru-hiker's pace, with a joke for every day</li><li>Trail Passport stamps, postcards to share and a map that changes with the seasons</li><li>Search by name, mile, nearby city, state or park, all with no signal</li><li>A one-time purchase removes the ads and adds fishing maps for 12 regions</li></ul></div></li>
+<li class="card appfeat" id="app-wonderhouse"><div class="afhead"><a href="/wonderhouse/" tabindex="-1" aria-hidden="true"><img class="appicon" src="/icons/wonderhouse.png" width="72" height="72" alt="Wonder House: Kids Science icon" loading="lazy"></a>
+<div><h3><a href="/wonderhouse/">Wonder House: Kids Science</a></h3><p class="sub">Mix, cook &amp; build at home</p><p class="muted">Free, with optional in-app purchase &middot; ages 5 to 8</p></div>
+<span class="pill">Coming soon</span></div>
+<div class="afbody"><div><p>A cozy house full of science for kids ages 5 to 8. Kids mix, cook and build in a pretend house, then do the real thing at home with a grown-up.</p><p class="who"><b>Made for:</b> Kids ages 5 to 8, and the grown-ups who do the real-world projects with them.</p>
+<p><a href="/wonderhouse/">Full description, price and support &rsaquo;</a></p></div>
+<ul class="hl"><li>A science lab, kitchen, workshop, game room and garden to explore</li><li>Every activity starts with a guess, so kids learn to wonder first and find out second</li><li>Real projects to try at home with common kitchen supplies, with the grown-up steps clearly marked</li><li>Read-aloud text, big buttons and picture choices for early readers</li><li>No ads, no accounts and no data collection, with purchases behind a parent gate</li></ul></div></li></ul>
 <p class="ideanote">Have an idea for an app that doesn't exist yet? <a href="/ideas/">We'd like to hear it &rsaquo;</a></p>
 <p class="muted">Also from BLAN Services: <a href="/atunhinged/">ATUnhinged</a> and <a href="/snagmap/">SnagMap WNC</a>.</p></section>
 
 <section class="band" id="custom"><h2>Custom tools for the problems that slow you down</h2>
 <p class="intro">If something in your business is slow, repetitive or easy to get wrong, a small piece of software can often fix it. A few of the things we build:</p>
 <ul class="cards tools"><li class="card tool"><h3>Quotes and estimates</h3><p>Calculators that turn a few measurements into materials, labor and a priced quote, using your own rates and markup.</p></li>
-<li class="card tool"><h3>Scheduling and reminders</h3><p>Booking pages, crew calendars and automatic reminders that cut down on phone tag and no-shows.</p></li>
+<li class="card tool"><h3>Scheduling and reminders</h3><p>Online booking, a shared crew calendar and appointment reminders, set up on a calendar or booking service you control, to cut down on phone tag and no-shows.</p></li>
 <li class="card tool"><h3>Paperwork that fills itself in</h3><p>Invoices, work orders, checklists and inspection sheets that pull from what you already entered instead of making you type it twice.</p></li>
 <li class="card tool"><h3>Job, parts and equipment tracking</h3><p>Know what's on the truck, what's running low and which machine is due for service, without a whiteboard.</p></li>
-<li class="card tool"><h3>Customer intake</h3><p>One simple form that collects what you need up front, so requests land in one organized list instead of texts, voicemails and sticky notes.</p></li>
-<li class="card tool"><h3>Reports you'll actually read</h3><p>Weekly totals for revenue, hours, mileage or profit per job, pulled together for you.</p></li></ul>
+<li class="card tool"><h3>Customer intake</h3><p>One simple form that collects what you need up front and sends it to your own inbox or spreadsheet, instead of texts, voicemails and sticky notes.</p></li>
+<li class="card tool"><h3>Reports you'll actually read</h3><p>Weekly totals for revenue, hours, mileage or profit per job, pulled together from the records you already keep.</p></li></ul>
 <p class="actions"><a class="btn" href="/custom-tools/">How custom tools work</a><a class="btn ghost" href="mailto:blanservicesllc@blanservicesllc.com?subject=Custom%20tool%20idea">Tell us what's bugging you</a></p></section>
 
 <section class="band"><h2>Built the way we'd want it</h2>
@@ -128,7 +144,7 @@ details{border:1px solid var(--rule);border-radius:10px;padding:8px 14px;margin:
 
 <section class="band about"><h2>About BLAN Services</h2>
 <p>BLAN Services, LLC is a small software company in Canton, North Carolina, in the mountains west of Asheville. We build tools we'd want to use ourselves, and a real person answers every email.</p>
-<p>Questions, ideas or a problem you'd like solved: <a href="mailto:blanservicesllc@blanservicesllc.com">blanservicesllc@blanservicesllc.com</a>.</p></section><p class="muted sitelinks"><a href="/">Home</a> &middot; <a href="/#apps">Apps</a> &middot; <a href="/custom-tools/">Custom tools</a> &middot; <a href="/ideas/">Share an app idea</a> &middot; <a href="/support/">Support</a> &middot; <a href="/privacy/">Website privacy</a> &middot; <a href="/delete-data/">Delete your data</a> &middot; <a href="mailto:blanservicesllc@blanservicesllc.com">blanservicesllc@blanservicesllc.com</a></p>
+<p>Questions, ideas or a problem you'd like solved: <a href="mailto:blanservicesllc@blanservicesllc.com">blanservicesllc@blanservicesllc.com</a>.</p></section><p class="muted sitelinks"><a href="/">Home</a> &middot; <a href="/#apps">Apps</a> &middot; <a href="/custom-tools/">Custom tools</a> &middot; <a href="/ideas/">Share an app idea</a> &middot; <a href="/support/">Support</a> &middot; <a href="/privacy/">Website privacy</a> &middot; <a href="/client-privacy/">Client privacy</a> &middot; <a href="/delete-data/">Delete your data</a> &middot; <a href="mailto:blanservicesllc@blanservicesllc.com">blanservicesllc@blanservicesllc.com</a></p>
 <p class="muted">BLAN Services, LLC &middot; Canton, North Carolina</p>
 <footer>&copy; 2026 BLAN Services, LLC. All rights reserved. App Store and iPhone are trademarks of Apple Inc. Google Play and Android are trademarks of Google LLC.</footer>
 </main></body></html>

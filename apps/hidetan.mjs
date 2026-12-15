@@ -38,6 +38,17 @@ Tanning uses salt, acids and other chemicals. Follow the safety steps in the app
 Terms of Use: https://blanservicesllc.com/hidetan/terms.html
 Privacy Policy: https://blanservicesllc.com/hidetan/privacy.html`,
   },
+  // A short "who it's for" line and highlights for the home page, taken from the store text above.
+  about: {
+    who: "Hunters, trappers and homesteaders who don't want to waste a good hide.",
+    highlights: [
+      "A method finder that suggests the best 3 methods for your animal and what you want to make",
+      "11 step-by-step methods, from salt and alum to brain-tan buckskin",
+      "35 North American animals, with difficulty, prime season, best methods and hazards",
+      "12 calculators, soak timers and a project tracker with a pH and temperature log",
+      "27 common problems, like hair slip and stiff spots, with causes and fixes",
+    ],
+  },
   // Paste the live store links here once each app is approved; the web page then shows download and review buttons.
   stores: { appStore: '', googlePlay: '' },
   audience: 'adult',

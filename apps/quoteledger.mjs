@@ -45,6 +45,17 @@ Every result is an estimate. Check quantities, prices and local code before you 
 Terms of Use: https://blanservicesllc.com/quoteledger/terms.html
 Privacy Policy: https://blanservicesllc.com/quoteledger/privacy.html`,
   },
+  // A short "who it's for" line and highlights for the home page, taken from the store text above.
+  about: {
+    who: "Contractors, handymen and side-job crews who'd rather be working than doing paperwork.",
+    highlights: [
+      "Sketch a deck, slab, roof or fence on a grid and watch the estimate update as you draw",
+      "Materials, labor, travel, tax and your target margin on one clean PDF quote",
+      "A catalog of 1,898 standard items with ballpark prices, or load your own",
+      "Win rate, profit and profit per labor hour, so you know which jobs paid",
+      "Works with no signal, and your first 2 quotes are free",
+    ],
+  },
   // Paste the live store links here once each app is approved; the web page then shows download and review buttons.
   stores: { appStore: '', googlePlay: '' },
   audience: 'adult',

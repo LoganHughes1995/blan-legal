@@ -90,11 +90,17 @@ body.site main{max-width:1080px}body.site{font-size:17px}
 .getit .storerow+.storerow{margin-top:4px}
 dl{margin:8px 0}dt{font-weight:600;margin-top:14px}dd{margin:2px 0 0 0}
 details{border:1px solid var(--rule);border-radius:10px;padding:8px 14px;margin:8px 0;max-width:760px}summary{cursor:pointer;font-weight:600}
+.appfeats{list-style:none;padding:0;margin:18px 0;display:grid;gap:18px}
+.appfeat{padding:22px 24px;gap:0}.afhead{display:flex;gap:16px;align-items:center}.afhead>div{flex:1}
+.afhead h3{font-size:22px}.afhead h3 a{text-decoration:none}.afhead h3 a:hover{text-decoration:underline}.afhead .sub{margin:2px 0 0;font-weight:600}.afhead .muted{margin:2px 0 0}
+.afhead .pill{align-self:flex-start;white-space:nowrap}
+.afbody{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px 32px;margin-top:16px}.afbody p{margin:0 0 12px}
+.who{color:var(--muted)}.who b{color:var(--fg)}.hl{margin:0;padding-left:20px}.hl li{margin:0 0 7px;font-size:16px}
 .ideanote{border:1px dashed var(--rule);border-radius:14px;padding:14px 18px;margin:6px 0 14px}
 .sitelinks{margin-top:34px;border-top:1px solid var(--rule);padding-top:16px}
 @media (max-width:760px){.hero{grid-template-columns:1fr;padding:26px 0 24px;gap:22px}.iconfan{gap:10px;max-width:none;justify-content:flex-start}.iconfan .appicon{width:56px;height:56px}.iconfan .appicon:nth-child(even){transform:none}
 .cols{grid-template-columns:1fr;gap:10px}.apphead{gap:16px}.apphead .appicon{width:76px;height:76px}.feature{flex-direction:column}
-.store{min-width:0;flex:1 1 150px}.band{padding:28px 0}}`;
+.store{min-width:0;flex:1 1 150px}.afbody{grid-template-columns:1fr}.appfeat{padding:18px}.afhead{flex-wrap:wrap;gap:12px}.afhead .appicon{width:60px;height:60px}.band{padding:28px 0}}`;
 
 function page(title, body, { nav = '', description = '', path = '', site = false } = {}) {
   const head = site ? `
@@ -219,7 +225,7 @@ const mail = (subject, text = C.email) => `<a href="mailto:${C.email}${subject ?
 const mailBtn = (subject, text, cls = 'btn') => `<a class="${cls}" href="mailto:${C.email}?subject=${encodeURIComponent(subject)}">${text}</a>`;
 const header = `<header class="top"><a class="brand" href="/">${LOGO}<span>${C.shortName}</span></a>
 <nav class="menu" aria-label="Main"><a class="nav" href="/#apps">Apps</a><a class="nav" href="/custom-tools/">Custom tools</a><a class="nav" href="/support/">Support</a></nav></header>`;
-const siteFooterLinks = `<p class="muted sitelinks"><a href="/">Home</a> &middot; <a href="/#apps">Apps</a> &middot; <a href="/custom-tools/">Custom tools</a> &middot; <a href="/ideas/">Share an app idea</a> &middot; <a href="/support/">Support</a> &middot; <a href="/privacy/">Website privacy</a> &middot; <a href="/delete-data/">Delete your data</a> &middot; ${mail('')}</p>
+const siteFooterLinks = `<p class="muted sitelinks"><a href="/">Home</a> &middot; <a href="/#apps">Apps</a> &middot; <a href="/custom-tools/">Custom tools</a> &middot; <a href="/ideas/">Share an app idea</a> &middot; <a href="/support/">Support</a> &middot; <a href="/privacy/">Website privacy</a> &middot; <a href="/client-privacy/">Client privacy</a> &middot; <a href="/delete-data/">Delete your data</a> &middot; ${mail('')}</p>
 <p class="muted">${C.name} &middot; ${C.cityState}</p>`;
 const sitePage = (title, body, description, path) => page(title, header + body + siteFooterLinks, { site: true, description, path });
 
@@ -311,20 +317,23 @@ ${faqHtml(faq(a))}</section>`;
 // Examples of custom work, shared by the home page (first six) and the custom-tools page (all, with an example each).
 const TOOLS = [
   ['Quotes and estimates', 'Calculators that turn a few measurements into materials, labor and a priced quote, using your own rates and markup.', 'A lawn-care quote built from yard size and the services picked, ready to text to the customer before you leave the curb.'],
-  ['Scheduling and reminders', 'Booking pages, crew calendars and automatic reminders that cut down on phone tag and no-shows.', 'Customers pick an open slot online and get a reminder the day before, so the slot doesn\'t sit empty.'],
+  ['Scheduling and reminders', 'Online booking, a shared crew calendar and appointment reminders, set up on a calendar or booking service you control, to cut down on phone tag and no-shows.', 'Customers pick an open time from a link and get a reminder before the visit, so the slot doesn\'t sit empty.'],
   ['Paperwork that fills itself in', 'Invoices, work orders, checklists and inspection sheets that pull from what you already entered instead of making you type it twice.', 'Marking a job done creates the invoice with the customer, address and line items already filled in.'],
   ['Job, parts and equipment tracking', 'Know what\'s on the truck, what\'s running low and which machine is due for service, without a whiteboard.', 'A parts list that warns you before you run out of something you use every week.'],
-  ['Customer intake', 'One simple form that collects what you need up front, so requests land in one organized list instead of texts, voicemails and sticky notes.', 'A service request form that asks for photos and the address, so you can price small jobs without a site visit.'],
-  ['Reports you\'ll actually read', 'Weekly totals for revenue, hours, mileage or profit per job, pulled together for you.', 'A Monday-morning summary of last week\'s jobs and every invoice still unpaid.'],
+  ['Customer intake', 'One simple form that collects what you need up front and sends it to your own inbox or spreadsheet, instead of texts, voicemails and sticky notes.', 'A service request form that asks for photos and the address, so you can price small jobs without a site visit.'],
+  ['Reports you\'ll actually read', 'Weekly totals for revenue, hours, mileage or profit per job, pulled together from the records you already keep.', 'A Monday-morning summary of last week\'s jobs and every invoice still unpaid.'],
   ['Spreadsheet rescue', 'Turn the fragile spreadsheet only one person understands into a simple app with guardrails that the whole team can use.', 'A pricing sheet becomes a form your crew can fill out on a phone without breaking a formula.'],
-  ['Getting your tools to talk', 'Move information between the software you already pay for, so nobody copies it over by hand.', 'New online orders show up in your bookkeeping without anyone retyping them.'],
+  ['Getting your tools to talk', 'Where your software allows it, move information between the programs you already use, so nobody copies it over by hand.', 'Finished jobs from your quoting tool land in the spreadsheet your bookkeeper already uses.'],
 ];
 
 function siteIndex() {
-  const cards = featured.map(a => `<li class="card appcard"><a class="cardlink" href="/${a.slug}/">${appIcon(a, 64)}<span><b>${a.name}</b><small>${esc(a.listing.subtitle)}</small></span></a>
-<p>${esc(a.listing.short)}</p>
-<p class="muted">${priceLabel(a)}${a.audience === 'kids' ? ' &middot; ages 5 to 8' : ''}</p>
-<p class="cardfoot">${isLive(a) ? '<span class="pill live">In the stores</span>' : '<span class="pill">Coming soon to the App Store and Google Play</span>'}</p></li>`).join('\n');
+  const intro = a => a.listing.description.replace(/\r/g, '').trim().split(/\n\s*\n/)[0];
+  const cards = featured.map(a => `<li class="card appfeat" id="app-${a.slug}"><div class="afhead"><a href="/${a.slug}/" tabindex="-1" aria-hidden="true">${appIcon(a, 72)}</a>
+<div><h3><a href="/${a.slug}/">${a.name}</a></h3><p class="sub">${esc(a.listing.subtitle)}</p><p class="muted">${priceLabel(a)}${a.audience === 'kids' ? ' &middot; ages 5 to 8' : ''}</p></div>
+${isLive(a) ? '<span class="pill live">In the stores</span>' : '<span class="pill">Coming soon</span>'}</div>
+<div class="afbody"><div><p>${esc(intro(a))}</p>${a.about ? `<p class="who"><b>Made for:</b> ${esc(a.about.who)}</p>` : ''}
+<p><a href="/${a.slug}/">Full description, price and support &rsaquo;</a></p></div>
+${a.about ? `<ul class="hl">${a.about.highlights.map(h => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}</div></li>`).join('\n');
   const tools = TOOLS.slice(0, 6).map(([t, d]) => `<li class="card tool"><h3>${t}</h3><p>${d}</p></li>`).join('\n');
   const hasOffline = ['QuoteLedger', 'DopeBook', 'HideTan', 'AT Map'].filter(n => apps.some(a => a.name === n));
   const body = `<section class="hero"><div>
@@ -343,8 +352,8 @@ function siteIndex() {
 <p><a href="/custom-tools/">See what we can build &rsaquo;</a></p></div></div></section>
 
 <section class="band" id="apps"><h2>The apps</h2>
-<p class="intro">Each one is coming to iPhone, iPad and Android. Tap one for the full description, price and support.</p>
-<ul class="cards">${cards}</ul>
+<p class="intro">Each one is coming to iPhone, iPad and Android. Here's what each app does and who it's for. Tap a name for the full store description, price and support.</p>
+<ul class="appfeats">${cards}</ul>
 <p class="ideanote">Have an idea for an app that doesn't exist yet? <a href="/ideas/">We'd like to hear it &rsaquo;</a></p>
 ${others.length ? `<p class="muted">Also from ${C.shortName}: ${and(others.map(a => `<a href="/${a.slug}/">${a.name}</a>`))}.</p>` : ''}</section>
 
@@ -402,13 +411,62 @@ ${ql ? `<section class="band"><h2>What it looks like in practice</h2>
 <ul class="checks"><li><b>Plain English.</b> No jargon, and no tech skills needed on your end.</li>
 <li><b>Small and focused.</b> Tools that do one job well, not a giant system you have to learn.</li>
 <li><b>Works on what you have.</b> Your phone, tablet or computer.</li>
-<li><b>Your information stays yours.</b> We keep your data on your own devices and accounts wherever we can.</li></ul>
+<li><b>Your information stays yours.</b> We keep your data on your own devices and accounts wherever we can. See <a href="/client-privacy/">how we protect what you share</a>.</li></ul>
 <p class="intro">Good fits include contractors and trades, landscaping and lawn care, cleaning crews, small shops and offices, and anyone running a business from a truck or a kitchen table.</p></section>
 
 <section class="band cta"><h2>Have a problem in mind?</h2>
 <p>Email ${mail('Custom tool idea')} with a sentence or two about it. We usually reply ${C.supportResponse}, and we'll tell you honestly whether a custom tool makes sense.</p>
 <p class="actions">${mailBtn('Custom tool idea', 'Email us about your idea')}</p></section>`;
   return sitePage(`Custom software tools for small businesses - ${C.shortName}`, body, `Custom software tools that fix the slow, repetitive parts of running a small business: quotes, scheduling, paperwork, tracking and reports. From ${C.name} in ${C.cityState}.`, 'custom-tools/');
+}
+
+// How information a business shares for custom work is handled. Describe only what BLAN actually does.
+const CLIENT_PRIVACY_DATE = 'December 15, 2026';
+function clientPrivacyPage() {
+  const body = `<section class="hero solo"><div>
+<p class="eyebrow">Client privacy</p>
+<h1>How we protect what you share with us</h1>
+<p class="lead">When you ask ${C.name} to build a custom tool, you may share details about your business, your customers and how you work. This page explains what we ask for, how we use it, where it's kept and when it's deleted.</p>
+<p class="muted">Effective ${CLIENT_PRIVACY_DATE}.</p></div></section>
+
+<section class="band"><h2>The short version</h2>
+<ul class="checks"><li><b>We ask only for what the project needs.</b> Sample or made-up data is usually enough.</li>
+<li><b>We use it only for your project.</b> Building, testing and supporting your tool, nothing else.</li>
+<li><b>We never sell it.</b> It goes only to the few services we use to do the work, listed below.</li>
+<li><b>We delete it when you're done.</b> Or sooner, whenever you ask.</li></ul></section>
+
+<section class="band"><h2>What we ask for</h2>
+<p>Usually your name and contact details, a description of the problem, and examples of how the work gets done today, like a blank form, a sample quote or a copy of a spreadsheet.</p>
+<p>A tool can almost always be built from sample data. Where you can, remove or change customer names, addresses and phone numbers before you send a file.</p>
+<p>Please never email us passwords, payment card or bank account numbers, Social Security numbers or medical records. If a project truly needs access to one of your accounts or to real customer records, we'll talk it through first and agree on the safest way, such as a separate login that you create for us and can turn off at any time.</p></section>
+
+<section class="band"><h2>How we use it</h2>
+<p>Only to plan, build, test and support your tool, and to keep the business records the law requires, such as invoices. We don't use it for marketing or in work for other clients, and we won't name you as a client or show your tool to anyone without your permission.</p></section>
+
+<section class="band"><h2>Who else handles it</h2>
+<p>We're a small company, and we use a few well-known services to do the work. Each has its own privacy and security practices.</p>
+<ul><li><b>Google Workspace</b> for our business email and documents.</li>
+<li><b>GitHub</b> for storing code. Code for your tool is kept in a private repository.</li>
+<li><b>AI development tools</b>, including Claude by Anthropic, which help us plan and write software. We give these tools the problem and sample data, not your customers' personal details.</li></ul>
+<p>If your tool needs another service, for example to send reminders or collect form responses, we'll name it and get your OK before setting it up, ideally in an account you own. We don't sell, rent or trade your information. We would disclose it only if the law required us to, such as under a valid court order.</p></section>
+
+<section class="band"><h2>Where your data lives once the tool is running</h2>
+<p>Wherever we can, we build tools that keep your data on your own devices or in accounts you own, like your own Google account, not on our servers. Your business information stays under your control, and your tool keeps working even if you stop working with us.</p></section>
+
+<section class="band"><h2>How long we keep it</h2>
+<p>When your project is finished, we delete the sample files and data you sent us, keeping only what we need to support your tool and the records the law requires. You can ask us to delete anything you've shared at any time by emailing ${mail('Delete my project data')}. We'll do it within 30 days and let you know when it's done.</p></section>
+
+<section class="band"><h2>If something goes wrong</h2>
+<p>If we learn that information you shared with us was seen by someone who shouldn't have it, we'll tell you promptly, explain what happened and what we're doing about it, and take any steps the law requires.</p></section>
+
+<section class="band"><h2>Confidentiality</h2>
+<p>We treat what you share for a project as confidential. If your business needs a signed confidentiality agreement (NDA) before you share details, just ask. If we sign a written agreement for your project, its terms take priority over this page wherever they differ.</p>
+<p>App ideas sent through our <a href="/ideas/">Share an idea</a> page are different: as that page explains, they aren't treated as confidential.</p></section>
+
+<section class="band"><h2>Changes and contact</h2>
+<p>If this page changes, we'll update the date at the top. Questions about your information: ${mail('Client privacy')}.</p>
+${contact}</section>`;
+  return sitePage(`Client privacy - ${C.shortName}`, body, `How ${C.name} uses, protects and deletes information a business shares for custom software work.`, 'client-privacy/');
 }
 
 function ideasPage() {
@@ -484,6 +542,9 @@ function sitePrivacyPage() {
 <h2>This website</h2>
 <p>This website (${C.domain}) has no accounts, forms, cookies, ads, analytics or tracking. It is hosted by GitHub Pages, which, like any web host, may log technical information such as your IP address to deliver and secure the site; see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>. We do not receive those logs.</p>
 <p>If you email us, we receive your email address and whatever you write, and use it only to answer you, to keep records the law requires, and to fix problems you report. We do not sell or share it, or add you to a mailing list. Our email is hosted by Google Workspace. To have your emails deleted, see <a href="/delete-data/">Delete your data</a>.</p>
+<h2>Custom work</h2>
+<p>If your business shares information with us for a custom software project, see <a href="/client-privacy/">Client privacy</a> for how we use, protect and delete it.</p>
+<h2>Your rights</h2>
 <p>Depending on where you live, you may have rights to know, access, correct or delete personal information about you. Email us to make a request.</p>
 <h2>Contact</h2>${contact}`;
   return sitePage(`Privacy - ${C.shortName}`, body, `Privacy at ${C.name}: this website and links to each app's Privacy Policy.`, 'privacy/');
@@ -506,6 +567,7 @@ write(join(out, 'favicon.svg'), FAVICON);
 write(join(out, 'support', 'index.html'), supportPage());
 write(join(out, 'custom-tools', 'index.html'), customToolsPage());
 write(join(out, 'ideas', 'index.html'), ideasPage());
+write(join(out, 'client-privacy', 'index.html'), clientPrivacyPage());
 write(join(out, 'delete-data', 'index.html'), deleteDataPage());
 write(join(out, 'privacy', 'index.html'), sitePrivacyPage());
 write(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${C.publicBaseUrl}/sitemap.xml\n`);
@@ -513,7 +575,7 @@ write(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${C.publicBase
 write(join(out, 'app-ads.txt'), C.admobPublisherId
   ? `google.com, ${C.admobPublisherId}, DIRECT, f08c47fec0942fa0\n`
   : `# ${C.name} - authorized ad sellers for our apps (IAB app-ads.txt).\n# Add the AdMob publisher ID (pub-...) to company.json as admobPublisherId and rebuild.\n`);
-const sitemapPaths = ['', 'custom-tools/', 'ideas/', 'support/', 'privacy/', 'delete-data/', ...apps.flatMap(a => [`${a.slug}/`, `${a.slug}/terms.html`, `${a.slug}/privacy.html`])];
+const sitemapPaths = ['', 'custom-tools/', 'client-privacy/', 'ideas/', 'support/', 'privacy/', 'delete-data/', ...apps.flatMap(a => [`${a.slug}/`, `${a.slug}/terms.html`, `${a.slug}/privacy.html`])];
 write(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapPaths.map(p => `<url><loc>${C.publicBaseUrl}/${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 for (const a of apps) {
   if (hasIcon(a)) { mkdirSync(join(out, 'icons'), { recursive: true }); copyFileSync(join(root, 'assets', 'icons', `${a.slug}.png`), join(out, 'icons', `${a.slug}.png`)); }
