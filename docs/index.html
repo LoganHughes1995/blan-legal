@@ -82,15 +82,15 @@ details{border:1px solid var(--rule);border-radius:10px;padding:8px 14px;margin:
 <h1>Software that handles the tedious part, so you can get back to the work.</h1>
 <p class="lead">BLAN Services builds focused apps for the job site, the woods and the kitchen table, and custom tools that fix the small, everyday problems that slow a business down.</p>
 <p class="actions"><a class="btn" href="#apps">Explore the apps</a><a class="btn ghost" href="/custom-tools/">Custom tools for your business</a></p></div>
-<style>.bxl{--bs:clamp(48px,14vw,96px);--cy:54%;--ink:#cfd6dd;--ink-dim:#7d8894;--rust:#e06a1f;--rust-hi:#ff8b3d;
-container-type:inline-size;margin:0;border-radius:14px;overflow:hidden;background:#0a0d11;color:var(--ink);
-font-family:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;box-shadow:0 14px 34px rgba(0,0,0,.28);
+<style>.bxl{--bs:clamp(48px,14vw,96px);--cy:54%;--ink:#cfd6dd;--ink-dim:#7d8894;--go:#8fd19e;--go-dim:#5f9d6e;
+container-type:inline-size;margin:0;border-radius:12px;overflow:hidden;background:#0d110e;border:1px solid #2c332e;color:var(--ink);
+font-family:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;box-shadow:0 10px 28px rgba(0,0,0,.22);
 -webkit-tap-highlight-color:transparent}
 @supports (width:1cqw){.bxl{--bs:clamp(44px,14.5cqw,98px)}}
 .bxl *,.bxl *:before,.bxl *:after{box-sizing:border-box}
 .bxl-stage{position:relative;height:clamp(215px,57vw,320px);overflow:hidden;perspective:1150px;perspective-origin:50% 48%;
 touch-action:pan-y;-webkit-user-select:none;user-select:none;
-background:#0a0b0c}
+background:#0d110e}
 @supports (width:1cqw){.bxl-stage{height:clamp(215px,60cqw,320px)}}
 .bxl.on .bxl-stage{cursor:grab}.bxl.on .bxl-stage:active{cursor:grabbing}
 .bxl-stage:before{content:"";position:absolute;inset:0;pointer-events:none;
@@ -161,16 +161,13 @@ background:radial-gradient(circle at 34% 30%,#d6dde3,#79828b 45%,#33383e 78%,#14
 .bxl-shadow{position:absolute;left:50%;top:var(--cy);z-index:2;pointer-events:none;width:calc(var(--bs)*5.6);height:calc(var(--bs)*.62);
 transform:translate(-50%,calc(var(--bs)*.98));background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.62),rgba(0,0,0,0) 68%);filter:blur(6px)}
 .bxl-sel{position:absolute;left:50%;top:var(--cy);z-index:2;pointer-events:none;width:calc(var(--bs)*.92);height:3px;margin-left:calc(var(--bs)*-.46);
-background:linear-gradient(90deg,transparent,var(--rust-hi) 22%,var(--rust-hi) 78%,transparent);box-shadow:0 0 10px rgba(255,139,61,.55);opacity:0;transition:opacity .35s}
-.bxl-sel:before{content:"";position:absolute;left:50%;top:-6px;margin-left:-4px;border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:5px solid var(--rust-hi)}
+background:linear-gradient(90deg,transparent,var(--go) 22%,var(--go) 78%,transparent);box-shadow:0 0 10px rgba(143,209,158,.45);opacity:0;transition:opacity .35s}
+.bxl-sel:before{content:"";position:absolute;left:50%;top:-6px;margin-left:-4px;border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:5px solid var(--go)}
 .bxl-sel.on{opacity:.95}
 .bxl-hits{position:absolute;inset:0;z-index:6;pointer-events:none}
 .bxl .hit{position:absolute;left:50%;top:var(--cy);width:calc(var(--bs)*1.38);height:calc(var(--bs)*1.38);margin:calc(var(--bs)*-.69) 0 0 calc(var(--bs)*-.69);
 pointer-events:auto;cursor:grab;background:transparent;border:0;padding:0;min-height:0;touch-action:none;-webkit-tap-highlight-color:transparent}
-.bxl .hit:active{cursor:grabbing}.bxl .hit:focus{outline:none}.bxl .hit:focus-visible{outline:2px solid var(--rust-hi);outline-offset:-6px}
-.bxl-hazard{position:absolute;left:0;right:0;bottom:0;height:7px;z-index:4;pointer-events:none;opacity:.5;
-background:repeating-linear-gradient(45deg,#c85a17 0 14px,#14161a 14px 28px);
--webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
+.bxl .hit:active{cursor:grabbing}.bxl .hit:focus{outline:none}.bxl .hit:focus-visible{outline:2px solid var(--go);outline-offset:-6px}
 .bxl-hud{position:absolute;z-index:7;pointer-events:none;line-height:1.4}
 .bxl-hud .tag{font-size:10px;letter-spacing:.22em;color:var(--ink-dim);text-transform:uppercase;margin-top:2px}
 .bxl-hud.tl{left:20px;top:18px}
@@ -180,22 +177,22 @@ background:repeating-linear-gradient(45deg,#c85a17 0 14px,#14161a 14px 28px);
 .bxl-hud.bl{left:20px;bottom:16px;width:74px;height:74px}
 .bxl-gizmo{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
 .bxl .axis{position:absolute;left:0;top:0;height:3px;width:30px;margin-top:-1.5px;transform-origin:0 50%;border-radius:2px}
-.bxl .axis.x{background:#e06a1f;transform:rotateZ(0deg)}.bxl .axis.y{background:#7fa6c9;transform:rotateZ(-90deg)}.bxl .axis.z{background:#aeb9c2;transform:rotateY(90deg)}
+.bxl .axis.x{background:#8fd19e;transform:rotateZ(0deg)}.bxl .axis.y{background:#cfd6dd;transform:rotateZ(-90deg)}.bxl .axis.z{background:#5d665f;transform:rotateY(90deg)}
 .bxl .gizmo-dot{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:#e8edf1}
 .bxl .gizmo-cap{position:absolute;left:0;bottom:-16px;width:74px;text-align:center;font-size:9px;letter-spacing:.3em;color:var(--ink-dim)}
 .bxl-live{display:none}.bxl.on .bxl-live{display:block}.bxl.on .bxl-controls{display:block}
-.bxl-controls{display:none;position:relative;z-index:8;padding:12px 14px 12px;background:linear-gradient(#12161c,#0b0e12);border-top:1px solid #232a32;box-shadow:0 -12px 30px rgba(0,0,0,.45)}
+.bxl-controls{display:none;position:relative;z-index:8;padding:12px 14px 12px;background:#121614;border-top:1px solid #2c332e;box-shadow:0 -12px 30px rgba(0,0,0,.45)}
 .bxl .btn-row{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;max-width:880px;margin:0 auto}
-.bxl .vbtn{flex:1 1 0;min-width:86px;max-width:150px;min-height:2.6rem;padding:9px 6px;margin:0;font:inherit;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+.bxl .vbtn{flex:1 1 0;min-width:86px;max-width:150px;min-height:2.6rem;padding:9px 6px;margin:0;font:inherit;font-family:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
 color:#dfe6ec;cursor:pointer;background:linear-gradient(#3b424a,#252a30 55%,#1d2126);border:1px solid #0e1116;border-radius:4px;
 box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -3px 0 rgba(0,0,0,.45),0 5px 12px rgba(0,0,0,.5);position:relative}
 .bxl .vbtn:before,.bxl .vbtn:after{content:"";position:absolute;top:50%;width:5px;height:5px;border-radius:50%;transform:translateY(-50%);background:radial-gradient(circle at 35% 30%,#cfd6dc,#59616a 60%,#191d21)}
 .bxl .vbtn:before{left:6px}.bxl .vbtn:after{right:6px}
 .bxl .vbtn:active{transform:translateY(1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.5)}
-.bxl .vbtn:focus-visible{outline:2px solid var(--rust-hi);outline-offset:2px}
-.bxl .vbtn.spin{color:#fff4e8;background:linear-gradient(#e2701d,#b34f0e 55%,#8f3e08);border-color:#3d1c02;text-shadow:0 1px 2px rgba(0,0,0,.5);
-box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.35),0 5px 16px rgba(224,106,31,.35)}
-.bxl-cap{margin:0;padding:10px 14px 12px;text-align:center;font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:#aeb9c2;background:#0b0e12;border-top:1px solid #1c2229}
+.bxl .vbtn:focus-visible{outline:2px solid var(--go);outline-offset:2px}
+.bxl .vbtn.spin{color:#0d110e;background:linear-gradient(#a6dcb2,#8fd19e 55%,#79bd89);border-color:#1f3a27;text-shadow:none;
+box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -3px 0 rgba(0,0,0,.18),0 5px 14px rgba(143,209,158,.22)}
+.bxl-cap{margin:0;padding:10px 14px 12px;text-align:center;font-family:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:#9aa59d;background:#121614;border-top:1px solid #2c332e}
 @container (max-width:560px){
 .bxl-hud.br{font-size:10.5px;bottom:12px;right:14px;line-height:1.7}
 .bxl-hud.tl{left:14px;top:12px}
@@ -212,7 +209,7 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.35),0 
 <div class="bxl-shadow" data-bx="shadow"></div><div class="bxl-sel" data-bx="sel"></div>
 <div class="bxl-flat" aria-hidden="true"><div class="face" data-f="front"><span class="ltr">B</span><span class="rv tl"></span><span class="rv tr"></span><span class="rv bl"></span><span class="rv br"></span><span class="spec">01 &middot; MACHINED STEEL</span></div><div class="face" data-f="front"><span class="ltr">L</span><span class="rv tl"></span><span class="rv tr"></span><span class="rv bl"></span><span class="rv br"></span><span class="spec">01 &middot; MACHINED STEEL</span></div><div class="face" data-f="front"><span class="ltr">A</span><span class="rv tl"></span><span class="rv tr"></span><span class="rv bl"></span><span class="rv br"></span><span class="spec">01 &middot; MACHINED STEEL</span></div><div class="face" data-f="front"><span class="ltr">N</span><span class="rv tl"></span><span class="rv tr"></span><span class="rv bl"></span><span class="rv br"></span><span class="spec">01 &middot; MACHINED STEEL</span></div></div>
 <div class="bxl-rig"><div class="bxl-mark" data-bx="mark"></div></div>
-<canvas class="bxl-fx" data-bx="fx"></canvas><div class="bxl-hazard"></div><div class="bxl-hits" data-bx="hits"></div>
+<canvas class="bxl-fx" data-bx="fx"></canvas><div class="bxl-hits" data-bx="hits"></div>
 <div class="bxl-hud tl"><div class="dwg">DWG NO. BLN-001 &middot; REV B</div><div class="tag">BLAN SERVICES, LLC &mdash; CANTON, NC</div></div>
 <div class="bxl-hud bl bxl-live" aria-hidden="true"><div class="bxl-gizmo" data-bx="gizmo"><div class="axis x"></div><div class="axis y"></div><div class="axis z"></div><div class="gizmo-dot"></div></div><div class="gizmo-cap">AXIS</div></div>
 <div class="bxl-hud br bxl-live"><div>ROT X <b data-bx="axX">+000&deg;</b></div><div>ROT Y <b data-bx="axY">+000&deg;</b></div></div>
@@ -220,7 +217,7 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.35),0 
 <div class="bxl-controls"><div class="btn-row" data-bx="poseRow"><button type="button" class="vbtn" data-pose="front">Steel</button><button type="button" class="vbtn" data-pose="right">Stencil</button><button type="button" class="vbtn" data-pose="back">Cast Iron</button><button type="button" class="vbtn" data-pose="left">Diamond</button><button type="button" class="vbtn" data-pose="top">Hazard</button><button type="button" class="vbtn" data-pose="bottom">Engraved</button><button type="button" class="vbtn" data-bx="btnShuffle">Shuffle</button><button type="button" class="vbtn spin" data-bx="btnSpin">Spin it</button></div>
 </div>
 <figcaption class="bxl-cap">Engineer by Trade</figcaption></figure>
-<script src="/blan-logo.js?v=336b3b0166" defer></script></section>
+<script src="/blan-logo.js?v=1104b5352a" defer></script></section>
 
 <section class="band"><h2>What we do</h2>
 <div class="two"><div class="panel"><h3>Apps that do one job well</h3>

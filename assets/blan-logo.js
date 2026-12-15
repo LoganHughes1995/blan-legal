@@ -244,7 +244,7 @@
         vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - 1.4,
         life: 34 + Math.random() * 30, age: 0,
         r: 0.8 + Math.random() * 1.9,
-        hue: 22 + Math.random() * 22
+        hue: 40 + Math.random() * 100
       });
     }
   }
@@ -261,7 +261,7 @@
       var flick = 0.65 + 0.35 * Math.sin(frameNo * 0.11 + p.ph);
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(255,' + (120 + Math.floor(60 * flick)) + ',40,' + (p.a * flick).toFixed(3) + ')';
+      ctx.fillStyle = 'rgba(214,222,216,' + (p.a * flick * 0.45).toFixed(3) + ')';   /* faint pale dust, not orange embers */
       ctx.fill();
     }
     for (i = sparks.length - 1; i >= 0; i--){
@@ -273,7 +273,7 @@
       var k = 1 - p.age / p.life;
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r * k + 0.3, 0, Math.PI * 2);
-      ctx.fillStyle = 'hsla(' + p.hue + ', 96%, ' + (52 + 26 * k) + '%, ' + (0.9 * k).toFixed(3) + ')';
+      ctx.fillStyle = 'hsla(' + p.hue + ', 30%, ' + (70 + 22 * k) + '%, ' + (0.8 * k).toFixed(3) + ')';   /* pale steel sparks */
       ctx.fill();
     }
   }

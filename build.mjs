@@ -345,7 +345,7 @@ function logoBlock() {
 <div class="bxl-shadow" data-bx="shadow"></div><div class="bxl-sel" data-bx="sel"></div>
 <div class="bxl-flat" aria-hidden="true">${['B', 'L', 'A', 'N'].map(face).join('')}</div>
 <div class="bxl-rig"><div class="bxl-mark" data-bx="mark"></div></div>
-<canvas class="bxl-fx" data-bx="fx"></canvas><div class="bxl-hazard"></div><div class="bxl-hits" data-bx="hits"></div>
+<canvas class="bxl-fx" data-bx="fx"></canvas><div class="bxl-hits" data-bx="hits"></div>
 <div class="bxl-hud tl"><div class="dwg">DWG NO. BLN-001 &middot; REV B</div><div class="tag">BLAN SERVICES, LLC &mdash; CANTON, NC</div></div>
 <div class="bxl-hud bl bxl-live" aria-hidden="true"><div class="bxl-gizmo" data-bx="gizmo"><div class="axis x"></div><div class="axis y"></div><div class="axis z"></div><div class="gizmo-dot"></div></div><div class="gizmo-cap">AXIS</div></div>
 <div class="bxl-hud br bxl-live"><div>ROT X <b data-bx="axX">+000&deg;</b></div><div>ROT Y <b data-bx="axY">+000&deg;</b></div></div>
