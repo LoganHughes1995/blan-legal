@@ -328,7 +328,7 @@ const TOOLS = [
 ];
 
 // The interactive BLAN logo at the top of the home page (Logan's design): four steel letter blocks with six finishes each.
-// The HTML holds a flat steel version, so it shows without JavaScript and with reduced motion; /blan-logo.js builds the
+// The HTML holds a flat steel version, so it shows without JavaScript or 3D support; /blan-logo.js builds the
 // 3D blocks, buttons and effects after the page loads. Its styles (assets/blan-logo.css) are all scoped under .bxl.
 const LOGO_CSS = readFileSync(join(root, 'assets', 'blan-logo.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n\s*/g, '\n').trim();
 function logoBlock() {

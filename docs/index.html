@@ -82,17 +82,17 @@ details{border:1px solid var(--rule);border-radius:10px;padding:8px 14px;margin:
 <h1>Software that handles the tedious part, so you can get back to the work.</h1>
 <p class="lead">BLAN Services builds focused apps for the job site, the woods and the kitchen table, and custom tools that fix the small, everyday problems that slow a business down.</p>
 <p class="actions"><a class="btn" href="#apps">Explore the apps</a><a class="btn ghost" href="/custom-tools/">Custom tools for your business</a></p></div>
-<style>.bxl{--bs:clamp(48px,14vw,96px);--ink:#cfd6dd;--ink-dim:#7d8894;--rust:#e06a1f;--rust-hi:#ff8b3d;
+<style>.bxl{--bs:clamp(48px,14vw,96px);--cy:54%;--ink:#cfd6dd;--ink-dim:#7d8894;--rust:#e06a1f;--rust-hi:#ff8b3d;
 container-type:inline-size;margin:0;border-radius:14px;overflow:hidden;background:#0a0d11;color:var(--ink);
 font-family:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;box-shadow:0 14px 34px rgba(0,0,0,.28);
 -webkit-tap-highlight-color:transparent}
 @supports (width:1cqw){.bxl{--bs:clamp(44px,14.5cqw,98px)}}
 .bxl *,.bxl *:before,.bxl *:after{box-sizing:border-box}
-.bxl-stage{position:relative;height:clamp(250px,64vw,360px);overflow:hidden;perspective:1150px;perspective-origin:50% 42%;
+.bxl-stage{position:relative;height:clamp(215px,57vw,320px);overflow:hidden;perspective:1150px;perspective-origin:50% 48%;
 touch-action:pan-y;-webkit-user-select:none;user-select:none;
 background:radial-gradient(120% 90% at 50% 108%,rgba(255,106,26,.20),rgba(255,106,26,.05) 42%,transparent 65%),
 radial-gradient(90% 60% at 50% -10%,rgba(70,110,160,.12),transparent 60%),#0a0d11}
-@supports (width:1cqw){.bxl-stage{height:clamp(250px,68cqw,360px)}}
+@supports (width:1cqw){.bxl-stage{height:clamp(215px,60cqw,320px)}}
 .bxl.on .bxl-stage{cursor:grab}.bxl.on .bxl-stage:active{cursor:grabbing}
 .bxl-stage:before{content:"";position:absolute;inset:0;pointer-events:none;
 background:linear-gradient(rgba(96,144,196,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(96,144,196,.055) 1px,transparent 1px),
@@ -101,7 +101,7 @@ background-size:26px 26px,26px 26px,130px 130px,130px 130px;
 -webkit-mask-image:radial-gradient(90% 85% at 50% 45%,#000 55%,transparent 100%);mask-image:radial-gradient(90% 85% at 50% 45%,#000 55%,transparent 100%)}
 .bxl-stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(115% 100% at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%)}
 .bxl-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
-.bxl-cross{position:absolute;left:50%;top:50%;width:0;height:0;z-index:1;pointer-events:none;opacity:.5}
+.bxl-cross{position:absolute;left:50%;top:var(--cy);width:0;height:0;z-index:1;pointer-events:none;opacity:.5}
 .bxl-cross:before,.bxl-cross:after{content:"";position:absolute;background:rgba(140,180,225,.35)}
 .bxl-cross:before{width:34px;height:1px;left:-17px;top:0}.bxl-cross:after{width:1px;height:34px;left:0;top:-17px}
 .bxl-corner{position:absolute;width:22px;height:22px;z-index:6;pointer-events:none;opacity:.65}
@@ -109,17 +109,17 @@ background-size:26px 26px,26px 26px,130px 130px,130px 130px;
 .bxl-corner.tr{right:10px;top:10px;border-right:2px solid #5b7186;border-top:2px solid #5b7186}
 .bxl-corner.bl{left:10px;bottom:10px;border-left:2px solid #5b7186;border-bottom:2px solid #5b7186}
 .bxl-corner.br{right:10px;bottom:10px;border-right:2px solid #5b7186;border-bottom:2px solid #5b7186}
-.bxl-rig{position:absolute;left:50%;top:50%;z-index:3;width:0;height:0;transform-style:preserve-3d}
+.bxl-rig{position:absolute;left:50%;top:var(--cy);z-index:3;width:0;height:0;transform-style:preserve-3d}
 .bxl-mark{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;will-change:transform}
 .bxl .cube{position:absolute;left:0;top:0;width:var(--bs);height:var(--bs);margin-left:calc(var(--bs)/-2);margin-top:calc(var(--bs)/-2);transform-style:preserve-3d;pointer-events:none}
-.bxl-flat{position:absolute;left:50%;top:50%;z-index:3;display:flex;gap:calc(var(--bs)*.42);transform:translate(-50%,-50%)}
-.bxl-flat .face{position:relative;width:var(--bs);height:var(--bs);flex:none}
+.bxl-flat{position:absolute;left:50%;top:var(--cy);z-index:3;display:flex;gap:calc(var(--bs)*.42);transform:translate(-50%,-50%)}
 .bxl.on .bxl-flat{display:none}
 .bxl .face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid rgba(10,10,10,.85);
 box-shadow:inset 0 2px 0 rgba(255,255,255,.28),inset 0 -4px 0 rgba(0,0,0,.42),inset 3px 0 0 rgba(255,255,255,.10),inset -3px 0 0 rgba(0,0,0,.28);
 background:radial-gradient(circle at 16% 20%,rgba(219,110,40,.55),rgba(150,64,20,0) 44%),radial-gradient(circle at 84% 80%,rgba(128,58,18,.50),rgba(128,58,18,0) 48%),
 radial-gradient(circle at 72% 12%,rgba(52,26,12,.40),rgba(52,26,12,0) 30%),repeating-linear-gradient(93deg,rgba(255,255,255,.028) 0 2px,transparent 2px 5px),
 linear-gradient(155deg,#959da4 0%,#788089 38%,#5b626a 62%,#7c838b 100%)}
+.bxl .bxl-flat .face{position:relative;inset:auto;width:var(--bs);height:var(--bs);flex:none}
 .bxl .face[data-f="right"]{box-shadow:inset 0 0 0 3px rgba(234,223,194,.10),inset 0 2px 0 rgba(255,255,255,.10),inset 0 -5px 0 rgba(0,0,0,.5),inset 0 0 26px rgba(20,8,2,.55);
 background:radial-gradient(circle at 22% 28%,rgba(46,22,8,.65),rgba(46,22,8,0) 52%),radial-gradient(circle at 80% 74%,rgba(30,14,4,.7),rgba(30,14,4,0) 48%),
 radial-gradient(circle at 62% 12%,rgba(214,120,44,.35),rgba(214,120,44,0) 40%),repeating-linear-gradient(0deg,rgba(0,0,0,.06) 0 3px,transparent 3px 7px),
@@ -161,14 +161,14 @@ color:rgba(20,16,10,.5);white-space:nowrap}
 background:radial-gradient(circle at 34% 30%,#d6dde3,#79828b 45%,#33383e 78%,#14171a);box-shadow:inset 0 -1px 1px rgba(0,0,0,.7),0 1px 1px rgba(255,255,255,.18)}
 .bxl .rv:after{content:"";position:absolute;left:50%;top:50%;width:58%;height:14%;background:rgba(12,13,14,.75);transform:translate(-50%,-50%) rotate(38deg);border-radius:2px}
 .bxl .rv.tl{left:6.5%;top:6.5%}.bxl .rv.tr{right:6.5%;top:6.5%}.bxl .rv.bl{left:6.5%;bottom:6.5%}.bxl .rv.br{right:6.5%;bottom:6.5%}
-.bxl-shadow{position:absolute;left:50%;top:50%;z-index:2;pointer-events:none;width:calc(var(--bs)*5.6);height:calc(var(--bs)*.62);
+.bxl-shadow{position:absolute;left:50%;top:var(--cy);z-index:2;pointer-events:none;width:calc(var(--bs)*5.6);height:calc(var(--bs)*.62);
 transform:translate(-50%,calc(var(--bs)*.98));background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.62),rgba(0,0,0,0) 68%);filter:blur(6px)}
-.bxl-sel{position:absolute;left:50%;top:50%;z-index:2;pointer-events:none;width:calc(var(--bs)*.92);height:3px;margin-left:calc(var(--bs)*-.46);
+.bxl-sel{position:absolute;left:50%;top:var(--cy);z-index:2;pointer-events:none;width:calc(var(--bs)*.92);height:3px;margin-left:calc(var(--bs)*-.46);
 background:linear-gradient(90deg,transparent,var(--rust-hi) 22%,var(--rust-hi) 78%,transparent);box-shadow:0 0 10px rgba(255,139,61,.55);opacity:0;transition:opacity .35s}
 .bxl-sel:before{content:"";position:absolute;left:50%;top:-6px;margin-left:-4px;border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:5px solid var(--rust-hi)}
 .bxl-sel.on{opacity:.95}
 .bxl-hits{position:absolute;inset:0;z-index:6;pointer-events:none}
-.bxl .hit{position:absolute;left:50%;top:50%;width:calc(var(--bs)*1.38);height:calc(var(--bs)*1.38);margin:calc(var(--bs)*-.69) 0 0 calc(var(--bs)*-.69);
+.bxl .hit{position:absolute;left:50%;top:var(--cy);width:calc(var(--bs)*1.38);height:calc(var(--bs)*1.38);margin:calc(var(--bs)*-.69) 0 0 calc(var(--bs)*-.69);
 pointer-events:auto;cursor:grab;background:transparent;border:0;padding:0;min-height:0;touch-action:none;-webkit-tap-highlight-color:transparent}
 .bxl .hit:active{cursor:grabbing}.bxl .hit:focus{outline:none}.bxl .hit:focus-visible{outline:2px solid var(--rust-hi);outline-offset:-6px}
 .bxl-hazard{position:absolute;left:0;right:0;bottom:0;height:7px;z-index:4;pointer-events:none;opacity:.5;

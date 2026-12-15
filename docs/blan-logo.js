@@ -2,19 +2,24 @@
    Four steel letter blocks, six finishes each. Drag a letter to spin that block (it snaps to 90 degree detents),
    tap a letter to flip it, drag the background to tilt the view, or use the finish buttons, Shuffle and Spin it.
    The page ships a flat steel version of the logo; this script turns it into the 3D one after the page loads.
-   With reduced motion, or a browser without 3D transforms, the flat version stays. No libraries, no requests. */
+   With reduced motion it still works, just calmer. In a browser without 3D transforms the flat version stays. No libraries, no requests. */
 (function(){
   "use strict";
   var root = document.getElementById('blanlogo');
   if (!root) return;
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (!(window.CSS && CSS.supports && CSS.supports('transform-style', 'preserve-3d'))) return;
   function $(name){ return root.querySelector('[data-bx="' + name + '"]'); }
-  function later(){ (window.requestIdleCallback || function(f){ setTimeout(f, 200); })(start, { timeout: 1500 }); }
+  var started = false;
+  function go(){
+    if (started) return; started = true;
+    try { start(); root.classList.add('on'); }
+    catch (err) { root.classList.remove('on'); }   /* anything goes wrong: the flat steel logo stays */
+  }
+  function later(){ setTimeout(go, 120); }
   if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
+  setTimeout(go, 4000);   /* don't wait forever on a slow image */
 
   function start(){
-  root.classList.add('on');
   var stage   = $('stage');
   var mark    = $('mark');
   var gizmo   = $('gizmo');
@@ -27,7 +32,7 @@
   var axY     = $('axY');
   var statusEl= $('status');
   var hint    = $('hint');
-  var reduced = false; /* reduced motion keeps the static logo (see the top of this file) */
+  var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); /* calmer: no intro spin, sway or embers */
 
   /* ---------- faces: each side of every block is a different trade finish ---------- */
   var FACE_DEFS = [
@@ -326,7 +331,7 @@
 
   /* ---------- clunk feedback at one block ---------- */
   function clunkAt(c){
-    burstAt(W / 2 + c.off * bsPx, H * 0.5);
+    burstAt(W / 2 + c.off * bsPx, H * 0.54);
     clunkSound();
     statusEl.classList.remove('flash');
     void statusEl.offsetWidth;
