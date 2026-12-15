@@ -2,6 +2,51 @@ export default {
   slug: 'quoteledger',
   name: 'QuoteLedger',
   tagline: 'Job estimating, quotes and profit history for contractors (formerly Job Pricer).',
+  // Store page text (App Store / Google Play listing, Dec 15, 2026). Shown on the app's web page.
+  listing: {
+    subtitle: "Estimate jobs, send PDF quotes",
+    short: "Price a deck, slab, roof or fence on site and send a clean PDF quote.",
+    description: `Price the job before you leave the driveway. QuoteLedger turns a few measurements into materials, labor hours and a clean customer quote you can send as a PDF on the spot.
+
+Built for contractors, handymen and side-job crews who'd rather be working than doing paperwork. It works with no signal, and your jobs stay on your phone.
+
+ESTIMATE ANY COMMON JOB
+• Decks, patios, concrete slabs, holes and footings
+• Fencing, roofing, drywall and paint, flooring
+• Electrical, plumbing, cleanup, grading and landscape
+
+SKETCH IT, AND THE NUMBERS FOLLOW
+• Draw a deck with railings and stairs, a slab, a floor, a roof or a fence line on a grid
+• The estimate updates as you draw
+
+MAKE IT YOURS
+• Change quantities, swap items and add your own lines, with undo and redo
+• Save your usual add-ons: dumpster, permit, stain and more
+• Rename, hide or preset the inputs for each job type
+• A catalog of 1,898 standard items with ballpark prices. Load your own prices, or import and export them as a spreadsheet (CSV)
+
+QUOTES CUSTOMERS TAKE SERIOUSLY
+• Job details, materials, labor, travel and fuel, tax and your target margin
+• An hour predictor for your crew
+• Your business name on a clean quote you can preview, print, or share as a PDF
+
+KNOW WHAT YOU'RE MAKING
+• Win rate, profit, margin and profit per labor hour, with charts
+• Follow-ups and a check on how close your estimates came
+
+YOUR DATA, YOUR PHONE
+• No account and no sign-up
+• One-file backup and restore, plus an automatic copy each day on the device
+
+Try it free: your first 2 quotes are on us. After that, a monthly or yearly subscription keeps the quotes coming. Subscriptions renew automatically unless cancelled at least 24 hours before the period ends, and you can manage or cancel them in your App Store or Google Play account settings.
+
+Every result is an estimate. Check quantities, prices and local code before you quote.
+
+Terms of Use: https://blanservicesllc.com/quoteledger/terms.html
+Privacy Policy: https://blanservicesllc.com/quoteledger/privacy.html`,
+  },
+  // Paste the live store links here once each app is approved; the web page then shows download and review buttons.
+  stores: { appStore: '', googlePlay: '' },
   audience: 'adult',
   desktop: true,
   minorsNote: 'QuoteLedger is a business tool for adults.',

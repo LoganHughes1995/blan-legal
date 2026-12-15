@@ -6,6 +6,42 @@ export default {
   slug: 'at-map',
   name: 'AT Map',
   tagline: 'A funny, friendly illustrated map of the Appalachian Trail, Springer Mountain to Katahdin.',
+  // Store page text (App Store / Google Play listing, Dec 15, 2026). Shown on the app's web page.
+  listing: {
+    subtitle: "Funny painted map, GA to Maine",
+    short: "A funny, hand-painted map of the whole trail, with a virtual thru-hike to join.",
+    description: `The whole Appalachian Trail, Springer Mountain to Katahdin, on one funny, hand-painted map. Zoom from all 14 states down to a single shelter, and meet the trail one joke at a time.
+
+For anyone who has hiked it, dreams about it, or just loves a good map. Everything is built in, so it works with no signal.
+
+EXPLORE 532 REAL PLACES
+• Landmarks, shelters, water, gaps and trail towns, each with its own card and story
+• Mile, elevation, water, shelter size, and the next shelter and town
+• Town cards for where to eat, resupply, sleep and shower
+• 105 popular trail access points with road and parking notes
+• Search by name, mile, nearby city, state or park
+
+TAKE A VIRTUAL THRU-HIKE
+• Your hiker walks the trail at a real thru-hiker's pace, about 12 miles a day
+• Tap him to see where he is, how far he's come, the miles to Katahdin and a joke for every day of the hike
+• Or move him to match a real hiker you're following
+
+COLLECT AND SHARE
+• Stamp your Trail Passport state by state
+• Share a postcard from any landmark
+• Watch the map change with the seasons, from spring green to fall color and winter snow
+• An elevation profile you can scrub along the whole trail
+
+FISHING MAPS
+A one-time purchase removes the ads and unlocks fishing maps for 12 regions from Georgia to Maine: creeks, rivers, lakes, public access points, live stream gauges and what's biting, in the same painted style.
+
+AT Map is for fun and trip-planning inspiration. It is not a navigation tool: carry a real map and guide on the trail. AT Map is independent and is not affiliated with or endorsed by the Appalachian Trail Conservancy or the National Park Service.
+
+Terms of Use: https://blanservicesllc.com/at-map/terms.html
+Privacy Policy: https://blanservicesllc.com/at-map/privacy.html`,
+  },
+  // Paste the live store links here once each app is approved; the web page then shows download and review buttons.
+  stores: { appStore: '', googlePlay: '' },
   audience: 'general',
   purchases: {
     model: 'free+iap',

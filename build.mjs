@@ -10,7 +10,7 @@
 //
 // The pages are self-contained (inline CSS, no scripts, no external requests) so the same file
 // works on the public site and inside an app with no connection.
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, copyFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -40,18 +40,61 @@ li{margin:4px 0}footer{margin-top:40px;border-top:1px solid var(--rule);padding-
 
 // Extra styles for the website pages only (the legal pages keep the plain CSS above).
 const SITE_CSS = `
-.top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:4px 0 14px;border-bottom:1px solid var(--rule);margin-bottom:18px}
-.brand{font-weight:700;font-size:18px;color:var(--fg);text-decoration:none;display:flex;align-items:center;gap:8px;margin-right:auto}
-.brand svg{width:28px;height:28px}.top a.nav{font-size:15px;text-decoration:none}.top a.nav:hover{text-decoration:underline}
-.hero{padding:18px 0 6px}.hero h1{font-size:32px}.lead{font-size:18px;color:var(--muted);margin:6px 0 0}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0;padding:0;list-style:none}
-.card{border:1px solid var(--rule);border-radius:14px;padding:14px 16px;margin:0;display:flex;flex-direction:column;gap:6px}
-.card h3{margin:0;font-size:17px}.card h3 a{text-decoration:none}.card p{margin:0;font-size:15px}.card .muted{font-size:13px}
-.pill{display:inline-block;font-size:12px;border:1px solid var(--rule);border-radius:99px;padding:1px 9px;color:var(--muted)}
-.btn{display:inline-block;background:var(--accent);color:var(--bg);text-decoration:none;font-weight:600;border-radius:10px;padding:9px 16px;margin:4px 8px 4px 0}
-.btn.ghost{background:none;color:var(--accent);border:1px solid var(--accent)}
+:root{--panel:#f1efe6;--ink:#17201b}@media (prefers-color-scheme:dark){:root{--panel:#19201b;--ink:#0d110e}}
+body.site main{max-width:1080px}body.site{font-size:17px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:4px 0 14px;border-bottom:1px solid var(--rule);margin-bottom:8px}
+.brand{font-weight:700;font-size:19px;color:var(--fg);text-decoration:none;display:flex;align-items:center;gap:9px;margin-right:auto}
+.brand svg{width:32px;height:32px}.menu{display:flex;gap:18px;flex-wrap:wrap}.top a.nav{font-size:16px;text-decoration:none;font-weight:500}.top a.nav:hover{text-decoration:underline}
+.eyebrow{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:36px;align-items:center;padding:40px 0 36px}
+.hero.solo{grid-template-columns:minmax(0,1fr);max-width:760px}
+.hero h1{font-size:clamp(31px,4.6vw,48px);line-height:1.1;letter-spacing:-.02em;margin:0 0 14px}
+.lead{font-size:19px;line-height:1.55;color:var(--muted);margin:6px 0 0}.actions{margin:20px 0 0}
+.iconfan{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;max-width:360px;margin:0 auto}
+.iconfan .appicon:nth-child(even){transform:translateY(18px)}
+.appicon{display:inline-flex;align-items:center;justify-content:center;border-radius:22%;box-shadow:0 6px 18px rgba(0,0,0,.16);flex:none;background:var(--panel);color:var(--accent);font-weight:700}
+.band{padding:34px 0;border-top:1px solid var(--rule)}
+.band h2{font-size:clamp(23px,3vw,30px);line-height:1.2;letter-spacing:-.01em;color:var(--fg);margin:0 0 10px}
+.intro{color:var(--muted);max-width:720px;margin:0 0 6px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:14px}
+.panel{background:var(--panel);border-radius:16px;padding:20px 22px}.panel h3{margin:0 0 6px;font-size:19px}.panel p{margin:8px 0 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin:18px 0;padding:0;list-style:none}
+.card{border:1px solid var(--rule);border-radius:16px;padding:18px;margin:0;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font-size:18px}.card p{margin:0;font-size:16px}.card .muted{font-size:14px}
+.cardlink{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--fg)}.cardlink b{display:block;font-size:19px;color:var(--accent)}
+.cardlink small{display:block;color:var(--muted);font-size:14px}.cardfoot{margin-top:auto!important}
+.tool{background:var(--panel);border:0}.tool .ex{font-size:15px;color:var(--muted)}.tool .ex span{font-weight:600;color:var(--fg)}
+.pill{display:inline-block;font-size:12px;border:1px solid var(--rule);border-radius:99px;padding:2px 10px;color:var(--muted)}.pill.live{color:var(--accent);border-color:var(--accent)}
+.btn{display:inline-block;background:var(--accent);color:var(--bg);text-decoration:none;font-weight:600;border-radius:11px;padding:11px 18px;margin:4px 10px 4px 0;border:1px solid var(--accent)}
+.btn.ghost{background:none;color:var(--accent)}
+.checks{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px 24px}
+.checks li{padding-left:28px;position:relative;margin:0}.checks li:before{content:"";position:absolute;left:2px;top:.45em;width:12px;height:7px;border-left:2.5px solid var(--accent);border-bottom:2.5px solid var(--accent);transform:rotate(-45deg)}
+.pains{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.pains li{margin:0;padding:14px 16px;border-left:4px solid #e8c46a;background:var(--panel);border-radius:0 12px 12px 0}
+.steps{list-style:none;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.steps li{counter-increment:s;margin:0}.steps li:before{content:counter(s);display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--bg);font-weight:700}
+.steps h3{margin:10px 0 4px;font-size:18px}.steps p{margin:0}
+.feature{display:flex;gap:18px;align-items:flex-start;max-width:760px}.feature p{margin:0 0 10px}
+.cta{background:var(--panel);border:0;border-radius:18px;padding:28px 24px;margin:10px 0 24px}
+.crumb{margin:10px 0 0;font-size:15px}.crumb a{text-decoration:none}
+.apphead{display:flex;gap:22px;align-items:flex-start;padding:18px 0 26px}.apphead h1{font-size:clamp(28px,4vw,40px);margin:0;line-height:1.15}
+.apphead .sub{margin:4px 0 0;font-weight:600;font-size:18px}.apphead .lead{font-size:17px}
+.cols{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:40px;align-items:start;padding-bottom:20px}
+.desc p{margin:0 0 14px}.desc ul{margin:0 0 14px;padding-left:22px}.desc li{margin:5px 0}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--accent);margin:26px 0 8px}
+.facts{background:var(--panel);border-radius:16px;padding:6px 20px 16px;font-size:15px}.facts dt{margin-top:14px}
+.storerow{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 4px}
+.store{display:inline-flex;flex-direction:column;justify-content:center;min-width:168px;padding:8px 16px;border-radius:12px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:17px;line-height:1.2;border:1px solid var(--ink)}
+.store small{font-size:11px;font-weight:500;opacity:.8;letter-spacing:.02em}
+.store.off{background:none;color:var(--muted);border:1px dashed var(--muted);cursor:default}.store.ghost{background:none;color:var(--accent);border-color:var(--accent)}
+.getit .storerow+.storerow{margin-top:4px}
 dl{margin:8px 0}dt{font-weight:600;margin-top:14px}dd{margin:2px 0 0 0}
-details{border:1px solid var(--rule);border-radius:10px;padding:8px 14px;margin:8px 0}summary{cursor:pointer;font-weight:600}`;
+details{border:1px solid var(--rule);border-radius:10px;padding:8px 14px;margin:8px 0;max-width:760px}summary{cursor:pointer;font-weight:600}
+.ideanote{border:1px dashed var(--rule);border-radius:14px;padding:14px 18px;margin:6px 0 14px}
+.sitelinks{margin-top:34px;border-top:1px solid var(--rule);padding-top:16px}
+@media (max-width:760px){.hero{grid-template-columns:1fr;padding:26px 0 24px;gap:22px}.iconfan{gap:10px;max-width:none;justify-content:flex-start}.iconfan .appicon{width:56px;height:56px}.iconfan .appicon:nth-child(even){transform:none}
+.cols{grid-template-columns:1fr;gap:10px}.apphead{gap:16px}.apphead .appicon{width:76px;height:76px}.feature{flex-direction:column}
+.store{min-width:0;flex:1 1 150px}.band{padding:28px 0}}`;
 
 function page(title, body, { nav = '', description = '', path = '', site = false } = {}) {
   const head = site ? `
@@ -63,7 +106,7 @@ function page(title, body, { nav = '', description = '', path = '', site = false
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${title}</title><meta name="robots" content="index,follow">${head}<style>${CSS}${site ? SITE_CSS : ''}</style></head>
-<body><main>${nav}${body}
+<body${site ? ' class="site"' : ''}><main>${nav}${body}
 <footer>&copy; ${C.copyrightYear} ${C.name}. All rights reserved. App Store and iPhone are trademarks of Apple Inc. Google Play and Android are trademarks of Google LLC.</footer>
 </main></body></html>
 `;
@@ -173,24 +216,64 @@ ${P.ads || '<p>The App contains <b>no advertising, analytics, tracking or data-b
 const LOGO = `<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#2f6b3f"/><path d="M8 48 24 24l9 13 7-9 16 20z" fill="#fbfaf6"/><circle cx="46" cy="18" r="6" fill="#e8c46a"/></svg>`;
 const FAVICON = LOGO.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ').replace(' aria-hidden="true"', '') + '\n';
 const mail = (subject, text = C.email) => `<a href="mailto:${C.email}${subject ? '?subject=' + encodeURIComponent(subject) : ''}">${text}</a>`;
+const mailBtn = (subject, text, cls = 'btn') => `<a class="${cls}" href="mailto:${C.email}?subject=${encodeURIComponent(subject)}">${text}</a>`;
 const header = `<header class="top"><a class="brand" href="/">${LOGO}<span>${C.shortName}</span></a>
-<a class="nav" href="/#apps">Apps</a><a class="nav" href="/support/">Support</a><a class="nav" href="/privacy/">Privacy</a><a class="nav" href="/delete-data/">Delete your data</a></header>`;
-const siteFooterLinks = `<p class="muted"><a href="/">Home</a> &middot; <a href="/support/">Support</a> &middot; <a href="/privacy/">Website privacy</a> &middot; <a href="/delete-data/">Delete your data</a> &middot; ${mail('')}</p>`;
+<nav class="menu" aria-label="Main"><a class="nav" href="/#apps">Apps</a><a class="nav" href="/custom-tools/">Custom tools</a><a class="nav" href="/support/">Support</a></nav></header>`;
+const siteFooterLinks = `<p class="muted sitelinks"><a href="/">Home</a> &middot; <a href="/#apps">Apps</a> &middot; <a href="/custom-tools/">Custom tools</a> &middot; <a href="/ideas/">Share an app idea</a> &middot; <a href="/support/">Support</a> &middot; <a href="/privacy/">Website privacy</a> &middot; <a href="/delete-data/">Delete your data</a> &middot; ${mail('')}</p>
+<p class="muted">${C.name} &middot; ${C.cityState}</p>`;
 const sitePage = (title, body, description, path) => page(title, header + body + siteFooterLinks, { site: true, description, path });
 
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const and = xs => xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' and ' + xs.at(-1);
 const paid = a => (a.purchases?.model || 'free') !== 'free';
 const subscription = a => a.purchases?.model === 'subscription';
 const usesRevenueCat = a => JSON.stringify(a.privacy).includes('RevenueCat');
 const platforms = a => ['iPhone', 'iPad', 'Android', ...(a.desktop ? ['Windows', 'Mac'] : [])].join(', ');
 const priceLabel = a => ({ free: 'Free', 'free+iap': 'Free, with optional in-app purchase', subscription: 'Free to try, then subscription', paid: 'Paid', 'paid+iap': 'Paid, with in-app purchases' })[a.purchases?.model || 'free'];
+
+// App icons live in assets/icons/<slug>.png and are copied to docs/icons/.
+const hasIcon = a => existsSync(join(root, 'assets', 'icons', `${a.slug}.png`));
+const appIcon = (a, size, lazy = true) => hasIcon(a)
+  ? `<img class="appicon" src="/icons/${a.slug}.png" width="${size}" height="${size}" alt="${esc(a.name)} icon"${lazy ? ' loading="lazy"' : ''}>`
+  : `<span class="appicon mono" style="width:${size}px;height:${size}px;font-size:${Math.round(size / 2.2)}px" aria-hidden="true">${esc(a.name[0])}</span>`;
+
+// The five apps headed for the stores, in the order the home page shows them. Apps with a store listing are featured;
+// the rest get a one-line mention so their pages (and legal pages) stay reachable.
+const FEATURED_ORDER = ['quoteledger', 'dopebook', 'hidetan', 'at-map', 'wonderhouse'];
+const featured = apps.filter(a => a.listing).sort((x, y) => FEATURED_ORDER.indexOf(x.slug) - FEATURED_ORDER.indexOf(y.slug));
+const others = apps.filter(a => !a.listing);
+
+// Turns the store description (plain text: blank-line paragraphs, ALL-CAPS section titles, "• " bullets) into HTML.
+// The Terms/Privacy URL lines at the end are left out because the page links to both already.
+function listingHtml(text) {
+  const out = [];
+  for (const block of text.replace(/\r/g, '').trim().split(/\n\s*\n/)) {
+    let lines = block.split('\n').map(l => l.trim()).filter(l => l && !/^(Terms of Use|Privacy Policy):\s*https?:/.test(l));
+    if (!lines.length) continue;
+    const head = lines[0].split('(')[0];
+    if (lines.length > 1 && /[A-Z]/.test(head) && head === head.toUpperCase()) { out.push(`<h3 class="kicker">${esc(lines[0])}</h3>`); lines = lines.slice(1); }
+    let para = [], items = [];
+    const flushP = () => { if (para.length) out.push(`<p>${esc(para.join(' '))}</p>`); para = []; };
+    const flushL = () => { if (items.length) out.push(`<ul>${items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`); items = []; };
+    for (const l of lines) { if (l.startsWith('• ')) { flushP(); items.push(l.slice(2)); } else { flushL(); para.push(l); } }
+    flushP(); flushL();
+  }
+  return out.join('\n');
+}
+
+// Store and review buttons. Until a store link is pasted into the app file they show as "Coming soon".
+const withParam = (u, p) => u + (u.includes('?') ? '&' : '?') + p;
+const storeBtn = (href, label, small) => href
+  ? `<a class="store" href="${esc(href)}" rel="noopener"><small>${small}</small>${label}</a>`
+  : `<span class="store off" aria-disabled="true"><small>Coming soon</small>${label}</span>`;
+const isLive = a => !!(a.stores?.appStore || a.stores?.googlePlay);
 function storeButtons(a) {
   const st = a.stores || {};
-  const b = [];
-  if (st.appStore) b.push(`<a class="btn" href="${st.appStore}">Download on the App Store</a>`);
-  if (st.googlePlay) b.push(`<a class="btn" href="${st.googlePlay}">Get it on Google Play</a>`);
-  if (st.web) b.push(`<a class="btn ghost" href="${st.web}">Open in your browser</a>`);
-  return b.length ? `<p>${b.join('')}</p>` : `<p><span class="pill">Coming soon to the App Store and Google Play</span></p>`;
+  return `<div class="storerow">${storeBtn(st.appStore, 'App Store', 'Download on the')}${storeBtn(st.googlePlay, 'Google Play', 'Get it on')}${st.web ? `<a class="store ghost" href="${esc(st.web)}"><small>Try it in</small>your browser</a>` : ''}</div>`;
+}
+function reviewButtons(a) {
+  const st = a.stores || {};
+  return `<div class="storerow">${storeBtn(st.appStore && withParam(st.appStore, 'action=write-review'), 'Review on the App Store', 'Enjoying it?')}${storeBtn(st.googlePlay, 'Review on Google Play', 'Enjoying it?')}</div>`;
 }
 
 // Questions shared by the app pages and the support page. Only the ones that apply to an app are shown.
@@ -208,35 +291,147 @@ const faqHtml = qs => qs.map(([q, ans]) => `<details><summary>${q}</summary><p>$
 
 function appIndex(a) {
   const kids = a.audience === 'kids';
-  const body = `<p class="muted"><a href="/#apps">All apps</a></p>
-<h1>${a.name}</h1><p class="lead">${a.tagline}</p>
-${storeButtons(a)}
-<dl><dt>Works on</dt><dd>${platforms(a)}</dd><dt>Price</dt><dd>${priceLabel(a)}</dd>
-<dt>Privacy at a glance</dt><dd>${a.privacy.summary}</dd>${kids ? `<dt>For parents</dt><dd>${a.name} is made for children. Anything that leaves the app (links, email, purchases) is behind a parent gate. Please read the <a href="privacy.html">Privacy Policy</a> and supervise any real-world activity the app suggests.</dd>` : ''}</dl>
-<h2>Legal</h2>
-<ul><li><a href="terms.html">Terms of Use</a> (includes safety notices and a release of liability)</li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="/delete-data/">Delete your data</a></li></ul>
-<h2 id="support">Support</h2>
+  const L = a.listing;
+  const facts = `<aside class="facts"><dl><dt>Works on</dt><dd>${platforms(a)}</dd><dt>Price</dt><dd>${priceLabel(a)}</dd>
+<dt>Privacy at a glance</dt><dd>${a.privacy.summary}</dd>${kids ? `<dt>For parents</dt><dd>${a.name} is made for children. Anything that leaves the app (links, email, purchases) is behind a parent gate. Please read the <a href="privacy.html">Privacy Policy</a> and supervise any real-world activity the app suggests.</dd>` : ''}
+<dt>Legal</dt><dd><a href="terms.html">Terms of Use</a> (includes safety notices and a release of liability)<br><a href="privacy.html">Privacy Policy</a><br><a href="/delete-data/">Delete your data</a></dd></dl></aside>`;
+  const body = `<p class="crumb"><a href="/#apps">&lsaquo; All apps</a></p>
+<section class="apphead">${appIcon(a, 104, false)}<div><h1>${a.name}</h1>${L ? `<p class="sub">${esc(L.subtitle)}</p>` : ''}<p class="lead">${a.tagline}</p>
+${storeButtons(a)}</div></section>
+<div class="${L ? 'cols' : ''}">${L ? `<article class="desc">${listingHtml(L.description)}</article>` : ''}${facts}</div>
+<section class="band getit" id="get"><h2>Get ${a.name}</h2>
+<p>${isLive(a) ? `Download ${a.name} from your phone's app store. If it earns a spot on your home screen, a quick review helps other people find it.` : `${a.name} is on its way to the App Store and Google Play. Download and review buttons go live here on launch day.`}</p>
+${storeButtons(a)}${reviewButtons(a)}</section>
+<section class="band" id="support"><h2>Support</h2>
 <p>Email ${mail(a.name + ' support')}. We usually reply ${C.supportResponse}.</p>
-${faqHtml(faq(a))}`;
-  return sitePage(`${a.name} - ${C.shortName}`, body, a.tagline, `${a.slug}/`);
+${faqHtml(faq(a))}</section>`;
+  return sitePage(`${a.name} - ${C.shortName}`, body, esc(L ? L.short : a.tagline), `${a.slug}/`);
 }
 
+// Examples of custom work, shared by the home page (first six) and the custom-tools page (all, with an example each).
+const TOOLS = [
+  ['Quotes and estimates', 'Calculators that turn a few measurements into materials, labor and a priced quote, using your own rates and markup.', 'A lawn-care quote built from yard size and the services picked, ready to text to the customer before you leave the curb.'],
+  ['Scheduling and reminders', 'Booking pages, crew calendars and automatic reminders that cut down on phone tag and no-shows.', 'Customers pick an open slot online and get a reminder the day before, so the slot doesn\'t sit empty.'],
+  ['Paperwork that fills itself in', 'Invoices, work orders, checklists and inspection sheets that pull from what you already entered instead of making you type it twice.', 'Marking a job done creates the invoice with the customer, address and line items already filled in.'],
+  ['Job, parts and equipment tracking', 'Know what\'s on the truck, what\'s running low and which machine is due for service, without a whiteboard.', 'A parts list that warns you before you run out of something you use every week.'],
+  ['Customer intake', 'One simple form that collects what you need up front, so requests land in one organized list instead of texts, voicemails and sticky notes.', 'A service request form that asks for photos and the address, so you can price small jobs without a site visit.'],
+  ['Reports you\'ll actually read', 'Weekly totals for revenue, hours, mileage or profit per job, pulled together for you.', 'A Monday-morning summary of last week\'s jobs and every invoice still unpaid.'],
+  ['Spreadsheet rescue', 'Turn the fragile spreadsheet only one person understands into a simple app with guardrails that the whole team can use.', 'A pricing sheet becomes a form your crew can fill out on a phone without breaking a formula.'],
+  ['Getting your tools to talk', 'Move information between the software you already pay for, so nobody copies it over by hand.', 'New online orders show up in your bookkeeping without anyone retyping them.'],
+];
+
 function siteIndex() {
-  const cards = apps.map(a => `<li class="card"><h3><a href="/${a.slug}/">${a.name}</a></h3><p>${a.tagline}</p>
-<p class="muted">${priceLabel(a)}${a.audience === 'kids' ? ' &middot; for kids 5 to 8' : ''}</p>
-<p class="muted"><a href="/${a.slug}/">Details &amp; support</a> &middot; <a href="/${a.slug}/terms.html">Terms</a> &middot; <a href="/${a.slug}/privacy.html">Privacy</a></p></li>`).join('\n');
-  const body = `<section class="hero"><h1>Small, honest apps from the mountains of North Carolina.</h1>
-<p class="lead">${C.name} makes apps for the trail, the river, the shop and the kitchen table, from ${C.cityState}.</p>
-<p><a class="btn" href="#apps">See our apps</a><a class="btn ghost" href="/support/">Get support</a></p></section>
-<h2 id="apps">Our apps</h2>
+  const cards = featured.map(a => `<li class="card appcard"><a class="cardlink" href="/${a.slug}/">${appIcon(a, 64)}<span><b>${a.name}</b><small>${esc(a.listing.subtitle)}</small></span></a>
+<p>${esc(a.listing.short)}</p>
+<p class="muted">${priceLabel(a)}${a.audience === 'kids' ? ' &middot; ages 5 to 8' : ''}</p>
+<p class="cardfoot">${isLive(a) ? '<span class="pill live">In the stores</span>' : '<span class="pill">Coming soon to the App Store and Google Play</span>'}</p></li>`).join('\n');
+  const tools = TOOLS.slice(0, 6).map(([t, d]) => `<li class="card tool"><h3>${t}</h3><p>${d}</p></li>`).join('\n');
+  const hasOffline = ['QuoteLedger', 'DopeBook', 'HideTan', 'AT Map'].filter(n => apps.some(a => a.name === n));
+  const body = `<section class="hero"><div>
+<p class="eyebrow">Software from ${C.cityState}</p>
+<h1>Software that handles the tedious part, so you can get back to the work.</h1>
+<p class="lead">${C.shortName} builds focused apps for the job site, the woods and the kitchen table, and custom tools that fix the small, everyday problems that slow a business down.</p>
+<p class="actions"><a class="btn" href="#apps">Explore the apps</a><a class="btn ghost" href="/custom-tools/">Custom tools for your business</a></p></div>
+<div class="iconfan" aria-hidden="true">${featured.map(a => appIcon(a, 96, false)).join('')}</div></section>
+
+<section class="band"><h2>What we do</h2>
+<div class="two"><div class="panel"><h3>Apps that do one job well</h3>
+<p>${featured.length} apps, each built around a single job: pricing work, dialing in a rifle, tanning a hide, exploring the Appalachian Trail and sparking a kid's curiosity. No accounts, no clutter, and your information stays on your device.</p>
+<p><a href="#apps">See the apps &rsaquo;</a></p></div>
+<div class="panel"><h3>Custom tools for small businesses</h3>
+<p>Most businesses have a task that eats an hour a day, or a step that's easy to get wrong. We build small, focused software that takes it off your plate, shaped around the way you already work.</p>
+<p><a href="/custom-tools/">See what we can build &rsaquo;</a></p></div></div></section>
+
+<section class="band" id="apps"><h2>The apps</h2>
+<p class="intro">Each one is coming to iPhone, iPad and Android. Tap one for the full description, price and support.</p>
 <ul class="cards">${cards}</ul>
-<h2>How we treat your information</h2>
-<ul><li><b>No accounts.</b> None of our apps ask you to sign up or log in.</li>
+<p class="ideanote">Have an idea for an app that doesn't exist yet? <a href="/ideas/">We'd like to hear it &rsaquo;</a></p>
+${others.length ? `<p class="muted">Also from ${C.shortName}: ${and(others.map(a => `<a href="/${a.slug}/">${a.name}</a>`))}.</p>` : ''}</section>
+
+<section class="band" id="custom"><h2>Custom tools for the problems that slow you down</h2>
+<p class="intro">If something in your business is slow, repetitive or easy to get wrong, a small piece of software can often fix it. A few of the things we build:</p>
+<ul class="cards tools">${tools}</ul>
+<p class="actions"><a class="btn" href="/custom-tools/">How custom tools work</a>${mailBtn('Custom tool idea', 'Tell us what\'s bugging you', 'btn ghost')}</p></section>
+
+<section class="band"><h2>Built the way we'd want it</h2>
+<ul class="checks"><li><b>No accounts.</b> None of our apps make you sign up or log in.</li>
 <li><b>Your data stays on your device.</b> What you enter is saved on your phone, tablet or computer, not on our servers.</li>
-<li><b>We do not sell or share your personal information.</b> Each app's Privacy Policy lists exactly which outside services it uses, if any.</li></ul>
-<h2>About us</h2>
-<p>${C.name} is a ${C.state} company based in ${C.cityState}. Questions, problems or ideas: ${mail('')}.</p>`;
-  return sitePage(C.name, body, `${C.name} makes apps from ${C.cityState}: ${apps.map(a => a.name).join(', ')}.`, '');
+<li><b>Nothing sold or shared.</b> We don't sell or share your personal information. Each app's Privacy Policy lists exactly which outside services it uses, if any.</li>
+${hasOffline.length ? `<li><b>Made for places with no signal.</b> ${and(hasOffline)} keep working offline.</li>` : ''}</ul></section>
+
+<section class="band about"><h2>About ${C.shortName}</h2>
+<p>${C.name} is a small software company in ${C.cityState}, in the mountains west of Asheville. We build tools we'd want to use ourselves, and a real person answers every email.</p>
+<p>Questions, ideas or a problem you'd like solved: ${mail('')}.</p></section>`;
+  return sitePage(`${C.name} | Apps and custom software tools`, body, `${C.name} builds apps (${featured.map(a => a.name).join(', ')}) and custom software tools for small businesses, from ${C.cityState}.`, '');
+}
+
+function customToolsPage() {
+  const pains = [
+    'Quotes get written at the kitchen table after everyone else has gone to bed.',
+    'The same customer details get typed into three different places.',
+    'The schedule lives on a whiteboard, or in one person\'s head.',
+    'Nobody is quite sure which jobs actually made money.',
+    'Customers forget appointments, and the slot goes to waste.',
+    'There\'s a spreadsheet that breaks if anyone else touches it.',
+  ];
+  const tools = TOOLS.map(([t, d, ex]) => `<li class="card tool"><h3>${t}</h3><p>${d}</p><p class="ex"><span>For example:</span> ${ex}</p></li>`).join('\n');
+  const ql = apps.find(a => a.slug === 'quoteledger');
+  const body = `<section class="hero solo"><div>
+<p class="eyebrow">Custom tools for small businesses</p>
+<h1>Fix the part of your day you dread.</h1>
+<p class="lead">If a task in your business is slow, repetitive or easy to get wrong, a small piece of software built around the way you work can often take it off your plate. That's what we build.</p>
+<p class="actions">${mailBtn('Custom tool idea', 'Tell us about it')}<a class="btn ghost" href="#examples">See examples</a></p></div></section>
+
+<section class="band"><h2>Sound familiar?</h2>
+<ul class="pains">${pains.map(p => `<li>${p}</li>`).join('')}</ul>
+<p class="intro">Each of those costs a few minutes here and there. Over a year, it adds up to days of your time, plus the mistakes that slip through when you're tired.</p></section>
+
+<section class="band" id="examples"><h2>Things we can build</h2>
+<ul class="cards tools">${tools}</ul></section>
+
+${ql ? `<section class="band"><h2>What it looks like in practice</h2>
+<div class="feature">${appIcon(ql, 80)}<div><p><b><a href="/quoteledger/">QuoteLedger</a></b> started from exactly this kind of problem. Pricing a deck, slab or fence by hand meant measuring, looking up materials and doing the math every single time. QuoteLedger does the math from a quick sketch and hands the customer a clean PDF quote on the spot.</p>
+<p>A custom tool for your business can be just as focused: one annoying job, handled well.</p></div></div></section>` : ''}
+
+<section class="band"><h2>How it works</h2>
+<ol class="steps"><li><h3>Tell us what's bugging you</h3><p>A few sentences by email is plenty: what the task is, who does it and how often it comes up.</p></li>
+<li><h3>We find the simplest fix</h3><p>Sometimes that's a new app. Sometimes it's a better spreadsheet, or a setting in software you already pay for. Either way, you get a plain-English plan and a quote before any work begins.</p></li>
+<li><h3>Try it on real work</h3><p>You use it on actual jobs while we adjust it, so the finished tool fits the way you work, not the other way around.</p></li></ol></section>
+
+<section class="band"><h2>What you can expect</h2>
+<ul class="checks"><li><b>Plain English.</b> No jargon, and no tech skills needed on your end.</li>
+<li><b>Small and focused.</b> Tools that do one job well, not a giant system you have to learn.</li>
+<li><b>Works on what you have.</b> Your phone, tablet or computer.</li>
+<li><b>Your information stays yours.</b> We keep your data on your own devices and accounts wherever we can.</li></ul>
+<p class="intro">Good fits include contractors and trades, landscaping and lawn care, cleaning crews, small shops and offices, and anyone running a business from a truck or a kitchen table.</p></section>
+
+<section class="band cta"><h2>Have a problem in mind?</h2>
+<p>Email ${mail('Custom tool idea')} with a sentence or two about it. We usually reply ${C.supportResponse}, and we'll tell you honestly whether a custom tool makes sense.</p>
+<p class="actions">${mailBtn('Custom tool idea', 'Email us about your idea')}</p></section>`;
+  return sitePage(`Custom software tools for small businesses - ${C.shortName}`, body, `Custom software tools that fix the slow, repetitive parts of running a small business: quotes, scheduling, paperwork, tracking and reports. From ${C.name} in ${C.cityState}.`, 'custom-tools/');
+}
+
+function ideasPage() {
+  const template = 'The problem:\n\n\nWho runs into it:\n\n\nHow people handle it now:\n\n\nWhat a good app would let you do:\n\n';
+  const ideaHref = `mailto:${C.email}?subject=${encodeURIComponent('App idea')}&body=${encodeURIComponent(template)}`;
+  const body = `<section class="hero solo"><div>
+<p class="eyebrow">Share an idea</p>
+<h1>Have an idea for an app that doesn't exist yet?</h1>
+<p class="lead">A lot of useful tools start with someone saying "there really ought to be an app for that." If you've caught yourself thinking it, we'd like to hear what you had in mind.</p>
+<p class="actions"><a class="btn" href="${ideaHref}">Email us your idea</a></p>
+<p class="muted">The button opens your email app with a short outline to fill in. You can also write to ${mail('App idea')}.</p></div></section>
+
+<section class="band"><h2>What helps</h2>
+<p class="intro">A few sentences is plenty. You don't need a plan, a sketch or any tech know-how.</p>
+<ol class="steps"><li><h3>The problem</h3><p>What's slow, confusing or missing, and who runs into it.</p></li>
+<li><h3>How it's handled now</h3><p>Pen and paper, a spreadsheet, or an app that almost does the job.</p></li>
+<li><h3>What better looks like</h3><p>What a good app would let you do that you can't do today.</p></li></ol></section>
+
+<section class="band"><h2>What happens next</h2>
+<p>Every idea gets read. We can't build all of them, but when one fits what we do, we'll write back to talk it through.</p>
+<p>Is it a problem in your own business? Take a look at <a href="/custom-tools/">custom tools</a>, which may be a quicker fit.</p>
+<p class="muted">Before you send: ideas aren't treated as confidential, and sending one doesn't create an agreement or obligation for you or for us. Please leave out anything you want to keep private, such as an invention you plan to patent.</p></section>`;
+  return sitePage(`Share an app idea - ${C.shortName}`, body, `Have an idea for an app that doesn't exist yet? Tell ${C.name} about it.`, 'ideas/');
 }
 
 function supportPage() {
@@ -309,6 +504,8 @@ write(join(out, 'CNAME'), C.domain + '\n');
 write(join(out, '404.html'), notFoundPage());
 write(join(out, 'favicon.svg'), FAVICON);
 write(join(out, 'support', 'index.html'), supportPage());
+write(join(out, 'custom-tools', 'index.html'), customToolsPage());
+write(join(out, 'ideas', 'index.html'), ideasPage());
 write(join(out, 'delete-data', 'index.html'), deleteDataPage());
 write(join(out, 'privacy', 'index.html'), sitePrivacyPage());
 write(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${C.publicBaseUrl}/sitemap.xml\n`);
@@ -316,9 +513,10 @@ write(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${C.publicBase
 write(join(out, 'app-ads.txt'), C.admobPublisherId
   ? `google.com, ${C.admobPublisherId}, DIRECT, f08c47fec0942fa0\n`
   : `# ${C.name} - authorized ad sellers for our apps (IAB app-ads.txt).\n# Add the AdMob publisher ID (pub-...) to company.json as admobPublisherId and rebuild.\n`);
-const sitemapPaths = ['', 'support/', 'privacy/', 'delete-data/', ...apps.flatMap(a => [`${a.slug}/`, `${a.slug}/terms.html`, `${a.slug}/privacy.html`])];
+const sitemapPaths = ['', 'custom-tools/', 'ideas/', 'support/', 'privacy/', 'delete-data/', ...apps.flatMap(a => [`${a.slug}/`, `${a.slug}/terms.html`, `${a.slug}/privacy.html`])];
 write(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapPaths.map(p => `<url><loc>${C.publicBaseUrl}/${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 for (const a of apps) {
+  if (hasIcon(a)) { mkdirSync(join(out, 'icons'), { recursive: true }); copyFileSync(join(root, 'assets', 'icons', `${a.slug}.png`), join(out, 'icons', `${a.slug}.png`)); }
   write(join(out, a.slug, 'index.html'), appIndex(a));
   write(join(out, a.slug, 'terms.html'), terms(a));
   write(join(out, a.slug, 'privacy.html'), privacy(a));
@@ -346,7 +544,7 @@ if (process.argv.includes('--check')) {
 function snapshot(dir) {
   const r = {};
   for (const e of readdirSync(dir, { withFileTypes: true, recursive: true })) {
-    if (e.isFile()) { const p = join(e.parentPath ?? e.path, e.name); r[p] = readFileSync(p, 'utf8'); }
+    if (e.isFile()) { const p = join(e.parentPath ?? e.path, e.name); r[p] = readFileSync(p).toString('base64'); }
   }
   return r;
 }

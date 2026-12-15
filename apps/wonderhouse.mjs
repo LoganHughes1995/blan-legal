@@ -2,6 +2,46 @@ export default {
   slug: 'wonderhouse',
   name: 'Wonder House: Kids Science',
   tagline: 'A playful house of discovery for kids ages 5 to 8, with real-world activities for grown-ups to share.',
+  // Store page text (App Store / Google Play listing, Dec 15, 2026). Shown on the app's web page.
+  listing: {
+    subtitle: "Mix, cook & build at home",
+    short: "Mix, cook and build in a pretend house, then try real science at home. Ages 5-8",
+    description: `A cozy house full of science for kids ages 5 to 8. Kids mix, cook and build in a pretend house, then do the real thing at home with a grown-up.
+
+Every activity starts with a guess, so kids learn to wonder first and find out second. Everything can be read aloud, with big buttons and picture choices for early readers.
+
+SCIENCE LAB
+Pour, stir, shake, wait or freeze kitchen-safe ingredients, guess what will happen, then watch. 28 discoveries, from fizzy volcanoes to oobleck and rock candy.
+
+KITCHEN
+Follow one of 19 recipes, make it your own way, or mix any of 42 ingredients and bake, boil, fry, blend or freeze them. See why food browns, melts and bubbles, and why some foods must be cooked.
+
+WORKSHOP
+Build a craft-stick bridge and load it with pennies, aim a catapult, float a foil boat through waves and wind, and build and paint a birdhouse to see who moves in.
+
+GAME ROOM
+Nine science games: sink or float, magnets, solid-liquid-gas, living or not, memory match, put it in order, color mixing and a balance scale.
+
+GARDEN
+Plant, water, shade, compost and weed six garden beds, then wait for the bees and harvest.
+
+TRY IT FOR REAL
+Check off what's in your kitchen and get simple projects to do together, with grown-up steps clearly marked. Snap a photo when you're done.
+
+MY ROOM
+A science notebook with every discovery, dish, build, photo and badge.
+
+FOR GROWN-UPS
+• Free to try: the Science Lab, Kitchen and My Room. One purchase unlocks every room, with no subscription
+• No ads, no accounts and no data collection. Progress stays on your device
+• Purchases and grown-up settings sit behind a parent gate
+• Real-world activities use common kitchen supplies and always need an adult
+
+Terms of Use: https://blanservicesllc.com/wonderhouse/terms.html
+Privacy Policy: https://blanservicesllc.com/wonderhouse/privacy.html`,
+  },
+  // Paste the live store links here once each app is approved; the web page then shows download and review buttons.
+  stores: { appStore: '', googlePlay: '' },
   audience: 'kids',
   purchases: {
     model: 'free+iap',
