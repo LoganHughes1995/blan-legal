@@ -22,6 +22,7 @@ body.site main{max-width:1080px}body.site{font-size:17px}
 .eyebrow{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
 .hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:36px;align-items:center;padding:40px 0 36px}
 .hero.solo{grid-template-columns:minmax(0,1fr);max-width:760px}
+.hero.withlogo{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:32px;padding-top:30px}
 .hero h1{font-size:clamp(31px,4.6vw,48px);line-height:1.1;letter-spacing:-.02em;margin:0 0 14px}
 .lead{font-size:19px;line-height:1.55;color:var(--muted);margin:6px 0 0}.actions{margin:20px 0 0}
 .iconfan{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;max-width:360px;margin:0 auto}
@@ -70,28 +71,9 @@ details{border:1px solid var(--rule);border-radius:10px;padding:8px 14px;margin:
 .afhead .pill{align-self:flex-start;white-space:nowrap}
 .afbody{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px 32px;margin-top:16px}.afbody p{margin:0 0 12px}
 .who{color:var(--muted)}.who b{color:var(--fg)}.hl{margin:0;padding-left:20px}.hl li{margin:0 0 7px;font-size:16px}
-.bllogo{--s:clamp(56px,17vw,92px);--rust:none;--grid:rgba(47,107,63,.12);position:relative;isolation:isolate;margin:0;padding:22px 16px 14px;text-align:center}
-.bllogo:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px;background-position:center;
--webkit-mask-image:radial-gradient(ellipse at center,#000 45%,transparent 75%);mask-image:radial-gradient(ellipse at center,#000 45%,transparent 75%)}
-@media (prefers-color-scheme:dark){.bllogo{--grid:rgba(255,255,255,.07)}}
-.blrow{display:flex;justify-content:center;gap:calc(var(--s)*.14);padding:calc(var(--s)*.22) 0}
-.blk{width:var(--s);height:var(--s);position:relative;perspective:700px;flex:none;border-radius:7%;touch-action:pan-y;-webkit-tap-highlight-color:transparent;outline-offset:6px}
-.blk>svg,.face{border-radius:7%;background:var(--rust),linear-gradient(150deg,#80878c 0%,#5c6267 45%,#474c50 100%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.35),inset 0 2px 3px rgba(255,255,255,.18),inset 0 -3px 6px rgba(0,0,0,.3)}
-.blk>svg{display:block;width:100%;height:100%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35),0 8px 18px rgba(0,0,0,.22)}
-.blk svg{display:block;width:100%;height:100%}
-.is3d .blk{cursor:grab}.dragging .blk{cursor:grabbing}
-.cube{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.9,.25,1.15)}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.f0{transform:translateZ(calc(var(--s)/2))}.f1{transform:rotateY(90deg) translateZ(calc(var(--s)/2))}.f2{transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
-.f3{transform:rotateY(-90deg) translateZ(calc(var(--s)/2))}.ft{transform:rotateX(90deg) translateZ(calc(var(--s)/2))}.fb{transform:rotateX(-90deg) translateZ(calc(var(--s)/2))}
-.blbar{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted);min-height:22px}
-.blread{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.02em}
-.blaxis{width:34px;height:34px;opacity:.8;flex:none}
-.blreset{background:none;border:0;padding:0;font:inherit;color:var(--accent);text-decoration:underline;cursor:pointer}
-.blnote{margin:12px auto 0;max-width:380px;font-size:14px;color:var(--muted);text-align:center}
 .ideanote{border:1px dashed var(--rule);border-radius:14px;padding:14px 18px;margin:6px 0 14px}
 .sitelinks{margin-top:34px;border-top:1px solid var(--rule);padding-top:16px}
-@media (max-width:760px){.hero{grid-template-columns:1fr;padding:26px 0 24px;gap:22px}.hero .bllogo{order:-1}.iconfan{gap:10px;max-width:none;justify-content:flex-start}.iconfan .appicon{width:56px;height:56px}.iconfan .appicon:nth-child(even){transform:none}
+@media (max-width:760px){.hero{grid-template-columns:1fr;padding:26px 0 24px;gap:22px}.hero .bxl{order:-1}.iconfan{gap:10px;max-width:none;justify-content:flex-start}.iconfan .appicon{width:56px;height:56px}.iconfan .appicon:nth-child(even){transform:none}
 .cols{grid-template-columns:1fr;gap:10px}.apphead{gap:16px}.apphead .appicon{width:76px;height:76px}.feature{flex-direction:column}
 .store{min-width:0;flex:1 1 150px}.afbody{grid-template-columns:1fr}.appfeat{padding:18px}.afhead{flex-wrap:wrap;gap:12px}.afhead .appicon{width:60px;height:60px}.band{padding:28px 0}}</style></head>
 <body class="site"><main><header class="top"><a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#2f6b3f"/><path d="M8 48 24 24l9 13 7-9 16 20z" fill="#fbfaf6"/><circle cx="46" cy="18" r="6" fill="#e8c46a"/></svg><span>BLAN Services</span></a>
