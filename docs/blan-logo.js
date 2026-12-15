@@ -13,7 +13,11 @@
   function go(){
     if (started) return; started = true;
     try { start(); root.classList.add('on'); }
-    catch (err) { root.classList.remove('on'); }   /* anything goes wrong: the flat steel logo stays */
+    catch (err) {   /* anything goes wrong: the flat steel logo stays, and the reason is logged for debugging */
+      root.classList.remove('on');
+      root.setAttribute('data-bx-error', String(err && err.message || err).slice(0, 200));
+      if (window.console && console.error) console.error('BLAN logo could not start:', err);
+    }
   }
   function later(){ setTimeout(go, 120); }
   if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
