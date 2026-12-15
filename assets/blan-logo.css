@@ -100,25 +100,14 @@
 .bxl-hud .tag{font-size:10px;letter-spacing:.22em;color:var(--ink-dim);text-transform:uppercase;margin-top:2px}
 .bxl-hud.tl{left:20px;top:18px}
 .bxl-hud .dwg{font-size:11px;letter-spacing:.18em;color:#aeb9c2}
-.bxl-hud .view{margin-top:8px;font-size:clamp(18px,3.4vw,26px);font-weight:700;letter-spacing:.14em;color:#eef3f7;text-shadow:0 0 18px rgba(255,123,36,.25)}
-.bxl-hud .view small{display:block;margin-top:3px;font-size:10px;font-weight:400;letter-spacing:.24em;color:var(--rust-hi)}
 .bxl-hud.br{right:20px;bottom:18px;text-align:right;font-size:12px;line-height:1.8;letter-spacing:.14em;color:#aeb9c2}
 .bxl-hud.br b{color:#eef3f7;font-weight:700;display:inline-block;min-width:52px}
-.bxl .status{display:inline-block;margin-top:4px;padding:3px 10px;border:1px solid rgba(255,139,61,.55);color:var(--rust-hi);font-size:10px;letter-spacing:.26em;background:rgba(30,16,6,.45)}
-.bxl .status.free{border-color:rgba(125,136,148,.5);color:var(--ink-dim);background:rgba(16,20,25,.5)}
-.bxl .status.flash{animation:bxl-fl .45s ease-out}
-@keyframes bxl-fl{0%{background:rgba(255,123,36,.55);color:#fff}100%{}}
 .bxl-hud.bl{left:20px;bottom:16px;width:74px;height:74px}
 .bxl-gizmo{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
 .bxl .axis{position:absolute;left:0;top:0;height:3px;width:30px;margin-top:-1.5px;transform-origin:0 50%;border-radius:2px}
 .bxl .axis.x{background:#e06a1f;transform:rotateZ(0deg)}.bxl .axis.y{background:#7fa6c9;transform:rotateZ(-90deg)}.bxl .axis.z{background:#aeb9c2;transform:rotateY(90deg)}
 .bxl .gizmo-dot{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:#e8edf1}
 .bxl .gizmo-cap{position:absolute;left:0;bottom:-16px;width:74px;text-align:center;font-size:9px;letter-spacing:.3em;color:var(--ink-dim)}
-.bxl-hud.tr{right:18px;top:16px;pointer-events:auto}
-.bxl .icon-btn{width:44px;height:44px;padding:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(#394047,#23282e);
-  border:1px solid #10131a;border-radius:4px;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 0 rgba(0,0,0,.4),0 4px 10px rgba(0,0,0,.45);cursor:pointer;color:#d7dee5}
-.bxl .icon-btn:active{transform:translateY(1px)}.bxl .icon-btn svg{width:21px;height:21px}
-.bxl .icon-btn .off-line{display:none}.bxl .icon-btn.muted .off-line{display:block}.bxl .icon-btn.muted .waves{display:none}
 .bxl-live{display:none}.bxl.on .bxl-live{display:block}.bxl.on .bxl-controls{display:block}
 
 /* controls */
@@ -133,20 +122,16 @@
 .bxl .vbtn:focus-visible{outline:2px solid var(--rust-hi);outline-offset:2px}
 .bxl .vbtn.spin{color:#fff4e8;background:linear-gradient(#e2701d,#b34f0e 55%,#8f3e08);border-color:#3d1c02;text-shadow:0 1px 2px rgba(0,0,0,.5);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.35),0 5px 16px rgba(224,106,31,.35)}
-.bxl .hint{margin:10px auto 0;text-align:center;max-width:820px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);line-height:1.7;transition:opacity .8s}
-.bxl .hint.gone{opacity:.4}.bxl .hint b{color:var(--rust-hi);font-weight:700}
 .bxl-cap{margin:0;padding:10px 14px 12px;text-align:center;font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:#aeb9c2;background:#0b0e12;border-top:1px solid #1c2229}
 
 /* narrow logo (phones, and the hero column on mid-size screens) */
 @container (max-width:560px){
   .bxl-hud.br{font-size:10.5px;bottom:12px;right:14px;line-height:1.7}
-  .bxl-hud.tl{left:14px;top:12px}.bxl-hud.tr{right:12px;top:10px}
-  .bxl-hud .dwg{font-size:9.5px}.bxl-hud .tag{font-size:8.5px}.bxl-hud .view{font-size:17px;margin-top:5px}.bxl-hud .view small{font-size:8.5px}
+  .bxl-hud.tl{left:14px;top:12px}
+  .bxl-hud .dwg{font-size:9.5px}.bxl-hud .tag{font-size:8.5px}
   .bxl-hud.bl{transform:scale(.72);transform-origin:bottom left;left:12px;bottom:10px}
-  .bxl .icon-btn{width:38px;height:38px}
   .bxl-controls{padding:9px 9px 10px}.bxl .btn-row{gap:6px}
   .bxl .vbtn{min-width:22%;min-height:2.4rem;padding:7px 2px;font-size:9.5px;letter-spacing:.06em}
   .bxl .vbtn:before,.bxl .vbtn:after{display:none}
-  .bxl .hint{font-size:9px;letter-spacing:.08em;margin-top:8px}
 }
 @media (max-width:560px){.bxl .vbtn{min-width:22%;font-size:9.5px;letter-spacing:.06em;padding:7px 2px}.bxl .vbtn:before,.bxl .vbtn:after{display:none}}
