@@ -40,6 +40,17 @@ AT Map is for fun and trip-planning inspiration. It is not a navigation tool: ca
 Terms of Use: https://blanservicesllc.com/at-map/terms.html
 Privacy Policy: https://blanservicesllc.com/at-map/privacy.html`,
   },
+  // A short "who it's for" line and highlights for the home page, taken from the store text above.
+  about: {
+    who: "Anyone who has hiked the Appalachian Trail, dreams about it, or just loves a good map.",
+    highlights: [
+      "532 real places: landmarks, shelters, water, gaps and trail towns, each with its own card",
+      "A virtual thru-hike at a real thru-hiker's pace, with a joke for every day",
+      "Trail Passport stamps, postcards to share and a map that changes with the seasons",
+      "Search by name, mile, nearby city, state or park, all with no signal",
+      "A one-time purchase removes the ads and adds fishing maps for 12 regions",
+    ],
+  },
   // Paste the live store links here once each app is approved; the web page then shows download and review buttons.
   stores: { appStore: '', googlePlay: '' },
   audience: 'general',

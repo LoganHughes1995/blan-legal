@@ -44,6 +44,17 @@ Ballistic solutions are predictions. Always confirm your dope with live fire.
 Terms of Use: https://blanservicesllc.com/dopebook/terms.html
 Privacy Policy: https://blanservicesllc.com/dopebook/privacy.html`,
   },
+  // A short "who it's for" line and highlights for the home page, taken from the store text above.
+  about: {
+    who: "Hunters and long-range shooters who want dope they can trust without typing in a spec sheet.",
+    highlights: [
+      "Pick from about 90 rifles and 300 factory loads, and every estimated value is listed so you can check it",
+      "Elevation and wind in MIL, MOA and exact scope clicks",
+      "Accounts for air density, shot angle, spin drift, Coriolis and powder temperature",
+      "Local weather fills in the conditions, and logging real hits trues up your data",
+      "Free with one rifle, and a one-time unlock adds the rest, including the Hunt Sim practice game",
+    ],
+  },
   // Paste the live store links here once each app is approved; the web page then shows download and review buttons.
   stores: { appStore: '', googlePlay: '' },
   audience: 'adult',

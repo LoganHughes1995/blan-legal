@@ -64,11 +64,17 @@ body.site main{max-width:1080px}body.site{font-size:17px}
 .getit .storerow+.storerow{margin-top:4px}
 dl{margin:8px 0}dt{font-weight:600;margin-top:14px}dd{margin:2px 0 0 0}
 details{border:1px solid var(--rule);border-radius:10px;padding:8px 14px;margin:8px 0;max-width:760px}summary{cursor:pointer;font-weight:600}
+.appfeats{list-style:none;padding:0;margin:18px 0;display:grid;gap:18px}
+.appfeat{padding:22px 24px;gap:0}.afhead{display:flex;gap:16px;align-items:center}.afhead>div{flex:1}
+.afhead h3{font-size:22px}.afhead h3 a{text-decoration:none}.afhead h3 a:hover{text-decoration:underline}.afhead .sub{margin:2px 0 0;font-weight:600}.afhead .muted{margin:2px 0 0}
+.afhead .pill{align-self:flex-start;white-space:nowrap}
+.afbody{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px 32px;margin-top:16px}.afbody p{margin:0 0 12px}
+.who{color:var(--muted)}.who b{color:var(--fg)}.hl{margin:0;padding-left:20px}.hl li{margin:0 0 7px;font-size:16px}
 .ideanote{border:1px dashed var(--rule);border-radius:14px;padding:14px 18px;margin:6px 0 14px}
 .sitelinks{margin-top:34px;border-top:1px solid var(--rule);padding-top:16px}
 @media (max-width:760px){.hero{grid-template-columns:1fr;padding:26px 0 24px;gap:22px}.iconfan{gap:10px;max-width:none;justify-content:flex-start}.iconfan .appicon{width:56px;height:56px}.iconfan .appicon:nth-child(even){transform:none}
 .cols{grid-template-columns:1fr;gap:10px}.apphead{gap:16px}.apphead .appicon{width:76px;height:76px}.feature{flex-direction:column}
-.store{min-width:0;flex:1 1 150px}.band{padding:28px 0}}</style></head>
+.store{min-width:0;flex:1 1 150px}.afbody{grid-template-columns:1fr}.appfeat{padding:18px}.afhead{flex-wrap:wrap;gap:12px}.afhead .appicon{width:60px;height:60px}.band{padding:28px 0}}</style></head>
 <body class="site"><main><header class="top"><a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#2f6b3f"/><path d="M8 48 24 24l9 13 7-9 16 20z" fill="#fbfaf6"/><circle cx="46" cy="18" r="6" fill="#e8c46a"/></svg><span>BLAN Services</span></a>
 <nav class="menu" aria-label="Main"><a class="nav" href="/#apps">Apps</a><a class="nav" href="/custom-tools/">Custom tools</a><a class="nav" href="/support/">Support</a></nav></header><section class="hero solo"><div>
 <p class="eyebrow">Custom tools for small businesses</p>
@@ -82,13 +88,13 @@ details{border:1px solid var(--rule);border-radius:10px;padding:8px 14px;margin:
 
 <section class="band" id="examples"><h2>Things we can build</h2>
 <ul class="cards tools"><li class="card tool"><h3>Quotes and estimates</h3><p>Calculators that turn a few measurements into materials, labor and a priced quote, using your own rates and markup.</p><p class="ex"><span>For example:</span> A lawn-care quote built from yard size and the services picked, ready to text to the customer before you leave the curb.</p></li>
-<li class="card tool"><h3>Scheduling and reminders</h3><p>Booking pages, crew calendars and automatic reminders that cut down on phone tag and no-shows.</p><p class="ex"><span>For example:</span> Customers pick an open slot online and get a reminder the day before, so the slot doesn't sit empty.</p></li>
+<li class="card tool"><h3>Scheduling and reminders</h3><p>Online booking, a shared crew calendar and appointment reminders, set up on a calendar or booking service you control, to cut down on phone tag and no-shows.</p><p class="ex"><span>For example:</span> Customers pick an open time from a link and get a reminder before the visit, so the slot doesn't sit empty.</p></li>
 <li class="card tool"><h3>Paperwork that fills itself in</h3><p>Invoices, work orders, checklists and inspection sheets that pull from what you already entered instead of making you type it twice.</p><p class="ex"><span>For example:</span> Marking a job done creates the invoice with the customer, address and line items already filled in.</p></li>
 <li class="card tool"><h3>Job, parts and equipment tracking</h3><p>Know what's on the truck, what's running low and which machine is due for service, without a whiteboard.</p><p class="ex"><span>For example:</span> A parts list that warns you before you run out of something you use every week.</p></li>
-<li class="card tool"><h3>Customer intake</h3><p>One simple form that collects what you need up front, so requests land in one organized list instead of texts, voicemails and sticky notes.</p><p class="ex"><span>For example:</span> A service request form that asks for photos and the address, so you can price small jobs without a site visit.</p></li>
-<li class="card tool"><h3>Reports you'll actually read</h3><p>Weekly totals for revenue, hours, mileage or profit per job, pulled together for you.</p><p class="ex"><span>For example:</span> A Monday-morning summary of last week's jobs and every invoice still unpaid.</p></li>
+<li class="card tool"><h3>Customer intake</h3><p>One simple form that collects what you need up front and sends it to your own inbox or spreadsheet, instead of texts, voicemails and sticky notes.</p><p class="ex"><span>For example:</span> A service request form that asks for photos and the address, so you can price small jobs without a site visit.</p></li>
+<li class="card tool"><h3>Reports you'll actually read</h3><p>Weekly totals for revenue, hours, mileage or profit per job, pulled together from the records you already keep.</p><p class="ex"><span>For example:</span> A Monday-morning summary of last week's jobs and every invoice still unpaid.</p></li>
 <li class="card tool"><h3>Spreadsheet rescue</h3><p>Turn the fragile spreadsheet only one person understands into a simple app with guardrails that the whole team can use.</p><p class="ex"><span>For example:</span> A pricing sheet becomes a form your crew can fill out on a phone without breaking a formula.</p></li>
-<li class="card tool"><h3>Getting your tools to talk</h3><p>Move information between the software you already pay for, so nobody copies it over by hand.</p><p class="ex"><span>For example:</span> New online orders show up in your bookkeeping without anyone retyping them.</p></li></ul></section>
+<li class="card tool"><h3>Getting your tools to talk</h3><p>Where your software allows it, move information between the programs you already use, so nobody copies it over by hand.</p><p class="ex"><span>For example:</span> Finished jobs from your quoting tool land in the spreadsheet your bookkeeper already uses.</p></li></ul></section>
 
 <section class="band"><h2>What it looks like in practice</h2>
 <div class="feature"><img class="appicon" src="/icons/quoteledger.png" width="80" height="80" alt="QuoteLedger icon" loading="lazy"><div><p><b><a href="/quoteledger/">QuoteLedger</a></b> is a good example of this kind of fix. Pricing a deck, slab or fence by hand meant measuring, looking up materials and doing the math every single time. QuoteLedger does the math from a quick sketch and hands the customer a clean PDF quote on the spot.</p>
@@ -103,12 +109,12 @@ details{border:1px solid var(--rule);border-radius:10px;padding:8px 14px;margin:
 <ul class="checks"><li><b>Plain English.</b> No jargon, and no tech skills needed on your end.</li>
 <li><b>Small and focused.</b> Tools that do one job well, not a giant system you have to learn.</li>
 <li><b>Works on what you have.</b> Your phone, tablet or computer.</li>
-<li><b>Your information stays yours.</b> We keep your data on your own devices and accounts wherever we can.</li></ul>
+<li><b>Your information stays yours.</b> We keep your data on your own devices and accounts wherever we can. See <a href="/client-privacy/">how we protect what you share</a>.</li></ul>
 <p class="intro">Good fits include contractors and trades, landscaping and lawn care, cleaning crews, small shops and offices, and anyone running a business from a truck or a kitchen table.</p></section>
 
 <section class="band cta"><h2>Have a problem in mind?</h2>
 <p>Email <a href="mailto:blanservicesllc@blanservicesllc.com?subject=Custom%20tool%20idea">blanservicesllc@blanservicesllc.com</a> with a sentence or two about it. We usually reply within 2 business days, and we'll tell you honestly whether a custom tool makes sense.</p>
-<p class="actions"><a class="btn" href="mailto:blanservicesllc@blanservicesllc.com?subject=Custom%20tool%20idea">Email us about your idea</a></p></section><p class="muted sitelinks"><a href="/">Home</a> &middot; <a href="/#apps">Apps</a> &middot; <a href="/custom-tools/">Custom tools</a> &middot; <a href="/ideas/">Share an app idea</a> &middot; <a href="/support/">Support</a> &middot; <a href="/privacy/">Website privacy</a> &middot; <a href="/delete-data/">Delete your data</a> &middot; <a href="mailto:blanservicesllc@blanservicesllc.com">blanservicesllc@blanservicesllc.com</a></p>
+<p class="actions"><a class="btn" href="mailto:blanservicesllc@blanservicesllc.com?subject=Custom%20tool%20idea">Email us about your idea</a></p></section><p class="muted sitelinks"><a href="/">Home</a> &middot; <a href="/#apps">Apps</a> &middot; <a href="/custom-tools/">Custom tools</a> &middot; <a href="/ideas/">Share an app idea</a> &middot; <a href="/support/">Support</a> &middot; <a href="/privacy/">Website privacy</a> &middot; <a href="/client-privacy/">Client privacy</a> &middot; <a href="/delete-data/">Delete your data</a> &middot; <a href="mailto:blanservicesllc@blanservicesllc.com">blanservicesllc@blanservicesllc.com</a></p>
 <p class="muted">BLAN Services, LLC &middot; Canton, North Carolina</p>
 <footer>&copy; 2026 BLAN Services, LLC. All rights reserved. App Store and iPhone are trademarks of Apple Inc. Google Play and Android are trademarks of Google LLC.</footer>
 </main></body></html>

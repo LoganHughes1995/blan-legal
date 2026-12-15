@@ -40,6 +40,17 @@ FOR GROWN-UPS
 Terms of Use: https://blanservicesllc.com/wonderhouse/terms.html
 Privacy Policy: https://blanservicesllc.com/wonderhouse/privacy.html`,
   },
+  // A short "who it's for" line and highlights for the home page, taken from the store text above.
+  about: {
+    who: "Kids ages 5 to 8, and the grown-ups who do the real-world projects with them.",
+    highlights: [
+      "A science lab, kitchen, workshop, game room and garden to explore",
+      "Every activity starts with a guess, so kids learn to wonder first and find out second",
+      "Real projects to try at home with common kitchen supplies, with the grown-up steps clearly marked",
+      "Read-aloud text, big buttons and picture choices for early readers",
+      "No ads, no accounts and no data collection, with purchases behind a parent gate",
+    ],
+  },
   // Paste the live store links here once each app is approved; the web page then shows download and review buttons.
   stores: { appStore: '', googlePlay: '' },
   audience: 'kids',
