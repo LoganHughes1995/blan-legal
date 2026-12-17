@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BasketCraft - BLAN Services</title><meta name="robots" content="index,follow">
+<meta name="description" content="Weave reed baskets with step-by-step guides, a stake calculator, soak timers and a project tracker."><link rel="canonical" href="https://blanservicesllc.com/basketcraft/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#2f6b3f">
+<meta property="og:title" content="BasketCraft - BLAN Services"><meta property="og:description" content="Weave reed baskets with step-by-step guides, a stake calculator, soak timers and a project tracker.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://blanservicesllc.com/basketcraft/"><style>
+:root{color-scheme:light dark;--fg:#1d2420;--bg:#fbfaf6;--muted:#5d665f;--accent:#2f6b3f;--rule:#d9d6cc}
+@media (prefers-color-scheme:dark){:root{--fg:#e7ece8;--bg:#121614;--muted:#9aa59d;--accent:#8fd19e;--rule:#2c332e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;
+padding:max(18px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 64px max(18px,env(safe-area-inset-left))}
+main{max-width:760px;margin:0 auto}h1{font-size:26px;line-height:1.25;margin:8px 0 4px}h2{font-size:18px;margin:30px 0 6px;color:var(--accent)}
+h3{font-size:16px;margin:18px 0 4px}a{color:var(--accent)}.muted{color:var(--muted);font-size:14px}.caps{text-transform:none;font-weight:600}
+.box{border:1px solid var(--rule);border-radius:12px;padding:12px 16px;margin:16px 0}nav{font-size:14px;margin-bottom:6px}
+li{margin:4px 0}footer{margin-top:40px;border-top:1px solid var(--rule);padding-top:12px;font-size:13px;color:var(--muted)}
+:root{--panel:#f1efe6;--ink:#17201b}@media (prefers-color-scheme:dark){:root{--panel:#19201b;--ink:#0d110e}}
+body.site main{max-width:1080px}body.site{font-size:17px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:4px 0 14px;border-bottom:1px solid var(--rule);margin-bottom:8px}
+.brand{font-weight:700;font-size:19px;color:var(--fg);text-decoration:none;display:flex;align-items:center;gap:9px;margin-right:auto}
+.brand svg{width:32px;height:32px}.menu{display:flex;gap:18px;flex-wrap:wrap}.top a.nav{font-size:16px;text-decoration:none;font-weight:500}.top a.nav:hover{text-decoration:underline}
+.eyebrow{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:36px;align-items:center;padding:40px 0 36px}
+.hero.solo{grid-template-columns:minmax(0,1fr);max-width:760px}
+.hero.withlogo{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:32px;padding-top:30px}
+.hero h1{font-size:clamp(31px,4.6vw,48px);line-height:1.1;letter-spacing:-.02em;margin:0 0 14px}
+.lead{font-size:19px;line-height:1.55;color:var(--muted);margin:6px 0 0}.actions{margin:20px 0 0}
+.iconfan{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;max-width:360px;margin:0 auto}
+.iconfan .appicon:nth-child(even){transform:translateY(18px)}
+.appicon{display:inline-flex;align-items:center;justify-content:center;border-radius:22%;box-shadow:0 6px 18px rgba(0,0,0,.16);flex:none;background:var(--panel);color:var(--accent);font-weight:700}
+.band{padding:34px 0;border-top:1px solid var(--rule)}
+.band h2{font-size:clamp(23px,3vw,30px);line-height:1.2;letter-spacing:-.01em;color:var(--fg);margin:0 0 10px}
+.intro{color:var(--muted);max-width:720px;margin:0 0 6px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:14px}
+.panel{background:var(--panel);border-radius:16px;padding:20px 22px}.panel h3{margin:0 0 6px;font-size:19px}.panel p{margin:8px 0 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin:18px 0;padding:0;list-style:none}
+.card{border:1px solid var(--rule);border-radius:16px;padding:18px;margin:0;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font-size:18px}.card p{margin:0;font-size:16px}.card .muted{font-size:14px}
+.cardlink{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--fg)}.cardlink b{display:block;font-size:19px;color:var(--accent)}
+.cardlink small{display:block;color:var(--muted);font-size:14px}.cardfoot{margin-top:auto!important}
+.tool{background:var(--panel);border:0}.tool .ex{font-size:15px;color:var(--muted)}.tool .ex span{font-weight:600;color:var(--fg)}
+.pill{display:inline-block;font-size:12px;border:1px solid var(--rule);border-radius:99px;padding:2px 10px;color:var(--muted)}.pill.live{color:var(--accent);border-color:var(--accent)}
+.btn{display:inline-block;background:var(--accent);color:var(--bg);text-decoration:none;font-weight:600;border-radius:11px;padding:11px 18px;margin:4px 10px 4px 0;border:1px solid var(--accent)}
+.btn.ghost{background:none;color:var(--accent)}
+.checks{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px 24px}
+.checks li{padding-left:28px;position:relative;margin:0}.checks li:before{content:"";position:absolute;left:2px;top:.45em;width:12px;height:7px;border-left:2.5px solid var(--accent);border-bottom:2.5px solid var(--accent);transform:rotate(-45deg)}
+.pains{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.pains li{margin:0;padding:14px 16px;border-left:4px solid #e8c46a;background:var(--panel);border-radius:0 12px 12px 0}
+.steps{list-style:none;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.steps li{counter-increment:s;margin:0}.steps li:before{content:counter(s);display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--bg);font-weight:700}
+.steps h3{margin:10px 0 4px;font-size:18px}.steps p{margin:0}
+.feature{display:flex;gap:18px;align-items:flex-start;max-width:760px}.feature p{margin:0 0 10px}
+.cta{background:var(--panel);border:0;border-radius:18px;padding:28px 24px;margin:10px 0 24px}
+.crumb{margin:10px 0 0;font-size:15px}.crumb a{text-decoration:none}
+.apphead{display:flex;gap:22px;align-items:flex-start;padding:18px 0 26px}.apphead h1{font-size:clamp(28px,4vw,40px);margin:0;line-height:1.15}
+.apphead .sub{margin:4px 0 0;font-weight:600;font-size:18px}.apphead .lead{font-size:17px}
+.cols{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:40px;align-items:start;padding-bottom:20px}
+.desc p{margin:0 0 14px}.desc ul{margin:0 0 14px;padding-left:22px}.desc li{margin:5px 0}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--accent);margin:26px 0 8px}
+.facts{background:var(--panel);border-radius:16px;padding:6px 20px 16px;font-size:15px}.facts dt{margin-top:14px}
+.storerow{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 4px}
+.store{display:inline-flex;flex-direction:column;justify-content:center;min-width:168px;padding:8px 16px;border-radius:12px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:17px;line-height:1.2;border:1px solid var(--ink)}
+.store small{font-size:11px;font-weight:500;opacity:.8;letter-spacing:.02em}
+.store.off{background:none;color:var(--muted);border:1px dashed var(--muted);cursor:default}.store.ghost{background:none;color:var(--accent);border-color:var(--accent)}
+.getit .storerow+.storerow{margin-top:4px}
+dl{margin:8px 0}dt{font-weight:600;margin-top:14px}dd{margin:2px 0 0 0}
+details{border:1px solid var(--rule);border-radius:10px;padding:8px 14px;margin:8px 0;max-width:760px}summary{cursor:pointer;font-weight:600}
+.appfeats{list-style:none;padding:0;margin:18px 0;display:grid;gap:18px}
+.appfeat{padding:22px 24px;gap:0}.afhead{display:flex;gap:16px;align-items:center}.afhead>div{flex:1}
+.afhead h3{font-size:22px}.afhead h3 a{text-decoration:none}.afhead h3 a:hover{text-decoration:underline}.afhead .sub{margin:2px 0 0;font-weight:600}.afhead .muted{margin:2px 0 0}
+.afhead .pill{align-self:flex-start;white-space:nowrap}
+.afbody{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px 32px;margin-top:16px}.afbody p{margin:0 0 12px}
+.who{color:var(--muted)}.who b{color:var(--fg)}.hl{margin:0;padding-left:20px}.hl li{margin:0 0 7px;font-size:16px}
+.ideanote{border:1px dashed var(--rule);border-radius:14px;padding:14px 18px;margin:6px 0 14px}
+.sitelinks{margin-top:34px;border-top:1px solid var(--rule);padding-top:16px}
+@media (max-width:760px){.hero{grid-template-columns:1fr;padding:26px 0 24px;gap:22px}.hero.withlogo{grid-template-columns:1fr;padding-top:18px}.hero .bxl{order:-1}.iconfan{gap:10px;max-width:none;justify-content:flex-start}.iconfan .appicon{width:56px;height:56px}.iconfan .appicon:nth-child(even){transform:none}
+.cols{grid-template-columns:1fr;gap:10px}.apphead{gap:16px}.apphead .appicon{width:76px;height:76px}.feature{flex-direction:column}
+.store{min-width:0;flex:1 1 150px}.afbody{grid-template-columns:1fr}.appfeat{padding:18px}.afhead{flex-wrap:wrap;gap:12px}.afhead .appicon{width:60px;height:60px}.band{padding:28px 0}}</style></head>
+<body class="site"><main><header class="top"><a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#2f6b3f"/><path d="M8 48 24 24l9 13 7-9 16 20z" fill="#fbfaf6"/><circle cx="46" cy="18" r="6" fill="#e8c46a"/></svg><span>BLAN Services</span></a>
+<nav class="menu" aria-label="Main"><a class="nav" href="/#apps">Apps</a><a class="nav" href="/custom-tools/">Custom tools</a><a class="nav" href="/reviews/">Reviews</a><a class="nav" href="/support/">Support</a></nav></header><p class="crumb"><a href="/#apps">&lsaquo; All apps</a></p>
+<section class="apphead"><span class="appicon mono" style="width:104px;height:104px;font-size:47px" aria-hidden="true">B</span><div><h1>BasketCraft</h1><p class="sub">Basket weaving, step by step</p><p class="lead">Basket weaving guides, stake and material calculators, soak timers and a project tracker.</p>
+<div class="storerow"><span class="store off" aria-disabled="true"><small>Coming soon</small>App Store</span><span class="store off" aria-disabled="true"><small>Coming soon</small>Google Play</span></div></div></section>
+<div class="cols"><article class="desc"><p>Weave baskets that hold their shape. BasketCraft walks you through every stage, from soaking reed to lashing the rim, and does the math so you cut the right number of stakes and buy the right amount of reed.</p>
+<p>Made for new and returning basket weavers, guild members and anyone with a coil of reed and a plan. It works offline and keeps your projects on your phone.</p>
+<h3 class="kicker">STAKE AND SPOKE CALCULATOR</h3>
+<ul><li>Square, rectangular and round bases</li><li>Tells you how many stakes or spokes to cut and how long</li><li>Checks the odd or even count your weave needs and shows the fix</li></ul>
+<h3 class="kicker">MATERIAL ESTIMATOR</h3>
+<ul><li>Feet and pounds of stakes, weavers, rim and lashing for your basket</li><li>A shopping list in coils, with sizes from round #2 to #8, flat, flat oval and half round reed</li></ul>
+<h3 class="kicker">14 STEP-BY-STEP GUIDES</h3>
+<ul><li>Soaking, round and square bases, upsetting, plain weave, start-stop, chase weave, twining and triple twining</li><li>Adding weavers, packing and shaping, cut and tuck, the rim with lashing, and setting a handle</li><li>An animated drawing of every step, with tips and a &quot;done when&quot; check</li></ul>
+<h3 class="kicker">PROJECT TRACKER</h3>
+<ul><li>Stages from plan to finish, with a row counter for the base and sides</li><li>Photos and notes for each stage, and soak timers with reminders</li></ul>
+<h3 class="kicker">PRICE YOUR BASKETS</h3>
+<ul><li>A craft-fair price from your materials, time, fair costs, supplies and margin</li><li>An editable price table: reed prices by type, extras like handles, your rate, fair costs, markups and lowest prices</li><li>Export the table as a spreadsheet file and import it back</li></ul>
+<h3 class="kicker">READ ALOUD (WEB VERSION)</h3>
+<ul><li>Tap Read aloud on any step animation to hear its instructions</li></ul>
+<h3 class="kicker">FIX IT WHEN IT GOES WRONG</h3>
+<p>15 common problems, like gaps, a leaning basket, splitting reed and a loose rim, with causes and fixes.</p>
+<p>Free to start: one full basket build, the berry basket, start to finish, with its guides, project tracker and weave-along. BasketCraft Full is a one-time unlock, not a subscription: every guide and pattern, more projects, the designer, calculators, pricing, traditional materials and the fixes.</p>
+<p>Basket weaving uses knives, awls, hot water, bleach and finishes. Follow the safety steps in the app and on product labels. For adults 18 and older.</p></article><aside class="facts"><dl><dt>Works on</dt><dd>iPhone, iPad, Android</dd><dt>Price</dt><dd>Free, with optional in-app purchase</dd>
+<dt>Privacy at a glance</dt><dd>BasketCraft collects nothing about you. It has no accounts, ads, analytics or tracking, and your projects, notes and price table stay on your device. If you turn on voice row counting in the web version, your browser's speech service hears you while it is on. The store apps check whether you bought BasketCraft Full.</dd>
+<dt>Legal</dt><dd><a href="terms.html">Terms of Use</a> (includes safety notices and a release of liability)<br><a href="privacy.html">Privacy Policy</a><br><a href="/delete-data/">Delete your data</a></dd></dl></aside></div>
+<section class="band getit" id="get"><h2>Get BasketCraft</h2>
+<p>BasketCraft is on its way to the App Store and Google Play. Download and review buttons go live here on launch day.</p>
+<div class="storerow"><span class="store off" aria-disabled="true"><small>Coming soon</small>App Store</span><span class="store off" aria-disabled="true"><small>Coming soon</small>Google Play</span></div><div class="storerow"><span class="store off" aria-disabled="true"><small>Coming soon</small>Review on the App Store</span><span class="store off" aria-disabled="true"><small>Coming soon</small>Review on Google Play</span></div></section>
+<section class="band" id="support"><h2>Support</h2>
+<p>Email <a href="mailto:blanservicesllc@blanservicesllc.com?subject=BasketCraft%20support">blanservicesllc@blanservicesllc.com</a>. We usually reply within 2 business days.</p>
+<details><summary>How do I restore a purchase on a new phone?</summary><p>Install BasketCraft signed in to the same Apple ID or Google account you bought with, then use <i>Restore purchases</i> in the app's settings or menu. Purchases do not move between Apple and Google.</p></details>
+<details><summary>How do I get a refund?</summary><p>Apple and Google handle every payment, so refunds are requested from the store you bought from: Apple at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>, Google in Google Play under Payments &amp; subscriptions (or at <a href="https://support.google.com/googleplay/answer/2479637">Google Play Help</a>). We cannot issue store refunds ourselves, but we are glad to help if something is not working.</p></details>
+<details><summary>Do I need an account?</summary><p>No. BasketCraft has no sign-up or account. Your information is saved on your own device.</p></details>
+<details><summary>How do I delete my data?</summary><p>Delete the app from your device, which erases everything it saved. See <a href="/delete-data/">Delete your data</a> for step-by-step instructions and how to ask us to erase the anonymous purchase record.</p></details>
+<details><summary>I found a bug or wrong information.</summary><p>Please <a href="mailto:blanservicesllc@blanservicesllc.com?subject=BasketCraft%20problem">email us</a> with the app name, your device and its system version, the app version (shown in the app's settings or menu) and what happened. A screenshot helps.</p></details></section><p class="muted sitelinks"><a href="/">Home</a> &middot; <a href="/#apps">Apps</a> &middot; <a href="/custom-tools/">Custom tools</a> &middot; <a href="/ideas/">Share an app idea</a> &middot; <a href="/reviews/">Leave a review</a> &middot; <a href="/support/">Support</a> &middot; <a href="/privacy/">Website privacy</a> &middot; <a href="/client-privacy/">Client privacy</a> &middot; <a href="/delete-data/">Delete your data</a> &middot; <a href="mailto:blanservicesllc@blanservicesllc.com">blanservicesllc@blanservicesllc.com</a></p>
+<p class="muted">BLAN Services, LLC &middot; Canton, North Carolina</p>
+<footer>&copy; 2026 BLAN Services, LLC. All rights reserved. App Store and iPhone are trademarks of Apple Inc. Google Play and Android are trademarks of Google LLC.</footer>
+</main></body></html>
