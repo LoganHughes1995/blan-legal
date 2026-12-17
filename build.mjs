@@ -226,8 +226,8 @@ const FAVICON = LOGO.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '
 const mail = (subject, text = C.email) => `<a href="mailto:${C.email}${subject ? '?subject=' + encodeURIComponent(subject) : ''}">${text}</a>`;
 const mailBtn = (subject, text, cls = 'btn') => `<a class="${cls}" href="mailto:${C.email}?subject=${encodeURIComponent(subject)}">${text}</a>`;
 const header = `<header class="top"><a class="brand" href="/">${LOGO}<span>${C.shortName}</span></a>
-<nav class="menu" aria-label="Main"><a class="nav" href="/#apps">Apps</a><a class="nav" href="/custom-tools/">Custom tools</a><a class="nav" href="/support/">Support</a></nav></header>`;
-const siteFooterLinks = `<p class="muted sitelinks"><a href="/">Home</a> &middot; <a href="/#apps">Apps</a> &middot; <a href="/custom-tools/">Custom tools</a> &middot; <a href="/ideas/">Share an app idea</a> &middot; <a href="/support/">Support</a> &middot; <a href="/privacy/">Website privacy</a> &middot; <a href="/client-privacy/">Client privacy</a> &middot; <a href="/delete-data/">Delete your data</a> &middot; ${mail('')}</p>
+<nav class="menu" aria-label="Main"><a class="nav" href="/#apps">Apps</a><a class="nav" href="/custom-tools/">Custom tools</a><a class="nav" href="/reviews/">Reviews</a><a class="nav" href="/support/">Support</a></nav></header>`;
+const siteFooterLinks = `<p class="muted sitelinks"><a href="/">Home</a> &middot; <a href="/#apps">Apps</a> &middot; <a href="/custom-tools/">Custom tools</a> &middot; <a href="/ideas/">Share an app idea</a> &middot; <a href="/reviews/">Leave a review</a> &middot; <a href="/support/">Support</a> &middot; <a href="/privacy/">Website privacy</a> &middot; <a href="/client-privacy/">Client privacy</a> &middot; <a href="/delete-data/">Delete your data</a> &middot; ${mail('')}</p>
 <p class="muted">${C.name} &middot; ${C.cityState}</p>`;
 const sitePage = (title, body, description, path) => page(title, header + body + siteFooterLinks, { site: true, description, path });
 
@@ -522,6 +522,20 @@ function ideasPage() {
   return sitePage(`Share an app idea - ${C.shortName}`, body, `Have an idea for an app that doesn't exist yet? Tell ${C.name} about it.`, 'ideas/');
 }
 
+// "Leave a review": one place that sends people to each app's store listing. The App Store link opens the
+// write-a-review sheet (action=write-review); Google Play has no direct review link, so it opens the listing,
+// where "Rate this app" sits under the description. Apps without a store link yet show "Coming soon".
+function reviewsPage() {
+  const list = [...featured, ...others.filter(a => isLive(a))];
+  const rows = list.map(a => `<div class="box"><h2 style="display:flex;align-items:center;gap:12px;margin-top:4px">${appIcon(a, 40)}<a href="/${a.slug}/">${esc(a.name)}</a></h2>
+<p class="muted">${esc(a.tagline || '')}</p>${reviewButtons(a)}</div>`).join('\n');
+  const body = `<h1>Leave a review</h1>
+<p class="lead">Thank you for using our apps. A short review in the App Store or Google Play helps other people find them and tells us what to make better.</p>
+<p class="muted">On iPhone or iPad the button opens the review form. On Android it opens the app's Google Play page: scroll down to <i>Rate this app</i>. Something wrong or missing? ${mail('App feedback', 'Email us')} and a real person will read it.</p>
+${rows}`;
+  return sitePage(`Leave a review - ${C.shortName}`, body, `Review ${C.shortName} apps on the App Store and Google Play.`, 'reviews/');
+}
+
 function supportPage() {
   const shared = [
     ['How do I contact you?', `Email ${mail('Support')}. Please include the app name, your device and its system version, and the app version. We usually reply ${C.supportResponse}.`],
@@ -596,6 +610,7 @@ write(join(out, '404.html'), notFoundPage());
 write(join(out, 'favicon.svg'), FAVICON);
 write(join(out, 'blan-logo.js'), LOGO_JS);
 write(join(out, 'support', 'index.html'), supportPage());
+write(join(out, 'reviews', 'index.html'), reviewsPage());
 write(join(out, 'custom-tools', 'index.html'), customToolsPage());
 write(join(out, 'ideas', 'index.html'), ideasPage());
 write(join(out, 'client-privacy', 'index.html'), clientPrivacyPage());
@@ -606,7 +621,7 @@ write(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${C.publicBase
 write(join(out, 'app-ads.txt'), C.admobPublisherId
   ? `google.com, ${C.admobPublisherId}, DIRECT, f08c47fec0942fa0\n`
   : `# ${C.name} - authorized ad sellers for our apps (IAB app-ads.txt).\n# Add the AdMob publisher ID (pub-...) to company.json as admobPublisherId and rebuild.\n`);
-const sitemapPaths = ['', 'custom-tools/', 'client-privacy/', 'ideas/', 'support/', 'privacy/', 'delete-data/', ...apps.flatMap(a => [`${a.slug}/`, `${a.slug}/terms.html`, `${a.slug}/privacy.html`])];
+const sitemapPaths = ['', 'custom-tools/', 'reviews/', 'client-privacy/', 'ideas/', 'support/', 'privacy/', 'delete-data/', ...apps.flatMap(a => [`${a.slug}/`, `${a.slug}/terms.html`, `${a.slug}/privacy.html`])];
 write(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapPaths.map(p => `<url><loc>${C.publicBaseUrl}/${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 for (const a of apps) {
   if (hasIcon(a)) { mkdirSync(join(out, 'icons'), { recursive: true }); copyFileSync(join(root, 'assets', 'icons', `${a.slug}.png`), join(out, 'icons', `${a.slug}.png`)); }
