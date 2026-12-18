@@ -4,6 +4,7 @@ import { fishingRisk } from './snagmap.mjs';
 
 export default {
   slug: 'at-map',
+  effectiveDate: 'December 18, 2026',
   name: 'AT Map',
   tagline: 'A funny, friendly illustrated map of the Appalachian Trail, Springer Mountain to Katahdin.',
   // Store page text (App Store / Google Play listing, Dec 15, 2026). Shown on the app's web page.
@@ -85,7 +86,7 @@ Privacy Policy: https://blanservicesllc.com/at-map/privacy.html`,
       '<b>Advertising (iPhone and Android apps):</b> Google AdMob shows the banner ads. To show, limit and measure ads and prevent fraud it receives your IP address (and the approximate location it implies), device and app information, ad interactions and, only where you allow it, your device\'s advertising ID. See policies.google.com/technologies/ads.',
       '<b>Purchases (store apps, once switched on):</b> RevenueCat, a purchase-checking service working for us (only for Remove Ads + Fishing Maps), receives an anonymous app-generated ID, your purchase status and store receipt, your IP address and basic technical details (app version, device model, OS). See revenuecat.com/privacy.',
       '<b>U.S. Geological Survey (fishing maps, live stream gauges):</b> when you open a gauge or a water with a gauge, the App asks USGS Water Services for that gauge\'s latest readings. USGS receives your IP address and the gauge number, like any website visit. See usgs.gov/privacy-policy.',
-      '<b>Links out (fishing maps):</b> "Directions" opens Google Maps with the access point\'s coordinates (not your location), and some links open state wildlife agency sites or waterdata.usgs.gov. Those sites have their own privacy policies.',
+      '<b>Links out:</b> in the menu, "Support the trail" opens the Appalachian Trail Conservancy\'s own donation page in your browser; the App sends nothing with it, and any donation is made with the ATC, never through the App or us. In the fishing maps, "Directions" opens Google Maps with the access point\'s coordinates (not your location), and some links open state wildlife agency sites or waterdata.usgs.gov. Those sites have their own privacy policies.',
     ],
     ads: '<p><b>Ads and your choices.</b> The iPhone and Android apps show banner ads from Google AdMob. The website version has no ads. On iPhone, ads are personalized only if you tap <i>Allow</i> when the App asks to track; otherwise they are not, and you can change this in Settings &rsaquo; Privacy &amp; Security &rsaquo; Tracking. On Android you can delete or reset your advertising ID in Settings &rsaquo; Privacy &rsaquo; Ads. In the EU, UK and Switzerland the App asks for your consent first, and you can change it from the menu (Ad privacy choices). Ads are never shown to people who buy Remove Ads + Fishing Maps. We do not sell your personal information, and AT Map is not directed to children.</p>',
   },
