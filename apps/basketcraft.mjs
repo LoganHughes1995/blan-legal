@@ -1,5 +1,6 @@
 export default {
   slug: 'basketcraft',
+  effectiveDate: 'December 18, 2026',
   name: 'BasketCraft',
   tagline: 'Basket weaving guides, stake and material calculators, soak timers and a project tracker.',
   listing: {
