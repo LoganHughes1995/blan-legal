@@ -245,9 +245,9 @@ const appIcon = (a, size, lazy = true) => hasIcon(a)
   ? `<img class="appicon" src="/icons/${a.slug}.png" width="${size}" height="${size}" alt="${esc(a.name)} icon"${lazy ? ' loading="lazy"' : ''}>`
   : `<span class="appicon mono" style="width:${size}px;height:${size}px;font-size:${Math.round(size / 2.2)}px" aria-hidden="true">${esc(a.name[0])}</span>`;
 
-// The five apps headed for the stores, in the order the home page shows them. Apps with a store listing are featured;
+// The apps headed for the stores, in the order the home page shows them. Apps with a store listing are featured;
 // the rest get a one-line mention so their pages (and legal pages) stay reachable.
-const FEATURED_ORDER = ['quoteledger', 'dopebook', 'hidetan', 'at-map', 'wonderhouse'];
+const FEATURED_ORDER = ['quoteledger', 'dopebook', 'hidetan', 'trapsmith', 'basketcraft', 'at-map', 'cribpm', 'supperdice', 'wonderhouse'];
 const featured = apps.filter(a => a.listing).sort((x, y) => FEATURED_ORDER.indexOf(x.slug) - FEATURED_ORDER.indexOf(y.slug));
 const others = apps.filter(a => !a.listing);
 
@@ -365,7 +365,7 @@ ${isLive(a) ? '<span class="pill live">In the stores</span>' : '<span class="pil
 <p><a href="/${a.slug}/">Full description, price and support &rsaquo;</a></p></div>
 ${a.about ? `<ul class="hl">${a.about.highlights.map(h => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}</div></li>`).join('\n');
   const tools = TOOLS.slice(0, 6).map(([t, d]) => `<li class="card tool"><h3>${t}</h3><p>${d}</p></li>`).join('\n');
-  const hasOffline = ['QuoteLedger', 'DopeBook', 'HideTan', 'AT Map'].filter(n => apps.some(a => a.name === n));
+  const hasOffline = ['QuoteLedger', 'DopeBook', 'HideTan', 'TrapSmith', 'BasketCraft', 'AT Map'].filter(n => apps.some(a => a.name === n));
   const body = `<section class="hero withlogo"><div>
 <p class="eyebrow">Software from ${C.cityState}</p>
 <h1>Software that handles the tedious part, so you can get back to the work.</h1>
@@ -375,7 +375,7 @@ ${logoBlock()}</section>
 
 <section class="band"><h2>What we do</h2>
 <div class="two"><div class="panel"><h3>Apps that do one job well</h3>
-<p>${['No','One','Two','Three','Four','Five','Six','Seven','Eight','Nine'][featured.length] ?? featured.length} apps, each built around a single job: pricing work, weaving a basket, dialing in a rifle, tanning a hide, exploring the Appalachian Trail and sparking a kid's curiosity. No accounts, no clutter, and your information stays on your device.</p>
+<p>${['No','One','Two','Three','Four','Five','Six','Seven','Eight','Nine'][featured.length] ?? featured.length} apps, each built around a single job: pricing work, dialing in a rifle, tanning a hide, running a trapline, weaving a basket, exploring the Appalachian Trail, keeping up a house, picking what's for supper and sparking a kid's curiosity. No accounts, no clutter, and your information stays on your device.</p>
 <p><a href="#apps">See the apps &rsaquo;</a></p></div>
 <div class="panel"><h3>Custom tools for small businesses</h3>
 <p>Most businesses have a task that eats an hour a day, or a step that's easy to get wrong. We build small, focused software that takes it off your plate, shaped around the way you already work.</p>
