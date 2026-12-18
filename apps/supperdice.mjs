@@ -12,6 +12,8 @@ THE DICE
 • Pick the meal, then one tap picks it. Up to three re-rolls, then it's settled
 • It skips anything you've had twice in two weeks, so the rotation stays fresh
 • "Quick" keeps it to 30 minutes or less
+• Some days it says go out instead: diner breakfast, a sub shop lunch, pizza night. Turn that off any time
+• Every meal comes with a little joke
 
 YOUR PANTRY
 • Tap what you have, and the dice favors meals you can make right now
@@ -20,7 +22,7 @@ YOUR PANTRY
 
 A REAL RECIPE BOOK
 • 77 simple recipes, sorted by meal: pancakes and breakfast burritos, tuna melts and BLTs, cheeseburger pasta, chicken and dumplings, pot roast and more
-• Plain steps with safe cooking temperatures. Open any 3 recipes free, and the whole book with SupperDice Full
+• Plain steps with safe cooking temperatures. Open any 2 recipes free each week, and the whole book with SupperDice Full
 
 NEVER AGAIN
 • Put anything on the never-suggest list and it never comes up again
@@ -53,7 +55,7 @@ Privacy Policy: https://blanservicesllc.com/supperdice/privacy.html`,
   minorsNote: "SupperDice is intended for adults. Minors may use it only under the direct supervision of a parent or guardian who accepts these Terms.",
   purchases: {
     model: 'free+iap',
-    iap: "SupperDice is supported by banner ads in the free version of the iPhone and Android apps. The free version includes the dice, browsing the recipe book, three recipes of your choice in full, the pantry, recent meals and the never-suggest list. <b>SupperDice Full</b> is an optional one-time, non-consumable in-app purchase (US $1.99 at the time of writing) that turns the ads off and unlocks each recipe's ingredients and steps, the family vote, Text it and the leftover planner. It is not a subscription. We do not choose or endorse the advertisers; ads are provided by Google AdMob, and a purchase or click on an ad is between you and the advertiser. Recipes and features may change or be added over time.",
+    iap: "SupperDice is supported by banner ads in the free version of the iPhone and Android apps. The free version includes the dice, browsing the recipe book, two recipes of your choice in full each week (the week starts Monday), the pantry, recent meals and the never-suggest list. <b>SupperDice Full</b> is an optional one-time, non-consumable in-app purchase (US $1.99 at the time of writing) that turns the ads off and unlocks each recipe's ingredients and steps, the family vote, Text it and the leftover planner. It is not a subscription. We do not choose or endorse the advertisers; ads are provided by Google AdMob, and a purchase or click on an ad is between you and the advertiser. Recipes and features may change or be added over time.",
     testing: 'Test builds may show test ads or no ads. Test builds and the website version may include every feature at no charge and show no ads; that does not entitle anyone to them free in the store versions.',
   },
   terms: {
@@ -78,7 +80,7 @@ Privacy Policy: https://blanservicesllc.com/supperdice/privacy.html`,
     thirdParties: [
       '<b>Advertising (free version of the iPhone and Android apps):</b> Google AdMob shows the banner ads. To show, limit and measure ads and prevent fraud it receives your IP address (and the approximate location it implies), device and app information, ad interactions and, only where you allow it, your device\'s advertising ID. See policies.google.com/technologies/ads.',
       '<b>Purchases (store apps, once switched on):</b> RevenueCat, a purchase-checking service working for us, receives an anonymous app-generated ID, your purchase status and store receipt, your IP address and basic technical details (app version, device model, OS). See revenuecat.com/privacy.',
-      "<b>Sharing a meal (only when you tap Text it):</b> your phone's share sheet sends the recipe's name to the app and people you pick. We do not see it.",
+      "<b>Sharing a meal (only when you tap Text it):</b> your phone's share sheet sends the meal's name to the app and people you pick. We do not see it.",
       '<b>Links out:</b> Settings opens the public Terms of Use page in your browser and can start an email to us. Those use your browser and email app, which have their own privacy practices.',
     ],
     ads: '<p><b>Ads and your choices.</b> The free version of the iPhone and Android apps shows one banner ad from Google AdMob. The website version has no ads. On iPhone, ads are personalized only if you tap <i>Allow</i> when the App asks to track; otherwise they are not, and you can change this in Settings &rsaquo; Privacy &amp; Security &rsaquo; Tracking. On Android you can delete or reset your advertising ID in Settings &rsaquo; Privacy &rsaquo; Ads. In the EU, UK and Switzerland the App asks for your consent first, and you can change it in Settings (Ad privacy choices). Ads are never shown to people who buy SupperDice Full. We do not sell your personal information, and SupperDice is not directed to children.</p>',
