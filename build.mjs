@@ -141,7 +141,7 @@ function terms(a) {
   const kids = a.audience === 'kids';
   const s = [];
   s.push(`<h1>${a.name} Terms of Use</h1>
-<p class="muted">Effective ${C.effectiveDate}. Published by ${C.name}. Public copy: <a href="${url(a.slug, 'terms')}">${url(a.slug, 'terms')}</a></p>
+<p class="muted">Effective ${a.effectiveDate ?? C.effectiveDate}. Published by ${C.name}. Public copy: <a href="${url(a.slug, 'terms')}">${url(a.slug, 'terms')}</a></p>
 <div class="box"><b>Please read these terms carefully.</b> They include an <b>assumption of risk and release of liability</b> (section 4), a <b>disclaimer of warranties</b> (section 5), a <b>limit on our liability</b> (section 6) and rules about <b>where disputes are decided</b> (section 12). ${kids ? 'They are written for the parent or guardian who downloads the App for a child.' : 'By tapping "I agree" or by downloading, opening or using the App, you agree to them. If you do not agree, do not use the App.'}</div>`);
 
   s.push(`<h2>1. Who we are and what these terms cover</h2>
@@ -200,7 +200,7 @@ function privacy(a) {
   const P = a.privacy;
   const s = [];
   s.push(`<h1>${a.name} Privacy Policy</h1>
-<p class="muted">Effective ${C.effectiveDate}. Published by ${C.name}. Public copy: <a href="${url(a.slug, 'privacy')}">${url(a.slug, 'privacy')}</a></p>
+<p class="muted">Effective ${a.effectiveDate ?? C.effectiveDate}. Published by ${C.name}. Public copy: <a href="${url(a.slug, 'privacy')}">${url(a.slug, 'privacy')}</a></p>
 <div class="box"><b>The short version:</b> ${P.summary}</div>`);
   s.push(`<h2>1. Information we collect</h2>${P.collect}`);
   s.push(`<h2>2. Information saved on your device</h2>${P.device}
@@ -375,7 +375,7 @@ ${logoBlock()}</section>
 
 <section class="band"><h2>What we do</h2>
 <div class="two"><div class="panel"><h3>Apps that do one job well</h3>
-<p>${['No','One','Two','Three','Four','Five','Six','Seven','Eight','Nine'][featured.length] ?? featured.length} apps, each built around a single job: pricing work, dialing in a rifle, tanning a hide, exploring the Appalachian Trail and sparking a kid's curiosity. No accounts, no clutter, and your information stays on your device.</p>
+<p>${['No','One','Two','Three','Four','Five','Six','Seven','Eight','Nine'][featured.length] ?? featured.length} apps, each built around a single job: pricing work, weaving a basket, dialing in a rifle, tanning a hide, exploring the Appalachian Trail and sparking a kid's curiosity. No accounts, no clutter, and your information stays on your device.</p>
 <p><a href="#apps">See the apps &rsaquo;</a></p></div>
 <div class="panel"><h3>Custom tools for small businesses</h3>
 <p>Most businesses have a task that eats an hour a day, or a step that's easy to get wrong. We build small, focused software that takes it off your plate, shaped around the way you already work.</p>
