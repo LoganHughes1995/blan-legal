@@ -31,7 +31,7 @@ TOOLS THAT DO THE MATH
 FIX IT WHEN IT GOES WRONG
 27 common problems, including hair slip, stiff spots, holes, pH drift, smells and bugs, with causes, fixes and how to prevent them.
 
-Free to start: the method finder, safety, gear, animal guide, glossary and the full Salt and Alum and Rawhide guides. HideTan Full is a one-time unlock, not a subscription: every method, all calculators, the project tracker and the troubleshooting guide.
+Free to start: the method finder, safety, gear, animal guide, glossary and the full Salt and Alum and Rawhide guides, with project tracking for those two methods. HideTan Full is a one-time unlock, not a subscription: every method, all calculators, project tracking for every method and the troubleshooting guide.
 
 Tanning uses salt, acids and other chemicals. Follow the safety steps in the app and the product labels, and check your local hunting and trapping rules. For adults 18 and older.
 
