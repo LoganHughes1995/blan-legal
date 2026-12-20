@@ -1,6 +1,6 @@
 export default {
   slug: 'trapsmith',
-  effectiveDate: 'December 18, 2026',
+  effectiveDate: 'December 20, 2026',
   name: 'TrapSmith',
   tagline: 'Trapping and fur handling, taught step by step.',
   listing: {
@@ -70,15 +70,16 @@ Privacy Policy: https://blanservicesllc.com/trapsmith/privacy.html`,
     indemnityFocus: 'any trapping, dispatch, fur handling or survival activity you carry out',
   },
   privacy: {
-    summary: 'TrapSmith collects nothing about you. It has no accounts, ads, analytics, tracking or location, and your logbook stays on your device. The store apps check whether you bought TrapSmith Full.',
+    summary: 'TrapSmith collects nothing about you. It has no accounts, ads, analytics, tracking or location, and your logbook stays on your device unless you export it yourself. The store apps check whether you bought TrapSmith Full.',
     collect: '<p>We do not receive, store, sell or share any information about you or how you use the App. TrapSmith never uses your location. The only information that leaves your device is, in the store apps once purchases are switched on, the check of your TrapSmith Full purchase (section 4).</p>',
-    device: '<p>Your logbook (sets, the places you describe in your own words, catches, prices and notes), your chosen state, your progress through the guides, your favorites and your settings are saved on your device.</p>',
+    device: '<p>Your logbook (sets, the places you describe in your own words, catches, prices and notes), your chosen state, your progress through the guides, your favorites and your settings are saved on your device. They leave your device only if you export them yourself: the logbook as CSV files, or a backup file of everything. An export downloads a file in the web version or opens your device\'s share sheet in the apps, so you choose where it goes. Restoring a backup only reads the file you choose.</p>',
     permissions: [
       '<b>Notifications (optional):</b> used only for the trap-check reminders you set. They are scheduled on your device; nothing is sent to us.',
     ],
     thirdParties: [
       '<b>Purchases (store apps, once switched on):</b> RevenueCat, a purchase-checking service working for us, receives an anonymous app-generated ID, your purchase status and store receipt, your IP address and basic technical details (app version, device model, OS). See revenuecat.com/privacy.',
-      '<b>Links out:</b> the App can open state wildlife agency websites, the HideTan page on blanservicesllc.com and the public Terms of Use page in your browser, and can start an email to us. Those use your browser and email app, which have their own privacy practices.',
+      '<b>Read aloud (web version, only when you tap it):</b> the step voiceovers are recordings that come from the TrapSmith website itself, like the rest of its pages. Nothing you say or do is recorded or sent anywhere.',
+      '<b>Links out:</b> the App can open state wildlife agency websites, the HideTan page on blanservicesllc.com and the public Terms of Use page in your browser, and can start an email to us. Report a problem (and the crash screen) starts an email to us filled in with the app version, the kind of device and, after a crash, the error message; you read it and choose whether to send it. Those use your browser and email app, which have their own privacy practices.',
     ],
   },
 };

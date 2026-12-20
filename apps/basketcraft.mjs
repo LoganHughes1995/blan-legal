@@ -1,6 +1,6 @@
 export default {
   slug: 'basketcraft',
-  effectiveDate: 'December 18, 2026',
+  effectiveDate: 'December 20, 2026',
   name: 'BasketCraft',
   tagline: 'Basket weaving guides, stake and material calculators, soak timers and a project tracker.',
   listing: {
@@ -67,7 +67,8 @@ Privacy Policy: https://blanservicesllc.com/basketcraft/privacy.html`,
   },
   terms: {
     whatItIs: `<p>BasketCraft provides general educational information about basket weaving: step-by-step guides, calculators, timers and a project tracker. Its instructions, measurements and amounts are <b>starting guidelines, not guaranteed procedures</b>. Every material, supplier, pattern and pair of hands is different, and results are never guaranteed.</p>
-<p>Nothing in the App is professional, medical, chemical-safety or legal advice. Calculators and timers are planning aids based on commonly published methods and supplier tables and can be wrong for your materials, pattern or tension. Always buy a little extra material. BasketCraft is independent and is not sponsored by, paid by, endorsed by or affiliated with any supplier, guild, manufacturer or brand it mentions.</p>`,
+<p>Nothing in the App is professional, medical, chemical-safety or legal advice. Calculators and timers are planning aids based on commonly published methods and supplier tables and can be wrong for your materials, pattern or tension. Always buy a little extra material. BasketCraft is independent and is not sponsored by, paid by, endorsed by or affiliated with any supplier, guild, manufacturer or brand it mentions.</p>
+<p>The "Watch it done" videos are made by other people and are linked for reference only. We do not make, check or endorse them or their channels, and they may differ from the App's steps; where they do, follow the App's steps.</p>`,
     safetyTitle: 'tools, hot water and chemicals',
     safety: `<ul><li>Read and follow every product label and Safety Data Sheet (SDS) for bleach, dyes, stains and finishes. Where a label differs from the App, follow the label.</li>
 <li>Cut away from your body and keep knives, awls, shears and packing tools sharp, stored safely and away from children and pets.</li>
@@ -80,9 +81,9 @@ Privacy Policy: https://blanservicesllc.com/basketcraft/privacy.html`,
     indemnityFocus: 'any weaving, cutting, chemical use or gathering you carry out',
   },
   privacy: {
-    summary: 'BasketCraft collects nothing about you. It has no accounts, ads, analytics or tracking, and your projects, notes and price table stay on your device. If you turn on voice row counting in the web version, your browser\'s speech service hears you while it is on. The store apps check whether you bought BasketCraft Full.',
+    summary: 'BasketCraft collects nothing about you. It has no accounts, ads, analytics or tracking, and your projects, logs, notes and price table stay on your device unless you export them yourself. If you turn on voice row counting in the web version, your browser\'s speech service hears you while it is on. The store apps check whether you bought BasketCraft Full.',
     collect: '<p>We do not receive, store, sell or share any information about you or how you use the App. The only information that leaves your device is, in the store apps once purchases are switched on, the check of your BasketCraft Full purchase (section 4).</p>',
-    device: '<p>Your projects, plans, notes, timers, photos you add, your price table and settings (including whether Read aloud is on) are saved on your device. The price table leaves your device only if you tap <b>Export as CSV</b>, which downloads it as a file in the web version or opens your device\'s share sheet in the apps, so you choose where it goes. Importing a price table only reads the text you paste in.</p>',
+    device: '<p>Your projects, project logs, plans, notes, favorites, timers, photos you add, your price table and settings (including whether Read aloud is on) are saved on your device. They leave your device only if you export them yourself: the price table or a project log as a CSV file, or a backup file of everything. An export downloads a file in the web version or opens your device\'s share sheet in the apps, so you choose where it goes. Importing a price table or restoring a backup only reads the text or file you choose.</p>',
     permissions: [
       '<b>Photos and camera (optional):</b> used only when you choose to add a picture to a project. The picture stays on your device.',
       '<b>Notifications (optional):</b> used only for soak timers you set. They are scheduled on your device; nothing is sent to us.',
@@ -92,7 +93,8 @@ Privacy Policy: https://blanservicesllc.com/basketcraft/privacy.html`,
       '<b>Purchases (store apps, once switched on):</b> RevenueCat, a purchase-checking service working for us, receives an anonymous app-generated ID, your purchase status and store receipt, your IP address and basic technical details (app version, device model, OS). See revenuecat.com/privacy.',
       '<b>Voice row counting (web version, only while you switch it on):</b> your browser\'s own speech recognition service (Apple for Safari, Google for Chrome) hears what you say and turns it into words. BasketCraft only looks for "next" or "back" and keeps nothing. That service has its own privacy policy.',
       '<b>Read aloud (web version, only when you tap it):</b> the step voiceovers are recordings that come from the BasketCraft website itself, like the rest of its pages. Nothing you say or do is recorded or sent anywhere.',
-      '<b>Links out:</b> Settings opens the public Terms of Use page in your browser and can start an email to us. Those use your browser and email app, which have their own privacy practices.',
+      '<b>Watch it done videos (only when you tap one):</b> these links open YouTube in your browser or the YouTube app, and YouTube\'s own privacy policy applies there. The videos are made by other people and are linked for reference only; we do not make, check or endorse them or their channels.',
+      '<b>Links out:</b> Settings opens the public Terms of Use page in your browser and can start an email to us. Report a problem (and the crash screen) starts an email to us filled in with the app version, the kind of device and, after a crash, the error message; you read it and choose whether to send it. Those use your browser and email app, which have their own privacy practices.',
     ],
   },
 };
