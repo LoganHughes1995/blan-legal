@@ -1,0 +1,95 @@
+export default {
+  slug: 'meathacker',
+  effectiveDate: 'December 20, 2026',
+  name: 'MeatHacker',
+  tagline: 'Cut sheets and order tracking for meat and wild game processors.',
+  listing: {
+    subtitle: 'Cut sheets for meat processors',
+    short: 'Customers fill in their own cut sheet at your counter. You track every order and see what sells.',
+    description: `Put a tablet on the counter and let customers fill in their own cut sheet, one big step at a time. MeatHacker turns it into a clean order with an estimated price from your own price sheet, and keeps every order and customer in one place.
+
+Made for deer and wild game processors and custom meat shops. It works with no internet, and your orders stay on your device.
+
+AT THE COUNTER
+• Customers pick the animal (deer, elk, bear, wild hog, hog, beef, lamb and goat) and fill in their name and phone
+• More than one animal on a cut sheet, and parts that weren't brought in, with the price adjusted
+• Your drop-off instructions, shown before and after they fill in the sheet
+• One tap to start from the shop standard, all ground, mostly steaks or mostly sausage
+• Big buttons for every part of the animal: steaks, roasts, cube steak, jerky slices, grind or sausage
+• Thickness, pack size, roast size, burger packs, fat mixed in and vacuum sealing
+• Snack sticks, summer sausage, jerky, brats and more, by the pound or as a share of their trim
+• Add-ins like cheddar, jalapeños and bacon in the burger or any product
+• Returning customers can reuse last year's cut sheet in one tap
+• Mark any part Missing and the price comes down
+• A short "how to fill this out" walkthrough for customers, and a link to your review page after they send
+• A cut guide chart showing every cut and its common uses, with each animal's names: tap a cut to see what it is and what it's best for
+
+YOUR PRICES
+• A price sheet per animal: flat or by the pound, a separate all-ground price, minimums and add-on fees
+• Your own add-ins, services and products, and your own names for any of them
+• Every choice updates the estimate, so customers see what all ground or all steaks costs
+
+YOUR ORDERS
+• An order board from drop-off to cutting, making product, ready and picked up
+• Order history: every order kept with the time of each step, sortable and filterable, exported to CSV, Excel or PDF
+• Print any cut sheet for the cutting room, one per page
+• Call or text the customer, print a ticket, record the weight and final price
+• Customer history and notes
+
+WHAT SELLS
+• Best-selling products by pounds and dollars, popular cuts for each animal, orders per week and your average order
+
+MeatHacker takes orders and tracks them. It does not take payments.
+
+Terms of Use: https://blanservicesllc.com/meathacker/terms.html
+Privacy Policy: https://blanservicesllc.com/meathacker/privacy.html`,
+  },
+  about: {
+    who: 'Deer and wild game processors and custom meat shops that take cut sheets at the counter.',
+    highlights: [
+      'A step-by-step cut sheet customers fill in themselves on a counter tablet',
+      'A price sheet per animal, so all ground, all steaks and every add-on price themselves',
+      'An order board from drop-off to pickup, with customer history',
+      'A full order history you can sort, filter and export to CSV, Excel or PDF',
+      'Best-selling products and popular cuts at a glance',
+      'Works with no internet, and your orders stay on your device',
+    ],
+  },
+  stores: { appStore: '', googlePlay: '' },
+  audience: 'adult',
+  minorsNote: 'MeatHacker is a business tool for adults. A shop may let its customers fill in cut sheets on the shop\'s device; the shop is responsible for that use.',
+  purchases: {
+    model: 'subscription',
+    subscription: 'The store versions of MeatHacker are free to download and let a shop take a limited number of orders free (the App shows how many), to try it. Taking more orders requires either an active paid subscription, monthly, or a Season Pass, which is a one-time purchase that gives access for 4 months and then simply ends without renewing. Prices are shown in the store before you buy. Payment is charged to your Apple ID or Google Play account when you confirm the purchase. If your access ends, your orders, customers and price sheets stay on your device and can still be viewed, backed up and exported. The automatic-renewal terms below apply to the monthly subscription only.',
+    testing: 'Test builds and the website version may be offered without a subscription; that does not entitle anyone to free use of the store versions.',
+  },
+  terms: {
+    whatItIs: `<p>MeatHacker lets a meat or wild game processor take cut sheets from customers, keep track of orders and customers, and see sales summaries. Prices it shows are <b>estimates</b> calculated from the price sheet the shop sets; they are not quotes or bills. MeatHacker <b>does not take or process payments</b>.</p>
+<p><b>The shop is 100% responsible</b> for its prices, for what it tells customers, for confirming every cut sheet with the customer, and for how it processes, stores, labels and hands out meat. The cut guide and yield figures are general information drawn from extension and government sources; real yields vary with the animal and the cutting.</p>
+<p><b>MeatHacker is not the law.</b> It does not check food-safety, inspection, licensing, labeling, wildlife tagging, chronic wasting disease or record-keeping rules. You are responsible for following the federal, state, tribal and local rules that apply to your shop and to each animal.</p>`,
+    safetyTitle: 'your shop and your customers\' orders',
+    safety: `<ul><li>Read each cut sheet back to the customer, or have them check it, before you cut.</li>
+<li>Set your own prices in the price sheet. The sample prices are examples, not advice.</li>
+<li>Follow the food-safety, tagging and record-keeping rules for every animal you take in.</li>
+<li>Customers' names, phone numbers and orders are stored only on your device: protect the device and back it up regularly (Settings &rsaquo; Backups). We cannot recover lost data.</li></ul>`,
+    risks: `<p>Running a processing business carries financial and legal risk, including pricing mistakes, wrong or lost orders, mixed-up animals, spoiled meat, disputes with customers, regulatory penalties and lost data. You accept those risks and are solely responsible for every order you take and every animal you process.</p>`,
+    extraLosses: 'WRONG, LOST OR MIXED-UP ORDERS, PRICING MISTAKES, SPOILED MEAT, CUSTOMER DISPUTES OR FINES AND PENALTIES',
+    indemnityFocus: 'any order you take, animal you process or price you charge, and any information about your customers you store in the App',
+    licenseUse: 'for use in your own business, including letting your customers enter their cut sheets on your device',
+  },
+  privacy: {
+    summary: 'MeatHacker does not collect, sell or share your business information. Orders, customers, prices and notes stay on the shop\'s own device unless the shop exports them or saves a backup itself. It has no accounts, ads, analytics or tracking.',
+    collect: '<p>We do not collect personal or business information about you or your customers. Nothing leaves the device on its own. Information leaves it only when you send or save it yourself (a spreadsheet export, a backup file, or a problem report you send from your own email app, sections 3 and 4) and, in the store apps once subscriptions are switched on, for the subscription check (section 4).</p><p><b>Your customers\' information.</b> When a customer types their name, phone number, email or tag number into MeatHacker on a shop\'s device, it is saved on that device for that shop. The shop decides what to collect and how long to keep it, and is responsible for it under the laws that apply to the shop. We never receive it. Customers with questions about their information should ask the shop.</p>',
+    device: '<p>Orders and cut sheets, customers\' names, phone numbers, emails and tag numbers, the shop\'s notes, price sheets, settings, a scrambled (hashed) copy of the staff passcode and the record that the Terms were accepted are saved on the device. Every order is kept in the order history, with the date and time of each step, until the shop erases it; deleting an order only marks it deleted. Backups and spreadsheet exports include the history.</p><p><b>Kept on this device only.</b> A few small things are kept in the App\'s storage on this device so it works the way you left it: the text size (also saved with the shop\'s settings, so it is in backups), the animal last picked in the cut guide, and the last error the App hit (its message, a few lines of technical detail, the screen and the time), which Settings &rsaquo; Report a problem shows. The App never sends any of it by itself; the last error goes into a problem report only if you send one (section 4).</p>',
+    permissions: [
+      '<b>Files and sharing:</b> when you save a backup or export orders or customers as a spreadsheet (CSV or Excel), the App makes the file on the device and hands it to your device\'s share sheet or save dialog. Exports and backups include your customers\' contact details. Where the file goes next is your choice and is covered by that service\'s privacy policy.',
+      '<b>Calling, texting and printing:</b> Call and Text open your device\'s phone or messages app with the customer\'s number; Print opens your device\'s print dialog. The App does not read your contacts or messages.',
+    ],
+    thirdParties: [
+      '<b>Subscriptions (store apps, once switched on):</b> RevenueCat, a subscription-checking service working for us, receives an anonymous app-generated ID, your subscription status and store receipt, your IP address and basic technical details (app version, device model, OS). See revenuecat.com/privacy.',
+      '<b>Report a problem and crash reports:</b> Report a problem (Settings) and Send crash report (on the "Something went wrong" screen) open your own email app with a message to us filled in: the app, its version, the screen, the date and time and, after a crash, the error message and a few lines of technical detail. The App does not add your orders or your customers\' details. You read the message and choose whether to send it; the App sends nothing itself.',
+      '<b>Links out:</b> the cut guide can open extension and food-safety websites in your browser, a customer can open the review page the shop sets up (for example its Google or Facebook reviews), and Contact starts an email to us. Those use your browser and email app, which have their own privacy practices. Nothing is sent with these links.',
+      '<b>App store reviews:</b> in the store apps, "Rate the MeatHacker app" opens the store\'s own review prompt, run by Apple or Google under their privacy policies. We do not offer anything in return for reviews.',
+    ],
+  },
+};

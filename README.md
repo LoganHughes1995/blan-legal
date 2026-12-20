@@ -16,6 +16,10 @@ data-deletion page, website privacy, and each app's **Terms of Use** (with safet
 | SnagMap WNC | https://blanservicesllc.com/snagmap/ | https://blanservicesllc.com/snagmap/privacy.html | https://blanservicesllc.com/snagmap/terms.html |
 | QuoteLedger | https://blanservicesllc.com/quoteledger/ | https://blanservicesllc.com/quoteledger/privacy.html | https://blanservicesllc.com/quoteledger/terms.html |
 | Wonder House: Kids Science | https://blanservicesllc.com/wonderhouse/ | https://blanservicesllc.com/wonderhouse/privacy.html | https://blanservicesllc.com/wonderhouse/terms.html |
+| FreezerBook | https://blanservicesllc.com/freezerbook/ | https://blanservicesllc.com/freezerbook/privacy.html | https://blanservicesllc.com/freezerbook/terms.html |
+| FlockBook | https://blanservicesllc.com/flockbook/ | https://blanservicesllc.com/flockbook/privacy.html | https://blanservicesllc.com/flockbook/terms.html |
+| MeatHacker | https://blanservicesllc.com/meathacker/ | https://blanservicesllc.com/meathacker/privacy.html | https://blanservicesllc.com/meathacker/terms.html |
+| Canner | https://blanservicesllc.com/canner/ | https://blanservicesllc.com/canner/privacy.html | https://blanservicesllc.com/canner/terms.html |
 
 Same for every app:
 
