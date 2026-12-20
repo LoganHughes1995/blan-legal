@@ -5,39 +5,47 @@ export default {
   tagline: 'Cut sheets and order tracking for meat and wild game processors.',
   listing: {
     subtitle: 'Cut sheets for meat processors',
-    short: 'Customers fill in their own cut sheet at your counter. You track every order and see what sells.',
+    short: 'Customers fill in their own cut sheet. You track every order and see what sells.',
     description: `Put a tablet on the counter and let customers fill in their own cut sheet, one big step at a time. MeatHacker turns it into a clean order with an estimated price from your own price sheet, and keeps every order and customer in one place.
 
 Made for deer and wild game processors and custom meat shops. It works with no internet, and your orders stay on your device.
 
 AT THE COUNTER
-• Customers pick the animal (deer, elk, bear, wild hog, hog, beef, lamb and goat) and fill in their name and phone
-• More than one animal on a cut sheet, and parts that weren't brought in, with the price adjusted
+• Customers pick the animal (deer, elk, bear, wild hog, hog, beef, lamb and goat), each with its own picture, and fill in their name and phone
+• More than one animal on a cut sheet. Mark any part Missing if it wasn't brought in, and the price comes down
 • Your drop-off instructions, shown before and after they fill in the sheet
-• One tap to start from the shop standard, all ground, mostly steaks or mostly sausage
+• One tap to start from the shop standard, all ground, mostly steaks and roasts, or mostly sausage
 • Big buttons for every part of the animal: steaks, roasts, cube steak, jerky slices, grind or sausage
 • Thickness, pack size, roast size, burger packs, fat mixed in and vacuum sealing
-• Snack sticks, summer sausage, jerky, brats and more, by the pound or as a share of their trim
+• Snack sticks, summer sausage, jerky, brats, ring bologna, hot dogs and more, by the pound or as a share of their trim, with product pictures so nobody has to guess what a ring bologna is
 • Add-ins like cheddar, jalapeños and bacon in the burger or any product
 • Returning customers can reuse last year's cut sheet in one tap
-• Mark any part Missing and the price comes down
-• A short "how to fill this out" walkthrough for customers, and a link to your review page after they send
-• A cut guide chart showing every cut and its common uses, with each animal's names: tap a cut to see what it is and what it's best for
+• "How to fill this out": a short walkthrough in still pictures, and a link to your review page after they send
+• A cut guide for every animal you take: what each part is, what it's best for, common uses and food safety, with sources. On the deer, tap a cut right on the chart
+• The shop screen starts over by itself after a while with no taps, and your side of the app sits behind a staff passcode
 
 YOUR PRICES
 • A price sheet per animal: flat or by the pound, a separate all-ground price, minimums and add-on fees
+• A missing part takes its share of the meat off a flat price. Each part starts at about how much of the meat it holds, and you can change it
 • Your own add-ins, services and products, and your own names for any of them
 • Every choice updates the estimate, so customers see what all ground or all steaks costs
 
 YOUR ORDERS
-• An order board from drop-off to cutting, making product, ready and picked up
+• An order board from drop-off to cutting, making product, ready and picked up, with search
+• Print cut sheets for the cutting room, one order or a stack at once, one per page in big plain type
+• Call or text the customer, and record the weight and final price
 • Order history: every order kept with the time of each step, sortable and filterable, exported to CSV, Excel or PDF
-• Print any cut sheet for the cutting room, one per page
-• Call or text the customer, print a ticket, record the weight and final price
-• Customer history and notes
+• Deleting an order only marks it Deleted, so you can bring it back
+• Customer history and notes, and the order board and customer list export as spreadsheets
 
 WHAT SELLS
-• Best-selling products by pounds and dollars, popular cuts for each animal, orders per week and your average order
+• Sales, your average order, best-selling products by pounds and dollars, orders by animal, orders per week and popular cuts for each animal
+
+KEEPING IT SAFE
+• Save a backup file and restore it, so a dropped tablet doesn't take the whole season with it
+• Add 30 practice orders to try everything out, then take them back out in one tap
+• Text size from Small to Extra large, for the whole app
+• Report a problem opens an email in your own mail app. Nothing is sent until you tap Send
 
 MeatHacker takes orders and tracks them. It does not take payments.
 
@@ -47,11 +55,11 @@ Privacy Policy: https://blanservicesllc.com/meathacker/privacy.html`,
   about: {
     who: 'Deer and wild game processors and custom meat shops that take cut sheets at the counter.',
     highlights: [
-      'A step-by-step cut sheet customers fill in themselves on a counter tablet',
-      'A price sheet per animal, so all ground, all steaks and every add-on price themselves',
-      'An order board from drop-off to pickup, with customer history',
+      'A step-by-step cut sheet customers fill in themselves on a counter tablet, with a picture of every animal',
+      'A price sheet per animal, so all ground, all steaks, missing parts and every add-on price themselves',
+      'An order board from drop-off to pickup, printable cut sheets and customer history',
       'A full order history you can sort, filter and export to CSV, Excel or PDF',
-      'Best-selling products and popular cuts at a glance',
+      'A cut guide for every animal, and best sellers and popular cuts at a glance',
       'Works with no internet, and your orders stay on your device',
     ],
   },

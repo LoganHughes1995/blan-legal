@@ -1,26 +1,32 @@
 export default {
   slug: 'cribpm',
-  effectiveDate: 'December 18, 2026',
+  effectiveDate: 'December 20, 2026',
   name: 'CribPM',
   tagline: 'Home and garage upkeep reminders on a picture of your own house.',
   listing: {
     title: 'CribPM: Home Maintenance',
     subtitle: 'Home & garage upkeep reminders',
-    short: 'Tap a room or a truck to see what needs doing. Green is fine, amber is coming up, red is due.',
-    description: `CribPM: Home Maintenance shows your house as a cutaway picture. Every room glows green, amber or red, so you can see at a glance what needs attention, and the garage shows your actual vehicles and equipment.
+    short: 'Your house glows by room: green is fine, amber is coming up, red is due.',
+    description: `CribPM: Home Maintenance shows your house as a cutaway picture. Every room glows green, amber or red, so you can see at a glance what needs attention, and the garage holds your actual vehicles and equipment. No more guessing when you last changed the furnace filter.
+
+It works offline, keeps everything on your phone, and has no account and no ads.
 
 SET UP IN A MINUTE
-• A short tour on the first start shows how it works
 • Quick setup puts every room's usual tasks on one page: switch each on or off, set how often, and pick the date it counts from on a calendar
 • Every date is picked on a calendar, nothing to type
+• Not ready? Look around a sample house first
 
 TAP A ROOM
-• Kitchen, bathroom, bedroom, living room, utility, heating and cooling, attic and the outside of the house
-• Each room comes with the usual upkeep, like furnace filters, smoke alarms, the dryer vent and the water heater, and you can add your own
+• Kitchen, bathroom, bedrooms, living room, utility and crawl space, heating and cooling, attic and the outside of the house
+• About 60 starter tasks, like furnace filters, smoke alarms, the dryer vent and the water heater, and you can add your own
+• Mark a task done in one tap, or log the date, reading, cost, who did it and a note
+• Set the next due date by hand, or push it out with Extend
 • Pinch to zoom on the house, tap a room to open it
 
 THE GARAGE
-• Your truck, car, SUV, ATV, mower, tractor, mini excavator, chainsaw or generator, drawn in its own color
+• Vehicles and equipment, each on its own side: trucks, cars, SUVs, motorcycles, ATVs, tractors, mini excavators, mowers, chainsaws, trimmers, generators and more
+• Pick the type, year, make and model from a list, or type your own if it's not listed
+• Most are drawn in the paint color you pick
 • Upkeep by date, by miles or by engine hours, whichever comes first: oil changes, greasing, filters, inspections
 • Export one vehicle's full service record when you sell it
 
@@ -29,13 +35,17 @@ WHEN DID I LAST...?
 • A history of everything, month by month
 
 SEASONAL
-• Fall and spring jobs timed for the mountains of western North Carolina: hose bibs before the first freeze, gutters after the leaves, crawl space vents, the chimney before burning season
+• Jobs timed for the mountains of western North Carolina: hose bibs before the first freeze, gutters after the leaves drop, the chimney before burning season, the crawl space after spring rains, heating and cooling tune-ups, and a radon test every two years
+
+COSTS
+• Spending by year, split into house, vehicles and equipment, and where it went
+• Edit every cost in a spreadsheet view, add one-off costs that aren't a task, and export or import CSV
 
 ALSO
 • Save the filter size or oil type, and a photo of the label, right on the task
 • Reminders on your phone when something comes due, with Mark done and Extend right on the notification
-• Costs by year, by room and by vehicle
 • Export a spreadsheet or a full backup at any time, free
+• If something ever breaks, you can send a crash report from your own email. Nothing is sent unless you send it.
 
 Try everything free for one month, then US $9.99 a year. Without a subscription CribPM locks, but your records stay saved on your phone and you can always export them.
 
@@ -48,10 +58,11 @@ Privacy Policy: https://blanservicesllc.com/cribpm/privacy.html`,
     who: 'Homeowners who want to stop wondering when they last changed the furnace filter or greased the excavator.',
     highlights: [
       'A cutaway picture of your house that glows green, amber or red room by room',
-      'A garage with your real vehicles and equipment, by miles or engine hours',
+      'About 60 starter tasks, set up on one page with calendar dates',
+      'A garage for your vehicles and equipment, with upkeep by date, miles or engine hours',
       '"When did I last" search and a full history you can export',
+      'Costs by year with a spreadsheet you can edit, export and import',
       'Seasonal timing for western North Carolina',
-      'Label photos, reminders and costs by year',
     ],
   },
   stores: { appStore: '', googlePlay: '' },
@@ -76,15 +87,16 @@ Privacy Policy: https://blanservicesllc.com/cribpm/privacy.html`,
   },
   privacy: {
     summary: 'CribPM collects nothing about you. It has no accounts, ads, analytics or tracking, and your house, garage and history stay on your device. The store apps check whether your CribPM subscription or free month is active.',
-    collect: '<p>We do not receive, store, sell or share any information about you or how you use the App. The only information that leaves your device is, in the store apps once purchases are switched on, the check of your CribPM subscription (section 4), and any export you choose to send.</p>',
+    collect: '<p>We do not receive, store, sell or share any information about you or how you use the App. The only information that leaves your device is, in the store apps once purchases are switched on, the check of your CribPM subscription (section 4), any export you choose to send, and a crash report if you choose to send one (section 4).</p>',
     device: '<p>Your tasks, history, vehicles and equipment (including any VIN, serial or plate you enter), label photos and settings are saved on your device. Exports go only where you send them.</p>',
     permissions: [
       '<b>Photos and camera (optional):</b> used only when you choose to keep a picture of a filter, part or label with a task. The picture stays on your device.',
       '<b>Notifications (optional):</b> used only for reminders you turn on. They are scheduled on your device; nothing is sent to us.',
     ],
     thirdParties: [
+      '<b>App store ratings:</b> in the store apps, after you finish something the App may now and then show Apple\'s or Google\'s own rating sheet. Your rating goes straight to the store under Apple\'s or Google\'s privacy policy; the App never sees it, and we do not offer anything in return for a rating. The website never asks.',
       '<b>Purchases (store apps, once switched on):</b> RevenueCat, a purchase-checking service working for us, receives an anonymous app-generated ID, your purchase status and store receipt, your IP address and basic technical details (app version, device model, OS). See revenuecat.com/privacy.',
-      '<b>Links out:</b> Settings opens the public Terms of Use page in your browser and can start an email to us. Those use your browser and email app, which have their own privacy practices.',
+      '<b>Links out:</b> Settings opens the public Terms of Use page in your browser and can start an email to us. If a screen ever crashes, Send a crash report starts an email to us filled in with the app version, the screen, the date and time, the kind of device or browser and the error message; you read it and choose whether to send it. Those use your browser and email app, which have their own privacy practices.',
     ],
   },
 };

@@ -2,44 +2,64 @@ export default {
   slug: 'basketcraft',
   effectiveDate: 'December 20, 2026',
   name: 'BasketCraft',
-  tagline: 'Basket weaving guides, stake and material calculators, soak timers and a project tracker.',
+  tagline: 'Basket weaving techniques, four baskets to build start to finish, and the calculators, timers and tracker to go with them.',
   listing: {
-    subtitle: "Basket weaving, step by step",
-    short: "Weave reed baskets with step-by-step guides, a stake calculator, soak timers and a project tracker.",
-    description: `Weave baskets that hold their shape. BasketCraft walks you through every stage, from soaking reed to lashing the rim, and does the math so you cut the right number of stakes and buy the right amount of reed.
+    subtitle: 'Basket weaving, step by step',
+    short: 'Weave reed baskets step by step, with stake math, soak timers and a tracker.',
+    description: `Weave baskets that hold their shape. BasketCraft teaches the techniques first, then walks you through four real baskets from the first cut stake to the last lashing stitch. It does the math too, so you cut the right number of stakes and buy the right amount of reed, not a third coil "just in case."
 
 Made for new and returning basket weavers, guild members and anyone with a coil of reed and a plan. It works offline and keeps your projects on your phone.
 
+GENERAL INSTRUCTIONS
+• 14 techniques written to work on any basket: soaking, round and square bases, upsetting, plain weave, start-stop, chase weave, twining and triple twining, adding weavers, packing and shaping, cut and tuck, the rim with lashing, and setting a handle
+• Numbered steps with tips and a "done when" check, and a still picture wherever one shows that exact step
+
+BASKETS TO BUILD
+• The berry, market, egg and pack baskets, from beginner to advanced, each walked start to finish with its own counts and sizes
+• Each step says what right looks like and what to avoid, and links back to its technique
+• The two sections agree: same methods, same numbers
+
+FROM THE WOODS
+• White oak splits, river cane, hickory bark, honeysuckle and pine needles: when to gather, how to prepare them, soak times and storage
+
 STAKE AND SPOKE CALCULATOR
-• Square, rectangular and round bases
-• Tells you how many stakes or spokes to cut and how long
+• Square, rectangular and round bases: how many stakes or spokes to cut and how long
 • Checks the odd or even count your weave needs and shows the fix
 
 MATERIAL ESTIMATOR
 • Feet and pounds of stakes, weavers, rim and lashing for your basket
 • A shopping list in coils, with sizes from round #2 to #8, flat, flat oval and half round reed
 
-14 STEP-BY-STEP GUIDES
-• Soaking, round and square bases, upsetting, plain weave, start-stop, chase weave, twining and triple twining
-• Adding weavers, packing and shaping, cut and tuck, the rim with lashing, and setting a handle
-• Numbered steps with tips and a "done when" check, and a still picture wherever one shows that exact step
+BASKET DESIGNER
+• Pick the shape, size, stake count, pattern (plain, twill, diamond or chase) and colors, and watch the base and weave chart draw as you go
+• Get the cut list, amounts and reed cost, and a warning when the stake count doesn't fit the pattern
 
-PROJECT TRACKER
+PROJECT TRACKER AND WEAVE-ALONG
 • Stages from plan to finish, with a row counter for the base and sides
-• Photos and notes for each stage, and soak timers with reminders
+• Photos and notes for each stage, a tick-off shopping list, and soak timers with reminders
+• Weave-along: a big Next row button and the chart with "you are here." On the website, in browsers that support it, say "next" or "back" to count rows and keep your wet hands on the basket
+• Export a project's log as a spreadsheet file
 
 PRICE YOUR BASKETS
 • A craft-fair price from your materials, time, fair costs, supplies and margin
 • An editable price table: reed prices by type, extras like handles, your rate, fair costs, markups and lowest prices
-• Export the table as a spreadsheet file and import it back
+• Export the table as a spreadsheet file, edit it, and paste it back in
 
 READ ALOUD (WEB VERSION)
-• Tap Read aloud on any step to hear its instructions, or have the whole guide read to you
+• Tap the speaker on a step to hear it, or Read all steps to hear a whole guide or basket
+
+WATCH IT DONE
+• Most guides and baskets end with a video made by other weavers, linked for reference only. Where one differs, follow the app's steps
 
 FIX IT WHEN IT GOES WRONG
-15 common problems, like gaps, a leaning basket, splitting reed and a loose rim, with causes and fixes.
+• 15 common problems, like gaps, sides that flare or pull in, cracking reed and a loose rim, with causes and fixes
 
-Free to start: one full basket build, the berry basket, start to finish, with its guides, project tracker and weave-along. BasketCraft Full is a one-time unlock, not a subscription: every guide and pattern, more projects, the designer, calculators, pricing, traditional materials and the fixes.
+EASY TO USE
+• Search every step, guide and tool and land right on the step
+• Pick up where you left off. Done with one? Swipe it left to take it off the list
+• Four text sizes, US or metric units, and a backup file you can save and restore
+
+Free to start: one full basket build, the berry basket, start to finish, with the guides it uses and one project with weave-along, plus soaking and materials, the soak timer, glossary, safety and the list of common problems. BasketCraft Full is a one-time unlock, not a subscription: every guide, basket and project, From the woods, the calculators, designer, pricing and the fixes.
 
 Basket weaving uses knives, awls, hot water, bleach and finishes. Follow the safety steps in the app and on product labels. For adults 18 and older.
 
@@ -49,12 +69,12 @@ Privacy Policy: https://blanservicesllc.com/basketcraft/privacy.html`,
   about: {
     who: 'New and returning basket weavers with a coil of reed and a plan.',
     highlights: [
-      'A stake and spoke calculator that checks the odd or even count your weave needs',
-      'A material estimator with a shopping list in feet, pounds and coils',
-      '14 step-by-step guides, from soaking reed to setting a handle, with numbered steps and a still picture where one shows that exact step',
-      'A project tracker with stages, a row counter, photos and soak timers',
-      'A craft-fair pricing tool with an editable price table you can export and import as a spreadsheet file',
-      '15 common problems, like gaps and a leaning basket, with causes and fixes',
+      'General instructions for 14 techniques that work on any basket, in numbered steps with a still picture where one shows that exact step',
+      'Four baskets to build start to finish (berry, market, egg and pack), every step linked back to its technique',
+      'A stake and spoke calculator, a material estimator with a shopping list, and a designer that charts your weave',
+      'A project tracker with stages, a row counter, photos, soak timers and a weave-along mode',
+      'A craft-fair pricing tool with an editable price table you can export as a spreadsheet file',
+      '15 common problems, like gaps and sides that flare, with causes and fixes',
     ],
   },
   stores: { appStore: '', googlePlay: '' },
@@ -62,7 +82,7 @@ Privacy Policy: https://blanservicesllc.com/basketcraft/privacy.html`,
   minorsNote: 'BasketCraft is intended for adults. Minors may use it only under the direct supervision of a parent or guardian who accepts these Terms.',
   purchases: {
     model: 'free+iap',
-    iap: 'The free version includes one complete basket build (the berry basket, with its guides, project tracker and weave-along), soak timers, materials, glossary and safety information. <b>BasketCraft Full</b> is a one-time, non-consumable in-app purchase that unlocks every guide and tool. It is not a subscription. Content may change or be added over time.',
+    iap: 'The free version includes one complete basket build (the berry basket, with the guides it uses, one project in the tracker and weave-along), soaking and materials, the soak timer, glossary, safety information and the list of common problems. <b>BasketCraft Full</b> is a one-time, non-consumable in-app purchase (US $5.99, or the price the store shows in your currency) that unlocks every guide, basket and project, From the woods, the stake calculator, material estimator, designer and pricing tools, and the fixes. It is not a subscription. Content may change or be added over time.',
     testing: 'Test builds and the website version may include every guide at no charge; that does not entitle anyone to them free in the store versions.',
   },
   terms: {
@@ -90,6 +110,7 @@ Privacy Policy: https://blanservicesllc.com/basketcraft/privacy.html`,
       '<b>Microphone (web version, optional):</b> used only while you switch on Voice in weave-along mode, so you can say "next" or "back" to count rows. Your browser asks first. The iPhone and Android apps do not use the microphone.',
     ],
     thirdParties: [
+      '<b>App store ratings:</b> in the store apps, after you finish something the App may now and then show Apple\'s or Google\'s own rating sheet. Your rating goes straight to the store under Apple\'s or Google\'s privacy policy; the App never sees it, and we do not offer anything in return for a rating. The website never asks.',
       '<b>Purchases (store apps, once switched on):</b> RevenueCat, a purchase-checking service working for us, receives an anonymous app-generated ID, your purchase status and store receipt, your IP address and basic technical details (app version, device model, OS). See revenuecat.com/privacy.',
       '<b>Voice row counting (web version, only while you switch it on):</b> your browser\'s own speech recognition service (Apple for Safari, Google for Chrome) hears what you say and turns it into words. BasketCraft only looks for "next" or "back" and keeps nothing. That service has its own privacy policy.',
       '<b>Read aloud (web version, only when you tap it):</b> the step voiceovers are recordings that come from the BasketCraft website itself, like the rest of its pages. Nothing you say or do is recorded or sent anywhere.',

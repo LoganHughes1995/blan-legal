@@ -2,26 +2,27 @@ export default {
   slug: 'trapsmith',
   effectiveDate: 'December 20, 2026',
   name: 'TrapSmith',
-  tagline: 'Trapping and fur handling, taught step by step.',
+  tagline: 'Trapping and fur handling, taught step by step, from the sign to the fur buyer.',
   listing: {
     subtitle: 'Trapping & fur handling guide',
-    short: 'Learn furbearer sign, build every trap set step by step, and handle fur right. Works offline.',
-    description: `Learn to read sign, make a set that works, and handle the fur the way buyers want it. TrapSmith teaches trapping one step at a time, in numbered steps that show the real technique: where the trap sits, how deep, how it beds so it doesn't rock, and what trips it. A still picture shows a step wherever one matches it exactly, and the web version can read the steps aloud.
+    short: 'Read sign, build every set step by step, follow 12 animals to the fur buyer.',
+    description: `Learn to read sign, make a set that works, and handle the fur the way buyers want it. TrapSmith teaches the general methods first, then walks one animal at a time from its first track to the fur buyer. The steps show the real technique: where the trap sits, how deep, how it beds so it doesn't rock, and what trips it. A still picture shows a step wherever one matches it exactly, and the web version can read the steps aloud.
 
-Made for new and returning trappers, hunters and homesteaders. It works offline on the line.
+Made for new and returning trappers, hunters and homesteaders. It works offline on the line, where cell service rarely bothers to show up.
+
+GENERAL INSTRUCTIONS
+• Make the set: dirt hole, flat, blind (trail), pocket, cubby, cable and body-grip, in numbered steps with measurements, pan tension, bedding, the common mistakes and how to keep dogs and other non-targets out
+• The harvest chain: checking the line, humane dispatch, skinning, fleshing, boarding, drying, grading, selling and the meat
+• Find the sign: tap-to-find scenes for mink sign on a creek bank, fox sign in a field and bobcat sign in the woods
+• Survival harvesting: deadfalls, snares, fish traps and foraging, clearly labelled for real emergencies only
+
+TRAP ONE ANIMAL, START TO FINISH
+• 12 walks, one per furbearer, from reading its sign to the fur buyer, and the meat where it's eaten
+• Each walk uses that animal's own trap sizes and links every step back to the general method it follows
+• The two halves agree: the same pan tension, check times, temperatures and hole sizes everywhere
 
 READ THE SIGN
 • 12 North American furbearers: tracks drawn to scale, scat, trails, dens, food and what they do each season
-• Tap-to-find scenes: find the mink sign on a creek bank, the fox sign in a field, the bobcat sign in the woods
-
-SETS, STEP BY STEP
-• Dirt hole, flat, blind, pocket, cubby, cable and body-grip sets
-• Numbered steps, with a still picture where one shows that exact step
-• Measurements, pan tension, bedding, the common mistakes and how to keep dogs and other non-targets out
-
-THE WHOLE HARVEST CHAIN
-• Checking the line and humane dispatch
-• Skinning, fleshing, boarding, drying, grading, selling and the meat
 
 FUR SHED
 • Board sizes, drying times and what buyers grade down, species by species, with sources
@@ -29,9 +30,19 @@ FUR SHED
 KNOW YOUR STATE'S RULES
 • What to look up each season, with a link to every state's wildlife agency. TrapSmith teaches; your state's current regulations are the law.
 
-Also: a simple logbook with check reminders, a safety guide, a glossary, and a clearly labelled survival section for real emergencies.
+LOGBOOK
+• Your sets (the place in your own words, no GPS) with check reminders, and your catches from whole to sold
+• Export both as spreadsheet files
 
-Free to start: raccoon and mink from start to finish (species guides, the creek bank sign scene, the pocket, cubby, trail and body-grip sets, the whole harvest chain and their fur shed pages), plus the regs guide, safety and the logbook. TrapSmith Full is a one-time unlock, not a subscription.
+EASY TO USE
+• Hard-to-look-at pictures, like skinning, wait behind a Show it button
+• Search every step, set and animal and land right on the step
+• Pick up where you left off. Done with one? Swipe it left to clear it
+• Four text sizes, US or metric units, and a backup file you can save and restore
+
+Also: a safety guide and a glossary.
+
+Free to start: raccoon and mink from start to finish (their walks and species guides, the creek bank sign scene, the pocket, cubby, blind and body-grip sets, the whole harvest chain and their fur shed pages), plus the regs guide, safety, the glossary and the logbook. TrapSmith Full is a one-time unlock, not a subscription.
 
 Trapping involves traps, knives, firearms, cold water and wild animals. Follow the safety steps in the app and your state's regulations. For adults 18 and older.
 
@@ -41,10 +52,11 @@ Privacy Policy: https://blanservicesllc.com/trapsmith/privacy.html`,
   about: {
     who: 'New and returning trappers, hunters and homesteaders who want to do it right.',
     highlights: [
-      '12 furbearers with tracks drawn to scale, sign and seasonal habits',
-      'Tap-to-find sign scenes on a creek bank, a field and the woods',
-      '7 trap sets in numbered steps, with measurements, mistakes to avoid and still pictures where they show the exact step',
-      'The harvest chain from humane dispatch to the fur buyer, and a fur shed with board sizes and drying times',
+      'General instructions for 7 trap sets and the whole harvest chain, in numbered steps with still pictures where they show the exact step',
+      '12 start-to-finish walks, one per furbearer, from its sign to the fur buyer with its own trap sizes',
+      '12 furbearers with tracks drawn to scale, sign and seasonal habits, and tap-to-find sign scenes',
+      'A fur shed with board sizes, drying times and what buyers grade down',
+      'A logbook with check reminders and spreadsheet export',
       'Links to every state wildlife agency, with what to look up each season',
     ],
   },
@@ -57,7 +69,7 @@ Privacy Policy: https://blanservicesllc.com/trapsmith/privacy.html`,
     testing: 'Test builds and the website version may include every guide at no charge; that does not entitle anyone to them free in the store versions.',
   },
   terms: {
-    whatItIs: `<p>TrapSmith provides general educational information about trapping and handling furbearers: species guides, animated set guides, fur handling, a logbook and a list of state wildlife agencies. Its instructions, sizes and times are <b>starting guidelines, not guaranteed procedures</b>, and results are never guaranteed.</p>
+    whatItIs: `<p>TrapSmith provides general educational information about trapping and handling furbearers: species guides, step-by-step set guides with still pictures, fur handling, a logbook and a list of state wildlife agencies. Its instructions, sizes and times are <b>starting guidelines, not guaranteed procedures</b>, and results are never guaranteed.</p>
 <p><b>TrapSmith is not the law.</b> It does not state current seasons, limits, licence rules, trap types or sizes, check intervals or where trapping is allowed. These differ by state, zone and year and change often. You are responsible for reading and following the current federal, state, tribal and local regulations that apply to you, and for any licence, education course or permission they require. The survival section is education for genuine emergencies only; many of its methods are illegal for ordinary hunting, trapping and fishing.</p>
 <p>Nothing in the App is legal, veterinary, medical or firearms advice. TrapSmith is independent and is not sponsored by, paid by, endorsed by or affiliated with any wildlife agency, manufacturer, fur buyer or brand it mentions.</p>`,
     safetyTitle: 'traps, firearms, water and wild animals',
@@ -78,6 +90,7 @@ Privacy Policy: https://blanservicesllc.com/trapsmith/privacy.html`,
       '<b>Notifications (optional):</b> used only for the trap-check reminders you set. They are scheduled on your device; nothing is sent to us.',
     ],
     thirdParties: [
+      '<b>App store ratings:</b> in the store apps, after you finish something the App may now and then show Apple\'s or Google\'s own rating sheet. Your rating goes straight to the store under Apple\'s or Google\'s privacy policy; the App never sees it, and we do not offer anything in return for a rating. The website never asks.',
       '<b>Purchases (store apps, once switched on):</b> RevenueCat, a purchase-checking service working for us, receives an anonymous app-generated ID, your purchase status and store receipt, your IP address and basic technical details (app version, device model, OS). See revenuecat.com/privacy.',
       '<b>Read aloud (web version, only when you tap it):</b> the step voiceovers are recordings that come from the TrapSmith website itself, like the rest of its pages. Nothing you say or do is recorded or sent anywhere.',
       '<b>Links out:</b> the App can open state wildlife agency websites, the HideTan page on blanservicesllc.com and the public Terms of Use page in your browser, and can start an email to us. Report a problem (and the crash screen) starts an email to us filled in with the app version, the kind of device and, after a crash, the error message; you read it and choose whether to send it. Those use your browser and email app, which have their own privacy practices.',

@@ -5,27 +5,43 @@ export default {
   slug: 'canner',
   effectiveDate: 'December 20, 2026',
   name: 'Canner',
-  tagline: "June's step-by-step field guide to safe home canning. Tested recipes only.",
+  tagline: 'June\'s step-by-step field guide to safe home canning. Tested recipes only.',
   listing: {
-    subtitle: "June's field guide to home canning",
-    short: 'Learn safe home canning step by step with June: water bath, pressure canning, prep, storage and fixes.',
+    subtitle: 'June\'s guide to home canning',
+    short: 'Learn safe home canning one step at a time with June. Tested recipes only.',
     description: `Learn the method of safe home canning, one clear step at a time, with June. Canner teaches how canning works; the amounts, jar sizes, headspace, times and pressure always come from your tested recipe.
 
+SAFETY FIRST
+• Nine steps to read before your first batch, right at the top of the home screen
+
 WHAT ARE YOU CANNING?
-• Pick one of 35 foods and Canner chooses the method, then walks prep, pack, process, cool and store in one flow
-• Water bath for high-acid foods, pressure canning for low-acid foods, and the fridge or ferment foods that are not canned at all
+• Pick one of 35 foods and Canner chooses the method, then walks you through it start to finish in one flow
+• 19 water bath foods: pickles, jams, jellies, fruit, tomatoes, salsa and ketchup
+• 13 pressure-canned foods: green beans, corn, carrots, potatoes, soups, chili, broth, beef, venison, chicken, fish and more
+• Sauerkraut, kimchi and pickled eggs, which live in the fridge and are not canned at all
+• Every step names your food, and its numbers match the general instructions
 
 GENERAL INSTRUCTIONS
-• Safety first, know your gear, pantry staples, garden to kitchen and prep
-• Water bath canning, pressure canning, pickles, jam and fruit, tomatoes, vegetables and meals
-• Cool, seal and store, and a troubleshooting guide for jars that go wrong
+• Ten sections, 173 steps: know your gear, pantry staples and spices, garden to kitchen, prep like June, water bath canning, pressure canning, pickles, jam and fruit, tomatoes, vegetables and meals, cool, seal and store, and fix it
+• A still picture of June doing it on most steps
+• "Hear this step" reads each step in June's voice, at the speed you pick
+• Pick what you're canning on Garden, Prep, Water Bath and Pressure, and the picture and notes change to match
+• "Watch it done" videos for water bath, pressure, pickles and jam, and tomatoes and vegetables, made by other people and linked for reference only
 
 TOOLS
 • A processing timer, a canning-day checklist, a jar inventory and a unit converter
-• A batch and pantry log and a notebook, each exported as a spreadsheet
-• "Hear this step" reads each step in June's voice
+• Reference charts for pressure, altitude and headspace (your tested recipe still has the final say)
+• A batch and pantry log and a notebook
+• Fix-It: quick answers for unsealed jars, siphoning, cloudy brine, buckled lids, pressure drops and suspect jars
+• Search finds foods, steps and tools
 
-Canner teaches the method, not a recipe. Low-acid food is pressure-canned only. Always follow a current tested USDA, Extension or Ball recipe, adjusted for your altitude.
+YOUR STUFF STAYS YOURS
+• Batches, notes, inventory and checklist export as spreadsheets
+• Back up to a file and restore it on this phone
+• Text size from Small to Extra large, for the whole app
+• No account, no ads, no tracking
+
+Canner teaches the method, not a recipe. Low-acid food is pressure-canned only. Always follow a current tested USDA, Extension or Ball recipe, adjusted for your altitude. When in doubt, throw it out.
 
 Terms of Use: https://blanservicesllc.com/canner/terms.html
 Privacy Policy: https://blanservicesllc.com/canner/privacy.html`,
@@ -33,11 +49,11 @@ Privacy Policy: https://blanservicesllc.com/canner/privacy.html`,
   about: {
     who: 'Home canners, new and returning, who want to do it safely with a tested recipe.',
     highlights: [
-      'Pick one of 35 foods and follow prep, pack, process, cool and store in one flow',
-      'General instructions for water bath and pressure canning, gear, prep, storage and fixes',
-      'A processing timer, canning-day checklist, jar inventory and unit converter',
-      'A batch and pantry log and a notebook, each exported as a spreadsheet',
-      '"Hear this step" reads each step in June\'s voice',
+      'Pick one of 35 foods and follow it start to finish in one flow',
+      'Safety first, then general instructions for gear, prep, water bath and pressure canning, storage and fixes',
+      'A still picture of June on most steps, and "Hear this step" in June\'s voice',
+      'A processing timer, canning-day checklist, jar inventory, unit converter and reference charts',
+      'A batch and pantry log and a notebook, with spreadsheet export and backup',
     ],
   },
   stores: { appStore: '', googlePlay: '' },

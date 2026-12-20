@@ -2,38 +2,50 @@ export default {
   slug: 'flockbook',
   effectiveDate: 'December 20, 2026',
   name: 'FlockBook',
-  tagline: 'A one-tap egg log for backyard flocks, with flock records, cost per dozen and care guides.',
+  tagline: 'A one-tap egg log for backyard flocks, with flock records, hatching, cost per dozen and care guides.',
   listing: {
     subtitle: 'Egg & flock log',
-    short: 'Count eggs in one tap, keep flock records, see what a dozen really costs, and read trusted care guides.',
-    description: `Count your eggs in one tap and see what a dozen really costs. FlockBook keeps your backyard flock's records on your phone, with no account and no subscription.
+    short: 'Count eggs in one tap, keep flock records and see what a dozen really costs.',
+    description: `Count your eggs in one tap and see what a dozen really costs. FlockBook keeps your backyard flock's records on your phone, with no account and no subscription. The hens do the hard part.
 
 ONE-TAP EGG LOG
-• Tap + for each egg, or "No eggs today"
+• Tap + for each egg, type a number, or tap "No eggs today"
 • Count by shell color if you like, and mark cracked or thrown-out eggs
+• A 7-day strip, your lay rate, and how many days in a row you've counted
 • A missed day stays a gap, not a zero, so your lay rate stays honest
-• Kids mode: one big egg to tap, nothing else to wander into
+• A month calendar of past days: tap any day to fix its count or add a note
+• Kids mode: one big egg to tap, and a press-and-hold to leave, so little thumbs stay put
 
 KNOW YOUR FLOCK
-• Hens, roosters, ducks and quail, one at a time or as a group
-• Age, expected laying age, breed, egg color and status (laying, molting, broody, resting)
+• Chickens, ducks and quail, one at a time or as a group
+• Age, expected laying age, breed, egg color, coop, status (laying, molting, broody and more) and a photo if you add one
+• Health notes, with an egg-hold date you enter from your vet or the label
 • Meat birds too: processing age, losses, live and dressed weight, cost per bird and per pound
 • Mark birds as gone without losing their records
 • Several coops, counted together or apart
 
+HATCHING
+• Chicken eggs under a broody hen or in an incubator, day by day: candling, lockdown and hatch day
+• Reminders for each, and a record of how many hatched
+
 WHAT A DOZEN REALLY COSTS
 • Feed, bedding and other costs, with setup costs kept apart
-• Cost per dozen next to the store price
+• Cost per dozen next to the U.S. average store price
 • Month and year totals for eggs, feed, costs, sales and net
-• A sales and gifts log, and North Carolina's 30-dozen weekly limit for selling without a license
+• A sales and gifts log, and North Carolina's 30-dozen weekly limit for selling without a license, with a carton label
 
 CARE GUIDES FROM EXTENSION, USDA AND CDC
-• Why laying slowed down, winter light, molting, broody hens and hatching, feed, coop space, cold weather, predators
+• 12 guides: sick birds and bird flu, collecting and storing eggs, selling eggs, why laying slowed, winter light, molting, broody hens and hatching, feed and water, coop and run space, cold weather, predator-proofing, and town rules and roosters
 • Sick birds and bird flu: when to call a vet and who to report to, with tap-to-call numbers
+• A problem helper for 24 signs in a bird and 21 egg problems: what each can be linked to, what to do now and when to call. It never diagnoses
+• A breed finder for 37 common breeds and crosses, by egg color, comb, legs and more
+• Search every guide, sign, breed and tool
 • Every guide lists its sources
 
 YOURS, ON THIS PHONE
 • No account, no cloud, works offline
+• A daily reminder to count, if you want one
+• Bigger or smaller text, your choice
 • Save a backup and export to a spreadsheet (Excel or CSV) any time
 
 FlockBook is a record keeper, not a veterinarian. For a sick bird, call a vet or your extension office. For adults 18 and older.
@@ -42,12 +54,13 @@ Terms of Use: https://blanservicesllc.com/flockbook/terms.html
 Privacy Policy: https://blanservicesllc.com/flockbook/privacy.html`,
   },
   about: {
-    who: 'Backyard chicken, duck and quail keepers who want their egg count and costs without a spreadsheet.',
+    who: 'Backyard chicken, duck and quail keepers who want their egg count, hatches and costs without a spreadsheet.',
     highlights: [
-      'A one-tap egg counter with color counts and cracked eggs',
-      'Flock records with ages, laying age, status and gone birds kept',
+      'A one-tap egg counter with color counts, cracked eggs and a past-days calendar',
+      'Flock records with ages, laying age, status, health notes and gone birds kept',
+      'A day-by-day hatching timeline with reminders',
       'Cost per dozen next to the store price, plus a sales and gifts log',
-      'Care guides from extension, USDA and CDC, with sources',
+      '12 care guides from extension, USDA and CDC, with sources, a problem helper and a breed finder',
       'A sick-bird and bird flu page with who to call',
     ],
   },
@@ -81,6 +94,7 @@ Privacy Policy: https://blanservicesllc.com/flockbook/privacy.html`,
       '<b>Notifications (optional):</b> used only for a daily count reminder and hatch-day reminders you turn on. They are scheduled on your device; nothing is sent to us.',
     ],
     thirdParties: [
+      '<b>App store ratings:</b> in the store apps, after you finish something the App may now and then show Apple\'s or Google\'s own rating sheet. Your rating goes straight to the store under Apple\'s or Google\'s privacy policy; the App never sees it, and we do not offer anything in return for a rating. The website never asks.',
       '<b>Purchases (store apps, once switched on):</b> RevenueCat, a purchase-checking service working for us, receives an anonymous app-generated ID, your purchase status and store receipt, your IP address and basic technical details (app version, device model, OS). See revenuecat.com/privacy.',
       '<b>Problem and crash reports:</b> Report a problem (in Settings) and Send a crash report (after something goes wrong) open your own email app with a message to us filled in: the app version, the screen, the date and time, the kind of device (on the website, the description your browser gives of itself) and, after a crash, the error message and the first lines of where it happened. Your flock records are not included. You read the email and choose whether to send it; nothing is sent on its own.',
       '<b>Read aloud (website):</b> plays recorded clips that come from FlockBook\'s own site, only when you tap it. Nothing is recorded and the microphone is never used.',

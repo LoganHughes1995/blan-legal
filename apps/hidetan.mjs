@@ -2,24 +2,29 @@ export default {
   slug: 'hidetan',
   effectiveDate: 'December 20, 2026',
   name: 'HideTan',
-  tagline: 'Step-by-step hide tanning guide, calculators and project tracker.',
-  // Store page text (App Store / Google Play listing, Dec 15, 2026). Shown on the app's web page.
+  tagline: 'Hide tanning, step by step: every method, then one hide start to finish.',
   listing: {
-    subtitle: "Tan deer hides & furs at home",
-    short: "Step-by-step guides to tan deer hides, furs and buckskin at home. Works offline.",
-    description: `Turn your deer hide into soft leather or a hair-on rug you'll keep for years. HideTan walks you through every step, from fleshing to finishing, for the animal you have and the method that suits it.
+    subtitle: 'Tan deer hides & furs at home',
+    short: 'Step-by-step guides to tan deer hides, furs and buckskin at home. Works offline.',
+    description: `Turn your deer hide into soft leather or a hair-on rug you'll keep for years. HideTan teaches every method step by step, then walks one real hide from the skinning to the finished piece, with the amounts sized for that hide.
 
 Made for hunters, trappers and homesteaders who don't want to waste a good hide. It works offline in the barn or the shop, and keeps your projects on your phone.
 
 FIND THE RIGHT METHOD
-• Pick your animal and answer up to six quick questions: hair on or off, what you want to make, chemicals or natural, time and experience
+• Pick your animal and answer up to six quick questions: hair on or off, what you want to make, chemicals or natural, how much work, how washable, and your experience
 • Get your top 3 methods, with the reasons for each
 
-11 STEP-BY-STEP METHODS
+11 METHODS, STEP BY STEP
+• General instructions come first, grouped as hair-on tans, hair-off leather, and rawhide and special skins
 • Salt and alum, commercial bath tans and brush-on tans
 • Brain-tan and egg-yolk buckskin, wet or dry scrape, and hair-on brain or egg tans
 • Bark (vegetable) tan, rawhide, glycerin preserving for snakes, and fish skin
-• Every step has clear instructions, tips, what to watch for, a "done when" check and safety notes, with a still picture where one shows that exact step, and Read aloud in the web version
+• Every step has clear instructions, tips, what to watch for, a "done when" check and safety notes, with a still picture where one shows that exact step. The web version can read each step aloud.
+
+TAN ONE HIDE, START TO FINISH
+• Six hides walked all the way through: whitetail buckskin with eggs, whitetail hair-on with salt and alum, whitetail rawhide, black bear hair-on with a commercial tan, beaver hair-on with salt and alum, and sheep hair-on with salt and alum
+• Every step uses that hide's own weight and size, and links back to the general step it follows
+• Pictures of skinning or raw flesh stay covered until you press Show it
 
 35 NORTH AMERICAN ANIMALS
 Deer to snakes: size, thickness, fat, difficulty, prime season, best methods, best uses, hazards and legal notes.
@@ -27,36 +32,41 @@ Deer to snakes: size, thickness, fat, difficulty, prime season, best methods, be
 TOOLS THAT DO THE MATH
 • 12 calculators for salt, alum, acid, bath volume and more, sized to your hide, in US or metric units
 • Step timers and reminders so you don't miss a soak
-• Track each project with a checklist, pH and temperature log and photo notes
+• Track each project with a checklist, a materials list, a pH and temperature log and photo notes
 
 FIX IT WHEN IT GOES WRONG
 27 common problems, including hair slip, stiff spots, holes, pH drift, smells and bugs, with causes, fixes and how to prevent them.
 
-Free to start: the method finder, safety, gear, animal guide, glossary and the full Salt and Alum and Rawhide guides, with project tracking for those two methods. HideTan Full is a one-time unlock, not a subscription: every method, all calculators, project tracking for every method and the troubleshooting guide.
+EASY TO FIND YOUR PLACE
+• Search every step and tool, including the start-to-finish steps
+• Pick up where you left off, and swipe a row left to clear it
+• Text size from small to extra large
+• Export your projects and notes as CSV spreadsheets, or save a backup of everything
+
+Free to start: the method finder, safety, gear, animal guide, glossary, reading list, project ideas, timers and notebook, plus the full Salt and Alum and Rawhide guides, their four start-to-finish hides (whitetail hair-on, whitetail rawhide, beaver and sheep) and project tracking for those two methods. Free things come first, and anything in HideTan Full is marked with a lock. HideTan Full is a one-time unlock, not a subscription: every method and start-to-finish hide, all calculators, project tracking for every method and the troubleshooting guide.
 
 Tanning uses salt, acids and other chemicals. Follow the safety steps in the app and the product labels, and check your local hunting and trapping rules. For adults 18 and older.
 
 Terms of Use: https://blanservicesllc.com/hidetan/terms.html
 Privacy Policy: https://blanservicesllc.com/hidetan/privacy.html`,
   },
-  // A short "who it's for" line and highlights for the home page, taken from the store text above.
   about: {
-    who: "Hunters, trappers and homesteaders who don't want to waste a good hide.",
+    who: 'Hunters, trappers and homesteaders who don\'t want to waste a good hide.',
     highlights: [
-      "A method finder that suggests the best 3 methods for your animal and what you want to make",
-      "11 step-by-step methods, from salt and alum to brain-tan buckskin",
-      "35 North American animals, with difficulty, prime season, best methods and hazards",
-      "12 calculators, soak timers and a project tracker with a pH and temperature log",
-      "27 common problems, like hair slip and stiff spots, with causes and fixes",
+      'A method finder that suggests the best 3 methods for your animal and what you want to make',
+      '11 step-by-step methods, from salt and alum to brain-tan buckskin, with a still picture where one shows the exact step',
+      'Six hides tanned start to finish, from whitetail buckskin to a hair-on beaver, sized for that hide',
+      '35 North American animals, with difficulty, prime season, best methods and hazards',
+      '12 calculators, soak timers and a project tracker with a pH and temperature log',
+      '27 common problems, like hair slip and stiff spots, with causes and fixes',
     ],
   },
-  // Paste the live store links here once each app is approved; the web page then shows download and review buttons.
   stores: { appStore: '', googlePlay: '' },
   audience: 'adult',
   minorsNote: 'HideTan is intended for adults. Minors may tan hides only under the direct supervision of a parent or guardian who accepts these Terms.',
   purchases: {
     model: 'free+iap',
-    iap: 'The free version includes the method finder, safety information, gear lists and a sample of complete guides. <b>HideTan Full</b> is a one-time, non-consumable in-app purchase (US $7.99 at the time of writing) that unlocks every guide and tool. It is not a subscription. Content may change or be added over time.',
+    iap: 'The free version includes the method finder, safety information, gear lists, the animal guide, glossary, reading list, project ideas, timers and notebook, plus the complete Salt and Alum and Rawhide guides, their start-to-finish hides and project tracking for those two methods. <b>HideTan Full</b> is a one-time, non-consumable in-app purchase (US $7.99 at the time of writing) that unlocks every other guide and start-to-finish hide, the calculators, project tracking for every method and the troubleshooting guide. It is not a subscription. Content may change or be added over time.',
     testing: 'Test builds and the website version may include every guide at no charge; that does not entitle anyone to them free in the store versions.',
   },
   terms: {
@@ -81,6 +91,7 @@ Privacy Policy: https://blanservicesllc.com/hidetan/privacy.html`,
       '<b>Notifications (optional):</b> used only for timers and reminders you set. They are scheduled on your device; nothing is sent to us.',
     ],
     thirdParties: [
+      '<b>App store ratings:</b> in the store apps, after you finish something the App may now and then show Apple\'s or Google\'s own rating sheet. Your rating goes straight to the store under Apple\'s or Google\'s privacy policy; the App never sees it, and we do not offer anything in return for a rating. The website never asks.',
       '<b>Purchases (store apps, once switched on):</b> RevenueCat, a purchase-checking service working for us, receives an anonymous app-generated ID, your purchase status and store receipt, your IP address and basic technical details (app version, device model, OS). See revenuecat.com/privacy.',
       '<b>Read aloud (web version, only when you tap it):</b> the step voiceovers are recordings that come from the HideTan website itself, like the rest of its pages. Nothing you say or do is recorded or sent anywhere.',
       '<b>Links out:</b> Settings opens the public Terms of Use page in your browser and can start an email to us. Report a problem (and the crash screen) starts an email to us filled in with the app version, the kind of device and, after a crash, the error message; you read it and choose whether to send it. Those use your browser and email app, which have their own privacy practices.',
