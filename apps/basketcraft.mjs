@@ -22,7 +22,7 @@ MATERIAL ESTIMATOR
 14 STEP-BY-STEP GUIDES
 • Soaking, round and square bases, upsetting, plain weave, start-stop, chase weave, twining and triple twining
 • Adding weavers, packing and shaping, cut and tuck, the rim with lashing, and setting a handle
-• An animated drawing of every step, with tips and a "done when" check
+• Numbered steps with tips and a "done when" check, and a still picture wherever one shows that exact step
 
 PROJECT TRACKER
 • Stages from plan to finish, with a row counter for the base and sides
@@ -34,7 +34,7 @@ PRICE YOUR BASKETS
 • Export the table as a spreadsheet file and import it back
 
 READ ALOUD (WEB VERSION)
-• Tap Read aloud on any step animation to hear its instructions
+• Tap Read aloud on any step to hear its instructions, or have the whole guide read to you
 
 FIX IT WHEN IT GOES WRONG
 15 common problems, like gaps, a leaning basket, splitting reed and a loose rim, with causes and fixes.
@@ -51,7 +51,7 @@ Privacy Policy: https://blanservicesllc.com/basketcraft/privacy.html`,
     highlights: [
       'A stake and spoke calculator that checks the odd or even count your weave needs',
       'A material estimator with a shopping list in feet, pounds and coils',
-      '14 step-by-step guides with an animated drawing of every step, from soaking reed to setting a handle',
+      '14 step-by-step guides, from soaking reed to setting a handle, with numbered steps and a still picture where one shows that exact step',
       'A project tracker with stages, a row counter, photos and soak timers',
       'A craft-fair pricing tool with an editable price table you can export and import as a spreadsheet file',
       '15 common problems, like gaps and a leaning basket, with causes and fixes',
