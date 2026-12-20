@@ -1,5 +1,6 @@
 export default {
   slug: 'hidetan',
+  effectiveDate: 'December 20, 2026',
   name: 'HideTan',
   tagline: 'Step-by-step hide tanning guide, calculators and project tracker.',
   // Store page text (App Store / Google Play listing, Dec 15, 2026). Shown on the app's web page.
@@ -72,16 +73,17 @@ Privacy Policy: https://blanservicesllc.com/hidetan/privacy.html`,
     indemnityFocus: 'any tanning, chemical use or disposal you carry out',
   },
   privacy: {
-    summary: 'HideTan collects nothing about you. It has no accounts, ads, analytics or tracking, and your projects and notes stay on your device. The store apps check whether you bought HideTan Full.',
+    summary: 'HideTan collects nothing about you. It has no accounts, ads, analytics or tracking, and your projects and notes stay on your device unless you export them yourself. The store apps check whether you bought HideTan Full.',
     collect: '<p>We do not receive, store, sell or share any information about you or how you use the App. The only information that leaves your device is, in the store apps once purchases are switched on, the check of your HideTan Full purchase (section 4).</p>',
-    device: '<p>Your projects, notes, timers, photos you add and settings are saved on your device.</p>',
+    device: '<p>Your projects, project logs, notes, favorites, timers, photos you add and settings are saved on your device. They leave your device only if you export them yourself, as CSV files or a backup file of everything. An export downloads a file in the web version or opens your device\'s share sheet in the apps, so you choose where it goes. Restoring a backup only reads the file you choose.</p>',
     permissions: [
       '<b>Photos and camera (optional):</b> used only when you choose to add a picture to a project. The picture stays on your device.',
       '<b>Notifications (optional):</b> used only for timers and reminders you set. They are scheduled on your device; nothing is sent to us.',
     ],
     thirdParties: [
       '<b>Purchases (store apps, once switched on):</b> RevenueCat, a purchase-checking service working for us, receives an anonymous app-generated ID, your purchase status and store receipt, your IP address and basic technical details (app version, device model, OS). See revenuecat.com/privacy.',
-      '<b>Links out:</b> Settings opens the public Terms of Use page in your browser and can start an email to us. Those use your browser and email app, which have their own privacy practices.',
+      '<b>Read aloud (web version, only when you tap it):</b> the step voiceovers are recordings that come from the HideTan website itself, like the rest of its pages. Nothing you say or do is recorded or sent anywhere.',
+      '<b>Links out:</b> Settings opens the public Terms of Use page in your browser and can start an email to us. Report a problem (and the crash screen) starts an email to us filled in with the app version, the kind of device and, after a crash, the error message; you read it and choose whether to send it. Those use your browser and email app, which have their own privacy practices.',
     ],
   },
 };
