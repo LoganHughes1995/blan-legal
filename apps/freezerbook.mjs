@@ -2,22 +2,26 @@ export default {
   slug: 'freezerbook',
   effectiveDate: 'December 20, 2026',
   name: 'FreezerBook',
-  tagline: 'Your deer, from the field to the freezer.',
+  tagline: 'Your deer and ten more animals, from the field to the freezer.',
   listing: {
-    subtitle: 'Deer field to freezer guide',
-    short: 'Field dress, cool and butcher a deer step by step, text your processor a cut sheet, and eat the freezer oldest first.',
-    description: `Everything that happens after the shot, in one place. FreezerBook walks you through a deer from the field to the freezer, one clear step at a time, with big buttons you can tap with gloves on and every step read aloud.
+    subtitle: 'Deer & game, field to freezer',
+    short: 'Field dress, butcher and freeze deer, elk, hog, fish and more, step by step.',
+    description: `Everything that happens after the shot, in one place. FreezerBook walks you from the field to the freezer one clear step at a time, with big buttons you can hit with a gloved (or bloody) knuckle and every step read aloud. Deer gets the full treatment, and ten more animals get their own walk from start to finish.
 
-Made for new and returning deer hunters. It works offline in the woods.
+Made for new and returning hunters and anglers, and for anyone processing a goat or sheep they raised. It works offline in the woods.
 
-IN THE FIELD
-• What to carry, tagging and checking in, and field dressing step by step
-• The gutless method for packing out, and getting a deer cool fast
+GENERAL INSTRUCTIONS, FOR ANY ANIMAL
+• 12 guides that work for any animal, fish or bird: before you start, field dress or clean it, cool it fast, skin, pluck or scale, quarter and break it down, cuts and trim, grind, weigh your yield, wrap and label, freeze, store and rotate, thaw and cook
+
+YOUR ANIMAL, START TO FINISH
+• Deer: 17 guides in 7 stages, from the field kit and tagging to pressure canning and cooking
+• Bear, wild hog, elk, moose, wild turkey, fish, rabbit, squirrel, goat and sheep: each has its own walk, and every step links back to the general step it follows
+• What is different about each animal is spelled out: 160°F for bear and wild hog, gloves for rabbit fever, elk and moose quartered where they fall
+
+DEER, IN THE FIELD AND AT HOME
+• Field dressing step by step, the gutless method for packing out, and getting a deer cool fast
 • Chronic wasting disease: what to watch for and where to find your state's testing and carcass rules
-
-AT HOME
-• Hanging and aging, quartering and butchering, primal by primal
-• Grinding, wrapping so it keeps, and what to do with the hide and antlers
+• Hanging and aging, butchering at home or taking it to a processor, grinding, wrapping, and the hide and antlers
 • Pressure canning venison the way tested USDA recipes do it, and how to check a jar before you open it
 
 TAP THE DEER
@@ -28,24 +32,37 @@ CUT SHEET FOR YOUR PROCESSOR
 • Pick steaks, roasts, grind and sausage, thickness, pack size and fat, then text or email it in one tap
 
 FREEZER, OLDEST FIRST
-• Log every package with its date, see what to thaw first, and get a monthly reminder to eat the oldest
+• Log every package with its animal and date, see what to thaw first, and get a monthly reminder to eat the oldest before it becomes a mystery package
+• My deer keeps one record per animal: weights, CWD test for deer, elk and moose, your processor with a Call button, and its packages
+
+EASY TO FIND YOUR PLACE
+• Pick up where you left off: your deer and any guide you started wait at the top. Swipe a row left to clear it
+• Search every step, guide, cut and state
+• Still pictures where they show the step exactly, with the words right under them
+• "Where the sources differ" notes when trusted sources disagree, and the sources on every guide
+• Bigger or smaller text, your choice
 
 HANDS-FREE
 • Big Back, Again and Next buttons, the screen stays on, and your phone's own voice reads each step
 
-FreezerBook teaches; your state's current regulations are the law. Hunting, butchering and canning involve knives, firearms, cold, raw meat and pressure canners. Follow the safety steps in the app, and follow a tested recipe when you can. For adults 18 and older.
+YOURS, ON THIS PHONE
+• No account, no ads, works offline
+• Back up and restore everything, and export your freezer list and your animals as spreadsheet (CSV) files
+
+FreezerBook teaches; your state's current regulations are the law. Hunting, fishing, butchering and canning involve knives, firearms, cold, raw meat and pressure canners. Follow the safety steps in the app, and follow a tested recipe when you can. For adults 18 and older.
 
 Terms of Use: https://blanservicesllc.com/freezerbook/terms.html
 Privacy Policy: https://blanservicesllc.com/freezerbook/privacy.html`,
   },
   about: {
-    who: 'New and returning deer hunters who want to handle their own deer, or hand a processor exactly what they want.',
+    who: 'New and returning hunters and anglers, and anyone processing a goat or sheep they raised, who want to handle their own meat or hand a processor exactly what they want.',
     highlights: [
-      '17 step-by-step guides from field dressing to canning and cooking, each checked against extension, USDA and state agency sources',
-      'Tap-the-deer cut chart with a yield estimate',
-      'A processor cut sheet you can text or email in one tap',
-      'A freezer list sorted oldest first, with a monthly reminder',
+      '12 general guides for any animal, then a start-to-finish walk for deer and 10 more: bear, wild hog, elk, moose, turkey, fish, rabbit, squirrel, goat and sheep',
+      'Deer\'s 17 guides in 7 stages, field dressing to pressure canning, checked against extension, USDA, CDC and state agency sources',
+      'Tap-the-deer cut chart, a yield estimate and a processor cut sheet you can text or email',
+      'A freezer list by animal, sorted oldest first, with a monthly reminder',
       'Hands-free mode: big buttons, screen kept on, every step read aloud',
+      'Pick up where you left off, search, backup and CSV export',
     ],
   },
   stores: { appStore: '', googlePlay: '' },
@@ -77,6 +94,7 @@ Privacy Policy: https://blanservicesllc.com/freezerbook/privacy.html`,
       '<b>Read aloud:</b> in the phone apps, steps are spoken by your phone\'s own text-to-speech voice. On the website, Read aloud plays recordings that come from the FreezerBook site itself, fetched only when a step is read; if one can\'t play, your browser\'s own voice reads instead. Nothing you say is recorded, and we do not receive any audio.',
     ],
     thirdParties: [
+      '<b>App store ratings:</b> in the store apps, after you finish something the App may now and then show Apple\'s or Google\'s own rating sheet. Your rating goes straight to the store under Apple\'s or Google\'s privacy policy; the App never sees it, and we do not offer anything in return for a rating. The website never asks.',
       '<b>Sharing you start:</b> when you share a cut sheet, the App hands the text to your phone\'s share sheet, messages or email app, and it goes only to the people you send it to. When you tap Call, your phone app opens with the processor\'s number.',
       '<b>Links out:</b> the App can open state wildlife agency, extension and food-safety websites, the HideTan and DopeBook pages on blanservicesllc.com and the public Terms of Use page in your browser, and can start an email to us. Report a problem in Settings (and the screen shown after a crash) starts an email to us filled in with the app version, the kind of device or browser and, after a crash, the error message; you read it and choose whether to send it. Those use your browser and email app, which have their own privacy practices.',
     ],
