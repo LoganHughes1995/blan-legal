@@ -19,7 +19,7 @@ FIND THE RIGHT METHOD
 • Salt and alum, commercial bath tans and brush-on tans
 • Brain-tan and egg-yolk buckskin, wet or dry scrape, and hair-on brain or egg tans
 • Bark (vegetable) tan, rawhide, glycerin preserving for snakes, and fish skin
-• Every step has clear instructions, tips, what to watch for, a "done when" check and safety notes, with short animated drawings where they help
+• Every step has clear instructions, tips, what to watch for, a "done when" check and safety notes, with a still picture where one shows that exact step, and Read aloud in the web version
 
 35 NORTH AMERICAN ANIMALS
 Deer to snakes: size, thickness, fat, difficulty, prime season, best methods, best uses, hazards and legal notes.

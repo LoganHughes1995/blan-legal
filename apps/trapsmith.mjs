@@ -5,8 +5,8 @@ export default {
   tagline: 'Trapping and fur handling, taught step by step.',
   listing: {
     subtitle: 'Trapping & fur handling guide',
-    short: 'Learn furbearer sign, watch every trap set built step by step, and handle fur right. Works offline.',
-    description: `Learn to read sign, make a set that works, and handle the fur the way buyers want it. TrapSmith teaches trapping one step at a time, with animated drawings that show the real technique: where the trap sits, how deep, how it beds so it doesn't rock, and what trips it.
+    short: 'Learn furbearer sign, build every trap set step by step, and handle fur right. Works offline.',
+    description: `Learn to read sign, make a set that works, and handle the fur the way buyers want it. TrapSmith teaches trapping one step at a time, in numbered steps that show the real technique: where the trap sits, how deep, how it beds so it doesn't rock, and what trips it. A still picture shows a step wherever one matches it exactly, and the web version can read the steps aloud.
 
 Made for new and returning trappers, hunters and homesteaders. It works offline on the line.
 
@@ -14,8 +14,9 @@ READ THE SIGN
 • 12 North American furbearers: tracks drawn to scale, scat, trails, dens, food and what they do each season
 • Tap-to-find scenes: find the mink sign on a creek bank, the fox sign in a field, the bobcat sign in the woods
 
-SETS, ANIMATED STEP BY STEP
+SETS, STEP BY STEP
 • Dirt hole, flat, blind, pocket, cubby, cable and body-grip sets
+• Numbered steps, with a still picture where one shows that exact step
 • Measurements, pan tension, bedding, the common mistakes and how to keep dogs and other non-targets out
 
 THE WHOLE HARVEST CHAIN
@@ -42,7 +43,7 @@ Privacy Policy: https://blanservicesllc.com/trapsmith/privacy.html`,
     highlights: [
       '12 furbearers with tracks drawn to scale, sign and seasonal habits',
       'Tap-to-find sign scenes on a creek bank, a field and the woods',
-      '7 trap sets animated step by step, with measurements and mistakes to avoid',
+      '7 trap sets in numbered steps, with measurements, mistakes to avoid and still pictures where they show the exact step',
       'The harvest chain from humane dispatch to the fur buyer, and a fur shed with board sizes and drying times',
       'Links to every state wildlife agency, with what to look up each season',
     ],
