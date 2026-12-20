@@ -1,0 +1,73 @@
+// Canner (website app at loganhughes1995.github.io/Canner/). Terms come from the app's safety disclaimer
+// (tools/template.html showDisclaimer); the privacy text uses the app's own PRIVACY sentences word for word
+// (tools/build_app.py), and Canner's harness checks that each one appears in this privacy page.
+export default {
+  slug: 'canner',
+  effectiveDate: 'December 20, 2026',
+  name: 'Canner',
+  tagline: "June's step-by-step field guide to safe home canning. Tested recipes only.",
+  listing: {
+    subtitle: "June's field guide to home canning",
+    short: 'Learn safe home canning step by step with June: water bath, pressure canning, prep, storage and fixes.',
+    description: `Learn the method of safe home canning, one clear step at a time, with June. Canner teaches how canning works; the amounts, jar sizes, headspace, times and pressure always come from your tested recipe.
+
+WHAT ARE YOU CANNING?
+• Pick one of 35 foods and Canner chooses the method, then walks prep, pack, process, cool and store in one flow
+• Water bath for high-acid foods, pressure canning for low-acid foods, and the fridge or ferment foods that are not canned at all
+
+GENERAL INSTRUCTIONS
+• Safety first, know your gear, pantry staples, garden to kitchen and prep
+• Water bath canning, pressure canning, pickles, jam and fruit, tomatoes, vegetables and meals
+• Cool, seal and store, and a troubleshooting guide for jars that go wrong
+
+TOOLS
+• A processing timer, a canning-day checklist, a jar inventory and a unit converter
+• A batch and pantry log and a notebook, each exported as a spreadsheet
+• "Hear this step" reads each step in June's voice
+
+Canner teaches the method, not a recipe. Low-acid food is pressure-canned only. Always follow a current tested USDA, Extension or Ball recipe, adjusted for your altitude.
+
+Terms of Use: https://blanservicesllc.com/canner/terms.html
+Privacy Policy: https://blanservicesllc.com/canner/privacy.html`,
+  },
+  about: {
+    who: 'Home canners, new and returning, who want to do it safely with a tested recipe.',
+    highlights: [
+      'Pick one of 35 foods and follow prep, pack, process, cool and store in one flow',
+      'General instructions for water bath and pressure canning, gear, prep, storage and fixes',
+      'A processing timer, canning-day checklist, jar inventory and unit converter',
+      'A batch and pantry log and a notebook, each exported as a spreadsheet',
+      '"Hear this step" reads each step in June\'s voice',
+    ],
+  },
+  stores: { appStore: '', googlePlay: '' },
+  audience: 'adult',
+  purchases: { model: 'free' },
+  terms: {
+    whatItIs: `<p>Canner teaches the <b>method</b> of home canning. It does not replace a tested recipe. Amounts, jar sizes, headspace, processing times, pressure and altitude adjustments must always come from a current tested USDA, Extension or Ball recipe, and your canner manufacturer's instructions.</p>
+<p>By continuing you agree you are responsible for following a tested recipe and safe canning practice. BLAN Services, LLC is not responsible for food canned without following tested guidance.</p>`,
+    safetyTitle: 'tested recipes, pressure and botulism',
+    safety: `<ul><li>Low-acid food (plain vegetables, beans, soups, meats) is <b>pressure-canned only</b>.</li>
+<li>Never use oven, inversion, open-kettle or dishwasher methods.</li>
+<li>Botulism can be present with no smell, taste or visible sign. Never taste a suspect jar; when in doubt, throw it out.</li>
+<li>Amounts, jar sizes, headspace, processing times, pressure and altitude adjustments always come from a current tested USDA, Extension or Ball recipe, and your canner manufacturer's instructions.</li></ul>`,
+    risks: `<p>Home canning involves pressure canners, boiling water and syrups, hot jars, steam and sharp tools, and food that is not processed exactly as a tested recipe says can carry botulism, which can be fatal, and other foodborne illness. These can cause burns, cuts, illness, death and spoiled food. Following the App's guidance does not remove these risks.</p>`,
+    extraLosses: 'LOSS OR SPOILAGE OF FOOD, JARS OR EQUIPMENT',
+    indemnityFocus: 'any food you can, store, eat, give away or sell',
+    thirdParty: `<p>The "Watch it done" YouTube videos are made by other people and linked for reference only; BLAN Services, LLC does not make, check or endorse them, and where one differs from Canner's steps, follow the steps and your tested recipe.</p>`,
+  },
+  privacy: {
+    summary: 'Canner has no account, no sign-in, no ads and no analytics or tracking. What you type into Canner stays on your phone unless you export it or email it yourself.',
+    collect: '<p>We do not receive, store, sell or share any information about you or how you use the App. Nothing you type leaves your device unless you export it or email it yourself (sections 2 and 4).</p>',
+    device: `<p>Your batches, notebook notes, jar inventory, canning-day checklist, saved place in each sequence, and your text size, units and voice speed settings are kept in this browser's storage on this device. They are never sent to us or anyone else. If the app hits an error, the error message is also kept here so you can choose to report it.</p>
+<p>"Export spreadsheet (CSV)" on Batches, Notebook, the jar inventory and the checklist, and "Back up my data" in Settings, save a file to your device through your browser. Your data leaves the device only if you then share, upload or move that file yourself. Restoring a backup reads the file you pick, on your phone, and asks before replacing anything.</p>
+<p>Delete single batches or notes in the app, or clear this site's data in your browser settings (or remove the home-screen app) to erase everything Canner kept on this device. We hold no copy, so there is nothing for us to delete.</p>`,
+    permissions: [],
+    thirdParties: [
+      `<b>Report a problem and crash reports:</b> "Report a problem" (or "Send crash report" after an error) opens your own mail app with an email to blanservicesllc@blanservicesllc.com, filled in with the app name and version, the screen you were on, the time and, after a crash, the error message. Nothing is sent until you read it and tap Send yourself, and you can edit or delete anything in it first.`,
+      `<b>June's voice:</b> "Hear this step" plays June's recorded clips. They come from Canner's own site, the same place as the app, and only download when you tap the button; your phone keeps a copy so they work offline later. If a clip cannot play, your phone's built-in voice reads the step instead, on the phone. Canner never uses your microphone and never records what you say.`,
+      `<b>Watch it done videos:</b> The "Watch it done" videos are links to YouTube. Nothing loads from YouTube until you tap a link; it then opens on YouTube, where YouTube's (Google's) own privacy policy applies, not this one.`,
+      `<b>Fonts and hosting:</b> Canner's pages, pictures, voice clips and its two typefaces (Bitter and Inter) all come from Canner's own site, served by GitHub Pages. Nothing is loaded from Google Fonts or any other outside service. Like any website, GitHub Pages receives the basic details every browser sends when it asks for a file (such as your IP address and browser type) under GitHub's own privacy policy. Canner sends it nothing you have typed.`,
+    ],
+  },
+};
