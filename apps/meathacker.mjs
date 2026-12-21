@@ -1,6 +1,6 @@
 export default {
   slug: 'meathacker',
-  effectiveDate: 'December 20, 2026',
+  effectiveDate: 'December 21, 2026',
   name: 'MeatHacker',
   tagline: 'Cut sheets and order tracking for meat and wild game processors.',
   listing: {
@@ -47,6 +47,10 @@ KEEPING IT SAFE
 • Text size from Small to Extra large, for the whole app
 • Report a problem opens an email in your own mail app. Nothing is sent until you tap Send
 
+TRY IT FREE
+• Your first 4 orders are free, and the 5th starts a 2-week free trial. Practice orders don't count
+• Then US $29.99 a month, or US $99 for a 4-month Season Pass that simply ends. If your access ends, every order and customer stays saved and can still be viewed, backed up and exported
+
 MeatHacker takes orders and tracks them. It does not take payments.
 
 Terms of Use: https://blanservicesllc.com/meathacker/terms.html
@@ -68,7 +72,7 @@ Privacy Policy: https://blanservicesllc.com/meathacker/privacy.html`,
   minorsNote: 'MeatHacker is a business tool for adults. A shop may let its customers fill in cut sheets on the shop\'s device; the shop is responsible for that use.',
   purchases: {
     model: 'subscription',
-    subscription: 'The store versions of MeatHacker are free to download and let a shop take a limited number of orders free (the App shows how many), to try it. Taking more orders requires either an active paid subscription, monthly, or a Season Pass, which is a one-time purchase that gives access for 4 months and then simply ends without renewing. Prices are shown in the store before you buy. Payment is charged to your Apple ID or Google Play account when you confirm the purchase. If your access ends, your orders, customers and price sheets stay on your device and can still be viewed, backed up and exported. The automatic-renewal terms below apply to the monthly subscription only.',
+    subscription: 'The store versions of MeatHacker are free to download and start with a free trial: a shop can take its first 4 orders free, and its 5th order starts a 2-week free trial (practice orders don\'t count; the App shows where the trial stands). After the trial, taking new orders requires either an active paid subscription, monthly (US $29.99 a month at the time of writing), or a Season Pass (US $99 at the time of writing), which is a one-time purchase that gives access for 4 months and then simply ends without renewing. The trial costs nothing and does not turn into a subscription by itself. The store shows the current price in your currency before you buy, and prices can differ by country and can change. Payment is charged to your Apple ID or Google Play account when you confirm the purchase. If your access ends, your orders, customers and price sheets stay on your device and can still be viewed, backed up and exported. The automatic-renewal terms below apply to the monthly subscription only.',
     testing: 'Test builds and the website version may be offered without a subscription; that does not entitle anyone to free use of the store versions.',
   },
   terms: {
