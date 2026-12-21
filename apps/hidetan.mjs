@@ -1,6 +1,6 @@
 export default {
   slug: 'hidetan',
-  effectiveDate: 'December 20, 2026',
+  effectiveDate: 'December 21, 2026',
   name: 'HideTan',
   tagline: 'Hide tanning, step by step: every method, then one hide start to finish.',
   listing: {
@@ -71,7 +71,8 @@ Privacy Policy: https://blanservicesllc.com/hidetan/privacy.html`,
   },
   terms: {
     whatItIs: `<p>HideTan provides general educational information about hide tanning: step-by-step guides, calculators, timers and a project tracker. Its instructions, amounts and times are <b>starting guidelines, not guaranteed procedures</b>. Every hide, animal, climate, water supply and product is different, and results are never guaranteed.</p>
-<p>Nothing in the App is professional, medical, chemical-safety, veterinary or legal advice. Calculators and timers are planning aids based on commonly published ratios and can be wrong for your hide, water, temperature or product. HideTan is independent and is not sponsored by, paid by, endorsed by or affiliated with any manufacturer, retailer or brand it mentions.</p>`,
+<p>Nothing in the App is professional, medical, chemical-safety, veterinary or legal advice. Calculators and timers are planning aids based on commonly published ratios and can be wrong for your hide, water, temperature or product. HideTan is independent and is not sponsored by, paid by, endorsed by or affiliated with any manufacturer, retailer or brand it mentions.</p>
+<p>The "Watch it done" videos are made by other people and are linked for reference only. We do not make, check or endorse them or their channels, and they may differ from the App's steps; where they do, follow the App's steps.</p>`,
     safetyTitle: 'tools, chemicals and animal tissue',
     safety: `<ul><li>Read and follow every product label and Safety Data Sheet (SDS). Where a label differs from the App, follow the label.</li>
 <li>Wear eye protection, chemical-resistant gloves and protective clothing, and work with good ventilation. Keep chemicals, blades and hides away from children and pets.</li>
@@ -94,6 +95,7 @@ Privacy Policy: https://blanservicesllc.com/hidetan/privacy.html`,
       '<b>App store ratings:</b> in the store apps, after you finish something the App may now and then show Apple\'s or Google\'s own rating sheet. Your rating goes straight to the store under Apple\'s or Google\'s privacy policy; the App never sees it, and we do not offer anything in return for a rating. The website never asks.',
       '<b>Purchases (store apps, once switched on):</b> RevenueCat, a purchase-checking service working for us, receives an anonymous app-generated ID, your purchase status and store receipt, your IP address and basic technical details (app version, device model, OS). See revenuecat.com/privacy.',
       '<b>Read aloud (web version, only when you tap it):</b> the step voiceovers are recordings that come from the HideTan website itself, like the rest of its pages. Nothing you say or do is recorded or sent anywhere.',
+      '<b>Watch it done videos (only when you tap one):</b> some methods end with a link to a YouTube video. Nothing loads from YouTube until you tap one; it then opens on YouTube, in your browser or the YouTube app, where YouTube\'s (Google\'s) own privacy policy applies, not this one. The videos are made by other people and are linked for reference only; we do not make, check or endorse them or their channels.',
       '<b>Links out:</b> Settings opens the public Terms of Use page in your browser and can start an email to us. Report a problem (and the crash screen) starts an email to us filled in with the app version, the kind of device and, after a crash, the error message; you read it and choose whether to send it. Those use your browser and email app, which have their own privacy practices.',
     ],
   },
