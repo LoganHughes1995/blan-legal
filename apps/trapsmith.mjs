@@ -1,6 +1,6 @@
 export default {
   slug: 'trapsmith',
-  effectiveDate: 'December 20, 2026',
+  effectiveDate: 'December 21, 2026',
   name: 'TrapSmith',
   tagline: 'Trapping and fur handling, taught step by step, from the sign to the fur buyer.',
   listing: {
@@ -71,7 +71,8 @@ Privacy Policy: https://blanservicesllc.com/trapsmith/privacy.html`,
   terms: {
     whatItIs: `<p>TrapSmith provides general educational information about trapping and handling furbearers: species guides, step-by-step set guides with still pictures, fur handling, a logbook and a list of state wildlife agencies. Its instructions, sizes and times are <b>starting guidelines, not guaranteed procedures</b>, and results are never guaranteed.</p>
 <p><b>TrapSmith is not the law.</b> It does not state current seasons, limits, licence rules, trap types or sizes, check intervals or where trapping is allowed. These differ by state, zone and year and change often. You are responsible for reading and following the current federal, state, tribal and local regulations that apply to you, and for any licence, education course or permission they require. The survival section is education for genuine emergencies only; many of its methods are illegal for ordinary hunting, trapping and fishing.</p>
-<p>Nothing in the App is legal, veterinary, medical or firearms advice. TrapSmith is independent and is not sponsored by, paid by, endorsed by or affiliated with any wildlife agency, manufacturer, fur buyer or brand it mentions.</p>`,
+<p>Nothing in the App is legal, veterinary, medical or firearms advice. TrapSmith is independent and is not sponsored by, paid by, endorsed by or affiliated with any wildlife agency, manufacturer, fur buyer or brand it mentions.</p>
+<p>The "Watch it done" videos are made by other people and are linked for reference only. We do not make, check or endorse them or their channels, and they may differ from the App's steps; where they do, follow the App's steps.</p>`,
     safetyTitle: 'traps, firearms, water and wild animals',
     safety: `<ul><li>Read and follow your state's current trapping regulations before setting any trap, and check traps as often as they require.</li>
 <li>Body-grip traps and springs can cause serious injury. Use setting tools and safety catches, and keep a release tool with you.</li>
@@ -93,6 +94,7 @@ Privacy Policy: https://blanservicesllc.com/trapsmith/privacy.html`,
       '<b>App store ratings:</b> in the store apps, after you finish something the App may now and then show Apple\'s or Google\'s own rating sheet. Your rating goes straight to the store under Apple\'s or Google\'s privacy policy; the App never sees it, and we do not offer anything in return for a rating. The website never asks.',
       '<b>Purchases (store apps, once switched on):</b> RevenueCat, a purchase-checking service working for us, receives an anonymous app-generated ID, your purchase status and store receipt, your IP address and basic technical details (app version, device model, OS). See revenuecat.com/privacy.',
       '<b>Read aloud (web version, only when you tap it):</b> the step voiceovers are recordings that come from the TrapSmith website itself, like the rest of its pages. Nothing you say or do is recorded or sent anywhere.',
+      '<b>Watch it done videos (only when you tap one):</b> these links open YouTube in your browser or the YouTube app. Nothing loads from YouTube until you tap one, and YouTube\'s (Google\'s) own privacy policy then applies there, not this one. The videos are made by other people and are linked for reference only; we do not make, check or endorse them or their channels.',
       '<b>Links out:</b> the App can open state wildlife agency websites, the HideTan page on blanservicesllc.com and the public Terms of Use page in your browser, and can start an email to us. Report a problem (and the crash screen) starts an email to us filled in with the app version, the kind of device and, after a crash, the error message; you read it and choose whether to send it. Those use your browser and email app, which have their own privacy practices.',
     ],
   },
