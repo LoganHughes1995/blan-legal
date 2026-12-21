@@ -1,6 +1,6 @@
 export default {
   slug: 'freezerbook',
-  effectiveDate: 'December 20, 2026',
+  effectiveDate: 'December 21, 2026',
   name: 'FreezerBook',
   tagline: 'Your deer and ten more animals, from the field to the freezer.',
   listing: {
@@ -84,6 +84,7 @@ Privacy Policy: https://blanservicesllc.com/freezerbook/privacy.html`,
     risks: `<p>Hunting, butchering and canning involve knives, saws, firearms, heavy lifting, cold, remote terrain, pressure canners, boiling liquids and raw meat that can carry bacteria, parasites and disease, including CWD. These can cause cuts, burns, strain injuries, hypothermia, foodborne illness including botulism, infection, spoiled meat and legal penalties. Following the App's guidance does not remove these risks.</p>`,
     extraLosses: 'LOSS OR SPOILAGE OF MEAT, CARCASSES, HIDES OR ANTLERS, OR FINES AND PENALTIES',
     indemnityFocus: 'any hunting, field dressing, butchering, processing, canning, storage or cooking activity you carry out',
+    thirdParty: `<p>The "Watch it done" videos are made by other people and are linked for reference only. We do not make, check or endorse them or their channels, and they may differ from the App's steps; where they do, follow the App's steps.</p>`,
   },
   privacy: {
     summary: 'FreezerBook collects nothing about you. It has no accounts, ads, analytics, tracking or location, and your animals, cut sheet and freezer list stay on your device unless you export them yourself.',
@@ -94,6 +95,7 @@ Privacy Policy: https://blanservicesllc.com/freezerbook/privacy.html`,
       '<b>Read aloud:</b> in the phone apps, steps are spoken by your phone\'s own text-to-speech voice. On the website, Read aloud plays recordings that come from the FreezerBook site itself, fetched only when a step is read; if one can\'t play, your browser\'s own voice reads instead. Nothing you say is recorded, and we do not receive any audio.',
     ],
     thirdParties: [
+      `<b>Watch it done videos:</b> The "Watch it done" videos are links to YouTube. Nothing loads from YouTube until you tap a link; it then opens on YouTube, where YouTube's (Google's) own privacy policy applies, not this one. The videos are made by other people and linked for reference only; we do not make, check or endorse them.`,
       '<b>App store ratings:</b> in the store apps, after you finish something the App may now and then show Apple\'s or Google\'s own rating sheet. Your rating goes straight to the store under Apple\'s or Google\'s privacy policy; the App never sees it, and we do not offer anything in return for a rating. The website never asks.',
       '<b>Sharing you start:</b> when you share a cut sheet, the App hands the text to your phone\'s share sheet, messages or email app, and it goes only to the people you send it to. When you tap Call, your phone app opens with the processor\'s number.',
       '<b>Links out:</b> the App can open state wildlife agency, extension and food-safety websites, the HideTan and DopeBook pages on blanservicesllc.com and the public Terms of Use page in your browser, and can start an email to us. Report a problem in Settings (and the screen shown after a crash) starts an email to us filled in with the app version, the kind of device or browser and, after a crash, the error message; you read it and choose whether to send it. Those use your browser and email app, which have their own privacy practices.',
