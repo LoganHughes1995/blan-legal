@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<!-- Crate Pit: a crate dropping into a pit of stacked crates. Green-set palette (HideTan/TrapSmith). -->
+<rect width="1024" height="1024" fill="#1D2E24"/>
+<path d="M170 476 H278 V800 H746 V476 H854" fill="none" stroke="#C39A6B" stroke-width="44" stroke-linecap="round" stroke-linejoin="miter"/>
+<rect x="305" y="568" width="200" height="200" rx="14" fill="#EEDFC9"/>
+<rect x="333" y="596" width="144" height="144" rx="5" fill="none" stroke="#1D2E24" stroke-width="17"/>
+<path d="M333 740 L477 596" stroke="#1D2E24" stroke-width="17" stroke-linecap="round"/>
+<rect x="519" y="568" width="200" height="200" rx="14" fill="#EEDFC9"/>
+<rect x="547" y="596" width="144" height="144" rx="5" fill="none" stroke="#1D2E24" stroke-width="17"/>
+<path d="M547 740 L691 596" stroke="#1D2E24" stroke-width="17" stroke-linecap="round"/>
+<rect x="402" y="210" width="220" height="220" rx="15.4" fill="#B0522A"/>
+<rect x="432.8" y="240.8" width="158.4" height="158.4" rx="5.5" fill="none" stroke="#EEDFC9" stroke-width="18.7"/>
+<path d="M432.8 399.2 L591.2 240.8" stroke="#EEDFC9" stroke-width="18.7" stroke-linecap="round"/>
+</svg>

@@ -117,6 +117,12 @@ to another site. The store and desktop apps read it from a different origin, so 
 with `curl -sI https://blanservicesllc.com/quoteledger/prices.json` (expect `200`, `content-type: application/json`
 and `access-control-allow-origin: *`). The price list holds item IDs and ballpark prices only: nothing private.
 
+## Games
+
+The game at https://blanservicesllc.com/cratepit/ is a copy of the CratePit repository. Change the game there, then copy
+`index.html`, `manifest.webmanifest` and `icons/` into `assets/games/cratepit/` and run `node build.mjs`. If what a game
+saves, counts or shows (such as ads) changes, update its entry in `GAMES` in `build.mjs`: the Privacy page is built from it.
+
 ## The rolling slides on the home page
 
 The words, colors and picture descriptions are in `slides.mjs`, one entry per app; the phone screens are

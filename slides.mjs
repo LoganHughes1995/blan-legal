@@ -56,7 +56,7 @@ export default {
     stats: [['28', 'lab discoveries'], ['19', 'real experiments'], ['18', 'badges']],
     alt: 'Wonder House screens: Pip the guide above a house full of rooms, and the room picker.' },
   cratepit: { bg: '#121f18', accent: '#ffd98a', tag: 'A free game', title: 'Fill the layer. Watch it vanish.',
-    points: ['A shadow shows where each crate lands', 'Daily pit challenges', 'No accounts, ads or tracking'],
+    points: ['A shadow shows where each crate lands', 'Daily pit challenges', 'No accounts, no ads'],
     stats: [['Free', 'to play in your browser'], ['3', 'undos every run'], ['0', 'levels: just your best run']],
     alt: 'CratePit screens: a crate falling with its shadow below, and crates stacking up in the pit.' },
 };

@@ -10,7 +10,7 @@
 //
 // The pages are self-contained (inline CSS, no scripts, no external requests) so the same file
 // works on the public site and inside an app with no connection.
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, copyFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, copyFileSync, cpSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -368,7 +368,7 @@ const DECK_JS = readFileSync(join(root, 'assets', 'slides.js'), 'utf8');
 const DECK_JS_VER = createHash('sha256').update(DECK_JS).digest('hex').slice(0, 10);
 const DECK_CSS = readFileSync(join(root, 'assets', 'slides.css'), 'utf8').trim();
 const deckItems = () => [...featured.map(a => ({ slug: a.slug, name: a.name, href: `/${a.slug}/`, go: `See ${a.name}` })),
-  ...GAMES.map(g => ({ slug: g.slug, name: g.name, href: '/games/', go: `Play ${g.name}` }))].filter(d => SLIDES[d.slug]);
+  ...GAMES.map(g => ({ slug: g.slug, name: g.name, href: g.play, go: `Play ${g.name}` }))].filter(d => SLIDES[d.slug]);
 function deckBlock() {
   const slides = deckItems().map((d, i) => {
     const s = SLIDES[d.slug];
@@ -419,7 +419,7 @@ ${deckBlock()}
 <section class="band" id="apps"><h2>The apps</h2>
 <p class="intro">Each one is coming to iPhone, iPad and Android. Here's what each app does and who it's for. Tap a name for the full store description, price and support.</p>
 <ul class="appfeats">${cards}</ul>
-<p class="ideanote">Taking a break? <a href="/games/">CratePit</a>, our first game, is free to play in your browser, with more games to come.</p>
+<p class="ideanote">Taking a break? Play today's <a href="/cratepit/">CratePit daily pit</a>: the same 30 crates for everyone, one try, free in your browser. <a href="/games/">More about our games &rsaquo;</a></p>
 <p class="ideanote">Have an idea for an app that doesn't exist yet? <a href="/ideas/">We'd like to hear it &rsaquo;</a></p>
 ${others.length ? `<p class="muted">Also from ${C.shortName}: ${and(others.map(a => `<a href="/${a.slug}/">${a.name}</a>`))}.</p>` : ''}</section>
 
@@ -562,17 +562,19 @@ function ideasPage() {
 const GAMES = [{
   slug: 'cratepit', name: 'CratePit', sub: 'A 3D falling-crates puzzle',
   blurb: 'Drop crates into the pit and fill a whole layer with no holes to make it vanish. There are no levels, just one question: how long can your run last?',
-  how: 'Drag to move, tap to spin, swipe down to drop. The shadow shows where each crate will land, and you start every run with three undos.',
-  play: 'https://loganhughes1995.github.io/CratePit/',
-  privacy: 'CratePit saves only your best run and your game settings on your device. It has no accounts, ads, analytics or tracking, and sends nothing anywhere.',
+  daily: 'A new pit every day, with the same 30 crates for everyone and one try to set your score. Share your result and see who can beat it.',
+  how: 'On a phone, drag to move, tap to spin and swipe down to drop. With a mouse, drag a crate where you want it and let go to drop it, or click to spin. The shadow shows where each crate will land, and you start every run with three undos.',
+  play: '/cratepit/',
+  privacy: 'CratePit has no accounts, ads or cookies. Your best run, daily pit and settings are saved on your device.',
+  counting: 'CratePit counts visits and daily pit scores anonymously, so we can see how many people play. Once a day it sends the date you first played and today\'s date, and when you finish a daily pit it sends that score. No name, account or device ID goes with it. The totals are kept by Supabase, our database host, which, like any web host, may log technical information such as your IP address. To opt out, open the game once with ?nocount at the end of its address, or turn on Global Privacy Control in your browser.',
 }];
 const gameIcon = (g, size) => `<img class="appicon" src="/icons/${g.slug}.png" width="${size}" height="${size}" alt="${esc(g.name)} icon">`;
 function gamesPage() {
   const cards = GAMES.map(g => `<li class="card appfeat" id="game-${g.slug}"><div class="afhead">${gameIcon(g, 72)}
 <div><h3>${esc(g.name)}</h3><p class="sub">${esc(g.sub)}</p><p class="muted">Free to play in your browser</p></div></div>
-<div class="afbody"><div><p>${esc(g.blurb)}</p><p>${esc(g.how)}</p>
+<div class="afbody"><div><p>${esc(g.blurb)}</p>${g.daily ? `<p><b>Daily pit:</b> ${esc(g.daily)}</p>` : ''}<p>${esc(g.how)}</p>
 <p class="actions"><a class="btn" href="${g.play}">Play ${esc(g.name)}</a></p></div>
-<ul class="hl"><li>${esc(g.privacy)}</li><li>Works on iPhone, iPad, Android and computer browsers. On a phone, add it to your home screen to play it like an app.</li></ul></div></li>`).join('\n');
+<ul class="hl"><li>${esc(g.privacy)}</li>${g.counting ? '<li>Visits and daily scores are counted anonymously. See <a href="/privacy/">Privacy</a>.</li>' : ''}<li>Works on iPhone, iPad, Android and computer browsers. On a phone, add it to your home screen to play it like an app.</li></ul></div></li>`).join('\n');
   const body = `<h1>Games</h1>
 <p class="lead">Something to play when the work is done. Our games are free to play right in your browser.</p>
 <ul class="appfeats">${cards}</ul>
@@ -642,9 +644,9 @@ function sitePrivacyPage() {
 <p>Each app has its own Privacy Policy that says exactly what it does with information:</p>
 <ul>${apps.map(a => `<li><a href="/${a.slug}/privacy.html">${a.name} Privacy Policy</a></li>`).join('')}</ul>
 <h2>Our games</h2>
-<p>${GAMES.map(g => esc(g.privacy)).join(' ')} Our games are hosted by GitHub Pages, like this website (see below).</p>
+<p>${GAMES.map(g => esc([g.privacy, g.counting].filter(Boolean).join(' '))).join(' ')} Our games are hosted by GitHub Pages, like this website (see below).</p>
 <h2>This website</h2>
-<p>This website (${C.domain}) has no accounts, forms, cookies, ads, analytics or tracking. It is hosted by GitHub Pages, which, like any web host, may log technical information such as your IP address to deliver and secure the site; see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>. We do not receive those logs.</p>
+<p>Apart from the anonymous counting in our games described above, this website (${C.domain}) has no accounts, forms, cookies, ads, analytics or tracking. It is hosted by GitHub Pages, which, like any web host, may log technical information such as your IP address to deliver and secure the site; see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>. We do not receive those logs.</p>
 <p>If you email us, we receive your email address and whatever you write, and use it only to answer you, to keep records the law requires, and to fix problems you report. We do not sell or share it, or add you to a mailing list. Our email is hosted by Google Workspace. To have your emails deleted, see <a href="/delete-data/">Delete your data</a>.</p>
 <h2>Custom work</h2>
 <p>If your business shares information with us for a custom software project, see <a href="/client-privacy/">Client privacy</a> for how we use, protect and delete it.</p>
@@ -675,6 +677,8 @@ for (const d of deckItems()) copyFileSync(join(root, 'assets', 'slides', `${d.sl
 write(join(out, 'support', 'index.html'), supportPage());
 write(join(out, 'reviews', 'index.html'), reviewsPage());
 write(join(out, 'games', 'index.html'), gamesPage());
+// Each game is a finished copy from its own repository in assets/games/<slug>, published as docs/<slug>/.
+for (const g of GAMES) cpSync(join(root, 'assets', 'games', g.slug), join(out, g.slug), { recursive: true });
 for (const g of GAMES) { mkdirSync(join(out, 'icons'), { recursive: true }); copyFileSync(join(root, 'assets', 'icons', `${g.slug}.png`), join(out, 'icons', `${g.slug}.png`)); }
 write(join(out, 'custom-tools', 'index.html'), customToolsPage());
 write(join(out, 'ideas', 'index.html'), ideasPage());
@@ -686,7 +690,7 @@ write(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${C.publicBase
 write(join(out, 'app-ads.txt'), C.admobPublisherId
   ? `google.com, ${C.admobPublisherId}, DIRECT, f08c47fec0942fa0\n`
   : `# ${C.name} - authorized ad sellers for our apps (IAB app-ads.txt).\n# Add the AdMob publisher ID (pub-...) to company.json as admobPublisherId and rebuild.\n`);
-const sitemapPaths = ['', 'games/', 'custom-tools/', 'reviews/', 'client-privacy/', 'ideas/', 'support/', 'privacy/', 'delete-data/', ...apps.flatMap(a => [`${a.slug}/`, `${a.slug}/terms.html`, `${a.slug}/privacy.html`])];
+const sitemapPaths = ['', 'games/', ...GAMES.map(g => `${g.slug}/`), 'custom-tools/', 'reviews/', 'client-privacy/', 'ideas/', 'support/', 'privacy/', 'delete-data/', ...apps.flatMap(a => [`${a.slug}/`, `${a.slug}/terms.html`, `${a.slug}/privacy.html`])];
 write(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapPaths.map(p => `<url><loc>${C.publicBaseUrl}/${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 for (const a of apps) {
   if (hasIcon(a)) { mkdirSync(join(out, 'icons'), { recursive: true }); copyFileSync(join(root, 'assets', 'icons', `${a.slug}.png`), join(out, 'icons', `${a.slug}.png`)); }
