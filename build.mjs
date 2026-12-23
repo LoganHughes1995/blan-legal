@@ -303,6 +303,9 @@ function faq(a) {
 }
 const faqHtml = qs => qs.map(([q, ans]) => `<details><summary>${q}</summary><p>${ans}</p></details>`).join('\n');
 
+// An app with a free version in the browser (web in its app file): a button on its page and a line on the home page.
+const webButton = a => (a.web ? `<p class="actions"><a class="btn" href="/${a.slug}/${a.web.path}">Try it free in your browser</a></p>\n<p class="muted">${a.web.note}</p>` : '');
+
 function appIndex(a) {
   const kids = a.audience === 'kids';
   const L = a.listing;
@@ -311,7 +314,7 @@ function appIndex(a) {
 <dt>Legal</dt><dd><a href="terms.html">Terms of Use</a> (includes safety notices and a release of liability)<br><a href="privacy.html">Privacy Policy</a><br><a href="/delete-data/">Delete your data</a></dd></dl></aside>`;
   const body = `<p class="crumb"><a href="/#apps">&lsaquo; All apps</a></p>
 <section class="apphead">${appIcon(a, 104, false)}<div><h1>${a.name}</h1>${L ? `<p class="sub">${esc(L.subtitle)}</p>` : ''}<p class="lead">${a.tagline}</p>
-${storeButtons(a)}</div></section>
+${webButton(a)}${storeButtons(a)}</div></section>
 <div class="${L ? 'cols' : ''}">${L ? `<article class="desc">${listingHtml(L.description)}</article>` : ''}${facts}</div>
 <section class="band getit" id="get"><h2>Get ${a.name}</h2>
 <p>${isLive(a) ? `Download ${a.name} from your phone's app store. If it earns a spot on your home screen, a quick review helps other people find it.` : `${a.name} is on its way to the App Store and Google Play. Download and review buttons go live here on launch day.`}</p>
@@ -395,7 +398,7 @@ function siteIndex() {
 <div><h3><a href="/${a.slug}/">${a.name}</a></h3><p class="sub">${esc(a.listing.subtitle)}</p><p class="muted">${priceLabel(a)}${a.audience === 'kids' ? ' &middot; ages 5 to 8' : ''}</p></div>
 ${isLive(a) ? '<span class="pill live">In the stores</span>' : '<span class="pill">Coming soon</span>'}</div>
 <div class="afbody"><div><p>${esc(intro(a))}</p>${a.about ? `<p class="who"><b>Made for:</b> ${esc(a.about.who)}</p>` : ''}
-<p><a href="/${a.slug}/">Full description, price and support &rsaquo;</a></p></div>
+${a.web ? `<p><a href="/${a.slug}/${a.web.path}"><b>Try it free in your browser &rsaquo;</b></a></p>` : ''}<p><a href="/${a.slug}/">Full description, price and support &rsaquo;</a></p></div>
 ${a.about ? `<ul class="hl">${a.about.highlights.map(h => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}</div></li>`).join('\n');
   const tools = TOOLS.slice(0, 6).map(([t, d]) => `<li class="card tool"><h3>${t}</h3><p>${d}</p></li>`).join('\n');
   const hasOffline = ['QuoteLedger', 'DopeBook', 'HideTan', 'TrapSmith', 'BasketCraft', 'AT Map'].filter(n => apps.some(a => a.name === n));
@@ -645,8 +648,10 @@ function sitePrivacyPage() {
 <ul>${apps.map(a => `<li><a href="/${a.slug}/privacy.html">${a.name} Privacy Policy</a></li>`).join('')}</ul>
 <h2>Our games</h2>
 <p>${GAMES.map(g => esc([g.privacy, g.counting].filter(Boolean).join(' '))).join(' ')} Our games are hosted by GitHub Pages, like this website (see below).</p>
+<h2>QuoteLedger in your browser</h2>
+<p>The free web version of QuoteLedger keeps the quotes, customer details and business details you type only in your own browser, on your device. They are not sent to us, and we cannot see or recover them. It also remembers there how many quotes you made this month. Clearing your browsing data deletes your quotes. The <a href="/quoteledger/privacy.html">QuoteLedger Privacy Policy</a> applies to it too.</p>
 <h2>This website</h2>
-<p>Apart from the anonymous counting in our games described above, this website (${C.domain}) has no accounts, forms, cookies, ads, analytics or tracking. It is hosted by GitHub Pages, which, like any web host, may log technical information such as your IP address to deliver and secure the site; see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>. We do not receive those logs.</p>
+<p>Apart from the anonymous counting in our games and the web version of QuoteLedger described above, this website (${C.domain}) has no accounts, forms, cookies, ads, analytics or tracking. It is hosted by GitHub Pages, which, like any web host, may log technical information such as your IP address to deliver and secure the site; see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>. We do not receive those logs.</p>
 <p>If you email us, we receive your email address and whatever you write, and use it only to answer you, to keep records the law requires, and to fix problems you report. We do not sell or share it, or add you to a mailing list. Our email is hosted by Google Workspace. To have your emails deleted, see <a href="/delete-data/">Delete your data</a>.</p>
 <h2>Custom work</h2>
 <p>If your business shares information with us for a custom software project, see <a href="/client-privacy/">Client privacy</a> for how we use, protect and delete it.</p>
@@ -680,7 +685,7 @@ write(join(out, 'games', 'index.html'), gamesPage());
 // Each game is a finished copy from its own repository in assets/games/<slug>, published as docs/<slug>/.
 for (const g of GAMES) cpSync(join(root, 'assets', 'games', g.slug), join(out, g.slug), { recursive: true });
 for (const g of GAMES) { mkdirSync(join(out, 'icons'), { recursive: true }); copyFileSync(join(root, 'assets', 'icons', `${g.slug}.png`), join(out, 'icons', `${g.slug}.png`)); }
-// The free web version of QuoteLedger, being tried out: nothing links to it and it is not in the sitemap (see README).
+// The free web version of QuoteLedger (see README).
 cpSync(join(root, 'assets', 'web', 'quoteledger-try'), join(out, 'quoteledger', 'try'), { recursive: true });
 write(join(out, 'custom-tools', 'index.html'), customToolsPage());
 write(join(out, 'ideas', 'index.html'), ideasPage());
@@ -692,7 +697,7 @@ write(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${C.publicBase
 write(join(out, 'app-ads.txt'), C.admobPublisherId
   ? `google.com, ${C.admobPublisherId}, DIRECT, f08c47fec0942fa0\n`
   : `# ${C.name} - authorized ad sellers for our apps (IAB app-ads.txt).\n# Add the AdMob publisher ID (pub-...) to company.json as admobPublisherId and rebuild.\n`);
-const sitemapPaths = ['', 'games/', ...GAMES.map(g => `${g.slug}/`), 'custom-tools/', 'reviews/', 'client-privacy/', 'ideas/', 'support/', 'privacy/', 'delete-data/', ...apps.flatMap(a => [`${a.slug}/`, `${a.slug}/terms.html`, `${a.slug}/privacy.html`])];
+const sitemapPaths = ['', 'games/', ...GAMES.map(g => `${g.slug}/`), 'custom-tools/', 'reviews/', 'client-privacy/', 'ideas/', 'support/', 'privacy/', 'delete-data/', ...apps.flatMap(a => [`${a.slug}/`, ...(a.web ? [`${a.slug}/${a.web.path}`] : []), `${a.slug}/terms.html`, `${a.slug}/privacy.html`])];
 write(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapPaths.map(p => `<url><loc>${C.publicBaseUrl}/${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 for (const a of apps) {
   if (hasIcon(a)) { mkdirSync(join(out, 'icons'), { recursive: true }); copyFileSync(join(root, 'assets', 'icons', `${a.slug}.png`), join(out, 'icons', `${a.slug}.png`)); }

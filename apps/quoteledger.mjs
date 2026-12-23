@@ -73,6 +73,8 @@ Privacy Policy: https://blanservicesllc.com/quoteledger/privacy.html`,
   },
   // Paste the live store links here once each app is approved; the web page then shows download and review buttons.
   stores: { appStore: '', googlePlay: '' },
+  // The free version that runs on this website (assets/web/quoteledger-try; see README).
+  web: { path: 'try/', note: 'Decks, concrete, fencing and roofing, with the sketch tool and a PDF quote. 3 new quotes a month, no sign-up.' },
   audience: 'adult',
   desktop: true,
   minorsNote: 'QuoteLedger is a business tool for adults.',
@@ -89,6 +91,7 @@ Privacy Policy: https://blanservicesllc.com/quoteledger/privacy.html`,
   // Questions for this app's web page, shown before the shared ones.
   faq: [
     ['What is free, and what does Pro add?', 'Free gives you 3 new quotes every calendar month, with the estimating and sketch tools, the catalog and your customers list. Free quotes are a basic PDF with a small "Made with QuoteLedger" line. QuoteLedger Pro (US $12.99 a month or US $129.99 a year, bought in the iPhone, iPad and Android apps) adds unlimited quotes, your logo, customer signatures, invoices and your own payment link on invoices.'],
+    ['What is the free web version?', '<a href="/quoteledger/try/">QuoteLedger in your browser</a> is a smaller version for trying it out: decks, concrete, fencing and roofing, typed in or drawn, about 325 materials and 3 new quotes a month. Your quotes stay in that browser, so save a PDF of each one you need. The app adds every other trade, the full catalog, your own saved items and prices, your logo, signatures and invoices. Quotes do not move from the web version to the app.'],
     ['What happens to my quotes if I stop paying for Pro?', 'Nothing is deleted. Everything you already made stays on your device, and you can still open, print, export and back it up. Making new invoices and other Pro-only items pauses, and new quotes go back to 3 a month, until you subscribe again.'],
     ['Where is my data, and how do I back it up?', 'Everything is saved only on your own phone, tablet or computer. We have no copy and cannot get it back for you. Go to Settings &rsaquo; Backups &rsaquo; <i>Back up my data now</i> and save the file somewhere off the device, such as a cloud drive or an email to yourself. Do it regularly: a lost or broken phone with no saved backup file means the data is gone.'],
     ['Does QuoteLedger go online?', 'It works with no signal. When it is online it does two things by itself: about once a day it downloads our public catalog price list from this website (nothing about you or your business is sent, and you can turn it off under Catalog &rsaquo; Price updates), and in the store apps it checks your subscription with Apple or Google. Everything else leaves your device only when you share, export or email it yourself. See the <a href="privacy.html">Privacy Policy</a>.'],
