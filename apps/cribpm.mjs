@@ -1,6 +1,6 @@
 export default {
   slug: 'cribpm',
-  effectiveDate: 'December 20, 2026',
+  effectiveDate: 'December 23, 2026',
   name: 'CribPM',
   tagline: 'Home and garage upkeep reminders on a picture of your own house.',
   listing: {
@@ -47,7 +47,7 @@ ALSO
 • Export a spreadsheet or a full backup at any time, free
 • If something ever breaks, you can send a crash report from your own email. Nothing is sent unless you send it.
 
-Try everything free for one month, then US $9.99 a year. Without a subscription CribPM locks, but your records stay saved on your phone and you can always export them.
+Try everything free for one month, then US $9.99 a year. If the subscription ends, nothing is locked away: you can still see and use everything you already have, reminders keep coming, and you can always export. Only adding new tasks, vehicles and equipment pauses until you subscribe again.
 
 Intervals are common rules of thumb, not a substitute for your owner's manuals or a professional inspection. For adults 18 and older.
 
@@ -70,7 +70,7 @@ Privacy Policy: https://blanservicesllc.com/cribpm/privacy.html`,
   minorsNote: 'CribPM is intended for adults. Minors may use it only under the supervision of a parent or guardian who accepts these Terms.',
   purchases: {
     model: 'subscription',
-    subscription: 'CribPM is free to download and starts with a one-month free trial of the <b>CribPM yearly subscription</b>, then US $9.99 per year at the time of writing. The trial and the subscription renew automatically: unless you cancel at least 24 hours before the free month ends, the yearly price is charged to your Apple ID or Google Play account, and it renews each year unless you turn it off at least 24 hours before the end of the year. The store shows the current price in your currency before you start, and prices can differ by country and can change. Without an active subscription or trial, the App is locked: your house, garage, tasks, history and reminders can\'t be used until you subscribe. Nothing you entered is deleted; it stays saved on your device and is all there again when you subscribe, and the locked screen always lets you export your records. Cancel in your App Store or Google Play account settings; Apple or Google handles payment, receipts and refunds under their own rules.',
+    subscription: 'CribPM is free to download and starts with a one-month free trial of the <b>CribPM yearly subscription</b>, then US $9.99 per year at the time of writing. The trial and the subscription renew automatically: unless you cancel at least 24 hours before the free month ends, the yearly price is charged to your Apple ID or Google Play account, and it renews each year unless you turn it off at least 24 hours before the end of the year. The store shows the current price in your currency before you start, and prices can differ by country and can change. Without an active subscription or trial, nothing you entered is locked away or deleted: you can still see your house, garage, tasks and history, log work as done, change or remove what is there, receive reminders for the tasks you already have, and export or back up your records. Only adding new tasks, vehicles and equipment (including starting a house and Quick setup) is paused until you subscribe. If the store cannot confirm a subscription you had, for example while a renewal is processing or your device is offline, everything stays available for 14 days before adding is paused. Cancel in your App Store or Google Play account settings; Apple or Google handles payment, receipts and refunds under their own rules.',
     testing: 'Test builds and the website version may include every feature at no charge; that does not entitle anyone to them free in the store versions.',
   },
   terms: {
@@ -90,7 +90,7 @@ Privacy Policy: https://blanservicesllc.com/cribpm/privacy.html`,
     collect: '<p>We do not receive, store, sell or share any information about you or how you use the App. The only information that leaves your device is, in the store apps once purchases are switched on, the check of your CribPM subscription (section 4), any export you choose to send, and a crash report if you choose to send one (section 4).</p>',
     device: '<p>Your tasks, history, vehicles and equipment (including any VIN, serial or plate you enter), label photos and settings are saved on your device. Exports go only where you send them.</p>',
     permissions: [
-      '<b>Photos and camera (optional):</b> used only when you choose to keep a picture of a filter, part or label with a task. The picture stays on your device.',
+      '<b>Photos and camera (optional):</b> used only when you choose to keep a picture of a filter, part or label with a task. The picture stays on your device unless you include label photos in a backup file you save or send yourself.',
       '<b>Notifications (optional):</b> used only for reminders you turn on. They are scheduled on your device; nothing is sent to us.',
     ],
     thirdParties: [
