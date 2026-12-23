@@ -45,7 +45,7 @@ const SITE_CSS = `
 body.site main{max-width:1080px}body.site{font-size:17px}
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:4px 0 14px;border-bottom:1px solid var(--rule);margin-bottom:8px}
 .brand{font-weight:700;font-size:19px;color:var(--fg);text-decoration:none;display:flex;align-items:center;gap:9px;margin-right:auto}
-.brand svg{width:32px;height:32px}.menu{display:flex;gap:18px;flex-wrap:wrap}.top a.nav{font-size:16px;text-decoration:none;font-weight:500}.top a.nav:hover{text-decoration:underline}
+.brand svg.brandlogo{display:block;height:44px;width:130px}.menu{display:flex;gap:18px;flex-wrap:wrap}.top a.nav{font-size:16px;text-decoration:none;font-weight:500}.top a.nav:hover{text-decoration:underline}
 .eyebrow{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
 .hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:36px;align-items:center;padding:40px 0 36px}
 .hero.solo{grid-template-columns:minmax(0,1fr);max-width:760px}
@@ -221,11 +221,15 @@ ${P.ads || '<p>The App contains <b>no advertising, analytics, tracking or data-b
 }
 
 // ---------------------------------------------------------------- website
-const LOGO = `<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#2f6b3f"/><path d="M8 48 24 24l9 13 7-9 16 20z" fill="#fbfaf6"/><circle cx="46" cy="18" r="6" fill="#e8c46a"/></svg>`;
-const FAVICON = LOGO.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ').replace(' aria-hidden="true"', '') + '\n';
+// The BLAN Services logo (assets/brand). The "SERVICES, LLC" line follows the page's text color so it reads in dark mode.
+const BRAND_SVG = readFileSync(join(root, 'assets', 'brand', 'blan-logo-print.svg'), 'utf8').trim();
+const LOGO = BRAND_SVG.replace(/ xmlns="[^"]*"/, '').replace('<svg ', '<svg class="brandlogo" ').replace(/fill="#1d2126"/g, 'fill="currentColor"');
+// Favicon: the orange B tile from the logo.
+const B_TILE = BRAND_SVG.slice(BRAND_SVG.indexOf('>') + 1, BRAND_SVG.indexOf('<rect x="272"'));
+const FAVICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 250">${B_TILE}</svg>\n`;
 const mail = (subject, text = C.email) => `<a href="mailto:${C.email}${subject ? '?subject=' + encodeURIComponent(subject) : ''}">${text}</a>`;
 const mailBtn = (subject, text, cls = 'btn') => `<a class="${cls}" href="mailto:${C.email}?subject=${encodeURIComponent(subject)}">${text}</a>`;
-const header = `<header class="top"><a class="brand" href="/">${LOGO}<span>${C.shortName}</span></a>
+const header = `<header class="top"><a class="brand" href="/">${LOGO}</a>
 <nav class="menu" aria-label="Main"><a class="nav" href="/#apps">Apps</a><a class="nav" href="/custom-tools/">Custom tools</a><a class="nav" href="/reviews/">Reviews</a><a class="nav" href="/support/">Support</a></nav></header>`;
 const siteFooterLinks = `<p class="muted sitelinks"><a href="/">Home</a> &middot; <a href="/#apps">Apps</a> &middot; <a href="/custom-tools/">Custom tools</a> &middot; <a href="/ideas/">Share an app idea</a> &middot; <a href="/reviews/">Leave a review</a> &middot; <a href="/support/">Support</a> &middot; <a href="/privacy/">Website privacy</a> &middot; <a href="/client-privacy/">Client privacy</a> &middot; <a href="/delete-data/">Delete your data</a> &middot; ${mail('')}</p>
 <p class="muted">${C.name} &middot; ${C.cityState}</p>`;
@@ -248,7 +252,7 @@ const appIcon = (a, size, lazy = true) => hasIcon(a)
 
 // The apps headed for the stores, in the order the home page shows them. Apps with a store listing are featured;
 // the rest get a one-line mention so their pages (and legal pages) stay reachable.
-const FEATURED_ORDER = ['quoteledger', 'dopebook', 'hidetan', 'trapsmith', 'basketcraft', 'at-map', 'cribpm', 'supperdice', 'wonderhouse'];
+const FEATURED_ORDER = ['quoteledger', 'dopebook', 'hidetan', 'trapsmith', 'freezerbook', 'meathacker', 'basketcraft', 'at-map', 'cribpm', 'flockbook', 'canner', 'supperdice', 'wonderhouse'];
 const featured = apps.filter(a => a.listing).sort((x, y) => FEATURED_ORDER.indexOf(x.slug) - FEATURED_ORDER.indexOf(y.slug));
 const others = apps.filter(a => !a.listing);
 
@@ -376,7 +380,7 @@ ${logoBlock()}</section>
 
 <section class="band"><h2>What we do</h2>
 <div class="two"><div class="panel"><h3>Apps that do one job well</h3>
-<p>${['No','One','Two','Three','Four','Five','Six','Seven','Eight','Nine'][featured.length] ?? featured.length} apps, each built around a single job: pricing work, dialing in a rifle, tanning a hide, running a trapline, weaving a basket, exploring the Appalachian Trail, keeping up a house, picking what's for supper and sparking a kid's curiosity. No accounts, no clutter, and your information stays on your device.</p>
+<p>${['No','One','Two','Three','Four','Five','Six','Seven','Eight','Nine'][featured.length] ?? featured.length} apps, each built around a single job: pricing work, dialing in a rifle, tanning a hide, running a trapline, getting a deer from the field to the freezer, running a meat processing shop, weaving a basket, exploring the Appalachian Trail, keeping up a house, logging eggs, canning safely, picking what's for supper and sparking a kid's curiosity. No accounts, no clutter, and your information stays on your device.</p>
 <p><a href="#apps">See the apps &rsaquo;</a></p></div>
 <div class="panel"><h3>Custom tools for small businesses</h3>
 <p>Most businesses have a task that eats an hour a day, or a step that's easy to get wrong. We build small, focused software that takes it off your plate, shaped around the way you already work.</p>
