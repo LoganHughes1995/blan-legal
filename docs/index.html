@@ -219,6 +219,136 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -3px 0 rgba(0,0,0,.18),0 5
 <figcaption class="bxl-cap">Engineer by Trade</figcaption></figure>
 <script src="/blan-logo.js?v=1104b5352a" defer></script></section>
 
+<style>.deck{margin:0 0 34px}
+.deck-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:18px;list-style:none;margin:0;padding:0}
+.deck-track::-webkit-scrollbar{display:none}
+.deck-track:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.slide{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:start;scroll-snap-stop:always;background:var(--sbg);color:#fff;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:center;padding:26px 26px 26px 40px}
+.slide-app{display:flex;align-items:center;gap:12px;margin:0;font-weight:700;font-size:19px;line-height:1.2}
+.slide-app .appicon{width:46px;height:46px}
+.slide-tag{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--sac);margin-top:3px}
+.slide h3{font-size:clamp(25px,3.5vw,38px);line-height:1.12;letter-spacing:-.015em;margin:18px 0 14px;color:#fff}
+.slide-points{list-style:none;margin:0;padding:0}
+.slide-points li{position:relative;padding-left:22px;margin:6px 0;font-weight:600;line-height:1.4}
+.slide-points li:before{content:"";position:absolute;left:0;top:.42em;width:10px;height:10px;border-radius:50%;background:var(--sac)}
+.slide-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 0;padding:0;list-style:none}
+.slide-stats li{margin:0;font-size:13px;line-height:1.3;color:#e3e8e4}
+.slide-stats b{display:block;font-size:28px;line-height:1.15;color:var(--sac)}
+.slide-go{display:inline-block;margin-top:20px;padding:10px 18px;border-radius:11px;background:#fff;color:#17201b;font-weight:600;text-decoration:none}
+.slide-go:focus-visible{outline:3px solid var(--sac);outline-offset:3px}
+.slide-shot{display:block;width:100%;height:auto;max-width:440px;margin:0 auto}
+.deck-bar{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px}
+.deck-bar[hidden]{display:none}
+.deck-bar button{width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--panel);color:var(--fg);cursor:pointer;display:grid;place-items:center;padding:0}
+.deck-bar button:hover{border-color:var(--accent);color:var(--accent)}
+.deck-bar button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.deck-bar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.deck-count{min-width:64px;text-align:center;font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+@media (max-width:760px){.slide{grid-template-columns:minmax(0,1fr);gap:14px;padding:22px 20px 18px;align-content:start;grid-template-rows:1fr auto}
+.slide h3{margin:14px 0 10px}.slide-stats b{font-size:24px}.slide-go{margin-top:16px}.slide-shot{max-width:290px}}</style>
+<section class="deck" id="deck" aria-label="A look at each app">
+<ul class="deck-track" tabindex="0" aria-label="App slides"><li class="slide" style="--sbg:#1d2e24;--sac:#d9773f"><div>
+<p class="slide-app"><img class="appicon" src="/icons/quoteledger.png" width="46" height="46" alt=""><span>QuoteLedger<span class="slide-tag">Quotes &amp; invoices</span></span></p>
+<h3>Quotes pros actually send.</h3>
+<ul class="slide-points"><li>Estimators for 11 job types</li><li>Sketch the job on a grid</li><li>Your catalog, your prices</li></ul>
+<ul class="slide-stats"><li><b>13</b> estimators</li><li><b>1,918</b> catalog items</li><li><b>10</b> sketch tools</li></ul>
+<a class="slide-go" href="/quoteledger/">See QuoteLedger</a></div>
+<img class="slide-shot" src="/slides/quoteledger.webp" width="830" height="980" alt="QuoteLedger screens: the list of sample jobs, and an itemized quote ready to send."></li>
+<li class="slide" style="--sbg:#060d11;--sac:#19c3e6"><div>
+<p class="slide-app"><img class="appicon" src="/icons/dopebook.png" width="46" height="46" alt=""><span>DopeBook<span class="slide-tag">Long-range shooting</span></span></p>
+<h3>Your rifle’s memory, kept straight.</h3>
+<ul class="slide-points"><li>Pick your rifle, scope and ammo</li><li>Dope from a real solver</li><li>Local weather and phone sensors</li></ul>
+<ul class="slide-stats"><li><b>89</b> rifle models</li><li><b>69</b> scopes</li><li><b>297</b> factory loads</li></ul>
+<a class="slide-go" href="/dopebook/">See DopeBook</a></div>
+<img class="slide-shot" src="/slides/dopebook.webp" width="830" height="980" alt="DopeBook screens: elevation and wind holds at 500 yards, and the live reticle showing where to hold." loading="lazy"></li>
+<li class="slide" style="--sbg:#1d2e24;--sac:#d9773f"><div>
+<p class="slide-app"><img class="appicon" src="/icons/hidetan.png" width="46" height="46" alt=""><span>HideTan<span class="slide-tag">Hide &amp; fur tanning</span></span></p>
+<h3>Hide &amp; fur tanning, step by step.</h3>
+<ul class="slide-points"><li>11 full tanning methods</li><li>Method finder picks your tan</li><li>12 calculators, US or metric</li></ul>
+<ul class="slide-stats"><li><b>11</b> tanning methods</li><li><b>35</b> animals</li><li><b>27</b> Fix-It problems</li></ul>
+<a class="slide-go" href="/hidetan/">See HideTan</a></div>
+<img class="slide-shot" src="/slides/hidetan.webp" width="830" height="980" alt="HideTan screens: the home page with its method finder, and the list of tanning methods." loading="lazy"></li>
+<li class="slide" style="--sbg:#1d2e24;--sac:#d9773f"><div>
+<p class="slide-app"><img class="appicon" src="/icons/trapsmith.png" width="46" height="46" alt=""><span>TrapSmith<span class="slide-tag">Trapping &amp; fur</span></span></p>
+<h3>Trapping, taught right.</h3>
+<ul class="slide-points"><li>12 species field guides</li><li>Seven sets, step by step</li><li>Start-to-finish walk per animal</li></ul>
+<ul class="slide-stats"><li><b>12</b> furbearers</li><li><b>7</b> trap sets</li><li><b>50</b> state wildlife agencies linked</li></ul>
+<a class="slide-go" href="/trapsmith/">See TrapSmith</a></div>
+<img class="slide-shot" src="/slides/trapsmith.webp" width="830" height="980" alt="TrapSmith screens: the home guide, and the raccoon field guide with front and hind tracks." loading="lazy"></li>
+<li class="slide" style="--sbg:#1d2e24;--sac:#d9773f"><div>
+<p class="slide-app"><img class="appicon" src="/icons/freezerbook.png" width="46" height="46" alt=""><span>FreezerBook<span class="slide-tag">Field to freezer</span></span></p>
+<h3>Know what’s in the freezer.</h3>
+<ul class="slide-points"><li>Step by step, every animal</li><li>Hands-free, read aloud</li><li>Tap-the-deer cut map</li></ul>
+<ul class="slide-stats"><li><b>11</b> animals</li><li><b>17</b> deer guides</li><li><b>50</b> state agencies linked</li></ul>
+<a class="slide-go" href="/freezerbook/">See FreezerBook</a></div>
+<img class="slide-shot" src="/slides/freezerbook.webp" width="830" height="980" alt="FreezerBook screens: the home page, and a pictured step for chilling meat before grinding." loading="lazy"></li>
+<li class="slide" style="--sbg:#1d2e24;--sac:#d9773f"><div>
+<p class="slide-app"><img class="appicon" src="/icons/meathacker.png" width="46" height="46" alt=""><span>MeatHacker<span class="slide-tag">For meat processors</span></span></p>
+<h3>Cut it like you mean it.</h3>
+<ul class="slide-points"><li>Counter cut sheet on a tablet</li><li>Part maps by species</li><li>Estimate from your price sheet</li></ul>
+<ul class="slide-stats"><li><b>8</b> species</li><li><b>13</b> sausage and snack products</li><li><b>5</b> order stages</li></ul>
+<a class="slide-go" href="/meathacker/">See MeatHacker</a></div>
+<img class="slide-shot" src="/slides/meathacker.webp" width="830" height="980" alt="MeatHacker screens: picking the animal brought in, and the cut sheet with a map of each part." loading="lazy"></li>
+<li class="slide" style="--sbg:#1d2e24;--sac:#d9773f"><div>
+<p class="slide-app"><img class="appicon" src="/icons/basketcraft.png" width="46" height="46" alt=""><span>BasketCraft<span class="slide-tag">Basket weaving</span></span></p>
+<h3>Basket weaving, woven into sense.</h3>
+<ul class="slide-points"><li>Four baskets, start to finish</li><li>Exact cut lists and counts</li><li>Stake calculator for any base</li></ul>
+<ul class="slide-stats"><li><b>4</b> baskets, start to finish</li><li><b>94</b> build steps</li><li><b>14</b> techniques</li></ul>
+<a class="slide-go" href="/basketcraft/">See BasketCraft</a></div>
+<img class="slide-shot" src="/slides/basketcraft.webp" width="830" height="980" alt="BasketCraft screens: the home page, and the baskets to build from beginner to advanced." loading="lazy"></li>
+<li class="slide" style="--sbg:#234d20;--sac:#e8c46a"><div>
+<p class="slide-app"><img class="appicon" src="/icons/at-map.png" width="46" height="46" alt=""><span>AT Map<span class="slide-tag">The Appalachian Trail</span></span></p>
+<h3>The whole Appalachian Trail, in your pocket.</h3>
+<ul class="slide-points"><li>Hand-painted map of the trail</li><li>532 places with story cards</li><li>Town cards and trail access</li></ul>
+<ul class="slide-stats"><li><b>532</b> places</li><li><b>~2,190</b> miles</li><li><b>14</b> states</li></ul>
+<a class="slide-go" href="/at-map/">See AT Map</a></div>
+<img class="slide-shot" src="/slides/at-map.webp" width="830" height="980" alt="AT Map screens: the hand-drawn trail map at Springer Mountain, Georgia, and the Trail Passport with its stamps." loading="lazy"></li>
+<li class="slide" style="--sbg:#1d2e24;--sac:#e8c46a"><div>
+<p class="slide-app"><img class="appicon" src="/icons/cribpm.png" width="46" height="46" alt=""><span>CribPM<span class="slide-tag">Home upkeep</span></span></p>
+<h3>Home maintenance that reminds itself.</h3>
+<ul class="slide-points"><li>A house that glows</li><li>Garage for vehicles and machines</li><li>Schedules by days, miles or hours</li></ul>
+<ul class="slide-stats"><li><b>60</b> preset upkeep tasks</li><li><b>8</b> house areas</li><li><b>12</b> vehicle and machine types</li></ul>
+<a class="slide-go" href="/cribpm/">See CribPM</a></div>
+<img class="slide-shot" src="/slides/cribpm.webp" width="830" height="980" alt="CribPM screens: a cutaway house with rooms glowing by what they need, and one room’s upkeep schedule." loading="lazy"></li>
+<li class="slide" style="--sbg:#1d2e24;--sac:#d9773f"><div>
+<p class="slide-app"><img class="appicon" src="/icons/flockbook.png" width="46" height="46" alt=""><span>FlockBook<span class="slide-tag">Backyard flocks</span></span></p>
+<h3>Flock records without the notebook.</h3>
+<ul class="slide-points"><li>One-tap daily egg count</li><li>Flock records, bird by bird</li><li>Breed finder with pictures</li></ul>
+<ul class="slide-stats"><li><b>37</b> breeds and crosses</li><li><b>12</b> care guides</li><li><b>3</b> birds: chickens, ducks, quail</li></ul>
+<a class="slide-go" href="/flockbook/">See FlockBook</a></div>
+<img class="slide-shot" src="/slides/flockbook.webp" width="830" height="980" alt="FlockBook screens: today’s egg count, and a breed page with hen and rooster pictures." loading="lazy"></li>
+<li class="slide" style="--sbg:#1d2e24;--sac:#d0904f"><div>
+<p class="slide-app"><img class="appicon" src="/icons/canner.png" width="46" height="46" alt=""><span>Canner<span class="slide-tag">Home canning</span></span></p>
+<h3>Canning, the safe way. Food first.</h3>
+<ul class="slide-points"><li>Pick the food, get the method</li><li>Pictured steps, read aloud</li><li>Batch and pantry log</li></ul>
+<ul class="slide-stats"><li><b>35</b> foods</li><li><b>182</b> guided steps</li><li><b>11</b> guides</li></ul>
+<a class="slide-go" href="/canner/">See Canner</a></div>
+<img class="slide-shot" src="/slides/canner.webp" width="830" height="980" alt="Canner screens: June holding a jar of tomatoes, and the list of foods with the method each one needs." loading="lazy"></li>
+<li class="slide" style="--sbg:#1e3a42;--sac:#e8794a"><div>
+<p class="slide-app"><img class="appicon" src="/icons/supperdice.png" width="46" height="46" alt=""><span>SupperDice<span class="slide-tag">What’s for supper?</span></span></p>
+<h3>Supper, decided.</h3>
+<ul class="slide-points"><li>Roll the dice for a meal</li><li>Cooks from your pantry</li><li>77 recipes with plain steps</li></ul>
+<ul class="slide-stats"><li><b>77</b> home recipes</li><li><b>95</b> pantry ingredients</li><li><b>2–10</b> voters per family vote</li></ul>
+<a class="slide-go" href="/supperdice/">See SupperDice</a></div>
+<img class="slide-shot" src="/slides/supperdice.webp" width="830" height="980" alt="SupperDice screens: the dice to tap, and a rolled supper of vegetable beef soup." loading="lazy"></li>
+<li class="slide" style="--sbg:#1f4f8f;--sac:#f0c419"><div>
+<p class="slide-app"><img class="appicon" src="/icons/wonderhouse.png" width="46" height="46" alt=""><span>Wonder House: Kids Science<span class="slide-tag">Home science for kids</span></span></p>
+<h3>Home science for curious kids.</h3>
+<ul class="slide-points"><li>Science Lab, guess first</li><li>A pretend kitchen that cooks</li><li>Workshop builds with real physics</li></ul>
+<ul class="slide-stats"><li><b>28</b> lab discoveries</li><li><b>19</b> real experiments</li><li><b>18</b> badges</li></ul>
+<a class="slide-go" href="/wonderhouse/">See Wonder House: Kids Science</a></div>
+<img class="slide-shot" src="/slides/wonderhouse.webp" width="830" height="980" alt="Wonder House screens: Pip the guide above a house full of rooms, and the room picker." loading="lazy"></li>
+<li class="slide" style="--sbg:#121f18;--sac:#ffd98a"><div>
+<p class="slide-app"><img class="appicon" src="/icons/cratepit.png" width="46" height="46" alt=""><span>CratePit<span class="slide-tag">A free game</span></span></p>
+<h3>Fill the layer. Watch it vanish.</h3>
+<ul class="slide-points"><li>A shadow shows where each crate lands</li><li>Daily pit challenges</li><li>No accounts, ads or tracking</li></ul>
+<ul class="slide-stats"><li><b>Free</b> to play in your browser</li><li><b>3</b> undos every run</li><li><b>0</b> levels: just your best run</li></ul>
+<a class="slide-go" href="/games/">Play CratePit</a></div>
+<img class="slide-shot" src="/slides/cratepit.webp" width="830" height="980" alt="CratePit screens: a crate falling with its shadow below, and crates stacking up in the pit." loading="lazy"></li></ul>
+<div class="deck-bar" hidden><button type="button" data-deck="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-deck="play" aria-label="Pause the slides"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></button><button type="button" data-deck="next" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><span class="deck-count"></span></div>
+</section>
+<script src="/slides.js?v=9fa3458ce0" defer></script>
+
 <section class="band"><h2>What we do</h2>
 <div class="two"><div class="panel"><h3>Apps that do one job well</h3>
 <p>Each of our apps is built around a single job: pricing work, dialing in a rifle, tanning a hide, running a trapline, getting a deer from the field to the freezer, running a meat processing shop, weaving a basket, exploring the Appalachian Trail, keeping up a house, logging eggs, canning safely, picking what's for supper and sparking a kid's curiosity. No accounts, no clutter, and your information stays on your device.</p>

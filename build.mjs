@@ -14,6 +14,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, copyFi
 import { join, dirname } from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import SLIDES from './slides.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const C = JSON.parse(readFileSync(join(root, 'company.json'), 'utf8'));
@@ -361,6 +362,33 @@ function logoBlock() {
 <script src="/blan-logo.js?v=${LOGO_JS_VER}" defer></script>`;
 }
 
+// The rolling slides under the home page's opening section: one per app, words from slides.mjs, phone screens from
+// assets/slides/<slug>.webp. They can be swiped without JavaScript; /slides.js adds the rolling and the buttons.
+const DECK_JS = readFileSync(join(root, 'assets', 'slides.js'), 'utf8');
+const DECK_JS_VER = createHash('sha256').update(DECK_JS).digest('hex').slice(0, 10);
+const DECK_CSS = readFileSync(join(root, 'assets', 'slides.css'), 'utf8').trim();
+const deckItems = () => [...featured.map(a => ({ slug: a.slug, name: a.name, href: `/${a.slug}/`, go: `See ${a.name}` })),
+  ...GAMES.map(g => ({ slug: g.slug, name: g.name, href: '/games/', go: `Play ${g.name}` }))].filter(d => SLIDES[d.slug]);
+function deckBlock() {
+  const slides = deckItems().map((d, i) => {
+    const s = SLIDES[d.slug];
+    return `<li class="slide" style="--sbg:${s.bg};--sac:${s.accent}"><div>
+<p class="slide-app"><img class="appicon" src="/icons/${d.slug}.png" width="46" height="46" alt=""><span>${esc(d.name)}<span class="slide-tag">${esc(s.tag)}</span></span></p>
+<h3>${esc(s.title)}</h3>
+<ul class="slide-points">${s.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+<ul class="slide-stats">${s.stats.map(([n, l]) => `<li><b>${esc(n)}</b> ${esc(l)}</li>`).join('')}</ul>
+<a class="slide-go" href="${d.href}">${esc(d.go)}</a></div>
+<img class="slide-shot" src="/slides/${d.slug}.webp" width="830" height="980" alt="${esc(s.alt)}"${i ? ' loading="lazy"' : ''}></li>`;
+  }).join('\n');
+  const btn = (act, label, d) => `<button type="button" data-deck="${act}" aria-label="${label}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg></button>`;
+  return `<style>${DECK_CSS}</style>
+<section class="deck" id="deck" aria-label="A look at each app">
+<ul class="deck-track" tabindex="0" aria-label="App slides">${slides}</ul>
+<div class="deck-bar" hidden>${btn('prev', 'Previous slide', 'M15 5l-7 7 7 7')}${btn('play', 'Pause the slides', 'M9 5v14M15 5v14')}${btn('next', 'Next slide', 'M9 5l7 7-7 7')}<span class="deck-count"></span></div>
+</section>
+<script src="/slides.js?v=${DECK_JS_VER}" defer></script>`;
+}
+
 function siteIndex() {
   const intro = a => a.listing.description.replace(/\r/g, '').trim().split(/\n\s*\n/)[0];
   const cards = featured.map(a => `<li class="card appfeat" id="app-${a.slug}"><div class="afhead"><a href="/${a.slug}/" tabindex="-1" aria-hidden="true">${appIcon(a, 72)}</a>
@@ -377,6 +405,8 @@ ${a.about ? `<ul class="hl">${a.about.highlights.map(h => `<li>${esc(h)}</li>`).
 <p class="lead">${C.shortName} builds focused apps for the job site, the woods and the kitchen table, and custom tools that fix the small, everyday problems that slow a business down.</p>
 <p class="actions"><a class="btn" href="#apps">Explore the apps</a><a class="btn ghost" href="/custom-tools/">Custom tools for your business</a></p></div>
 ${logoBlock()}</section>
+
+${deckBlock()}
 
 <section class="band"><h2>What we do</h2>
 <div class="two"><div class="panel"><h3>Apps that do one job well</h3>
@@ -639,6 +669,9 @@ write(join(out, 'CNAME'), C.domain + '\n');
 write(join(out, '404.html'), notFoundPage());
 write(join(out, 'favicon.svg'), FAVICON);
 write(join(out, 'blan-logo.js'), LOGO_JS);
+write(join(out, 'slides.js'), DECK_JS);
+mkdirSync(join(out, 'slides'), { recursive: true });
+for (const d of deckItems()) copyFileSync(join(root, 'assets', 'slides', `${d.slug}.webp`), join(out, 'slides', `${d.slug}.webp`));
 write(join(out, 'support', 'index.html'), supportPage());
 write(join(out, 'reviews', 'index.html'), reviewsPage());
 write(join(out, 'games', 'index.html'), gamesPage());

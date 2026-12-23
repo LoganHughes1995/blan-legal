@@ -117,6 +117,13 @@ to another site. The store and desktop apps read it from a different origin, so 
 with `curl -sI https://blanservicesllc.com/quoteledger/prices.json` (expect `200`, `content-type: application/json`
 and `access-control-allow-origin: *`). The price list holds item IDs and ballpark prices only: nothing private.
 
+## The rolling slides on the home page
+
+The words, colors and picture descriptions are in `slides.mjs`, one entry per app; the phone screens are
+`assets/slides/<slug>.webp` (830 x 980, on the same solid color as the entry's `bg`). Slides follow the home page's app
+order, games last, and an app without an entry has no slide. Edit, then run `node build.mjs`. When an app's numbers
+change (guides, recipes, catalog items), change them in `slides.mjs` too.
+
 ## Changing the terms
 
 Edit the template or app file, bump `effectiveDate` (in the app file if it has its own, otherwise in `company.json`), rebuild, recopy into each app, and bump each
