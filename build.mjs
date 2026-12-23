@@ -680,6 +680,8 @@ write(join(out, 'games', 'index.html'), gamesPage());
 // Each game is a finished copy from its own repository in assets/games/<slug>, published as docs/<slug>/.
 for (const g of GAMES) cpSync(join(root, 'assets', 'games', g.slug), join(out, g.slug), { recursive: true });
 for (const g of GAMES) { mkdirSync(join(out, 'icons'), { recursive: true }); copyFileSync(join(root, 'assets', 'icons', `${g.slug}.png`), join(out, 'icons', `${g.slug}.png`)); }
+// The free web version of QuoteLedger, being tried out: nothing links to it and it is not in the sitemap (see README).
+cpSync(join(root, 'assets', 'web', 'quoteledger-try'), join(out, 'quoteledger', 'try'), { recursive: true });
 write(join(out, 'custom-tools', 'index.html'), customToolsPage());
 write(join(out, 'ideas', 'index.html'), ideasPage());
 write(join(out, 'client-privacy', 'index.html'), clientPrivacyPage());

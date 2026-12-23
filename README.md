@@ -123,6 +123,15 @@ The game at https://blanservicesllc.com/cratepit/ is a copy of the CratePit repo
 `index.html`, `manifest.webmanifest` and `icons/` into `assets/games/cratepit/` and run `node build.mjs`. If what a game
 saves, counts or shows (such as ads) changes, update its entry in `GAMES` in `build.mjs`: the Privacy page is built from it.
 
+## QuoteLedger in the browser (being tried out)
+
+https://blanservicesllc.com/quoteledger/try/ is a small free version of QuoteLedger: decks, concrete, fencing and roofing,
+with its own short price list and 3 new quotes a month (counted in the browser). Nothing links to it, it is not in the
+sitemap and it asks search engines to skip it, but anyone with the address can open it. It sends nothing anywhere: quotes
+stay in the visitor's browser. Do not edit `assets/web/quoteledger-try/` by hand: in the QuoteLedger repository run
+`npm run build:web -- <this repository>/assets/web/quoteledger-try`, then `node build.mjs` here. Its prices are the ones
+in QuoteLedger's catalog on the day it was built.
+
 ## The rolling slides on the home page
 
 The words, colors and picture descriptions are in `slides.mjs`, one entry per app; the phone screens are
