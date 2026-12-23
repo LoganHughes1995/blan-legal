@@ -73,6 +73,10 @@ live site never points at a domain that does not work yet:
   apps with a listing are featured on the home page. `stores: { appStore, googlePlay, web }` turns the "Coming soon"
   buttons into download and review buttons: paste the store links there once each app is live, then rebuild.
 - `assets/icons/<slug>.png` - the app's icon (192 x 192), copied to the site by the build.
+- `assets/files/<slug>/<name>` - a file an app downloads from the website, published unchanged as
+  `https://blanservicesllc.com/<slug>/<name>`. Today that is one file: QuoteLedger's catalog price list (below).
+- `purchases.label` (optional) replaces the standard "Price" line on the app's web page, and `faq` (optional, a list
+  of `[question, answer]`) adds the app's own questions above the shared ones in its Support section.
 - The home page, `/custom-tools/` (custom software for small businesses) and `/ideas/` (share an app idea by email)
   are written in `build.mjs` under "website".
 - `build.mjs` - the shared templates. `node build.mjs` writes `docs/` (the public site).
@@ -88,9 +92,34 @@ Never edit `docs/` by hand: the check workflow fails if it does not match `build
 3. Commit both repos. In the app, link Settings/Menu -> Terms of Use and Privacy Policy, and require
    "I agree" on first launch (see the `blan-app-release` skill).
 
+## Publishing QuoteLedger's catalog price list
+
+The QuoteLedger apps look for a newer standard price list about once a day at
+**https://blanservicesllc.com/quoteledger/prices.json** (`BILLING.prices` in QuoteLedger `js/billing.js`). The build
+publishes `assets/files/quoteledger/prices.json` at that address. Each app release also carries the same file, so a
+list with the same version as the one inside the app changes nothing on anyone's phone; only a newer version does.
+
+To publish next month's list:
+
+1. In the QuoteLedger repository, update the prices in `data/materials_catalog_STANDARD_data.csv`, then run
+   `node tools/make_prices.mjs` and `npm run manifest` (the steps are at the top of `tools/make_prices.mjs`). That
+   writes `data/prices.json` with the new version, for example `2027-01`.
+2. Copy it here: `cp ../QuoteLedger/data/prices.json assets/files/quoteledger/prices.json`
+3. `node build.mjs` (copies it to `docs/quoteledger/prices.json`), then `node build.mjs --check`.
+4. Commit both files and merge to `main`. GitHub Pages serves the new list within a few minutes, and phones pick it
+   up at their next daily check. People who chose "Ask me first" are asked; people who chose "Off" are not contacted.
+
+Rules: never edit `docs/quoteledger/prices.json` by hand (the check fails if it differs from the file in
+`assets/files/`), never publish a list with a lower version than the last one, and never rename or move the file:
+apps already on phones only know this address. The file must stay a plain public file with no cookies or redirects
+to another site. The store and desktop apps read it from a different origin, so the host must send
+`Access-Control-Allow-Origin: *` with it; GitHub Pages does that for static files. After the first deploy, confirm
+with `curl -sI https://blanservicesllc.com/quoteledger/prices.json` (expect `200`, `content-type: application/json`
+and `access-control-allow-origin: *`). The price list holds item IDs and ballpark prices only: nothing private.
+
 ## Changing the terms
 
-Edit the template or app file, bump `effectiveDate` in `company.json`, rebuild, recopy into each app, and bump each
+Edit the template or app file, bump `effectiveDate` (in the app file if it has its own, otherwise in `company.json`), rebuild, recopy into each app, and bump each
 app's terms version so people are asked to accept again.
 
 Not legal advice: have a North Carolina attorney review these pages before the apps go on sale.

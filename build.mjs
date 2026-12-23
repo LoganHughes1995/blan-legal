@@ -237,7 +237,8 @@ const paid = a => (a.purchases?.model || 'free') !== 'free';
 const subscription = a => a.purchases?.model === 'subscription';
 const usesRevenueCat = a => JSON.stringify(a.privacy).includes('RevenueCat');
 const platforms = a => ['iPhone', 'iPad', 'Android', ...(a.desktop ? ['Windows', 'Mac'] : [])].join(', ');
-const priceLabel = a => ({ free: 'Free', 'free+iap': 'Free, with optional in-app purchase', subscription: 'Free to try, then subscription', paid: 'Paid', 'paid+iap': 'Paid, with in-app purchases' })[a.purchases?.model || 'free'];
+// An app file may set purchases.label to say the price its own way (QuoteLedger: a free plan and a Pro subscription).
+const priceLabel = a => a.purchases?.label || ({ free: 'Free', 'free+iap': 'Free, with optional in-app purchase', subscription: 'Free to try, then subscription', paid: 'Paid', 'paid+iap': 'Paid, with in-app purchases' })[a.purchases?.model || 'free'];
 
 // App icons live in assets/icons/<slug>.png and are copied to docs/icons/.
 const hasIcon = a => existsSync(join(root, 'assets', 'icons', `${a.slug}.png`));
@@ -286,7 +287,7 @@ function reviewButtons(a) {
 
 // Questions shared by the app pages and the support page. Only the ones that apply to an app are shown.
 function faq(a) {
-  const q = [];
+  const q = [...(a.faq || [])];   // the app's own questions (apps/<slug>.mjs, faq: [[question, answer html], ...]) come first
   if (paid(a)) q.push(['How do I restore a purchase on a new phone?', `Install ${a.name} signed in to the same Apple ID or Google account you bought with, then use <i>Restore purchases</i> in the app's settings or menu. Purchases do not move between Apple and Google.`]);
   if (subscription(a)) q.push(['How do I cancel my subscription?', `On iPhone or iPad: Settings &rsaquo; your name &rsaquo; Subscriptions. On Android: Google Play &rsaquo; your profile picture &rsaquo; Payments &amp; subscriptions &rsaquo; Subscriptions. Deleting the app does not cancel a subscription. You keep access until the end of the period you already paid for.`]);
   if (paid(a)) q.push(['How do I get a refund?', `Apple and Google handle every payment, so refunds are requested from the store you bought from: Apple at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>, Google in Google Play under Payments &amp; subscriptions (or at <a href="https://support.google.com/googleplay/answer/2479637">Google Play Help</a>). We cannot issue store refunds ourselves, but we are glad to help if something is not working.`]);
@@ -628,6 +629,14 @@ for (const a of apps) {
   write(join(out, a.slug, 'index.html'), appIndex(a));
   write(join(out, a.slug, 'terms.html'), terms(a));
   write(join(out, a.slug, 'privacy.html'), privacy(a));
+  // Files an app downloads from the website (QuoteLedger's catalog price list): assets/files/<slug>/<name> is
+  // published as docs/<slug>/<name>, byte for byte. --check fails if the published copy differs from the source.
+  const files = join(root, 'assets', 'files', a.slug);
+  if (existsSync(files)) for (const f of readdirSync(files).sort()) {
+    if (['index.html', 'terms.html', 'privacy.html'].includes(f)) throw new Error(`assets/files/${a.slug}/${f} would replace a generated page`);
+    if (f.endsWith('.json')) JSON.parse(readFileSync(join(files, f), 'utf8'));   // a damaged file must not be published
+    copyFileSync(join(files, f), join(out, a.slug, f));
+  }
 }
 console.log(`docs/: ${apps.length} apps (${apps.map(a => a.slug).join(', ')})`);
 
