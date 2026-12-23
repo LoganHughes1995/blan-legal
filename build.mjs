@@ -230,8 +230,8 @@ const FAVICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 250">$
 const mail = (subject, text = C.email) => `<a href="mailto:${C.email}${subject ? '?subject=' + encodeURIComponent(subject) : ''}">${text}</a>`;
 const mailBtn = (subject, text, cls = 'btn') => `<a class="${cls}" href="mailto:${C.email}?subject=${encodeURIComponent(subject)}">${text}</a>`;
 const header = `<header class="top"><a class="brand" href="/">${LOGO}</a>
-<nav class="menu" aria-label="Main"><a class="nav" href="/#apps">Apps</a><a class="nav" href="/custom-tools/">Custom tools</a><a class="nav" href="/reviews/">Reviews</a><a class="nav" href="/support/">Support</a></nav></header>`;
-const siteFooterLinks = `<p class="muted sitelinks"><a href="/">Home</a> &middot; <a href="/#apps">Apps</a> &middot; <a href="/custom-tools/">Custom tools</a> &middot; <a href="/ideas/">Share an app idea</a> &middot; <a href="/reviews/">Leave a review</a> &middot; <a href="/support/">Support</a> &middot; <a href="/privacy/">Website privacy</a> &middot; <a href="/client-privacy/">Client privacy</a> &middot; <a href="/delete-data/">Delete your data</a> &middot; ${mail('')}</p>
+<nav class="menu" aria-label="Main"><a class="nav" href="/#apps">Apps</a><a class="nav" href="/games/">Games</a><a class="nav" href="/custom-tools/">Custom tools</a><a class="nav" href="/reviews/">Reviews</a><a class="nav" href="/support/">Support</a></nav></header>`;
+const siteFooterLinks = `<p class="muted sitelinks"><a href="/">Home</a> &middot; <a href="/#apps">Apps</a> &middot; <a href="/games/">Games</a> &middot; <a href="/custom-tools/">Custom tools</a> &middot; <a href="/ideas/">Share an app idea</a> &middot; <a href="/reviews/">Leave a review</a> &middot; <a href="/support/">Support</a> &middot; <a href="/privacy/">Website privacy</a> &middot; <a href="/client-privacy/">Client privacy</a> &middot; <a href="/delete-data/">Delete your data</a> &middot; ${mail('')}</p>
 <p class="muted">${C.name} &middot; ${C.cityState}</p>`;
 const sitePage = (title, body, description, path) => page(title, header + body + siteFooterLinks, { site: true, description, path });
 
@@ -380,7 +380,7 @@ ${logoBlock()}</section>
 
 <section class="band"><h2>What we do</h2>
 <div class="two"><div class="panel"><h3>Apps that do one job well</h3>
-<p>${['No','One','Two','Three','Four','Five','Six','Seven','Eight','Nine'][featured.length] ?? featured.length} apps, each built around a single job: pricing work, dialing in a rifle, tanning a hide, running a trapline, getting a deer from the field to the freezer, running a meat processing shop, weaving a basket, exploring the Appalachian Trail, keeping up a house, logging eggs, canning safely, picking what's for supper and sparking a kid's curiosity. No accounts, no clutter, and your information stays on your device.</p>
+<p>Each of our apps is built around a single job: pricing work, dialing in a rifle, tanning a hide, running a trapline, getting a deer from the field to the freezer, running a meat processing shop, weaving a basket, exploring the Appalachian Trail, keeping up a house, logging eggs, canning safely, picking what's for supper and sparking a kid's curiosity. No accounts, no clutter, and your information stays on your device.</p>
 <p><a href="#apps">See the apps &rsaquo;</a></p></div>
 <div class="panel"><h3>Custom tools for small businesses</h3>
 <p>Most businesses have a task that eats an hour a day, or a step that's easy to get wrong. We build small, focused software that takes it off your plate, shaped around the way you already work.</p>
@@ -389,6 +389,7 @@ ${logoBlock()}</section>
 <section class="band" id="apps"><h2>The apps</h2>
 <p class="intro">Each one is coming to iPhone, iPad and Android. Here's what each app does and who it's for. Tap a name for the full store description, price and support.</p>
 <ul class="appfeats">${cards}</ul>
+<p class="ideanote">Taking a break? <a href="/games/">CratePit</a>, our first game, is free to play in your browser, with more games to come.</p>
 <p class="ideanote">Have an idea for an app that doesn't exist yet? <a href="/ideas/">We'd like to hear it &rsaquo;</a></p>
 ${others.length ? `<p class="muted">Also from ${C.shortName}: ${and(others.map(a => `<a href="/${a.slug}/">${a.name}</a>`))}.</p>` : ''}</section>
 
@@ -527,6 +528,28 @@ function ideasPage() {
   return sitePage(`Share an app idea - ${C.shortName}`, body, `Have an idea for an app that doesn't exist yet? Tell ${C.name} about it.`, 'ideas/');
 }
 
+// Games: played in the browser for now. Each one has its own card on /games/ and a mention on the home page.
+const GAMES = [{
+  slug: 'cratepit', name: 'CratePit', sub: 'A 3D falling-crates puzzle',
+  blurb: 'Drop crates into the pit and fill a whole layer with no holes to make it vanish. There are no levels, just one question: how long can your run last?',
+  how: 'Drag to move, tap to spin, swipe down to drop. The shadow shows where each crate will land, and you start every run with three undos.',
+  play: 'https://loganhughes1995.github.io/CratePit/',
+  privacy: 'CratePit saves only your best run and your game settings on your device. It has no accounts, ads, analytics or tracking, and sends nothing anywhere.',
+}];
+const gameIcon = (g, size) => `<img class="appicon" src="/icons/${g.slug}.png" width="${size}" height="${size}" alt="${esc(g.name)} icon">`;
+function gamesPage() {
+  const cards = GAMES.map(g => `<li class="card appfeat" id="game-${g.slug}"><div class="afhead">${gameIcon(g, 72)}
+<div><h3>${esc(g.name)}</h3><p class="sub">${esc(g.sub)}</p><p class="muted">Free to play in your browser</p></div></div>
+<div class="afbody"><div><p>${esc(g.blurb)}</p><p>${esc(g.how)}</p>
+<p class="actions"><a class="btn" href="${g.play}">Play ${esc(g.name)}</a></p></div>
+<ul class="hl"><li>${esc(g.privacy)}</li><li>Works on iPhone, iPad, Android and computer browsers. On a phone, add it to your home screen to play it like an app.</li></ul></div></li>`).join('\n');
+  const body = `<h1>Games</h1>
+<p class="lead">Something to play when the work is done. Our games are free to play right in your browser.</p>
+<ul class="appfeats">${cards}</ul>
+<p class="ideanote"><b>More to come.</b> We're working on more games. Have one you'd like to see, or found a bug? ${mail('Game idea', 'Email us')}.</p>`;
+  return sitePage(`Games - ${C.shortName}`, body, `Games from ${C.name}: ${GAMES.map(g => g.name).join(', ')}, free to play in your browser.`, 'games/');
+}
+
 // "Leave a review": one place that sends people to each app's store listing. The App Store link opens the
 // write-a-review sheet (action=write-review); Google Play has no direct review link, so it opens the listing,
 // where "Rate this app" sits under the description. Apps without a store link yet show "Coming soon".
@@ -569,7 +592,7 @@ function deleteDataPage() {
 <h2>1. Delete the data on your device</h2>
 <dl><dt>iPhone or iPad</dt><dd>Touch and hold the app icon, tap <i>Remove App</i>, then <i>Delete App</i>. Or go to Settings &rsaquo; General &rsaquo; iPhone Storage, choose the app and tap <i>Delete App</i>.</dd>
 <dt>Android</dt><dd>Touch and hold the app icon, tap <i>App info</i>, then <i>Uninstall</i>. To erase the data but keep the app, choose <i>Storage</i> &rsaquo; <i>Clear storage</i> instead.</dd>
-<dt>Website versions</dt><dd>Clear this site's data in your browser settings (cookies and site data / website data).</dd>
+<dt>Website versions and ${GAMES.map(g => g.name).join(', ')}</dt><dd>Clear the site's data in your browser settings (cookies and site data / website data).</dd>
 <dt>Windows or Mac (QuoteLedger desktop)</dt><dd>Uninstall the app, then delete the QuoteLedger folder in your user application-data folder.</dd></dl>
 <p>Backups and exports you made yourself (for example files you saved or shared, or your device's own iCloud or Google backup) are yours; delete them where you saved them.</p>
 <h2>2. Ask us to delete anything held by our service providers</h2>
@@ -588,6 +611,8 @@ function sitePrivacyPage() {
 <h2>Our apps</h2>
 <p>Each app has its own Privacy Policy that says exactly what it does with information:</p>
 <ul>${apps.map(a => `<li><a href="/${a.slug}/privacy.html">${a.name} Privacy Policy</a></li>`).join('')}</ul>
+<h2>Our games</h2>
+<p>${GAMES.map(g => esc(g.privacy)).join(' ')} Our games are hosted by GitHub Pages, like this website (see below).</p>
 <h2>This website</h2>
 <p>This website (${C.domain}) has no accounts, forms, cookies, ads, analytics or tracking. It is hosted by GitHub Pages, which, like any web host, may log technical information such as your IP address to deliver and secure the site; see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>. We do not receive those logs.</p>
 <p>If you email us, we receive your email address and whatever you write, and use it only to answer you, to keep records the law requires, and to fix problems you report. We do not sell or share it, or add you to a mailing list. Our email is hosted by Google Workspace. To have your emails deleted, see <a href="/delete-data/">Delete your data</a>.</p>
@@ -616,6 +641,8 @@ write(join(out, 'favicon.svg'), FAVICON);
 write(join(out, 'blan-logo.js'), LOGO_JS);
 write(join(out, 'support', 'index.html'), supportPage());
 write(join(out, 'reviews', 'index.html'), reviewsPage());
+write(join(out, 'games', 'index.html'), gamesPage());
+for (const g of GAMES) { mkdirSync(join(out, 'icons'), { recursive: true }); copyFileSync(join(root, 'assets', 'icons', `${g.slug}.png`), join(out, 'icons', `${g.slug}.png`)); }
 write(join(out, 'custom-tools', 'index.html'), customToolsPage());
 write(join(out, 'ideas', 'index.html'), ideasPage());
 write(join(out, 'client-privacy', 'index.html'), clientPrivacyPage());
@@ -626,7 +653,7 @@ write(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${C.publicBase
 write(join(out, 'app-ads.txt'), C.admobPublisherId
   ? `google.com, ${C.admobPublisherId}, DIRECT, f08c47fec0942fa0\n`
   : `# ${C.name} - authorized ad sellers for our apps (IAB app-ads.txt).\n# Add the AdMob publisher ID (pub-...) to company.json as admobPublisherId and rebuild.\n`);
-const sitemapPaths = ['', 'custom-tools/', 'reviews/', 'client-privacy/', 'ideas/', 'support/', 'privacy/', 'delete-data/', ...apps.flatMap(a => [`${a.slug}/`, `${a.slug}/terms.html`, `${a.slug}/privacy.html`])];
+const sitemapPaths = ['', 'games/', 'custom-tools/', 'reviews/', 'client-privacy/', 'ideas/', 'support/', 'privacy/', 'delete-data/', ...apps.flatMap(a => [`${a.slug}/`, `${a.slug}/terms.html`, `${a.slug}/privacy.html`])];
 write(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapPaths.map(p => `<url><loc>${C.publicBaseUrl}/${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 for (const a of apps) {
   if (hasIcon(a)) { mkdirSync(join(out, 'icons'), { recursive: true }); copyFileSync(join(root, 'assets', 'icons', `${a.slug}.png`), join(out, 'icons', `${a.slug}.png`)); }
