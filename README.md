@@ -144,4 +144,7 @@ change (guides, recipes, catalog items), change them in `slides.mjs` too.
 Edit the template or app file, bump `effectiveDate` (in the app file if it has its own, otherwise in `company.json`), rebuild, recopy into each app, and bump each
 app's terms version so people are asked to accept again.
 
+When only an app's privacy policy changes, set `privacyDate` in its app file instead; the privacy page uses it and the terms keep
+`effectiveDate`.
+
 Not legal advice: have a North Carolina attorney review these pages before the apps go on sale.

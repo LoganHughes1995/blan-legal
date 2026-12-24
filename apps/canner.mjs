@@ -4,6 +4,7 @@
 export default {
   slug: 'canner',
   effectiveDate: 'December 20, 2026',
+  privacyDate: 'December 24, 2026',   // privacy only; the terms keep effectiveDate
   name: 'Canner',
   tagline: 'June\'s step-by-step field guide to safe home canning. Tested recipes only.',
   listing: {

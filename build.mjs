@@ -201,7 +201,7 @@ function privacy(a) {
   const P = a.privacy;
   const s = [];
   s.push(`<h1>${a.name} Privacy Policy</h1>
-<p class="muted">Effective ${a.effectiveDate ?? C.effectiveDate}. Published by ${C.name}. Public copy: <a href="${url(a.slug, 'privacy')}">${url(a.slug, 'privacy')}</a></p>
+<p class="muted">Effective ${a.privacyDate ?? a.effectiveDate ?? C.effectiveDate}. Published by ${C.name}. Public copy: <a href="${url(a.slug, 'privacy')}">${url(a.slug, 'privacy')}</a></p>
 <div class="box"><b>The short version:</b> ${P.summary}</div>`);
   s.push(`<h2>1. Information we collect</h2>${P.collect}`);
   s.push(`<h2>2. Information saved on your device</h2>${P.device}
