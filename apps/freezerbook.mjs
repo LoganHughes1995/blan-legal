@@ -42,8 +42,8 @@ EASY TO FIND YOUR PLACE
 • "Where the sources differ" notes when trusted sources disagree, and the sources on every guide
 • Bigger or smaller text, your choice
 
-HANDS-FREE
-• Big Back, Again and Next buttons, the screen stays on, and your phone's own voice reads each step
+SLIDES
+• One step per screen with big Previous, Play and Next buttons that stay in the same place, the screen stays on, and Play reads the step to you
 
 YOURS, ON THIS PHONE
 • No account, no ads, works offline
@@ -61,7 +61,7 @@ Privacy Policy: https://blanservicesllc.com/freezerbook/privacy.html`,
       'Deer\'s 17 guides in 7 stages, field dressing to pressure canning, checked against extension, USDA, CDC and state agency sources',
       'Tap-the-deer cut chart, a yield estimate and a processor cut sheet you can text or email',
       'A freezer list by animal, sorted oldest first, with a monthly reminder',
-      'Hands-free mode: big buttons, screen kept on, every step read aloud',
+      'Slides: one step per screen, big buttons, screen kept on, Play reads each step',
       'Pick up where you left off, search, backup and CSV export',
     ],
   },

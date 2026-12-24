@@ -16,7 +16,7 @@ export default {
     stats: [['532', 'places'], ['~2,190', 'miles'], ['14', 'states']],
     alt: 'AT Map screens: the hand-drawn trail map at Springer Mountain, Georgia, and the Trail Passport with its stamps.' },
   freezerbook: { bg: '#1d2e24', accent: '#d9773f', tag: 'Field to freezer', title: 'Know what’s in the freezer.',
-    points: ['Step by step, every animal', 'Hands-free, read aloud', 'Tap-the-deer cut map'],
+    points: ['Step by step, every animal', 'One step per slide, read aloud', 'Tap-the-deer cut map'],
     stats: [['11', 'animals'], ['17', 'deer guides'], ['50', 'state agencies linked']],
     alt: 'FreezerBook screens: the home page, and a pictured step for chilling meat before grinding.' },
   hidetan: { bg: '#1d2e24', accent: '#d9773f', tag: 'Hide & fur tanning', title: 'Hide & fur tanning, step by step.',

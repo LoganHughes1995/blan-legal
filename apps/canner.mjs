@@ -24,7 +24,7 @@ WHAT ARE YOU CANNING?
 GENERAL INSTRUCTIONS
 • Ten sections, 173 steps: know your gear, pantry staples and spices, garden to kitchen, prep like June, water bath canning, pressure canning, pickles, jam and fruit, tomatoes, vegetables and meals, cool, seal and store, and fix it
 • A still picture of June doing it on most steps
-• "Hear this step" reads each step in June's voice, at the speed you pick
+• "Play" reads each step in June's voice, at the speed you pick
 • Pick what you're canning on Garden, Prep, Water Bath and Pressure, and the picture and notes change to match
 • "Watch it done" videos for water bath, pressure, pickles and jam, and tomatoes and vegetables, made by other people and linked for reference only
 
@@ -51,7 +51,7 @@ Privacy Policy: https://blanservicesllc.com/canner/privacy.html`,
     highlights: [
       'Pick one of 35 foods and follow it start to finish in one flow',
       'Safety first, then general instructions for gear, prep, water bath and pressure canning, storage and fixes',
-      'A still picture of June on most steps, and "Hear this step" in June\'s voice',
+      'A still picture of June on most steps, and "Play" in June\'s voice',
       'A processing timer, canning-day checklist, jar inventory, unit converter and reference charts',
       'A batch and pantry log and a notebook, with spreadsheet export and backup',
     ],
@@ -81,7 +81,7 @@ Privacy Policy: https://blanservicesllc.com/canner/privacy.html`,
     permissions: [],
     thirdParties: [
       `<b>Report a problem and crash reports:</b> "Report a problem" (or "Send crash report" after an error) opens your own mail app with an email to blanservicesllc@blanservicesllc.com, filled in with the app name and version, the screen you were on, the time and, after a crash, the error message. Nothing is sent until you read it and tap Send yourself, and you can edit or delete anything in it first.`,
-      `<b>June's voice:</b> "Hear this step" plays June's recorded clips. They come from Canner's own site, the same place as the app, and only download when you tap the button; your phone keeps a copy so they work offline later. If a clip cannot play, your phone's built-in voice reads the step instead, on the phone. Canner never uses your microphone and never records what you say.`,
+      `<b>June's voice:</b> "Play" plays June's recorded clips. They come from Canner's own site, the same place as the app, and only download when you tap the button; your phone keeps a copy so they work offline later. If a clip cannot play, nothing is read in its place. Canner never uses your microphone and never records what you say.`,
       `<b>Watch it done videos:</b> The "Watch it done" videos are links to YouTube. Nothing loads from YouTube until you tap a link; it then opens on YouTube, where YouTube's (Google's) own privacy policy applies, not this one.`,
       `<b>Fonts and hosting:</b> Canner's pages, pictures, voice clips and its two typefaces (Bitter and Inter) all come from Canner's own site, served by GitHub Pages. Nothing is loaded from Google Fonts or any other outside service. Like any website, GitHub Pages receives the basic details every browser sends when it asks for a file (such as your IP address and browser type) under GitHub's own privacy policy. Canner sends it nothing you have typed.`,
     ],
