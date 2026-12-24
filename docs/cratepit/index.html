@@ -4,7 +4,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Crate Pit">
-<meta name="theme-color" content="#121d17"><meta name="cratepit-version" content="2026-12-23.4"><title>Crate Pit: free 3D falling-crates puzzle with a new daily pit</title>
+<meta name="theme-color" content="#121d17"><meta name="cratepit-version" content="2026-12-23.5"><title>Crate Pit: free 3D falling-crates puzzle with a new daily pit</title>
 <meta name="description" content="Drop crates into the pit and fill whole layers to vanish them. Play free in your browser, with a new daily pit every day: the same 30 crates for everyone, one try.">
 <link rel="canonical" href="https://blanservicesllc.com/cratepit/"><meta property="og:title" content="Crate Pit"><meta property="og:type" content="website"><meta property="og:url" content="https://blanservicesllc.com/cratepit/">
 <meta property="og:description" content="A free 3D falling-crates puzzle with a new daily pit every day. Same 30 crates for everyone, one try."><meta property="og:image" content="https://blanservicesllc.com/cratepit/icons/icon-512.png">
@@ -85,7 +85,7 @@ body.hand-left .padrow #drop{order:-1}
 #final{font-size:20px;font-weight:750;margin:0 0 10px}
 #msg .stats{font-size:15px;line-height:1.6;margin:0 0 18px;max-width:320px}
 .endrow{display:flex;flex-direction:column;gap:10px;width:min(260px,100%)}.endrow button,#dailystart{min-height:52px;font-size:17px;padding:6px 22px 11px;border-radius:14px}
-#msg pre{font:inherit;font-size:17px;line-height:1.25;letter-spacing:1px;margin:10px 0}
+#endtip{font-size:14px;line-height:1.45;margin:0 0 14px;max-width:320px;opacity:.92}#msg pre{font:inherit;font-size:17px;line-height:1.25;letter-spacing:1px;margin:10px 0}
 #dailystart{margin-top:10px}#start .small{font-size:13px;margin:8px 0 0;opacity:.85}
 #game{cursor:grab}#game.dragging{cursor:grabbing}
 .formouse{display:none}@media(hover:hover) and (pointer:fine){.formouse{display:block}.fortouch{display:none}}
@@ -129,7 +129,7 @@ body.hand-left .padrow #drop{order:-1}
 <li><b>Shadow colours:</b> <b class="g">green</b> clean landing, <b class="y">yellow</b> a pocket you can still fill, <b class="r">red</b> a sealed void nothing can reach. Chain green landings near the bottom of the pit for streak bonus points; stacking a tall tower earns no bonus.</li>
 <li><b>Tap the minimap</b> to expand it (the fall pauses); tap again to shrink and resume. In Menu you can switch it between fullest-layer, iso red-voids, or off.</li>
 <li><b>Pause</b> freezes the fall so you can bounce between Iso/Top and Rotate view to inspect the pit — moving and dropping stay locked, so it's fair.</li>
-<li>You start with <b>3 undos</b> — they work while playing or paused, and even bring back a layer that just vanished.</li>
+<li><b>Undo as often as you like.</b> The first 2 are free. After that each one costs points: 5% of your score, then 10%, 15% and so on, up to 50%. Undo works while playing or paused, and even brings back a layer that just vanished.</li>
 </ul><button class="primary" id="tipclose">Got it</button></div>
 <button class="mvbtn" id="mvL" aria-label="Move left"><svg class="i" aria-hidden="true"><use href="#i-l"/></svg><small>Left</small></button>
 <button class="mvbtn" id="mvR" aria-label="Move right"><svg class="i" aria-hidden="true"><use href="#i-r"/></svg><small>Right</small></button>
@@ -138,13 +138,13 @@ body.hand-left .padrow #drop{order:-1}
 <p class="fortouch">Drag to move · tap to spin · swipe down or DROP to drop.</p><p class="formouse">Drag the crate where you want it and let go to drop it. Click to spin. Arrow keys and Space work too.</p>
 <p>Shadow shows the landing: <b class="g">green</b> clean, <b class="y">yellow</b> pocket, <b class="r">red</b> sealed void.</p>
 <p>Fill a whole layer and it vanishes. The first one only has 5 holes. How long can your run last?</p>
-<p>You start with <b>3 undos</b>.</p>
+<p>Undo any time: <b>the first 2 are free</b>.</p>
 <p class="go">Press Start below, or play today's pit:</p><button id="dailystart">Daily pit</button><p class="small">Same 30 crates for everyone. One try a day.</p></div>
-<div id="msg"><h2 id="msgtitle">Pit full!</h2><p id="final"></p><div class="stats" id="finalstats"></div><div class="endrow"><button class="primary" id="share" style="display:none">Share result</button><button class="primary" id="again">Play again</button><button id="dailyend">Daily pit</button></div><a class="bylink" href="https://blanservicesllc.com/">‹ BLAN Services home</a></div></div>
+<div id="msg"><h2 id="msgtitle">Pit full!</h2><p id="final"></p><div class="stats" id="finalstats"></div><p id="endtip"></p><div class="endrow"><button class="primary" id="share" style="display:none">Share result</button><button class="primary" id="again">Play again</button><button id="dailyend">Daily pit</button></div><a class="bylink" href="https://blanservicesllc.com/">‹ BLAN Services home</a></div></div>
 <div class="pad">
 <div class="padrow"><button id="spin"><svg class="i" aria-hidden="true"><use href="#i-spin"/></svg><span>Spin</span></button><button id="fliplr"><svg class="i" aria-hidden="true"><use href="#i-fliplr"/></svg><span>Flip L/R</span></button>
 <button id="flipfb"><svg class="i" aria-hidden="true"><use href="#i-flipfb"/></svg><span>Flip F/B</span></button><button id="rotate"><svg class="i" aria-hidden="true"><use href="#i-rotate"/></svg><span>Rotate view</span></button></div>
-<div class="padrow"><button id="drop" class="drop"><svg class="i" aria-hidden="true"><use href="#i-drop"/></svg><span>DROP</span></button><button id="undo" disabled><svg class="i" aria-hidden="true"><use href="#i-undo"/></svg><span>Undo 3</span></button><button id="restart2"><svg class="i" aria-hidden="true"><use href="#i-restart"/></svg><span>Restart</span></button><button id="view"><svg class="i" aria-hidden="true"><use href="#i-view"/></svg><span>View: Iso</span></button><button id="pause"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span>Start</span></button></div>
+<div class="padrow"><button id="drop" class="drop"><svg class="i" aria-hidden="true"><use href="#i-drop"/></svg><span>DROP</span></button><button id="undo" disabled><svg class="i" aria-hidden="true"><use href="#i-undo"/></svg><span>Undo 2</span></button><button id="restart2"><svg class="i" aria-hidden="true"><use href="#i-restart"/></svg><span>Restart</span></button><button id="view"><svg class="i" aria-hidden="true"><use href="#i-view"/></svg><span>View: Iso</span></button><button id="pause"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span>Start</span></button></div>
 </div>
 <button id="menubtn"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg><span>Menu</span></button>
 <div id="ask" role="alertdialog" aria-modal="true" aria-labelledby="askt" aria-describedby="askd"><div class="card">
@@ -154,9 +154,9 @@ body.hand-left .padrow #drop{order:-1}
 <a class="bylink homelink" href="https://blanservicesllc.com/">‹ BLAN Services home</a>
 <button class="primary" id="dailymenu">Daily pit</button>
 <h2>Menu · How to play</h2>
-<div class="help"><b>With a mouse:</b> press on the pit, drag the crate where you want it and let go to drop it. Click to spin. Changed your mind? Press Esc, or let go outside the pit, and it will not drop. Keys: arrows move, Space drops, R spins, F and G flip, C rotates the view, U undoes, P pauses.</div><div class="help" style="margin-top:8px"><b>On the pit, by touch:</b> tap to spin · swipe down to drop · pinch to zoom. Shadow = landing spot: <b class="g">green</b> clean, <b class="y">yellow</b> fillable pocket, <b class="r">red</b> sealed void. Drag on the pit to move, or use the on-screen buttons: Left / Right in the bottom corners, Back/Front down the side, DROP on your hand side (swap with the left/right-hand setting below). Fill a whole layer and it vanishes, so the working field stays on the same plane. The number on a crate is its layer height; crates deeper in the pit look darker. The little top-down map top-left shows your fullest layer: <b class="r">red squares</b> are the holes still needed (only holes reachable from above; sealed voids are ignored). Tap the minimap to expand it (pauses); Menu can switch it to iso red-voids or off. Tap the lightbulb for tips. Flip L/R tips the crate sideways; Flip F/B tips it forward/back — spin, flips and Rotate view pause the fall briefly so you can grasp the new orientation. Pause just pauses (no instructions) so you can bounce between Iso/Top and Rotate view to inspect the pit. There are no levels: it's a longest-run game, and the drop only creeps faster the more layers you clear. In Top view, dragging left/right/up/down always moves that way on screen, whatever corner orientation you're in. <b>Undo:</b> you start each run with 3 undos. Undo takes back the last crate you placed (score, layers and streak go back too) and drops it again from the top — it works while playing and while paused. <b>Restart</b> starts a fresh run with 3 new undos.</div>
+<div class="help"><b>With a mouse:</b> press on the pit, drag the crate where you want it and let go to drop it. Click to spin. Changed your mind? Right-click or press Esc before you let go and the crate goes back where you picked it up. Keys: arrows move, Space drops, R spins, F and G flip, C rotates the view, U undoes, P pauses.</div><div class="help" style="margin-top:8px"><b>On the pit, by touch:</b> tap to spin · swipe down to drop · pinch to zoom. Shadow = landing spot: <b class="g">green</b> clean, <b class="y">yellow</b> fillable pocket, <b class="r">red</b> sealed void. Drag on the pit to move, or use the on-screen buttons: Left / Right in the bottom corners, Back/Front down the side, DROP on your hand side (swap with the left/right-hand setting below). Fill a whole layer and it vanishes, so the working field stays on the same plane. The number on a crate is its layer height; crates deeper in the pit look darker. The little top-down map top-left shows your fullest layer: <b class="r">red squares</b> are the holes still needed (only holes reachable from above; sealed voids are ignored). Tap the minimap to expand it (pauses); Menu can switch it to iso red-voids or off. Tap the lightbulb for tips. Flip L/R tips the crate sideways; Flip F/B tips it forward/back — spin, flips and Rotate view pause the fall briefly so you can grasp the new orientation. Pause just pauses (no instructions) so you can bounce between Iso/Top and Rotate view to inspect the pit. There are no levels: it's a longest-run game, and the drop only creeps faster the more layers you clear. In Top view, dragging left/right/up/down always moves that way on screen, whatever corner orientation you're in. <b>Undo:</b> you start each run with 3 undos. Undo takes back the last crate you placed (score, layers and streak go back too) and drops it again from the top — it works while playing and while paused. <b>Restart</b> starts a fresh run with 3 new undos.</div>
 <div class="help" style="margin-top:8px"><b>Streaks:</b> back-to-back <b class="g">green</b> landings build a clean streak — bonus points each time the crate also lands low in the pit (within a layer of the lowest spot), and clearing a layer with a streak going multiplies the layer points. Yellow, or a green landing high on a tower, holds your streak, red breaks it.</div>
-<div class="help" style="margin-top:8px"><b>Daily pit:</b> everyone gets the same pit and the same 30 crates each day, and one try. Highest score wins, so take your time. Leave whenever you like: your progress is saved until midnight. Undos work until the last crate lands.</div>
+<div class="help" style="margin-top:8px"><b>Daily pit:</b> everyone gets the same pit and the same 30 crates each day, and one try. Highest score wins, so take your time. Leave whenever you like: your progress is saved until midnight. Undos work until the last crate lands, and cost the same for everyone.</div>
 <div class="sheetrow"><button id="view2">View: Iso</button><button id="rotate2">Rotate view</button></div>
 <div class="toggles"><button id="handbtn">Right-hand controls</button></div>
 <div class="toggles"><button id="minimodebtn">Minimap: Fullest layer</button></div>
@@ -181,7 +181,8 @@ let grid,piece,nextShape,score,lines,dropMs,acc,last,paused,over,view='iso';
 let daily=null; // the daily pit being played, or null in the endless game
 let started=false,runMs=0,tempPaused=false,tempTimer=null;
 const locked=()=>!piece||over||!started||(paused&&!tempPaused); // turn-pauses still accept input
-let undos=3,undoStack=[],openIdx=0; // 3 undos per run, usable playing or paused // longest-run game: no levels
+const FREE_UNDOS=2;
+let undoUsed=0,undoStack=[],openIdx=0; // undo is unlimited; after the free ones each costs a growing share of the score // longest-run game: no levels
 let corner=0; // which corner the iso view looks from, 0..3
 let userZoom=1,panX=0,panY=0; // pinch/button zoom on top of the fit-to-screen scale
 let best=+localStorage.getItem('cratepit2-best')||0; // namespaced: testing this copy never touches the original's best
@@ -343,20 +344,26 @@ function snapshotRun(){
   piece:{shape:piece.shape,cells:piece.cells.map(c=>c.slice()),x:piece.x,y:piece.y,z:H-1},
   nextShape,score,lines,dropMs,streak,bestStreak,locks,runMs,bag:bag.slice(),lastDrawn,openIdx,marks:daily?daily.marks:''};
 }
+/* Share of the score the next undo costs: two free, then 5%, 10%, 15%... up to 50%. */
+function undoPct(){return Math.min(50,Math.max(0,undoUsed+1-FREE_UNDOS)*5);}
 function undo(){
- if(!started||undos<=0||!undoStack.length||(daily&&over))return false;
- const s=undoStack.pop();undos--;
+ if(!started||!undoStack.length||(daily&&over))return false;
+ const cost=Math.ceil(score*undoPct()/100);
+ const s=undoStack.pop();undoUsed++;
+ // take it off the older snapshots too, or a second undo would hand the points back
+ s.score=Math.max(0,s.score-cost);for(const q of undoStack)q.score=Math.max(0,q.score-cost);
  grid=s.grid;piece=s.piece;nextShape=s.nextShape;score=s.score;lines=s.lines;
  dropMs=s.dropMs;streak=s.streak;bestStreak=s.bestStreak;locks=s.locks;
  runMs=s.runMs;bag=s.bag;lastDrawn=s.lastDrawn;openIdx=s.openIdx;if(daily)daily.marks=s.marks;
  over=false;acc=0;particles=[];slabs=[];freshTurns();$('wrap').classList.remove('is-over');
  $('msg').style.display='none';$('banner').classList.remove('show');
+ if(cost)scorePop('Undo  −'+cost+' pts','bad');
  if(daily)saveDaily();
  updateHint();draw();return true;
 }
 function lock(){
  undoStack.push(snapshotRun());
- if(undoStack.length>12)undoStack.shift();
+ if(undoStack.length>300)undoStack.shift();
  const kind=shadowInfo().kind; // judged before the crate lands
  // A clean landing only earns streak if it is also low: within one layer of
  // the lowest column. Otherwise a pointless tower would rack up bonuses.
@@ -413,6 +420,18 @@ function hardDrop(){
  if(locked())return;
  const lz=landingZ();dropTrail(lz);score+=(piece.z-lz)*2;piece={...piece,z:lz};lock();
 }
+/* One tip on the round-end card: the one that fits how the run went, else the next in turn. */
+const END_TIPS=['Rotate the view before you drop: holes behind tall stacks show up.',
+ 'Red squares on the little map are the holes your fullest layer still needs.',
+ 'Chain green landings near the bottom of the pit for streak points.',
+ 'The first 2 undos are free. After that each one costs a bigger share of your score.',
+ 'Clearing two layers at once is worth three times one layer.',
+ 'Pause freezes the fall. Look around the pit from every side, then carry on.'];
+if(mouseFirst)END_TIPS.push('Changed your mind while dragging? Right-click or press Esc and the crate goes back.');
+function endTip(){
+ const i=(recall('cratepit-tip')||0)%END_TIPS.length;store('cratepit-tip',i+1);
+ $('endtip').innerHTML='<b>Tip:</b> '+(!daily&&lines===0?'Fill the 5 holes in the floor first: one full layer and it vanishes.':bestStreak<2&&locks>8?'Aim for a green shadow. Yellow leaves a pocket, red seals a hole you can\'t reach.':END_TIPS[i]);
+}
 function gameOver(){
  if(daily){finishDaily();return;}
  $('msgtitle').textContent='Pit full!';$('again').textContent='Play again';$('share').style.display='none';$('dailyend').style.display='';dailyLabels();
@@ -428,7 +447,7 @@ function gameOver(){
  $('finalstats').innerHTML='Best <b>'+best+'</b> · Layers cleared <b>'+lines+'</b><br>'+
    'Run lasted <b>'+fmtTime(runMs)+'</b> · Best clean streak <b>×'+bestStreak+'</b><br>'+
    'Pit filled <b>'+pitPct+'%</b> · Fullest layer <b>'+layerPct+'%</b>'+toBest+'<br>'+soClose.replace(/<br>$/,'');
- $('msg').style.display='flex';sfx('over');buzz([60,50,60]);sync();
+ endTip();$('msg').style.display='flex';sfx('over');buzz([60,50,60]);sync();
 }
 function fmtTime(ms){const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
 function clearTempPause(){
@@ -457,7 +476,7 @@ function startGame(){
  updateHint();draw();
 }
 function restart(startNow){
- grid=daily?daily.grid.map(l=>l.map(r=>r.slice())):openingGrid();score=0;lines=0;dropMs=1700;openIdx=0;acc=0;undos=3;undoStack=[];over=false;nextShape=null;runMs=0;
+ grid=daily?daily.grid.map(l=>l.map(r=>r.slice())):openingGrid();score=0;lines=0;dropMs=1700;openIdx=0;acc=0;undoUsed=0;undoStack=[];over=false;nextShape=null;runMs=0;
  streak=0;bestStreak=0;locks=0;bag=[];lastDrawn=null;particles=[];slabs=[];bestAtStart=best;$('wrap').classList.remove('is-over');
  clearTempPause();
  started=startNow!==false;paused=!started;
@@ -537,7 +556,7 @@ function sync(){
  if(grid)for(let z=0;z<H;z++){let n=0;for(const row of grid[z])for(const v of row)if(v)n++;fullest=Math.max(fullest,n);}
  const pct=Math.round(fullest/(W*D)*100);
  $('pfill').style.width=pct+'%';
- setBtn('undo','Undo '+undos);$('undo').disabled=(daily&&over)||!(started&&undos>0&&undoStack.length);
+ {const left=FREE_UNDOS-undoUsed,say=left>0?'Undo: '+left+' free left':'Undo: costs '+undoPct()+'% of your score';setBtn('undo',left>0?'Undo '+left:'−'+undoPct()+'%');$('undo').title=say;$('undo').setAttribute('aria-label',say);}$('undo').disabled=(daily&&over)||!(started&&undoStack.length);
  $('s-score').textContent=score;$('s-bl').textContent=daily?'Left':'Best';$('s-best').textContent=daily?DAILY_N-locks:best;$('s-lines').textContent=lines;
  $('s-time').textContent=fmtTime(runMs);$('s-pct').textContent=pct+'%';
  if(!nextShape&&$('s-next').title!=='none'){$('s-next').title='none';$('s-next').textContent='Last';}
@@ -826,14 +845,14 @@ function updateViewButtons(){
 }
 // View/rotate work DURING pause (inspect the pit from every side); moving,
 // flipping and dropping stay locked while paused so it stays fair.
-function rotateView(){corner=(corner+1)%4;updateViewButtons();draw();tempPause(1000);}
+function rotateView(){corner=(corner+1)%4;updateViewButtons();draw();tempPause(700);}
 function toggleView(){view=view==='iso'?'top':'iso';updateViewButtons();draw();}
 $('rotate').onclick=rotateView;$('rotate2').onclick=rotateView;
 $('view').onclick=toggleView;$('view2').onclick=toggleView;
-function spin(){if(tryTransform(c=>[-c[1],c[0],c[2]])){sfx('spin');tempPause(600);}}
+function spin(){if(tryTransform(c=>[-c[1],c[0],c[2]])){sfx('spin');tempPause(400);}}
 $('spin').onclick=spin;
-function flipLR(){if(tryTransform(c=>[c[2],c[1],-c[0]])){sfx('spin');tempPause(800);}}  // tip sideways, left/right
-function flipFB(){if(tryTransform(c=>[c[0],-c[2],c[1]])){sfx('spin');tempPause(800);}}  // tip forward/back
+function flipLR(){if(tryTransform(c=>[c[2],c[1],-c[0]])){sfx('spin');tempPause(550);}}  // tip sideways, left/right
+function flipFB(){if(tryTransform(c=>[c[0],-c[2],c[1]])){sfx('spin');tempPause(550);}}  // tip forward/back
 $('fliplr').onclick=flipLR;$('flipfb').onclick=flipFB;
 $('drop').onclick=hardDrop;
 $('restart').onclick=askRestart;$('restart2').onclick=askRestart;$('again').onclick=()=>leaveDaily();
@@ -995,9 +1014,17 @@ cv.addEventListener('touchend',e=>{
 });
 cv.addEventListener('touchcancel',()=>{ts=null;pinch=null;});
 /* Mouse: press on the pit, drag, let go to drop. The crate follows the pointer cell by cell in either view.
-   A press without a drag spins, like a tap. Esc, or letting go outside the pit, leaves the crate falling. */
+   A press without a drag spins, like a tap. Esc, or a right-click, puts the crate back where it was picked up; letting go outside the pit just leaves it falling. */
 let grab=null;
 function endGrab(){grab=null;cv.classList.remove('dragging');}
+function cancelGrab(){ // changed your mind: back to where it was picked up, still falling
+ const g=grab;endGrab();
+ if(!g||locked()||g.locks!==locks||(piece.x===g.px&&piece.y===g.py))return;
+ const t={...piece,x:g.px,y:g.py};
+ if(!collides(t)){slide(piece.x-g.px,piece.y-g.py,0);piece=t;draw();}
+}
+// a second button pressed during a drag arrives as a pointermove
+cv.addEventListener('contextmenu',e=>{if(mouseFirst)e.preventDefault();});
 function dragCells(px,py){ // pointer travel in pixels -> whole cells [right, front] as seen on screen
  px/=userZoom;py/=userZoom;
  if(view!=='iso'){const c=Math.min((cv.clientWidth-20)/W,(cv.clientHeight-56)/D);return[Math.round(px/c),Math.round(py/c)];}
@@ -1012,6 +1039,7 @@ cv.addEventListener('pointerdown',e=>{
 });
 cv.addEventListener('pointermove',e=>{
  if(!grab||e.pointerType!=='mouse')return;
+ if(e.buttons&2){cancelGrab();return;}
  if(locked()||grab.locks!==locks||grab.corner!==corner||grab.view!==view){endGrab();return;} // it landed, or the view turned
  const dx=e.clientX-grab.x,dy=e.clientY-grab.y;
  if(!grab.far&&Math.hypot(dx,dy)<8)return;
@@ -1033,7 +1061,7 @@ cv.addEventListener('pointerup',e=>{
 });
 cv.addEventListener('pointercancel',endGrab);
 addEventListener('blur',endGrab);
-addEventListener('keydown',e=>{if(e.key==='Escape')endGrab();});
+addEventListener('keydown',e=>{if(e.key==='Escape')cancelGrab();});
 function loop(tsNow){
  requestAnimationFrame(loop);
  if(last==null)last=tsNow;
@@ -1095,14 +1123,14 @@ function recall(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){retu
 function savedDaily(){const s=recall('cratepit-daily');return s&&s.day===dayNum()?s:null;}
 function saveDaily(done){
  const ix=s=>s?SHAPES.indexOf(s):-1;
- store('cratepit-daily',{day:daily.day,done:!!done,marks:daily.marks,grid,score,lines,streak,bestStreak,locks,runMs,openIdx,undos,
+ store('cratepit-daily',{day:daily.day,done:!!done,marks:daily.marks,grid,score,lines,streak,bestStreak,locks,runMs,openIdx,undoUsed,
    next:ix(nextShape),shape:piece?ix(piece.shape):-1});
 }
 function goDaily(){
  const s=savedDaily();
  daily=makeDaily(s?s.day:dayNum());restart(true);
  if(!s){saveDaily();return;}
- daily.marks=s.marks;grid=s.grid;score=s.score;lines=s.lines;streak=s.streak;bestStreak=s.bestStreak;locks=s.locks;runMs=s.runMs;undos=s.undos;
+ daily.marks=s.marks;grid=s.grid;score=s.score;lines=s.lines;streak=s.streak;bestStreak=s.bestStreak;locks=s.locks;runMs=s.runMs;undoUsed=s.undoUsed??Math.max(0,3-(s.undos??3)); // saved by the 3-undo version
  dropMs=speedFor();
  if(s.done){piece=null;nextShape=null;over=true;showDailyResult();}
  else{nextShape=SHAPES[s.shape];openIdx=s.openIdx-(s.next<0?0:1);spawn();updateHint();}
@@ -1133,7 +1161,7 @@ function showDailyResult(){
  $('finalstats').innerHTML=(locks<DAILY_N?'The pit filled up after <b>'+locks+'</b> of '+DAILY_N+' crates':'All <b>'+DAILY_N+'</b> crates placed')+'<br>Layers cleared <b>'+lines+'</b> · Best clean streak <b>×'+bestStreak+'</b>'+
    (days>1?'<br><b>'+days+' days</b> in a row':'')+'<pre>'+marksGrid()+'</pre>New pit in <b>'+untilTomorrow()+'</b>';
  $('share').textContent='Share result';$('share').style.display='';$('dailyend').style.display='none';$('again').textContent='Play endless';
- $('msg').style.display='flex';setPause('Pause');
+ endTip();$('msg').style.display='flex';setPause('Pause');
 }
 async function shareDaily(){
  const text='Crate Pit Daily #'+daily.num+'\nScore '+score+' · '+lines+' layer'+(lines===1?'':'s')+'\n'+marksGrid()+'\nhttps://blanservicesllc.com/cratepit/';

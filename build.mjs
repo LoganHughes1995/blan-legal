@@ -566,7 +566,7 @@ const GAMES = [{
   slug: 'cratepit', name: 'CratePit', sub: 'A 3D falling-crates puzzle',
   blurb: 'Drop crates into the pit and fill a whole layer with no holes to make it vanish. There are no levels, just one question: how long can your run last?',
   daily: 'A new pit every day, with the same 30 crates for everyone and one try to set your score. Share your result and see who can beat it.',
-  how: 'On a phone, drag to move, tap to spin and swipe down to drop. With a mouse, drag a crate where you want it and let go to drop it, or click to spin. The shadow shows where each crate will land, and you start every run with three undos.',
+  how: 'On a phone, drag to move, tap to spin and swipe down to drop. With a mouse, drag a crate where you want it and let go to drop it, or click to spin. The shadow shows where each crate will land, and you can undo as often as you like: the first two are free, then each one costs a bit more of your score.',
   play: '/cratepit/',
   privacy: 'CratePit has no accounts, ads or cookies. Your best run, daily pit and settings are saved on your device.',
   counting: 'CratePit counts visits and daily pit scores anonymously, so we can see how many people play. Once a day it sends the date you first played and today\'s date, and when you finish a daily pit it sends that score. No name, account or device ID goes with it. The totals are kept by Supabase, our database host, which, like any web host, may log technical information such as your IP address. To opt out, open the game once with ?nocount at the end of its address, or turn on Global Privacy Control in your browser.',
