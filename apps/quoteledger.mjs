@@ -21,6 +21,11 @@ SKETCH IT, AND THE NUMBERS FOLLOW
 • Draw a deck with railings and stairs, a slab, a floor, a roof or a fence line on a grid
 • The estimate updates as you draw
 
+TESTED HARD
+• Checked with more than 300,000 simulated test jobs: every job type, odd shapes, and strict and lenient building rules
+• Deck framing and footings are sized from the national code tables, with a snow load choice
+• Pick your state and new estimates start from its confirmed building rules, or the national code where we have none
+
 MAKE IT YOURS
 • Change quantities, swap items and add your own lines, with undo and redo
 • Save your usual add-ons: dumpster, permit, stain and more
@@ -64,6 +69,7 @@ Privacy Policy: https://blanservicesllc.com/quoteledger/privacy.html`,
     who: "Contractors, handymen and side-job crews who'd rather be working than doing paperwork.",
     highlights: [
       "Sketch a deck, slab, roof or fence on a grid and watch the estimate update as you draw",
+      "Checked with more than 300,000 simulated test jobs, with deck sizes from the national code tables and a pick-your-state setting",
       "Materials, labor, travel, tax and your target margin on one clean PDF quote with your logo",
       "Customers sign on your screen or send back a signed PDF, then you send the deposit and final invoices",
       "A catalog of 1,918 standard items with ballpark prices that can keep themselves up to date, or load your own",
