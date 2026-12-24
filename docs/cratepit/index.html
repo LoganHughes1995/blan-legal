@@ -4,7 +4,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Crate Pit">
-<meta name="theme-color" content="#121d17"><meta name="cratepit-version" content="2026-12-23.5"><title>Crate Pit: free 3D falling-crates puzzle with a new daily pit</title>
+<meta name="theme-color" content="#121d17"><meta name="cratepit-version" content="2026-12-23.6"><title>Crate Pit: free 3D falling-crates puzzle with a new daily pit</title>
 <meta name="description" content="Drop crates into the pit and fill whole layers to vanish them. Play free in your browser, with a new daily pit every day: the same 30 crates for everyone, one try.">
 <link rel="canonical" href="https://blanservicesllc.com/cratepit/"><meta property="og:title" content="Crate Pit"><meta property="og:type" content="website"><meta property="og:url" content="https://blanservicesllc.com/cratepit/">
 <meta property="og:description" content="A free 3D falling-crates puzzle with a new daily pit every day. Same 30 crates for everyone, one try."><meta property="og:image" content="https://blanservicesllc.com/cratepit/icons/icon-512.png">
@@ -59,6 +59,7 @@ body.hand-left .padrow #drop{order:-1}
 #minimapwrap{position:absolute;top:46px;left:8px;z-index:4;display:flex;align-items:center;gap:6px;background:rgba(12,21,16,.84);border:1.5px solid #4d6d5a;border-radius:11px;padding:4px 7px 4px 4px;cursor:pointer;touch-action:manipulation}
 #minimap{display:block;width:72px;height:72px}
 #minilabel{font-size:10.5px;font-weight:650;color:var(--cream);line-height:1.35;white-space:pre-line;width:52px;text-align:left}
+#minimapwrap.turned:not(.expanded){flex-direction:column;gap:1px;padding:4px 4px 5px}#minimapwrap.turned:not(.expanded) #minimap{width:92px;height:92px}#minimapwrap.turned:not(.expanded) #minilabel{width:auto;text-align:center;line-height:1.2}
 #minimapwrap.expanded{right:8px;z-index:7;flex-direction:column;padding:10px 8px 8px;background:rgba(12,21,16,.95)}
 #minimapwrap.expanded #minimap{width:min(72vw,300px);height:min(72vw,300px)}
 #minimapwrap.expanded #minilabel{font-size:14px;width:auto;text-align:center}
@@ -125,7 +126,7 @@ body.hand-left .padrow #drop{order:-1}
 <div id="tips"><h2>Tips</h2><ul>
 <li><b class="r">Red squares</b> on the little top-down map (top-left) are the holes still needed in your fullest layer — the layer closest to vanishing. Sealed holes that cannot be reached from above are not shown red. A yellow outline shows where the falling crate will land in that layer.</li>
 <li><b>Temporary pauses:</b> Spin, Flip L/R, Flip F/B and Rotate view pause the fall briefly so you can get your bearings. You can keep moving and turning the crate during it.</li>
-<li><b>Rotate view</b> turns the pit to see the other sides — hidden holes behind tall stacks show up. The minimap turns with the view, so its top always matches the screen. View: Top gives the full top-down board with layer numbers.</li>
+<li><b>Rotate view</b> turns the pit to see the other sides — hidden holes behind tall stacks show up. The minimap turns with the view: the corner facing you is always at the bottom of the map. View: Top gives the full top-down board with layer numbers.</li>
 <li><b>Shadow colours:</b> <b class="g">green</b> clean landing, <b class="y">yellow</b> a pocket you can still fill, <b class="r">red</b> a sealed void nothing can reach. Chain green landings near the bottom of the pit for streak bonus points; stacking a tall tower earns no bonus.</li>
 <li><b>Tap the minimap</b> to expand it (the fall pauses); tap again to shrink and resume. In Menu you can switch it between fullest-layer, iso red-voids, or off.</li>
 <li><b>Pause</b> freezes the fall so you can bounce between Iso/Top and Rotate view to inspect the pit — moving and dropping stay locked, so it's fair.</li>
@@ -511,7 +512,7 @@ function minimapInfo(){
 function drawMinimap(){
  const c=$('minimap');if(!c||!grid)return null;
  const info=minimapInfo(),size=300,cell=size/W;
- const wrap=$('minimapwrap');if(wrap)wrap.classList.toggle('off',minimode==='off');
+ const wrap=$('minimapwrap');if(wrap){wrap.classList.toggle('off',minimode==='off');wrap.classList.toggle('turned',view==='iso'&&minimode==='layer');}
  if(minimode==='off')return info;
  if(c.width!==size){c.width=size;c.height=size;}
  const g=c.getContext('2d');g.clearRect(0,0,size,size);
@@ -531,6 +532,9 @@ function drawMinimap(){
    $('minilabel').textContent=voids.length?('Voids · '+voids.length+' red'):'No voids';
    return info;
  }
+ // In the Iso view a corner of the pit faces you, so the map is turned the same way: near corner at the bottom.
+ g.save();
+ if(view==='iso'){g.translate(size/2,size/2);g.rotate(Math.PI/4);g.scale(Math.SQRT1_2,Math.SQRT1_2);g.translate(-size/2,-size/2);}
  for(let y=0;y<D;y++)for(let x=0;x<W;x++){
    const[vx,vy]=rotCell(x,y),filled=!!grid[info.z][y][x];
    const hole=info.holes.find(hh=>hh.x===x&&hh.y===y);
@@ -547,6 +551,7 @@ function drawMinimap(){
      g.strokeRect(vx*cell+5,vy*cell+5,cell-10,cell-10);
    }
  }
+ g.restore();
  $('minilabel').textContent='Layer '+(info.z+1)+(miniExpanded?' · ':'\n')+info.reachable+(info.reachable===1?' hole':' holes')+(miniExpanded?' · tap to shrink':'');
  return info;
 }
