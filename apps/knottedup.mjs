@@ -1,0 +1,84 @@
+export default {
+  slug: 'knottedup',
+  effectiveDate: 'December 24, 2026',
+  name: 'KnottedUp',
+  tagline: 'A knot-tying trainer: watch each knot tied, trace it yourself, then tie it freelance while the app checks your work.',
+  listing: {
+    subtitle: 'Learn knots by tying them',
+    short: 'Watch a knot, trace it, then tie it freelance. The app names what you tied.',
+    description: `Most knot apps show you a knot. KnottedUp makes you tie it.
+
+Every knot has three levels. Watch it tied one crossing at a time. Trace the rope yourself and choose over or under at each crossing. Then tie the whole knot freelance on a blank board. If it is wrong, KnottedUp tells you what you tied instead (yes, it knows a granny when it sees one) and replays the step where it went wrong.
+
+THREE LEVELS FOR EVERY KNOT
+• Watch: the knot tied slowly, with a caption for every crossing
+• Trace: drag the rope end along the path and pick over or under. Hints on the first run, none after
+• Freelance: a blank board. Draw the rope your own way and tap each crossing to set it
+
+IT CHECKS THE KNOT, NOT THE DRAWING
+• Draw it big, small, lopsided or mirrored: the app reads how the rope crosses, not how neat it is
+• Wrong knots get named where it can tell: a granny, half a knot, or no knot at all
+• "Show me where" replays the knot and stops on the step that went wrong
+
+NINE KNOTS TO START
+• Stoppers: overhand, figure eight
+• Joining knots: square knot, sheet bend
+• Loops: bowline
+• Hitches: clove hitch, cow hitch, two half hitches, round turn and two half hitches
+
+FIND MY KNOT
+• Say what you are trying to do and get the right knot, with the reason
+
+JOBS
+• Whole tasks from start to finish, such as a tarp ridgeline or a food bag hang, with each step linked to the knot it uses
+
+EASY TO USE
+• Left-handed view
+• Works offline and keeps your progress on your device
+
+KnottedUp teaches general-purpose knots for camp, garden and gear. It is not for climbing, rescue, lifting people or any use where a failed knot could hurt someone.
+
+Terms of Use: https://blanservicesllc.com/knottedup/terms.html
+Privacy Policy: https://blanservicesllc.com/knottedup/privacy.html`,
+  },
+  about: {
+    who: 'Campers, scouts, gardeners and anyone who has tied a granny and called it a square knot.',
+    highlights: [
+      'Three levels for every knot: watch it, trace it choosing over or under at each crossing, then tie it freelance on a blank board',
+      'Freelance checking that reads how the rope crosses, so a big, small, lopsided or mirrored drawing still counts',
+      'Wrong knots named where the app can tell (a granny, half a knot, no knot at all), with a replay of the step that went wrong',
+      'Nine knots to start: stoppers, joining knots, a loop and hitches',
+      'Find my knot: say what you are doing and get the right knot with the reason',
+      'Jobs such as a tarp ridgeline and a food bag hang, each step linked to the knot it uses',
+    ],
+  },
+  stores: { appStore: '', googlePlay: '' },
+  audience: 'general',
+  minorsNote: 'Minors may use KnottedUp only with the permission and supervision of a parent or guardian who accepts these Terms.',
+  purchases: { model: 'free' },
+  terms: {
+    whatItIs: `<p>KnottedUp provides general educational information about tying knots: animated demonstrations, practice exercises, a knot chooser and step-by-step tasks. The knots are drawn as flat diagrams and tied on a screen. <b>A knot tied on a screen is practice, not proof that you can tie it in rope</b>, and the App cannot see or check a knot tied in real rope.</p>
+<p>The App's check of a practice knot is automated and can be wrong: it can accept a knot that is not correct or reject one that is. Its suggestions about which knot suits a task are general guidance only. Whether a knot holds depends on the rope, its condition and thickness, how the knot is dressed and tightened, the load and the conditions, none of which the App knows.</p>
+<p><b>KnottedUp is not for climbing, mountaineering, rappelling, rescue, fall protection, tree work, rigging, lifting or towing, sailing or boating safety, or any other use where a failed knot could injure or kill a person or damage property.</b> Those activities need in-person instruction from a qualified person and equipment rated for the purpose. Nothing in the App is professional advice.</p>`,
+    safetyTitle: 'rope and knots',
+    safety: `<ul><li>Never use a knot learned in the App to hold a person or anything overhead.</li>
+<li>Tie every knot in the real rope you will use and test it with a safe, gradual pull before you rely on it. Check it again from time to time: knots can work loose.</li>
+<li>Leave a tail and snug every knot down. Inspect rope before use and do not use rope that is cut, frayed, stiff, melted or sun-damaged.</li>
+<li>Keep clear of a rope under tension. A rope or knot that fails can whip back hard.</li>
+<li>Never put a rope or loop around your own or anyone's neck, and supervise children around rope and cord.</li>
+<li>Wear gloves when a rope may run through your hands. Look up and around before throwing a line, and do not set up under dead branches.</li>
+<li>Follow the rules of the land you are on, including food storage rules in bear country. Where they differ from the App, follow the rules.</li></ul>`,
+    risks: `<p>Using rope and knots involves loads that can shift, fall or swing; ropes and knots that can slip, jam, roll over or break; rope burn, cuts and crushed or trapped fingers; trips and entanglement; strangulation; falling branches and thrown weights; and injury, death or property damage if a knot or rope fails. Following the App's guidance does not remove these risks.</p>`,
+    extraLosses: 'LOSS OF OR DAMAGE TO GEAR, LOADS OR PROPERTY',
+    indemnityFocus: 'any knot you tie or any use you make of rope',
+  },
+  privacy: {
+    summary: 'KnottedUp collects nothing about you. It has no accounts, ads, analytics or tracking. Your progress and settings stay on your device.',
+    collect: '<p>Nothing. We do not receive, store, sell or share any information about you or how you use the App.</p>',
+    device: '<p>Which levels you have finished for each knot, your place in a job, your settings (left-handed view, light or dark look, hints) and the version of the Terms you accepted are saved on your device. They are never sent to us. Erase them any time with "Reset my progress" in the App, or by clearing the site data or deleting the App.</p>',
+    permissions: [],
+    thirdParties: [
+      '<b>Links out:</b> the App can start an email to us and can open our public pages in your browser. Those use your email app and browser, which have their own privacy practices.',
+    ],
+  },
+};
