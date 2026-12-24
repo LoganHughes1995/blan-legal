@@ -1021,7 +1021,14 @@ cv.addEventListener('touchcancel',()=>{ts=null;pinch=null;});
 /* Mouse: press on the pit, drag, let go to drop. The crate follows the pointer cell by cell in either view.
    A press without a drag spins, like a tap. Esc, or a right-click, puts the crate back where it was picked up; letting go outside the pit just leaves it falling. */
 let grab=null;
-function endGrab(){grab=null;cv.classList.remove('dragging');}
+// While a crate is being dragged with the mouse, the hint line says how to let go without dropping it.
+const DRAG_HINT='Let go to drop \u00b7 right-click or Esc to cancel';
+function dragHint(on){
+ const el=$('hint');
+ if(on){clearTimeout(hintTimer);el.textContent=DRAG_HINT;el.classList.add('show');}
+ else if(el.textContent===DRAG_HINT)el.classList.remove('show');
+}
+function endGrab(){grab=null;cv.classList.remove('dragging');dragHint(false);}
 function cancelGrab(){ // changed your mind: back to where it was picked up, still falling
  const g=grab;endGrab();
  if(!g||locked()||g.locks!==locks||(piece.x===g.px&&piece.y===g.py))return;
@@ -1048,6 +1055,7 @@ cv.addEventListener('pointermove',e=>{
  if(locked()||grab.locks!==locks||grab.corner!==corner||grab.view!==view){endGrab();return;} // it landed, or the view turned
  const dx=e.clientX-grab.x,dy=e.clientY-grab.y;
  if(!grab.far&&Math.hypot(dx,dy)<8)return;
+ if(!grab.far)dragHint(true);
  grab.far=true;
  const [a,b]=dragCells(dx,dy),[r,f]=VIEW_VEC[corner],tx=grab.px+a*r[0]+b*f[0],ty=grab.py+a*r[1]+b*f[1];
  for(let n=0;n<W+D;n++){ // one cell at a time, so it slides along walls and stacks instead of jumping through them
