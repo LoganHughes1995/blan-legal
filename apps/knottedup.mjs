@@ -1,6 +1,6 @@
 export default {
   slug: 'knottedup',
-  effectiveDate: 'December 24, 2026',
+  effectiveDate: 'December 25, 2026',
   name: 'KnottedUp',
   tagline: 'A knot-tying trainer: watch each knot tied, trace it yourself, then tie it freelance while the app checks your work.',
   listing: {
@@ -58,7 +58,7 @@ Privacy Policy: https://blanservicesllc.com/knottedup/privacy.html`,
   purchases: { model: 'free' },
   terms: {
     whatItIs: `<p>KnottedUp provides general educational information about tying knots: animated demonstrations, practice exercises, step-by-step pictures and written steps, a knot chooser, a quiz game and step-by-step tasks. Some knots are drawn as flat diagrams and tied on a screen; others are described in words and pictures only. <b>A knot tied on a screen is practice, not proof that you can tie it in rope</b>, and the App cannot see or check a knot tied in real rope.</p>
-<p>The App's check of a practice knot is automated and can be wrong: it can accept a knot that is not correct or reject one that is. Its suggestions about which knot suits a task, including the answers in the game, are general guidance only. <b>The written steps, pictures and captions can contain mistakes</b> and have not been reviewed by a certified instructor. Whether a knot holds depends on the rope, its condition and thickness, how the knot is dressed and tightened, the load and the conditions, none of which the App knows.</p>
+<p>The App's check of a practice knot is automated and can be wrong: it can accept a knot that is not correct or reject one that is. Its suggestions about which knot suits a task, including the answers in the game, are general guidance only. Photographs of real knots come from other people, are credited in the App, and can show a variation of the knot or a knot that is not fully tightened. <b>The written steps, pictures and captions can contain mistakes</b> and have not been reviewed by a certified instructor. Whether a knot holds depends on the rope, its condition and thickness, how the knot is dressed and tightened, the load and the conditions, none of which the App knows.</p>
 <p><b>Reference-only knots.</b> The App describes some knots that are used in climbing, mountaineering, rappelling, rescue, fall protection and tree work, and marks them "Reference only". They are included so that you can recognize them and understand what they are for. <b>Reading about, practicing or being quizzed on a knot in the App does not make you competent to use it where a person's safety depends on it, and you must not rely on the App for that.</b></p>
 <p><b>KnottedUp is not for climbing, mountaineering, rappelling, rescue, fall protection, tree work, rigging, lifting or towing, sailing or boating safety, or any other use where a failed knot could injure or kill a person or damage property.</b> Those activities need in-person instruction from a qualified person and equipment rated for the purpose. Nothing in the App is professional advice.</p>
 <p><b>Methods tied around the body.</b> A few methods are shown tied around your own waist or body, for practice. Practice them only standing on the ground, with no load on the rope and nothing that could pull it tight. Never rely on a knot tied from the App to hold your weight or anyone else's.</p>`,
@@ -78,10 +78,11 @@ Privacy Policy: https://blanservicesllc.com/knottedup/privacy.html`,
   privacy: {
     summary: 'KnottedUp collects nothing about you. It has no accounts, ads, analytics or tracking. Your progress and settings stay on your device.',
     collect: '<p>Nothing. We do not receive, store, sell or share any information about you or how you use the App.</p>',
-    device: '<p>Which levels you have finished for each knot, your place in a job, your game scores, your settings (left-handed view, light or dark look, hints, loop size, reference picture, which lists are open) and the version of the Terms you accepted are saved on your device. They are never sent to us. Erase them any time with "Reset my progress" in the App, or by clearing the site data or deleting the App.</p>',
+    device: '<p>Which levels you have finished for each knot, your place in a job, your Which knot? totals, your settings (left-handed view, light or dark look, hints, loop size, reference picture, which lists are open) and the version of the Terms you accepted are saved on your device. They are never sent to us. Erase them any time with "Reset my progress" in the App, or by clearing the site data or deleting the App.</p>',
     permissions: [],
     thirdParties: [
       '<b>Links out:</b> the App can start an email to us and can open our public pages in your browser. Those use your email app and browser, which have their own privacy practices.',
+      '<b>Photographs of knots:</b> some knots are shown with a photograph taken by someone else and shared on Wikimedia Commons under an open licence. The photographs are stored inside the App, so viewing them sends nothing anywhere. Each credit has links to the photograph\'s page on Wikimedia Commons and to its licence at creativecommons.org; if you tap one, that site opens in your browser under its own privacy practices.',
     ],
   },
 };
