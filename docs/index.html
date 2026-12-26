@@ -2,9 +2,9 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BLAN Services, LLC | Apps and custom software tools</title><meta name="robots" content="index,follow">
-<meta name="description" content="BLAN Services, LLC builds apps (KnottedUp, QuoteLedger, DopeBook, HideTan, TrapSmith, FreezerBook, MeatHacker, BasketCraft, AT Map, CribPM, FlockBook, Canner, SupperDice, Wonder House: Kids Science) and custom software tools for small businesses, from Canton, North Carolina."><link rel="canonical" href="https://blanservicesllc.com/">
+<meta name="description" content="BLAN Services, LLC builds apps (MeatHacker, QuoteLedger, AT Map, DopeBook, FreezerBook, HideTan, KnottedUp, TrapSmith, Canner, CribPM, FlockBook, SupperDice, BasketCraft, Wonder House: Kids Science) and custom software tools for small businesses, from Canton, North Carolina."><link rel="canonical" href="https://blanservicesllc.com/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#2f6b3f">
-<meta property="og:title" content="BLAN Services, LLC | Apps and custom software tools"><meta property="og:description" content="BLAN Services, LLC builds apps (KnottedUp, QuoteLedger, DopeBook, HideTan, TrapSmith, FreezerBook, MeatHacker, BasketCraft, AT Map, CribPM, FlockBook, Canner, SupperDice, Wonder House: Kids Science) and custom software tools for small businesses, from Canton, North Carolina.">
+<meta property="og:title" content="BLAN Services, LLC | Apps and custom software tools"><meta property="og:description" content="BLAN Services, LLC builds apps (MeatHacker, QuoteLedger, AT Map, DopeBook, FreezerBook, HideTan, KnottedUp, TrapSmith, Canner, CribPM, FlockBook, SupperDice, BasketCraft, Wonder House: Kids Science) and custom software tools for small businesses, from Canton, North Carolina.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://blanservicesllc.com/"><style>
 :root{color-scheme:light dark;--fg:#1d2420;--bg:#fbfaf6;--muted:#5d665f;--accent:#2f6b3f;--rule:#d9d6cc}
 @media (prefers-color-scheme:dark){:root{--fg:#e7ece8;--bg:#121614;--muted:#9aa59d;--accent:#8fd19e;--rule:#2c332e}}
@@ -52,6 +52,17 @@ body.site main{max-width:1080px}body.site{font-size:17px}
 .feature{display:flex;gap:18px;align-items:flex-start;max-width:760px}.feature p{margin:0 0 10px}
 .cta{background:var(--panel);border:0;border-radius:18px;padding:28px 24px;margin:10px 0 24px}
 .crumb{margin:10px 0 0;font-size:15px}.crumb a{text-decoration:none}
+.backlink{display:inline-flex;align-items:center;gap:6px;padding:7px 15px;border:1px solid var(--rule);border-radius:99px;font-weight:600;background:var(--panel)}.backlink:hover{border-color:var(--accent)}.backfoot{margin:26px 0 0}
+.appfilter{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px;align-items:center}
+.appfilter button{font:inherit;font-size:15px;font-weight:600;padding:7px 14px;border-radius:99px;border:1px solid var(--rule);background:var(--bg);color:var(--fg);cursor:pointer}
+.appfilter button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}.appfilter a{font-size:15px;font-weight:600;padding:7px 6px;text-decoration:none}
+.appgroup{margin:22px 0 0}.appgroup[hidden]{display:none}.appgroup h3{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.applist{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+.appcard{border:1px solid var(--rule);border-radius:14px;background:var(--panel);display:flex;flex-direction:column}
+.appcard-link{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;color:var(--fg);text-decoration:none;flex:1;border-radius:14px}.appcard-link:hover .appcard-name{text-decoration:underline}
+.appcard-text{display:flex;flex-direction:column;min-width:0}.appcard-name{font-size:19px;font-weight:700;color:var(--accent)}.appcard-sub{font-size:15px;font-weight:600;margin-top:1px}
+.appcard-short{font-size:15px;color:var(--muted);margin-top:4px;line-height:1.45}.appcard-meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-top:8px;font-size:13px;color:var(--muted)}
+.appcard-try{display:block;padding:0 16px 13px 86px;font-size:15px;font-weight:600;text-decoration:none}
 .apphead{display:flex;gap:22px;align-items:flex-start;padding:18px 0 26px}.apphead h1{font-size:clamp(28px,4vw,40px);margin:0;line-height:1.15}
 .apphead .sub{margin:4px 0 0;font-weight:600;font-size:18px}.apphead .lead{font-size:17px}
 .cols{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:40px;align-items:start;padding-bottom:20px}
@@ -75,7 +86,7 @@ details{border:1px solid var(--rule);border-radius:10px;padding:8px 14px;margin:
 .sitelinks{margin-top:34px;border-top:1px solid var(--rule);padding-top:16px}
 @media (max-width:760px){.hero{grid-template-columns:1fr;padding:26px 0 24px;gap:22px}.hero.withlogo{grid-template-columns:1fr;padding-top:18px}.hero .bxl{order:-1}.iconfan{gap:10px;max-width:none;justify-content:flex-start}.iconfan .appicon{width:56px;height:56px}.iconfan .appicon:nth-child(even){transform:none}
 .cols{grid-template-columns:1fr;gap:10px}.apphead{gap:16px}.apphead .appicon{width:76px;height:76px}.feature{flex-direction:column}
-.store{min-width:0;flex:1 1 150px}.afbody{grid-template-columns:1fr}.appfeat{padding:18px}.afhead{flex-wrap:wrap;gap:12px}.afhead .appicon{width:60px;height:60px}.band{padding:28px 0}}</style></head>
+.store{min-width:0;flex:1 1 150px}.afbody{grid-template-columns:1fr}.appfeat{padding:18px}.afhead{flex-wrap:wrap;gap:12px}.afhead .appicon{width:60px;height:60px}.applist{grid-template-columns:1fr}.appcard-link{padding:13px 14px}.appcard-try{padding-left:84px}.band{padding:28px 0}}</style></head>
 <body class="site"><main><header class="top"><a class="brand" href="/"><svg class="brandlogo" viewBox="0 0 1066 362" role="img" aria-label="BLAN Services, LLC"><rect x="0" width="250" height="250" rx="20" fill="#b5652f"/><circle cx="30" cy="30" r="9" fill="#ffffff" opacity=".8"/><circle cx="30" cy="220" r="9" fill="#ffffff" opacity=".8"/><circle cx="220" cy="30" r="9" fill="#ffffff" opacity=".8"/><circle cx="220" cy="220" r="9" fill="#ffffff" opacity=".8"/><path fill="#ffffff" d="M191.5 157.2Q191.5 177.6 176.2 188.8Q160.8 200 133.6 200H58.5V50H127.2Q154.6 50 168.8 59.5Q182.9 69.1 182.9 87.7Q182.9 100.5 175.8 109.2Q168.7 118 154.2 121.1Q172.4 123.2 182 132.6Q191.5 141.9 191.5 157.2ZM151.2 91.9Q151.2 81.8 144.8 77.6Q138.4 73.3 125.7 73.3H89.9V110.5H125.9Q139.2 110.5 145.2 105.8Q151.2 101.2 151.2 91.9ZM160 154.8Q160 133.7 129.7 133.7H89.9V176.7H130.9Q146 176.7 153 171.2Q160 165.7 160 154.8Z"/><rect x="272" width="250" height="250" rx="20" fill="#4a545e"/><circle cx="302" cy="30" r="9" fill="#ffffff" opacity=".8"/><circle cx="302" cy="220" r="9" fill="#ffffff" opacity=".8"/><circle cx="492" cy="30" r="9" fill="#ffffff" opacity=".8"/><circle cx="492" cy="220" r="9" fill="#ffffff" opacity=".8"/><path fill="#ffffff" d="M341.1 200V50H372.5V175.7H452.9V200Z"/><rect x="544" width="250" height="250" rx="20" fill="#4a545e"/><circle cx="574" cy="30" r="9" fill="#ffffff" opacity=".8"/><circle cx="574" cy="220" r="9" fill="#ffffff" opacity=".8"/><circle cx="764" cy="30" r="9" fill="#ffffff" opacity=".8"/><circle cx="764" cy="220" r="9" fill="#ffffff" opacity=".8"/><path fill="#ffffff" d="M711.1 200 697.7 161.7H640.6L627.3 200H595.9L650.6 50H687.6L742.1 200ZM669.1 73.1 668.5 75.4Q667.4 79.3 665.9 84.2Q664.4 89.1 647.6 138H690.7L675.9 94.9L671.3 80.4Z"/><rect x="816" width="250" height="250" rx="20" fill="#4a545e"/><circle cx="846" cy="30" r="9" fill="#ffffff" opacity=".8"/><circle cx="846" cy="220" r="9" fill="#ffffff" opacity=".8"/><circle cx="1036" cy="30" r="9" fill="#ffffff" opacity=".8"/><circle cx="1036" cy="220" r="9" fill="#ffffff" opacity=".8"/><path fill="#ffffff" d="M968.3 200 902.9 84.5Q904.8 101.3 904.8 111.5V200H876.9V50H912.8L979.1 166.5Q977.2 150.4 977.2 137.2V50H1005.1V200Z"/><path fill="currentColor" d="M58 327.1Q58 336.2 51.2 341.1Q44.5 345.9 31.4 345.9Q19.5 345.9 12.7 341.7Q5.9 337.4 4 328.9L16.5 326.8Q17.8 331.7 21.5 333.9Q25.2 336.2 31.8 336.2Q45.4 336.2 45.4 327.9Q45.4 325.2 43.8 323.5Q42.2 321.8 39.4 320.7Q36.6 319.5 28.5 317.9Q21.6 316.3 18.8 315.3Q16.1 314.3 13.9 312.9Q11.7 311.6 10.2 309.7Q8.6 307.8 7.8 305.3Q6.9 302.7 6.9 299.4Q6.9 291 13.2 286.5Q19.5 282.1 31.6 282.1Q43.1 282.1 48.9 285.7Q54.7 289.3 56.4 297.6L43.8 299.3Q42.8 295.3 39.8 293.3Q36.9 291.3 31.3 291.3Q19.5 291.3 19.5 298.7Q19.5 301.1 20.8 302.6Q22 304.2 24.5 305.2Q27 306.3 34.5 307.9Q43.4 309.8 47.3 311.4Q51.1 313.1 53.4 315.2Q55.6 317.3 56.8 320.3Q58 323.3 58 327.1Z"/><path fill="currentColor" d="M99.4 345V283H148.1V293H112.4V308.6H145.5V318.6H112.4V335H149.9V345Z"/><path fill="currentColor" d="M233.9 345 219.5 321.5H204.3V345H191.3V283H222.3Q233.4 283 239.4 287.8Q245.5 292.5 245.5 301.5Q245.5 308 241.8 312.7Q238.1 317.5 231.8 319L248.5 345ZM232.4 302Q232.4 293.1 220.9 293.1H204.3V311.4H221.3Q226.7 311.4 229.6 308.9Q232.4 306.5 232.4 302Z"/><path fill="currentColor" d="M318.9 345H305.8L282.8 283H296.4L309.1 322.8Q310.3 326.7 312.4 334.5L313.3 330.7L315.6 322.8L328.3 283H341.7Z"/><path fill="currentColor" d="M380.2 345V283H393.2V345Z"/><path fill="currentColor" d="M466 335.7Q477.8 335.7 482.3 323.9L493.7 328.1Q490 337.1 482.9 341.5Q475.9 345.9 466 345.9Q451.1 345.9 442.9 337.4Q434.7 328.9 434.7 313.7Q434.7 298.4 442.6 290.3Q450.5 282.1 465.5 282.1Q476.4 282.1 483.2 286.5Q490.1 290.8 492.9 299.3L481.4 302.4Q480 297.8 475.7 295Q471.5 292.3 465.7 292.3Q456.9 292.3 452.4 297.7Q447.8 303.2 447.8 313.7Q447.8 324.4 452.5 330Q457.2 335.7 466 335.7Z"/><path fill="currentColor" d="M534 345V283H582.7V293H547V308.6H580.1V318.6H547V335H584.5V345Z"/><path fill="currentColor" d="M676.5 327.1Q676.5 336.2 669.7 341.1Q663 345.9 649.9 345.9Q638 345.9 631.2 341.7Q624.4 337.4 622.5 328.9L635 326.8Q636.3 331.7 640 333.9Q643.7 336.2 650.3 336.2Q663.9 336.2 663.9 327.9Q663.9 325.2 662.3 323.5Q660.7 321.8 657.9 320.7Q655.1 319.5 647 317.9Q640.1 316.3 637.3 315.3Q634.6 314.3 632.4 312.9Q630.2 311.6 628.7 309.7Q627.1 307.8 626.3 305.3Q625.4 302.7 625.4 299.4Q625.4 291 631.7 286.5Q638 282.1 650.1 282.1Q661.6 282.1 667.4 285.7Q673.2 289.3 674.9 297.6L662.3 299.3Q661.3 295.3 658.3 293.3Q655.4 291.3 649.8 291.3Q638 291.3 638 298.7Q638 301.1 639.3 302.6Q640.5 304.2 643 305.2Q645.5 306.3 653 307.9Q661.9 309.8 665.8 311.4Q669.6 313.1 671.9 315.2Q674.1 317.3 675.3 320.3Q676.5 323.3 676.5 327.1Z"/><path fill="currentColor" d="M730.9 342.1Q730.9 347.4 729.7 351.4Q728.6 355.5 726.1 358.9H718Q720.6 355.8 722.2 352.1Q723.8 348.3 723.8 345H718.1V331.6H730.9Z"/><path fill="currentColor" d="M831.6 345V283H844.6V335H877.9V345Z"/><path fill="currentColor" d="M918.5 345V283H931.5V335H964.8V345Z"/><path fill="currentColor" d="M1034.4 335.7Q1046.1 335.7 1050.7 323.9L1062 328.1Q1058.3 337.1 1051.3 341.5Q1044.2 345.9 1034.4 345.9Q1019.4 345.9 1011.2 337.4Q1003.1 328.9 1003.1 313.7Q1003.1 298.4 1011 290.3Q1018.8 282.1 1033.8 282.1Q1044.7 282.1 1051.6 286.5Q1058.4 290.8 1061.2 299.3L1049.8 302.4Q1048.3 297.8 1044.1 295Q1039.8 292.3 1034.1 292.3Q1025.3 292.3 1020.7 297.7Q1016.1 303.2 1016.1 313.7Q1016.1 324.4 1020.8 330Q1025.5 335.7 1034.4 335.7Z"/></svg></a>
 <nav class="menu" aria-label="Main"><a class="nav" href="/#apps">Apps</a><a class="nav" href="/games/">Games</a><a class="nav" href="/custom-tools/">Custom tools</a><a class="nav" href="/reviews/">Reviews</a><a class="nav" href="/support/">Support</a></nav></header><section class="hero withlogo"><div>
 <p class="eyebrow">Software from Canton, North Carolina</p>
@@ -248,12 +259,26 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -3px 0 rgba(0,0,0,.18),0 5
 .slide h3{margin:14px 0 10px}.slide-stats b{font-size:24px}.slide-go{margin-top:16px}.slide-shot{max-width:290px}}</style>
 <section class="deck" id="deck" aria-label="A look at each app">
 <ul class="deck-track" tabindex="0" aria-label="App slides"><li class="slide" style="--sbg:#1d2e24;--sac:#d9773f"><div>
+<p class="slide-app"><img class="appicon" src="/icons/meathacker.png" width="46" height="46" alt=""><span>MeatHacker<span class="slide-tag">For meat processors</span></span></p>
+<h3>Cut it like you mean it.</h3>
+<ul class="slide-points"><li>Counter cut sheet on a tablet</li><li>Part maps by species</li><li>Estimate from your price sheet</li></ul>
+<ul class="slide-stats"><li><b>8</b> species</li><li><b>13</b> sausage and snack products</li><li><b>5</b> order stages</li></ul>
+<a class="slide-go" href="/meathacker/">See MeatHacker</a></div>
+<img class="slide-shot" src="/slides/meathacker.webp" width="830" height="980" alt="MeatHacker screens: picking the animal brought in, and the cut sheet with a map of each part."></li>
+<li class="slide" style="--sbg:#1d2e24;--sac:#d9773f"><div>
 <p class="slide-app"><img class="appicon" src="/icons/quoteledger.png" width="46" height="46" alt=""><span>QuoteLedger<span class="slide-tag">Quotes &amp; invoices</span></span></p>
 <h3>Quotes pros actually send.</h3>
 <ul class="slide-points"><li>Estimators for 11 job types</li><li>Sketch the job on a grid</li><li>Your catalog, your prices</li></ul>
 <ul class="slide-stats"><li><b>13</b> estimators</li><li><b>1,918</b> catalog items</li><li><b>10</b> sketch tools</li></ul>
 <a class="slide-go" href="/quoteledger/">See QuoteLedger</a></div>
-<img class="slide-shot" src="/slides/quoteledger.webp" width="830" height="980" alt="QuoteLedger screens: the list of sample jobs, and an itemized quote ready to send."></li>
+<img class="slide-shot" src="/slides/quoteledger.webp" width="830" height="980" alt="QuoteLedger screens: the list of sample jobs, and an itemized quote ready to send." loading="lazy"></li>
+<li class="slide" style="--sbg:#234d20;--sac:#e8c46a"><div>
+<p class="slide-app"><img class="appicon" src="/icons/at-map.png" width="46" height="46" alt=""><span>AT Map<span class="slide-tag">The Appalachian Trail</span></span></p>
+<h3>The whole Appalachian Trail, in your pocket.</h3>
+<ul class="slide-points"><li>Hand-painted map of the trail</li><li>532 places with story cards</li><li>Town cards and trail access</li></ul>
+<ul class="slide-stats"><li><b>532</b> places</li><li><b>~2,190</b> miles</li><li><b>14</b> states</li></ul>
+<a class="slide-go" href="/at-map/">See AT Map</a></div>
+<img class="slide-shot" src="/slides/at-map.webp" width="830" height="980" alt="AT Map screens: the hand-drawn trail map at Springer Mountain, Georgia, and the Trail Passport with its stamps." loading="lazy"></li>
 <li class="slide" style="--sbg:#060d11;--sac:#19c3e6"><div>
 <p class="slide-app"><img class="appicon" src="/icons/dopebook.png" width="46" height="46" alt=""><span>DopeBook<span class="slide-tag">Long-range shooting</span></span></p>
 <h3>Your rifle’s memory, kept straight.</h3>
@@ -261,6 +286,13 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -3px 0 rgba(0,0,0,.18),0 5
 <ul class="slide-stats"><li><b>89</b> rifle models</li><li><b>69</b> scopes</li><li><b>297</b> factory loads</li></ul>
 <a class="slide-go" href="/dopebook/">See DopeBook</a></div>
 <img class="slide-shot" src="/slides/dopebook.webp" width="830" height="980" alt="DopeBook screens: elevation and wind holds at 500 yards, and the live reticle showing where to hold." loading="lazy"></li>
+<li class="slide" style="--sbg:#1d2e24;--sac:#d9773f"><div>
+<p class="slide-app"><img class="appicon" src="/icons/freezerbook.png" width="46" height="46" alt=""><span>FreezerBook<span class="slide-tag">Field to freezer</span></span></p>
+<h3>Know what’s in the freezer.</h3>
+<ul class="slide-points"><li>Step by step, every animal</li><li>One step per slide, read aloud</li><li>Tap-the-deer cut map</li></ul>
+<ul class="slide-stats"><li><b>11</b> animals</li><li><b>17</b> deer guides</li><li><b>50</b> state agencies linked</li></ul>
+<a class="slide-go" href="/freezerbook/">See FreezerBook</a></div>
+<img class="slide-shot" src="/slides/freezerbook.webp" width="830" height="980" alt="FreezerBook screens: the home page, and a pictured step for chilling meat before grinding." loading="lazy"></li>
 <li class="slide" style="--sbg:#1d2e24;--sac:#d9773f"><div>
 <p class="slide-app"><img class="appicon" src="/icons/hidetan.png" width="46" height="46" alt=""><span>HideTan<span class="slide-tag">Hide &amp; fur tanning</span></span></p>
 <h3>Hide &amp; fur tanning, step by step.</h3>
@@ -275,34 +307,13 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -3px 0 rgba(0,0,0,.18),0 5
 <ul class="slide-stats"><li><b>12</b> furbearers</li><li><b>7</b> trap sets</li><li><b>50</b> state wildlife agencies linked</li></ul>
 <a class="slide-go" href="/trapsmith/">See TrapSmith</a></div>
 <img class="slide-shot" src="/slides/trapsmith.webp" width="830" height="980" alt="TrapSmith screens: the home guide, and the raccoon field guide with front and hind tracks." loading="lazy"></li>
-<li class="slide" style="--sbg:#1d2e24;--sac:#d9773f"><div>
-<p class="slide-app"><img class="appicon" src="/icons/freezerbook.png" width="46" height="46" alt=""><span>FreezerBook<span class="slide-tag">Field to freezer</span></span></p>
-<h3>Know what’s in the freezer.</h3>
-<ul class="slide-points"><li>Step by step, every animal</li><li>One step per slide, read aloud</li><li>Tap-the-deer cut map</li></ul>
-<ul class="slide-stats"><li><b>11</b> animals</li><li><b>17</b> deer guides</li><li><b>50</b> state agencies linked</li></ul>
-<a class="slide-go" href="/freezerbook/">See FreezerBook</a></div>
-<img class="slide-shot" src="/slides/freezerbook.webp" width="830" height="980" alt="FreezerBook screens: the home page, and a pictured step for chilling meat before grinding." loading="lazy"></li>
-<li class="slide" style="--sbg:#1d2e24;--sac:#d9773f"><div>
-<p class="slide-app"><img class="appicon" src="/icons/meathacker.png" width="46" height="46" alt=""><span>MeatHacker<span class="slide-tag">For meat processors</span></span></p>
-<h3>Cut it like you mean it.</h3>
-<ul class="slide-points"><li>Counter cut sheet on a tablet</li><li>Part maps by species</li><li>Estimate from your price sheet</li></ul>
-<ul class="slide-stats"><li><b>8</b> species</li><li><b>13</b> sausage and snack products</li><li><b>5</b> order stages</li></ul>
-<a class="slide-go" href="/meathacker/">See MeatHacker</a></div>
-<img class="slide-shot" src="/slides/meathacker.webp" width="830" height="980" alt="MeatHacker screens: picking the animal brought in, and the cut sheet with a map of each part." loading="lazy"></li>
-<li class="slide" style="--sbg:#1d2e24;--sac:#d9773f"><div>
-<p class="slide-app"><img class="appicon" src="/icons/basketcraft.png" width="46" height="46" alt=""><span>BasketCraft<span class="slide-tag">Basket weaving</span></span></p>
-<h3>Basket weaving, woven into sense.</h3>
-<ul class="slide-points"><li>Four baskets, start to finish</li><li>Exact cut lists and counts</li><li>Stake calculator for any base</li></ul>
-<ul class="slide-stats"><li><b>4</b> baskets, start to finish</li><li><b>94</b> build steps</li><li><b>14</b> techniques</li></ul>
-<a class="slide-go" href="/basketcraft/">See BasketCraft</a></div>
-<img class="slide-shot" src="/slides/basketcraft.webp" width="830" height="980" alt="BasketCraft screens: the home page, and the baskets to build from beginner to advanced." loading="lazy"></li>
-<li class="slide" style="--sbg:#234d20;--sac:#e8c46a"><div>
-<p class="slide-app"><img class="appicon" src="/icons/at-map.png" width="46" height="46" alt=""><span>AT Map<span class="slide-tag">The Appalachian Trail</span></span></p>
-<h3>The whole Appalachian Trail, in your pocket.</h3>
-<ul class="slide-points"><li>Hand-painted map of the trail</li><li>532 places with story cards</li><li>Town cards and trail access</li></ul>
-<ul class="slide-stats"><li><b>532</b> places</li><li><b>~2,190</b> miles</li><li><b>14</b> states</li></ul>
-<a class="slide-go" href="/at-map/">See AT Map</a></div>
-<img class="slide-shot" src="/slides/at-map.webp" width="830" height="980" alt="AT Map screens: the hand-drawn trail map at Springer Mountain, Georgia, and the Trail Passport with its stamps." loading="lazy"></li>
+<li class="slide" style="--sbg:#1d2e24;--sac:#d0904f"><div>
+<p class="slide-app"><img class="appicon" src="/icons/canner.png" width="46" height="46" alt=""><span>Canner<span class="slide-tag">Home canning</span></span></p>
+<h3>Canning, the safe way. Food first.</h3>
+<ul class="slide-points"><li>Pick the food, get the method</li><li>Pictured steps, read aloud</li><li>Batch and pantry log</li></ul>
+<ul class="slide-stats"><li><b>35</b> foods</li><li><b>182</b> guided steps</li><li><b>11</b> guides</li></ul>
+<a class="slide-go" href="/canner/">See Canner</a></div>
+<img class="slide-shot" src="/slides/canner.webp" width="830" height="980" alt="Canner screens: June holding a jar of tomatoes, and the list of foods with the method each one needs." loading="lazy"></li>
 <li class="slide" style="--sbg:#1d2e24;--sac:#e8c46a"><div>
 <p class="slide-app"><img class="appicon" src="/icons/cribpm.png" width="46" height="46" alt=""><span>CribPM<span class="slide-tag">Home upkeep</span></span></p>
 <h3>Home maintenance that reminds itself.</h3>
@@ -317,13 +328,6 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -3px 0 rgba(0,0,0,.18),0 5
 <ul class="slide-stats"><li><b>37</b> breeds and crosses</li><li><b>12</b> care guides</li><li><b>3</b> birds: chickens, ducks, quail</li></ul>
 <a class="slide-go" href="/flockbook/">See FlockBook</a></div>
 <img class="slide-shot" src="/slides/flockbook.webp" width="830" height="980" alt="FlockBook screens: today’s egg count, and a breed page with hen and rooster pictures." loading="lazy"></li>
-<li class="slide" style="--sbg:#1d2e24;--sac:#d0904f"><div>
-<p class="slide-app"><img class="appicon" src="/icons/canner.png" width="46" height="46" alt=""><span>Canner<span class="slide-tag">Home canning</span></span></p>
-<h3>Canning, the safe way. Food first.</h3>
-<ul class="slide-points"><li>Pick the food, get the method</li><li>Pictured steps, read aloud</li><li>Batch and pantry log</li></ul>
-<ul class="slide-stats"><li><b>35</b> foods</li><li><b>182</b> guided steps</li><li><b>11</b> guides</li></ul>
-<a class="slide-go" href="/canner/">See Canner</a></div>
-<img class="slide-shot" src="/slides/canner.webp" width="830" height="980" alt="Canner screens: June holding a jar of tomatoes, and the list of foods with the method each one needs." loading="lazy"></li>
 <li class="slide" style="--sbg:#1e3a42;--sac:#e8794a"><div>
 <p class="slide-app"><img class="appicon" src="/icons/supperdice.png" width="46" height="46" alt=""><span>SupperDice<span class="slide-tag">What’s for supper?</span></span></p>
 <h3>Supper, decided.</h3>
@@ -331,6 +335,13 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -3px 0 rgba(0,0,0,.18),0 5
 <ul class="slide-stats"><li><b>77</b> home recipes</li><li><b>95</b> pantry ingredients</li><li><b>2–10</b> voters per family vote</li></ul>
 <a class="slide-go" href="/supperdice/">See SupperDice</a></div>
 <img class="slide-shot" src="/slides/supperdice.webp" width="830" height="980" alt="SupperDice screens: the dice to tap, and a rolled supper of vegetable beef soup." loading="lazy"></li>
+<li class="slide" style="--sbg:#1d2e24;--sac:#d9773f"><div>
+<p class="slide-app"><img class="appicon" src="/icons/basketcraft.png" width="46" height="46" alt=""><span>BasketCraft<span class="slide-tag">Basket weaving</span></span></p>
+<h3>Basket weaving, woven into sense.</h3>
+<ul class="slide-points"><li>Four baskets, start to finish</li><li>Exact cut lists and counts</li><li>Stake calculator for any base</li></ul>
+<ul class="slide-stats"><li><b>4</b> baskets, start to finish</li><li><b>94</b> build steps</li><li><b>14</b> techniques</li></ul>
+<a class="slide-go" href="/basketcraft/">See BasketCraft</a></div>
+<img class="slide-shot" src="/slides/basketcraft.webp" width="830" height="980" alt="BasketCraft screens: the home page, and the baskets to build from beginner to advanced." loading="lazy"></li>
 <li class="slide" style="--sbg:#1f4f8f;--sac:#f0c419"><div>
 <p class="slide-app"><img class="appicon" src="/icons/wonderhouse.png" width="46" height="46" alt=""><span>Wonder House: Kids Science<span class="slide-tag">Home science for kids</span></span></p>
 <h3>Home science for curious kids.</h3>
@@ -351,99 +362,89 @@ box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -3px 0 rgba(0,0,0,.18),0 5
 
 <section class="band"><h2>What we do</h2>
 <div class="two"><div class="panel"><h3>Apps that do one job well</h3>
-<p>Each of our apps is built around a single job: pricing work, dialing in a rifle, tanning a hide, running a trapline, getting a deer from the field to the freezer, running a meat processing shop, weaving a basket, exploring the Appalachian Trail, keeping up a house, logging eggs, canning safely, picking what's for supper and sparking a kid's curiosity. No accounts, no clutter, and your information stays on your device.</p>
+<p>Each of our apps is built around a single job: pricing work, running a meat processing shop, troubleshooting ladder logic, dialing in a rifle, tanning a hide, running a trapline, getting a deer from the field to the freezer, tying knots, weaving a basket, exploring the Appalachian Trail, keeping up a house, logging eggs, canning safely, picking what's for supper and sparking a kid's curiosity. No accounts, no clutter, and your information stays on your device.</p>
 <p><a href="#apps">See the apps &rsaquo;</a></p></div>
 <div class="panel"><h3>Custom tools for small businesses</h3>
 <p>Most businesses have a task that eats an hour a day, or a step that's easy to get wrong. We build small, focused software that takes it off your plate, shaped around the way you already work.</p>
 <p><a href="/custom-tools/">See what we can build &rsaquo;</a></p></div></div></section>
 
 <section class="band" id="apps"><h2>The apps</h2>
-<p class="intro">Each one is coming to iPhone, iPad and Android. Here's what each app does and who it's for. Tap a name for the full store description, price and support.</p>
-<ul class="appfeats"><li class="card appfeat" id="app-knottedup"><div class="afhead"><a href="/knottedup/" tabindex="-1" aria-hidden="true"><span class="appicon mono" style="width:72px;height:72px;font-size:33px" aria-hidden="true">K</span></a>
-<div><h3><a href="/knottedup/">KnottedUp</a></h3><p class="sub">Learn knots by tying them</p><p class="muted">Free</p></div>
-<span class="pill">Coming soon</span></div>
-<div class="afbody"><div><p>Most knot apps show you a knot. KnottedUp makes you tie it.</p><p class="who"><b>Made for:</b> Campers, scouts, gardeners and anyone who has tied a granny and called it a square knot.</p>
-<p><a href="/knottedup/">Full description, price and support &rsaquo;</a></p></div>
-<ul class="hl"><li>Three levels for every knot: watch it, trace it choosing over or under at each crossing, then tie it freelance on a blank board</li><li>Freelance checking that reads how the rope crosses, so a big, small, lopsided or mirrored drawing still counts</li><li>Wrong knots named where the app can tell (a granny, half a knot, no knot at all), with a replay of the step that went wrong</li><li>Nine knots to start: stoppers, joining knots, a loop and hitches</li><li>Find my knot: say what you are doing and get the right knot with the reason</li><li>Jobs such as a tarp ridgeline and a food bag hang, each step linked to the knot it uses</li></ul></div></li>
-<li class="card appfeat" id="app-quoteledger"><div class="afhead"><a href="/quoteledger/" tabindex="-1" aria-hidden="true"><img class="appicon" src="/icons/quoteledger.png" width="72" height="72" alt="QuoteLedger icon" loading="lazy"></a>
-<div><h3><a href="/quoteledger/">QuoteLedger</a></h3><p class="sub">Quotes, signatures, invoices</p><p class="muted">Free for 3 new quotes a month. Optional QuoteLedger Pro subscription: US $12.99 a month or US $129.99 a year, bought in the iPhone, iPad and Android apps</p></div>
-<span class="pill">Coming soon</span></div>
-<div class="afbody"><div><p>Price the job before you leave the driveway. QuoteLedger turns a few measurements into materials, labor hours and a clean customer quote you can send as a PDF on the spot.</p><p class="who"><b>Made for:</b> Contractors, handymen and side-job crews who'd rather be working than doing paperwork.</p>
-<p><a href="/quoteledger/try/"><b>Try it free in your browser &rsaquo;</b></a></p><p><a href="/quoteledger/">Full description, price and support &rsaquo;</a></p></div>
-<ul class="hl"><li>Sketch a deck, slab, roof or fence on a grid and watch the estimate update as you draw</li><li>Checked with more than 300,000 simulated test jobs, with deck sizes from the national code tables and a pick-your-state setting</li><li>Materials, labor, travel, tax and your target margin on one clean PDF quote with your logo</li><li>Customers sign on your screen or send back a signed PDF, then you send the deposit and final invoices</li><li>A catalog of 1,918 standard items with ballpark prices that can keep themselves up to date, or load your own</li><li>Win rate, profit and profit per labor hour, so you know which jobs paid</li><li>Works with no signal. Free for 3 new quotes a month; Pro is $12.99 a month or $129.99 a year</li></ul></div></li>
-<li class="card appfeat" id="app-dopebook"><div class="afhead"><a href="/dopebook/" tabindex="-1" aria-hidden="true"><img class="appicon" src="/icons/dopebook.png" width="72" height="72" alt="DopeBook icon" loading="lazy"></a>
-<div><h3><a href="/dopebook/">DopeBook</a></h3><p class="sub">Long-range dope, wind &amp; holds</p><p class="muted">Free, with optional in-app purchase</p></div>
-<span class="pill">Coming soon</span></div>
-<div class="afbody"><div><p>Know your hold before you squeeze. Pick your rifle and factory load from the menus, and DopeBook gives you elevation and wind in MIL or MOA, plus the exact clicks for your scope.</p><p class="who"><b>Made for:</b> Hunters and long-range shooters who want dope they can trust without typing in a spec sheet.</p>
-<p><a href="/dopebook/">Full description, price and support &rsaquo;</a></p></div>
-<ul class="hl"><li>Pick from about 90 rifles and 300 factory loads, and every estimated value is listed so you can check it</li><li>Elevation and wind in MIL, MOA and exact scope clicks</li><li>Accounts for air density, shot angle, spin drift, Coriolis and powder temperature</li><li>Local weather fills in the conditions, and logging real hits trues up your data</li><li>Free with one rifle, and a one-time unlock adds the rest, including the Hunt Sim practice game</li></ul></div></li>
-<li class="card appfeat" id="app-hidetan"><div class="afhead"><a href="/hidetan/" tabindex="-1" aria-hidden="true"><img class="appicon" src="/icons/hidetan.png" width="72" height="72" alt="HideTan icon" loading="lazy"></a>
-<div><h3><a href="/hidetan/">HideTan</a></h3><p class="sub">Tan deer hides &amp; furs at home</p><p class="muted">Free, with optional in-app purchase</p></div>
-<span class="pill">Coming soon</span></div>
-<div class="afbody"><div><p>Turn your deer hide into soft leather or a hair-on rug you'll keep for years. HideTan teaches every method step by step, then walks one real hide from the skinning to the finished piece, with the amounts sized for that hide.</p><p class="who"><b>Made for:</b> Hunters, trappers and homesteaders who don't want to waste a good hide.</p>
-<p><a href="/hidetan/">Full description, price and support &rsaquo;</a></p></div>
-<ul class="hl"><li>A method finder that suggests the best 3 methods for your animal and what you want to make</li><li>11 step-by-step methods, from salt and alum to brain-tan buckskin, with a still picture where one shows the exact step</li><li>Six hides tanned start to finish, from whitetail buckskin to a hair-on beaver, sized for that hide</li><li>35 North American animals, with difficulty, prime season, best methods and hazards</li><li>12 calculators, soak timers and a project tracker with a pH and temperature log</li><li>27 common problems, like hair slip and stiff spots, with causes and fixes</li></ul></div></li>
-<li class="card appfeat" id="app-trapsmith"><div class="afhead"><a href="/trapsmith/" tabindex="-1" aria-hidden="true"><img class="appicon" src="/icons/trapsmith.png" width="72" height="72" alt="TrapSmith icon" loading="lazy"></a>
-<div><h3><a href="/trapsmith/">TrapSmith</a></h3><p class="sub">Trapping &amp; fur handling guide</p><p class="muted">Free, with optional in-app purchase</p></div>
-<span class="pill">Coming soon</span></div>
-<div class="afbody"><div><p>Learn to read sign, make a set that works, and handle the fur the way buyers want it. TrapSmith teaches the general methods first, then walks one animal at a time from its first track to the fur buyer. The steps show the real technique: where the trap sits, how deep, how it beds so it doesn't rock, and what trips it. A still picture shows a step wherever one matches it exactly, and the web version can read the steps aloud.</p><p class="who"><b>Made for:</b> New and returning trappers, hunters and homesteaders who want to do it right.</p>
-<p><a href="/trapsmith/">Full description, price and support &rsaquo;</a></p></div>
-<ul class="hl"><li>General instructions for 7 trap sets and the whole harvest chain, in numbered steps with still pictures where they show the exact step</li><li>12 start-to-finish walks, one per furbearer, from its sign to the fur buyer with its own trap sizes</li><li>12 furbearers with tracks drawn to scale, sign and seasonal habits, and tap-to-find sign scenes</li><li>A fur shed with board sizes, drying times and what buyers grade down</li><li>A logbook with check reminders and spreadsheet export</li><li>Links to every state wildlife agency, with what to look up each season</li></ul></div></li>
-<li class="card appfeat" id="app-freezerbook"><div class="afhead"><a href="/freezerbook/" tabindex="-1" aria-hidden="true"><img class="appicon" src="/icons/freezerbook.png" width="72" height="72" alt="FreezerBook icon" loading="lazy"></a>
-<div><h3><a href="/freezerbook/">FreezerBook</a></h3><p class="sub">Deer &amp; game, field to freezer</p><p class="muted">Free</p></div>
-<span class="pill">Coming soon</span></div>
-<div class="afbody"><div><p>Everything that happens after the shot, in one place. FreezerBook walks you from the field to the freezer one clear step at a time, with big buttons you can hit with a gloved (or bloody) knuckle and every step read aloud. Deer gets the full treatment, and ten more animals get their own walk from start to finish.</p><p class="who"><b>Made for:</b> New and returning hunters and anglers, and anyone processing a goat or sheep they raised, who want to handle their own meat or hand a processor exactly what they want.</p>
-<p><a href="/freezerbook/">Full description, price and support &rsaquo;</a></p></div>
-<ul class="hl"><li>12 general guides for any animal, then a start-to-finish walk for deer and 10 more: bear, wild hog, elk, moose, turkey, fish, rabbit, squirrel, goat and sheep</li><li>Deer's 17 guides in 7 stages, field dressing to pressure canning, checked against extension, USDA, CDC and state agency sources</li><li>Tap-the-deer cut chart, a yield estimate and a processor cut sheet you can text or email</li><li>A freezer list by animal, sorted oldest first, with a monthly reminder</li><li>Slides: one step per screen, big buttons, screen kept on, Play reads each step</li><li>Pick up where you left off, search, backup and CSV export</li></ul></div></li>
-<li class="card appfeat" id="app-meathacker"><div class="afhead"><a href="/meathacker/" tabindex="-1" aria-hidden="true"><img class="appicon" src="/icons/meathacker.png" width="72" height="72" alt="MeatHacker icon" loading="lazy"></a>
-<div><h3><a href="/meathacker/">MeatHacker</a></h3><p class="sub">Cut sheets for meat processors</p><p class="muted">Free to try, then subscription</p></div>
-<span class="pill">Coming soon</span></div>
-<div class="afbody"><div><p>Put a tablet on the counter and let customers fill in their own cut sheet, one big step at a time. MeatHacker turns it into a clean order with an estimated price from your own price sheet, and keeps every order and customer in one place.</p><p class="who"><b>Made for:</b> Deer and wild game processors and custom meat shops that take cut sheets at the counter.</p>
-<p><a href="/meathacker/">Full description, price and support &rsaquo;</a></p></div>
-<ul class="hl"><li>A step-by-step cut sheet customers fill in themselves on a counter tablet, with a picture of every animal</li><li>A price sheet per animal, so all ground, all steaks, missing parts and every add-on price themselves</li><li>An order board from drop-off to pickup, printable cut sheets and customer history</li><li>A full order history you can sort, filter and export to CSV, Excel or PDF</li><li>A cut guide for every animal, and best sellers and popular cuts at a glance</li><li>Works with no internet, and your orders stay on your device</li></ul></div></li>
-<li class="card appfeat" id="app-basketcraft"><div class="afhead"><a href="/basketcraft/" tabindex="-1" aria-hidden="true"><img class="appicon" src="/icons/basketcraft.png" width="72" height="72" alt="BasketCraft icon" loading="lazy"></a>
-<div><h3><a href="/basketcraft/">BasketCraft</a></h3><p class="sub">Basket weaving, step by step</p><p class="muted">Free, with optional in-app purchase</p></div>
-<span class="pill">Coming soon</span></div>
-<div class="afbody"><div><p>Weave baskets that hold their shape. BasketCraft teaches the techniques first, then walks you through four real baskets from the first cut stake to the last lashing stitch. It does the math too, so you cut the right number of stakes and buy the right amount of reed, not a third coil &quot;just in case.&quot;</p><p class="who"><b>Made for:</b> New and returning basket weavers with a coil of reed and a plan.</p>
-<p><a href="/basketcraft/">Full description, price and support &rsaquo;</a></p></div>
-<ul class="hl"><li>General instructions for 14 techniques that work on any basket, in numbered steps with a still picture where one shows that exact step</li><li>Four baskets to build start to finish (berry, market, egg and pack), every step linked back to its technique</li><li>A stake and spoke calculator, a material estimator with a shopping list, and a designer that charts your weave</li><li>A project tracker with stages, a row counter, photos, soak timers and a weave-along mode</li><li>A craft-fair pricing tool with an editable price table you can export as a spreadsheet file</li><li>15 common problems, like gaps and sides that flare, with causes and fixes</li></ul></div></li>
-<li class="card appfeat" id="app-at-map"><div class="afhead"><a href="/at-map/" tabindex="-1" aria-hidden="true"><img class="appicon" src="/icons/at-map.png" width="72" height="72" alt="AT Map icon" loading="lazy"></a>
-<div><h3><a href="/at-map/">AT Map</a></h3><p class="sub">Funny painted map, GA to Maine</p><p class="muted">Free, with optional in-app purchase</p></div>
-<span class="pill">Coming soon</span></div>
-<div class="afbody"><div><p>The whole Appalachian Trail, Springer Mountain to Katahdin, on one funny, hand-painted map. Zoom from all 14 states down to a single shelter, and meet the trail one joke at a time.</p><p class="who"><b>Made for:</b> Anyone who has hiked the Appalachian Trail, dreams about it, or just loves a good map.</p>
-<p><a href="/at-map/">Full description, price and support &rsaquo;</a></p></div>
-<ul class="hl"><li>532 real places: landmarks, shelters, water, gaps and trail towns, each with its own card</li><li>A virtual thru-hike at a real thru-hiker's pace, with a joke for every day</li><li>Trail Passport stamps, postcards to share and a map that changes with the seasons</li><li>Search by name, mile, nearby city, state or park, all with no signal</li><li>A one-time purchase removes the ads and adds fishing maps for 12 regions</li></ul></div></li>
-<li class="card appfeat" id="app-cribpm"><div class="afhead"><a href="/cribpm/" tabindex="-1" aria-hidden="true"><img class="appicon" src="/icons/cribpm.png" width="72" height="72" alt="CribPM icon" loading="lazy"></a>
-<div><h3><a href="/cribpm/">CribPM</a></h3><p class="sub">Home &amp; garage upkeep reminders</p><p class="muted">Free to try, then subscription</p></div>
-<span class="pill">Coming soon</span></div>
-<div class="afbody"><div><p>CribPM: Home Maintenance shows your house as a cutaway picture. Every room glows green, amber or red, so you can see at a glance what needs attention, and the garage holds your actual vehicles and equipment. No more guessing when you last changed the furnace filter.</p><p class="who"><b>Made for:</b> Homeowners who want to stop wondering when they last changed the furnace filter or greased the excavator.</p>
-<p><a href="/cribpm/">Full description, price and support &rsaquo;</a></p></div>
-<ul class="hl"><li>A cutaway picture of your house that glows green, amber or red room by room</li><li>About 60 starter tasks, set up on one page with calendar dates</li><li>A garage for your vehicles and equipment, with upkeep by date, miles or engine hours</li><li>&quot;When did I last&quot; search and a full history you can export</li><li>Costs by year with a spreadsheet you can edit, export and import</li><li>Seasonal timing for western North Carolina</li></ul></div></li>
-<li class="card appfeat" id="app-flockbook"><div class="afhead"><a href="/flockbook/" tabindex="-1" aria-hidden="true"><img class="appicon" src="/icons/flockbook.png" width="72" height="72" alt="FlockBook icon" loading="lazy"></a>
-<div><h3><a href="/flockbook/">FlockBook</a></h3><p class="sub">Egg &amp; flock log</p><p class="muted">Free</p></div>
-<span class="pill">Coming soon</span></div>
-<div class="afbody"><div><p>Count your eggs in one tap and see what a dozen really costs. FlockBook keeps your backyard flock's records on your phone, with no account and no subscription. The hens do the hard part.</p><p class="who"><b>Made for:</b> Backyard chicken, duck and quail keepers who want their egg count, hatches and costs without a spreadsheet.</p>
-<p><a href="/flockbook/">Full description, price and support &rsaquo;</a></p></div>
-<ul class="hl"><li>A one-tap egg counter with color counts, cracked eggs and a past-days calendar</li><li>Flock records with ages, laying age, status, health notes and gone birds kept</li><li>A day-by-day hatching timeline with reminders</li><li>Cost per dozen next to the store price, plus a sales and gifts log</li><li>12 care guides from extension, USDA and CDC, with sources, a problem helper and a breed finder</li><li>A sick-bird and bird flu page with who to call</li></ul></div></li>
-<li class="card appfeat" id="app-canner"><div class="afhead"><a href="/canner/" tabindex="-1" aria-hidden="true"><img class="appicon" src="/icons/canner.png" width="72" height="72" alt="Canner icon" loading="lazy"></a>
-<div><h3><a href="/canner/">Canner</a></h3><p class="sub">June's guide to home canning</p><p class="muted">Free</p></div>
-<span class="pill">Coming soon</span></div>
-<div class="afbody"><div><p>Learn the method of safe home canning, one clear step at a time, with June. Canner teaches how canning works; the amounts, jar sizes, headspace, times and pressure always come from your tested recipe.</p><p class="who"><b>Made for:</b> Home canners, new and returning, who want to do it safely with a tested recipe.</p>
-<p><a href="/canner/">Full description, price and support &rsaquo;</a></p></div>
-<ul class="hl"><li>Pick one of 35 foods and follow it start to finish in one flow</li><li>Safety first, then general instructions for gear, prep, water bath and pressure canning, storage and fixes</li><li>A still picture of June on most steps, and &quot;Play&quot; in June's voice</li><li>A processing timer, canning-day checklist, jar inventory, unit converter and reference charts</li><li>A batch and pantry log and a notebook, with spreadsheet export and backup</li></ul></div></li>
-<li class="card appfeat" id="app-supperdice"><div class="afhead"><a href="/supperdice/" tabindex="-1" aria-hidden="true"><img class="appicon" src="/icons/supperdice.png" width="72" height="72" alt="SupperDice icon" loading="lazy"></a>
-<div><h3><a href="/supperdice/">SupperDice</a></h3><p class="sub">Roll the dice for any meal</p><p class="muted">Free, with optional in-app purchase</p></div>
-<span class="pill">Coming soon</span></div>
-<div class="afbody"><div><p>Mealtime, and nobody can decide what to cook. Roll the dice. SupperDice picks breakfast, lunch or supper from a book of simple home-style recipes and hands you the recipe, so the deciding is done.</p><p class="who"><b>Made for:</b> Families and busy cooks who are tired of deciding what to eat.</p>
-<p><a href="/supperdice/">Full description, price and support &rsaquo;</a></p></div>
-<ul class="hl"><li>A dice roll that picks breakfast, lunch or supper, with three re-rolls and then it is settled</li><li>A pantry that favors meals you can make and rescues food that's about to turn</li><li>77 simple home-style recipes, sorted by meal, with plain steps and safe cooking temperatures</li><li>A never-suggest list and a rotation that skips what you just had</li><li>Free with ads; SupperDice Full removes them and unlocks every recipe, the family vote, Text it and the leftover planner, as a one-time unlock</li></ul></div></li>
-<li class="card appfeat" id="app-wonderhouse"><div class="afhead"><a href="/wonderhouse/" tabindex="-1" aria-hidden="true"><img class="appicon" src="/icons/wonderhouse.png" width="72" height="72" alt="Wonder House: Kids Science icon" loading="lazy"></a>
-<div><h3><a href="/wonderhouse/">Wonder House: Kids Science</a></h3><p class="sub">Mix, cook &amp; build at home</p><p class="muted">Free, with optional in-app purchase &middot; ages 5 to 8</p></div>
-<span class="pill">Coming soon</span></div>
-<div class="afbody"><div><p>A cozy house full of science for kids ages 5 to 8. Kids mix, cook and build in a pretend house, then do the real thing at home with a grown-up.</p><p class="who"><b>Made for:</b> Kids ages 5 to 8, and the grown-ups who do the real-world projects with them.</p>
-<p><a href="/wonderhouse/">Full description, price and support &rsaquo;</a></p></div>
-<ul class="hl"><li>A science lab, kitchen, workshop, game room and garden to explore</li><li>Every activity starts with a guess, so kids learn to wonder first and find out second</li><li>Real projects to try at home with common kitchen supplies, with the grown-up steps clearly marked</li><li>Read-aloud text, big buttons and picture choices for early readers</li><li>No ads, no accounts and no data collection, with purchases behind a parent gate</li></ul></div></li></ul>
-<p class="ideanote">Taking a break? Play today's <a href="/cratepit/">CratePit daily pit</a>: the same 30 crates for everyone, one try, free in your browser. <a href="/games/">More about our games &rsaquo;</a></p>
+<p class="intro">Each one is coming to iPhone, iPad and Android. Pick a group, or tap an app for what it does, its price and support.</p>
+<div class="appfilter" role="group" aria-label="Show apps for" hidden><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="work" aria-pressed="false">Work and trades</button><button type="button" data-f="outdoors" aria-pressed="false">Hunting and outdoors</button><button type="button" data-f="home" aria-pressed="false">Home and homestead</button><button type="button" data-f="family" aria-pressed="false">Crafts and kids</button><a href="/games/">Games &rsaquo;</a></div>
+<div class="appgroups"><section class="appgroup" data-g="work" aria-labelledby="g-work"><h3 id="g-work">Work and trades</h3>
+<ul class="applist"><li class="appcard" id="app-meathacker"><a class="appcard-link" href="/meathacker/"><img class="appicon" src="/icons/meathacker.png" width="56" height="56" alt="MeatHacker icon" loading="lazy"><span class="appcard-text">
+<span class="appcard-name">MeatHacker</span><span class="appcard-sub">Cut sheets for meat processors</span><span class="appcard-short">Customers fill in their own cut sheet. You track every order and see what sells.</span>
+<span class="appcard-meta"><span class="pill">Coming soon</span><span>Free to try</span></span></span></a>
+</li>
+<li class="appcard" id="app-quoteledger"><a class="appcard-link" href="/quoteledger/"><img class="appicon" src="/icons/quoteledger.png" width="56" height="56" alt="QuoteLedger icon" loading="lazy"><span class="appcard-text">
+<span class="appcard-name">QuoteLedger</span><span class="appcard-sub">Quotes, signatures, invoices</span><span class="appcard-short">Price the job on site, send a PDF quote, get it signed and send the invoice.</span>
+<span class="appcard-meta"><span class="pill">Coming soon</span><span>Free to try</span></span></span></a>
+<a class="appcard-try" href="/quoteledger/try/">Try it free in your browser &rsaquo;</a></li>
+<li class="appcard" id="app-rungout"><a class="appcard-link" href="/rungout/"><img class="appicon" src="/icons/rungout.png" width="56" height="56" alt="RungOut icon" loading="lazy"><span class="appcard-text">
+<span class="appcard-name">RungOut</span><span class="appcard-sub">Ladder logic troubleshooting</span><span class="appcard-short">Find the fault in the logic or the wiring, fix it, and build your own.</span>
+<span class="appcard-meta"><span class="pill">Coming soon</span><span>Free to download</span></span></span></a>
+</li></ul></section>
+<section class="appgroup" data-g="outdoors" aria-labelledby="g-outdoors"><h3 id="g-outdoors">Hunting and outdoors</h3>
+<ul class="applist"><li class="appcard" id="app-at-map"><a class="appcard-link" href="/at-map/"><img class="appicon" src="/icons/at-map.png" width="56" height="56" alt="AT Map icon" loading="lazy"><span class="appcard-text">
+<span class="appcard-name">AT Map</span><span class="appcard-sub">Funny painted map, GA to Maine</span><span class="appcard-short">A funny, hand-painted map of the whole trail, with a virtual thru-hike to join.</span>
+<span class="appcard-meta"><span class="pill">Coming soon</span><span>Free to download</span></span></span></a>
+</li>
+<li class="appcard" id="app-dopebook"><a class="appcard-link" href="/dopebook/"><img class="appicon" src="/icons/dopebook.png" width="56" height="56" alt="DopeBook icon" loading="lazy"><span class="appcard-text">
+<span class="appcard-name">DopeBook</span><span class="appcard-sub">Long-range dope, wind &amp; holds</span><span class="appcard-short">Rifle dope in MIL or MOA, range cards and a shot log that work offline.</span>
+<span class="appcard-meta"><span class="pill">Coming soon</span><span>Free to download</span></span></span></a>
+</li>
+<li class="appcard" id="app-freezerbook"><a class="appcard-link" href="/freezerbook/"><img class="appicon" src="/icons/freezerbook.png" width="56" height="56" alt="FreezerBook icon" loading="lazy"><span class="appcard-text">
+<span class="appcard-name">FreezerBook</span><span class="appcard-sub">Deer &amp; game, field to freezer</span><span class="appcard-short">Field dress, butcher and freeze deer, elk, hog, fish and more, step by step.</span>
+<span class="appcard-meta"><span class="pill">Coming soon</span><span>Free</span></span></span></a>
+</li>
+<li class="appcard" id="app-hidetan"><a class="appcard-link" href="/hidetan/"><img class="appicon" src="/icons/hidetan.png" width="56" height="56" alt="HideTan icon" loading="lazy"><span class="appcard-text">
+<span class="appcard-name">HideTan</span><span class="appcard-sub">Tan deer hides &amp; furs at home</span><span class="appcard-short">Step-by-step guides to tan deer hides, furs and buckskin at home. Works offline.</span>
+<span class="appcard-meta"><span class="pill">Coming soon</span><span>Free to download</span></span></span></a>
+</li>
+<li class="appcard" id="app-knottedup"><a class="appcard-link" href="/knottedup/"><span class="appicon mono" style="width:56px;height:56px;font-size:25px" aria-hidden="true">K</span><span class="appcard-text">
+<span class="appcard-name">KnottedUp</span><span class="appcard-sub">Learn knots by tying them</span><span class="appcard-short">Watch a knot, trace it, then tie it freelance. The app names what you tied.</span>
+<span class="appcard-meta"><span class="pill">Coming soon</span><span>Free</span></span></span></a>
+</li>
+<li class="appcard" id="app-trapsmith"><a class="appcard-link" href="/trapsmith/"><img class="appicon" src="/icons/trapsmith.png" width="56" height="56" alt="TrapSmith icon" loading="lazy"><span class="appcard-text">
+<span class="appcard-name">TrapSmith</span><span class="appcard-sub">Trapping &amp; fur handling guide</span><span class="appcard-short">Read sign, build every set step by step, follow 12 animals to the fur buyer.</span>
+<span class="appcard-meta"><span class="pill">Coming soon</span><span>Free to download</span></span></span></a>
+</li></ul></section>
+<section class="appgroup" data-g="home" aria-labelledby="g-home"><h3 id="g-home">Home and homestead</h3>
+<ul class="applist"><li class="appcard" id="app-canner"><a class="appcard-link" href="/canner/"><img class="appicon" src="/icons/canner.png" width="56" height="56" alt="Canner icon" loading="lazy"><span class="appcard-text">
+<span class="appcard-name">Canner</span><span class="appcard-sub">June's guide to home canning</span><span class="appcard-short">Learn safe home canning one step at a time with June. Tested recipes only.</span>
+<span class="appcard-meta"><span class="pill">Coming soon</span><span>Free</span></span></span></a>
+</li>
+<li class="appcard" id="app-cribpm"><a class="appcard-link" href="/cribpm/"><img class="appicon" src="/icons/cribpm.png" width="56" height="56" alt="CribPM icon" loading="lazy"><span class="appcard-text">
+<span class="appcard-name">CribPM</span><span class="appcard-sub">Home &amp; garage upkeep reminders</span><span class="appcard-short">Your house glows by room: green is fine, amber is coming up, red is due.</span>
+<span class="appcard-meta"><span class="pill">Coming soon</span><span>Free to try</span></span></span></a>
+</li>
+<li class="appcard" id="app-flockbook"><a class="appcard-link" href="/flockbook/"><img class="appicon" src="/icons/flockbook.png" width="56" height="56" alt="FlockBook icon" loading="lazy"><span class="appcard-text">
+<span class="appcard-name">FlockBook</span><span class="appcard-sub">Egg &amp; flock log</span><span class="appcard-short">Count eggs in one tap, keep flock records and see what a dozen really costs.</span>
+<span class="appcard-meta"><span class="pill">Coming soon</span><span>Free</span></span></span></a>
+</li>
+<li class="appcard" id="app-supperdice"><a class="appcard-link" href="/supperdice/"><img class="appicon" src="/icons/supperdice.png" width="56" height="56" alt="SupperDice icon" loading="lazy"><span class="appcard-text">
+<span class="appcard-name">SupperDice</span><span class="appcard-sub">Roll the dice for any meal</span><span class="appcard-short">Roll the dice for breakfast, lunch or supper from what's in your kitchen.</span>
+<span class="appcard-meta"><span class="pill">Coming soon</span><span>Free to download</span></span></span></a>
+</li></ul></section>
+<section class="appgroup" data-g="family" aria-labelledby="g-family"><h3 id="g-family">Crafts and kids</h3>
+<ul class="applist"><li class="appcard" id="app-basketcraft"><a class="appcard-link" href="/basketcraft/"><img class="appicon" src="/icons/basketcraft.png" width="56" height="56" alt="BasketCraft icon" loading="lazy"><span class="appcard-text">
+<span class="appcard-name">BasketCraft</span><span class="appcard-sub">Basket weaving, step by step</span><span class="appcard-short">Weave reed baskets step by step, with stake math, soak timers and a tracker.</span>
+<span class="appcard-meta"><span class="pill">Coming soon</span><span>Free to download</span></span></span></a>
+</li>
+<li class="appcard" id="app-wonderhouse"><a class="appcard-link" href="/wonderhouse/"><img class="appicon" src="/icons/wonderhouse.png" width="56" height="56" alt="Wonder House: Kids Science icon" loading="lazy"><span class="appcard-text">
+<span class="appcard-name">Wonder House: Kids Science</span><span class="appcard-sub">Mix, cook &amp; build at home</span><span class="appcard-short">Mix, cook and build in a pretend house, then try real science at home. Ages 5-8</span>
+<span class="appcard-meta"><span class="pill">Coming soon</span><span>Free to download</span><span>Ages 5 to 8</span></span></span></a>
+</li></ul></section></div><script>(function(){var bar=document.querySelector('.appfilter');if(!bar)return;bar.hidden=false;
+var gs=[].slice.call(document.querySelectorAll('.appgroup')),bs=[].slice.call(bar.querySelectorAll('button'));
+function set(f,keep){if(!bs.some(function(b){return b.dataset.f===f}))f='all';
+bs.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.f===f))});gs.forEach(function(g){g.hidden=f!=='all'&&g.dataset.g!==f});
+try{sessionStorage.setItem('blanApps',f)}catch(e){}if(keep)return;var u=new URL(location.href);
+if(f==='all')u.searchParams.delete('apps');else u.searchParams.set('apps',f);u.hash='apps';history.replaceState(history.state,'',u)}
+bs.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.f)})});
+document.querySelectorAll('.appcard-link').forEach(function(a){a.addEventListener('click',function(){var u=new URL(location.href);u.hash=a.parentNode.id;history.replaceState(history.state,'',u)})});
+set(new URLSearchParams(location.search).get('apps')||'all',true);
+window.addEventListener('pageshow',function(){set(new URLSearchParams(location.search).get('apps')||'all',true)})})();</script>
+<p class="ideanote">Taking a break? Play today's <a href="/cratepit/">CratePit daily pit</a>: the same 30 crates for everyone, one try, free in your browser. Mash Heads, a family guessing game, is on its way to the stores. <a href="/games/">See our games &rsaquo;</a></p>
 <p class="ideanote">Have an idea for an app that doesn't exist yet? <a href="/ideas/">We'd like to hear it &rsaquo;</a></p>
 <p class="muted">Also from BLAN Services: <a href="/atunhinged/">ATUnhinged</a> and <a href="/snagmap/">SnagMap WNC</a>.</p></section>
 
