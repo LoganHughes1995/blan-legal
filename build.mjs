@@ -25,6 +25,13 @@ for (const f of readdirSync(join(root, 'apps')).filter(f => f.endsWith('.mjs')).
   const mod = await import(pathToFileURL(join(root, 'apps', f)).href);
   apps.push(mod.default);
 }
+// Apps shown on the site before their Terms and Privacy are published (previews/<slug>.mjs): a card in the list and a
+// page of their own, but no legal pages and no entries on the support, privacy or delete-data pages.
+const previews = [];
+for (const f of (existsSync(join(root, 'previews')) ? readdirSync(join(root, 'previews')) : []).filter(f => f.endsWith('.mjs')).sort()) {
+  const mod = await import(pathToFileURL(join(root, 'previews', f)).href);
+  previews.push({ ...mod.default, preview: true });
+}
 
 const url = (slug, page) => `${C.publicBaseUrl}/${slug}/${page}.html`;
 const contact = `<p>${C.name}<br>${C.cityState}<br>Email: <a href="mailto:${C.email}">${C.email}</a></p>`;
@@ -80,6 +87,17 @@ body.site main{max-width:1080px}body.site{font-size:17px}
 .feature{display:flex;gap:18px;align-items:flex-start;max-width:760px}.feature p{margin:0 0 10px}
 .cta{background:var(--panel);border:0;border-radius:18px;padding:28px 24px;margin:10px 0 24px}
 .crumb{margin:10px 0 0;font-size:15px}.crumb a{text-decoration:none}
+.backlink{display:inline-flex;align-items:center;gap:6px;padding:7px 15px;border:1px solid var(--rule);border-radius:99px;font-weight:600;background:var(--panel)}.backlink:hover{border-color:var(--accent)}.backfoot{margin:26px 0 0}
+.appfilter{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px;align-items:center}
+.appfilter button{font:inherit;font-size:15px;font-weight:600;padding:7px 14px;border-radius:99px;border:1px solid var(--rule);background:var(--bg);color:var(--fg);cursor:pointer}
+.appfilter button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}.appfilter a{font-size:15px;font-weight:600;padding:7px 6px;text-decoration:none}
+.appgroup{margin:22px 0 0}.appgroup[hidden]{display:none}.appgroup h3{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.applist{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+.appcard{border:1px solid var(--rule);border-radius:14px;background:var(--panel);display:flex;flex-direction:column}
+.appcard-link{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;color:var(--fg);text-decoration:none;flex:1;border-radius:14px}.appcard-link:hover .appcard-name{text-decoration:underline}
+.appcard-text{display:flex;flex-direction:column;min-width:0}.appcard-name{font-size:19px;font-weight:700;color:var(--accent)}.appcard-sub{font-size:15px;font-weight:600;margin-top:1px}
+.appcard-short{font-size:15px;color:var(--muted);margin-top:4px;line-height:1.45}.appcard-meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-top:8px;font-size:13px;color:var(--muted)}
+.appcard-try{display:block;padding:0 16px 13px 86px;font-size:15px;font-weight:600;text-decoration:none}
 .apphead{display:flex;gap:22px;align-items:flex-start;padding:18px 0 26px}.apphead h1{font-size:clamp(28px,4vw,40px);margin:0;line-height:1.15}
 .apphead .sub{margin:4px 0 0;font-weight:600;font-size:18px}.apphead .lead{font-size:17px}
 .cols{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:40px;align-items:start;padding-bottom:20px}
@@ -103,7 +121,7 @@ details{border:1px solid var(--rule);border-radius:10px;padding:8px 14px;margin:
 .sitelinks{margin-top:34px;border-top:1px solid var(--rule);padding-top:16px}
 @media (max-width:760px){.hero{grid-template-columns:1fr;padding:26px 0 24px;gap:22px}.hero.withlogo{grid-template-columns:1fr;padding-top:18px}.hero .bxl{order:-1}.iconfan{gap:10px;max-width:none;justify-content:flex-start}.iconfan .appicon{width:56px;height:56px}.iconfan .appicon:nth-child(even){transform:none}
 .cols{grid-template-columns:1fr;gap:10px}.apphead{gap:16px}.apphead .appicon{width:76px;height:76px}.feature{flex-direction:column}
-.store{min-width:0;flex:1 1 150px}.afbody{grid-template-columns:1fr}.appfeat{padding:18px}.afhead{flex-wrap:wrap;gap:12px}.afhead .appicon{width:60px;height:60px}.band{padding:28px 0}}`;
+.store{min-width:0;flex:1 1 150px}.afbody{grid-template-columns:1fr}.appfeat{padding:18px}.afhead{flex-wrap:wrap;gap:12px}.afhead .appicon{width:60px;height:60px}.applist{grid-template-columns:1fr}.appcard-link{padding:13px 14px}.appcard-try{padding-left:84px}.band{padding:28px 0}}`;
 
 function page(title, body, { nav = '', description = '', path = '', site = false } = {}) {
   const head = site ? `
@@ -251,11 +269,23 @@ const appIcon = (a, size, lazy = true) => hasIcon(a)
   ? `<img class="appicon" src="/icons/${a.slug}.png" width="${size}" height="${size}" alt="${esc(a.name)} icon"${lazy ? ' loading="lazy"' : ''}>`
   : `<span class="appicon mono" style="width:${size}px;height:${size}px;font-size:${Math.round(size / 2.2)}px" aria-hidden="true">${esc(a.name[0])}</span>`;
 
-// The apps headed for the stores, in the order the home page shows them. Apps with a store listing are featured;
-// the rest get a one-line mention so their pages (and legal pages) stay reachable.
-const FEATURED_ORDER = ['quoteledger', 'dopebook', 'hidetan', 'trapsmith', 'freezerbook', 'meathacker', 'basketcraft', 'at-map', 'cribpm', 'flockbook', 'canner', 'supperdice', 'wonderhouse'];
-const featured = apps.filter(a => a.listing).sort((x, y) => FEATURED_ORDER.indexOf(x.slug) - FEATURED_ORDER.indexOf(y.slug));
+// The apps headed for the stores, grouped the way the home page lists and filters them. Inside a group they go
+// A to Z. Every app with a store listing must be in a group: the build stops if one is missing.
+const GROUPS = [
+  { id: 'work', name: 'Work and trades', slugs: ['quoteledger', 'meathacker', 'rungout'] },
+  { id: 'outdoors', name: 'Hunting and outdoors', slugs: ['dopebook', 'hidetan', 'trapsmith', 'freezerbook', 'knottedup', 'at-map'] },
+  { id: 'home', name: 'Home and homestead', slugs: ['cribpm', 'flockbook', 'canner', 'supperdice'] },
+  { id: 'family', name: 'Crafts and kids', slugs: ['basketcraft', 'wonderhouse'] },
+];
+const groupOf = a => GROUPS.find(g => g.slugs.includes(a.slug));
+for (const a of [...apps.filter(a => a.listing), ...previews]) if (!groupOf(a)) throw new Error(`${a.slug}: add it to a group in GROUPS (build.mjs)`);
+const byName = (x, y) => x.name.localeCompare(y.name, 'en', { sensitivity: 'base' });
+const inGroup = (g, list) => list.filter(a => g.slugs.includes(a.slug)).sort(byName);
+const featured = GROUPS.flatMap(g => inGroup(g, apps.filter(a => a.listing)));
+const listed = GROUPS.flatMap(g => inGroup(g, [...apps.filter(a => a.listing), ...previews]));
 const others = apps.filter(a => !a.listing);
+// The price in a few words for the short cards in the list (the app page gives it in full).
+const shortPrice = a => a.preview ? '' : ({ free: 'Free', 'free+iap': 'Free to download', subscription: 'Free to try' })[a.purchases?.model || 'free'];
 
 // Turns the store description (plain text: blank-line paragraphs, ALL-CAPS section titles, "• " bullets) into HTML.
 // The Terms/Privacy URL lines at the end are left out because the page links to both already.
@@ -306,13 +336,20 @@ const faqHtml = qs => qs.map(([q, ans]) => `<details><summary>${q}</summary><p>$
 // An app with a free version in the browser (web in its app file): a button on its page and a line on the home page.
 const webButton = a => (a.web ? `<p class="actions"><a class="btn" href="/${a.slug}/${a.web.path}">Try it free in your browser</a></p>\n<p class="muted">${a.web.note}</p>` : '');
 
+// "Back to apps" on each app page. If the visitor came from the list, it goes back in history, so the list opens
+// where they left it, with their filter on. Otherwise it opens the list with the last filter they used.
+const BACK_LINK = '<a class="backlink" href="/#apps" data-back>&lsaquo; Back to apps</a>';
+const BACK_JS = `<script>(function(){var f;try{f=sessionStorage.getItem('blanApps')}catch(e){}
+document.querySelectorAll('[data-back]').forEach(function(a){if(f&&f!=='all')a.href='/?apps='+encodeURIComponent(f)+'#apps';
+a.addEventListener('click',function(e){try{var r=new URL(document.referrer);if(r.origin===location.origin&&r.pathname==='/'&&history.length>1){e.preventDefault();history.back()}}catch(x){}})})})();</script>`;
+
 function appIndex(a) {
   const kids = a.audience === 'kids';
   const L = a.listing;
-  const facts = `<aside class="facts"><dl><dt>Works on</dt><dd>${platforms(a)}</dd><dt>Price</dt><dd>${priceLabel(a)}</dd>
+  const facts = `<aside class="facts"><dl><dt>Works on</dt><dd>${platforms(a)}</dd><dt>Price</dt><dd>${a.preview ? 'Set at launch' : priceLabel(a)}</dd>
 <dt>Privacy at a glance</dt><dd>${a.privacy.summary}</dd>${kids ? `<dt>For parents</dt><dd>${a.name} is made for children. Anything that leaves the app (links, email, purchases) is behind a parent gate. Please read the <a href="privacy.html">Privacy Policy</a> and supervise any real-world activity the app suggests.</dd>` : ''}
-<dt>Legal</dt><dd><a href="terms.html">Terms of Use</a> (includes safety notices and a release of liability)<br><a href="privacy.html">Privacy Policy</a><br><a href="/delete-data/">Delete your data</a></dd></dl></aside>`;
-  const body = `<p class="crumb"><a href="/#apps">&lsaquo; All apps</a></p>
+${a.preview ? `<dt>Legal</dt><dd>The Terms of Use and Privacy Policy go up on this page before ${a.name} comes out.</dd>` : `<dt>Legal</dt><dd><a href="terms.html">Terms of Use</a> (includes safety notices and a release of liability)<br><a href="privacy.html">Privacy Policy</a><br><a href="/delete-data/">Delete your data</a></dd>`}</dl></aside>`;
+  const body = `<p class="crumb">${BACK_LINK}</p>
 <section class="apphead">${appIcon(a, 104, false)}<div><h1>${a.name}</h1>${L ? `<p class="sub">${esc(L.subtitle)}</p>` : ''}<p class="lead">${a.tagline}</p>
 ${webButton(a)}${storeButtons(a)}</div></section>
 <div class="${L ? 'cols' : ''}">${L ? `<article class="desc">${listingHtml(L.description)}</article>` : ''}${facts}</div>
@@ -321,7 +358,8 @@ ${webButton(a)}${storeButtons(a)}</div></section>
 ${storeButtons(a)}${reviewButtons(a)}</section>
 <section class="band" id="support"><h2>Support</h2>
 <p>Email ${mail(a.name + ' support')}. We usually reply ${C.supportResponse}.</p>
-${faqHtml(faq(a))}</section>`;
+${faqHtml(faq(a))}</section>
+<p class="crumb backfoot">${BACK_LINK}</p>${BACK_JS}`;
   return sitePage(`${a.name} - ${C.shortName}`, body, esc(L ? L.short : a.tagline), `${a.slug}/`);
 }
 
@@ -393,13 +431,23 @@ function deckBlock() {
 }
 
 function siteIndex() {
-  const intro = a => a.listing.description.replace(/\r/g, '').trim().split(/\n\s*\n/)[0];
-  const cards = featured.map(a => `<li class="card appfeat" id="app-${a.slug}"><div class="afhead"><a href="/${a.slug}/" tabindex="-1" aria-hidden="true">${appIcon(a, 72)}</a>
-<div><h3><a href="/${a.slug}/">${a.name}</a></h3><p class="sub">${esc(a.listing.subtitle)}</p><p class="muted">${priceLabel(a)}${a.audience === 'kids' ? ' &middot; ages 5 to 8' : ''}</p></div>
-${isLive(a) ? '<span class="pill live">In the stores</span>' : '<span class="pill">Coming soon</span>'}</div>
-<div class="afbody"><div><p>${esc(intro(a))}</p>${a.about ? `<p class="who"><b>Made for:</b> ${esc(a.about.who)}</p>` : ''}
-${a.web ? `<p><a href="/${a.slug}/${a.web.path}"><b>Try it free in your browser &rsaquo;</b></a></p>` : ''}<p><a href="/${a.slug}/">Full description, price and support &rsaquo;</a></p></div>
-${a.about ? `<ul class="hl">${a.about.highlights.map(h => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}</div></li>`).join('\n');
+  const card = a => `<li class="appcard" id="app-${a.slug}"><a class="appcard-link" href="/${a.slug}/">${appIcon(a, 56)}<span class="appcard-text">
+<span class="appcard-name">${esc(a.name)}</span><span class="appcard-sub">${esc(a.listing.subtitle)}</span><span class="appcard-short">${esc(a.listing.short)}</span>
+<span class="appcard-meta">${isLive(a) ? '<span class="pill live">In the stores</span>' : '<span class="pill">Coming soon</span>'}${shortPrice(a) ? `<span>${shortPrice(a)}</span>` : ''}${a.audience === 'kids' ? '<span>Ages 5 to 8</span>' : ''}</span></span></a>
+${a.web ? `<a class="appcard-try" href="/${a.slug}/${a.web.path}">Try it free in your browser &rsaquo;</a>` : ''}</li>`;
+  const groups = GROUPS.map(g => `<section class="appgroup" data-g="${g.id}" aria-labelledby="g-${g.id}"><h3 id="g-${g.id}">${g.name}</h3>
+<ul class="applist">${inGroup(g, listed).map(card).join('\n')}</ul></section>`).join('\n');
+  const filter = `<div class="appfilter" role="group" aria-label="Show apps for" hidden><button type="button" data-f="all" aria-pressed="true">All</button>${GROUPS.map(g => `<button type="button" data-f="${g.id}" aria-pressed="false">${g.name}</button>`).join('')}<a href="/games/">Games &rsaquo;</a></div>`;
+  const filterJs = `<script>(function(){var bar=document.querySelector('.appfilter');if(!bar)return;bar.hidden=false;
+var gs=[].slice.call(document.querySelectorAll('.appgroup')),bs=[].slice.call(bar.querySelectorAll('button'));
+function set(f,keep){if(!bs.some(function(b){return b.dataset.f===f}))f='all';
+bs.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.f===f))});gs.forEach(function(g){g.hidden=f!=='all'&&g.dataset.g!==f});
+try{sessionStorage.setItem('blanApps',f)}catch(e){}if(keep)return;var u=new URL(location.href);
+if(f==='all')u.searchParams.delete('apps');else u.searchParams.set('apps',f);u.hash='apps';history.replaceState(history.state,'',u)}
+bs.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.f)})});
+document.querySelectorAll('.appcard-link').forEach(function(a){a.addEventListener('click',function(){var u=new URL(location.href);u.hash=a.parentNode.id;history.replaceState(history.state,'',u)})});
+set(new URLSearchParams(location.search).get('apps')||'all',true);
+window.addEventListener('pageshow',function(){set(new URLSearchParams(location.search).get('apps')||'all',true)})})();</script>`;
   const tools = TOOLS.slice(0, 6).map(([t, d]) => `<li class="card tool"><h3>${t}</h3><p>${d}</p></li>`).join('\n');
   const hasOffline = ['QuoteLedger', 'DopeBook', 'HideTan', 'TrapSmith', 'BasketCraft', 'AT Map'].filter(n => apps.some(a => a.name === n));
   const body = `<section class="hero withlogo"><div>
@@ -413,16 +461,17 @@ ${deckBlock()}
 
 <section class="band"><h2>What we do</h2>
 <div class="two"><div class="panel"><h3>Apps that do one job well</h3>
-<p>Each of our apps is built around a single job: pricing work, dialing in a rifle, tanning a hide, running a trapline, getting a deer from the field to the freezer, running a meat processing shop, weaving a basket, exploring the Appalachian Trail, keeping up a house, logging eggs, canning safely, picking what's for supper and sparking a kid's curiosity. No accounts, no clutter, and your information stays on your device.</p>
+<p>Each of our apps is built around a single job: pricing work, running a meat processing shop, troubleshooting ladder logic, dialing in a rifle, tanning a hide, running a trapline, getting a deer from the field to the freezer, tying knots, weaving a basket, exploring the Appalachian Trail, keeping up a house, logging eggs, canning safely, picking what's for supper and sparking a kid's curiosity. No accounts, no clutter, and your information stays on your device.</p>
 <p><a href="#apps">See the apps &rsaquo;</a></p></div>
 <div class="panel"><h3>Custom tools for small businesses</h3>
 <p>Most businesses have a task that eats an hour a day, or a step that's easy to get wrong. We build small, focused software that takes it off your plate, shaped around the way you already work.</p>
 <p><a href="/custom-tools/">See what we can build &rsaquo;</a></p></div></div></section>
 
 <section class="band" id="apps"><h2>The apps</h2>
-<p class="intro">Each one is coming to iPhone, iPad and Android. Here's what each app does and who it's for. Tap a name for the full store description, price and support.</p>
-<ul class="appfeats">${cards}</ul>
-<p class="ideanote">Taking a break? Play today's <a href="/cratepit/">CratePit daily pit</a>: the same 30 crates for everyone, one try, free in your browser. <a href="/games/">More about our games &rsaquo;</a></p>
+<p class="intro">Each one is coming to iPhone, iPad and Android. Pick a group, or tap an app for what it does, its price and support.</p>
+${filter}
+<div class="appgroups">${groups}</div>${filterJs}
+<p class="ideanote">Taking a break? Play today's <a href="/cratepit/">CratePit daily pit</a>: the same 30 crates for everyone, one try, free in your browser. Mash Heads, a family guessing game, is on its way to the stores. <a href="/games/">See our games &rsaquo;</a></p>
 <p class="ideanote">Have an idea for an app that doesn't exist yet? <a href="/ideas/">We'd like to hear it &rsaquo;</a></p>
 ${others.length ? `<p class="muted">Also from ${C.shortName}: ${and(others.map(a => `<a href="/${a.slug}/">${a.name}</a>`))}.</p>` : ''}</section>
 
@@ -567,22 +616,29 @@ const GAMES = [{
   blurb: 'Drop crates into the pit and fill a whole layer with no holes to make it vanish. There are no levels, just one question: how long can your run last?',
   daily: 'A new pit every day, with the same 30 crates for everyone and one try to set your score. Share your result and see who can beat it.',
   how: 'On a phone, drag to move, tap to spin and swipe down to drop. With a mouse, drag a crate where you want it and let go to drop it, or click to spin. The shadow shows where each crate will land, and you can undo as often as you like: the first two are free, then each one costs a bit more of your score.',
-  play: '/cratepit/',
+  play: '/cratepit/', hosted: true,
   privacy: 'CratePit has no accounts, ads or cookies. Your best run, daily pit and settings are saved on your device.',
   counting: 'CratePit counts visits and daily pit scores anonymously, so we can see how many people play. Once a day it sends the date you first played and today\'s date, and when you finish a daily pit it sends that score. No name, account or device ID goes with it. The totals are kept by Supabase, our database host, which, like any web host, may log technical information such as your IP address. To opt out, open the game once with ?nocount at the end of its address, or turn on Global Privacy Control in your browser.',
+}, {
+  slug: 'mashheads', name: 'Mash Heads', sub: 'Guess the mixed-up character', status: 'Coming soon to the App Store and Google Play',
+  blurb: 'Everyone gets a secret character that is a mash-up of two things, like a Raccoon Game Warden. Take turns asking yes or no questions, cross off the ones it can\'t be, and make your guess. First to win 3 rounds takes the match.',
+  how: 'Play on two phones, pass one phone back and forth, or play by yourself against the phone. The phones never connect, so it works at camp, in the car or anywhere with no signal.',
+  sets: 'Ten sets of 36 characters. Backwoods is free. The other nine each get one free game, then one unlock opens all of them.',
+  privacy: 'Mash Heads collects no personal information from children or anyone else. The game is saved only on your device. No ads, analytics, tracking, chat or accounts.',
 }];
+const HOSTED = GAMES.filter(g => g.hosted);
 const gameIcon = (g, size) => `<img class="appicon" src="/icons/${g.slug}.png" width="${size}" height="${size}" alt="${esc(g.name)} icon">`;
 function gamesPage() {
   const cards = GAMES.map(g => `<li class="card appfeat" id="game-${g.slug}"><div class="afhead">${gameIcon(g, 72)}
-<div><h3>${esc(g.name)}</h3><p class="sub">${esc(g.sub)}</p><p class="muted">Free to play in your browser</p></div></div>
-<div class="afbody"><div><p>${esc(g.blurb)}</p>${g.daily ? `<p><b>Daily pit:</b> ${esc(g.daily)}</p>` : ''}<p>${esc(g.how)}</p>
-<p class="actions"><a class="btn" href="${g.play}">Play ${esc(g.name)}</a></p></div>
-<ul class="hl"><li>${esc(g.privacy)}</li>${g.counting ? '<li>Visits and daily scores are counted anonymously. See <a href="/privacy/">Privacy</a>.</li>' : ''}<li>Works on iPhone, iPad, Android and computer browsers. On a phone, add it to your home screen to play it like an app.</li></ul></div></li>`).join('\n');
+<div><h3>${esc(g.name)}</h3><p class="sub">${esc(g.sub)}</p><p class="muted">${g.hosted ? 'Free to play in your browser' : esc(g.status)}</p></div>${g.hosted ? '' : '<span class="pill">Coming soon</span>'}</div>
+<div class="afbody"><div><p>${esc(g.blurb)}</p>${g.daily ? `<p><b>Daily pit:</b> ${esc(g.daily)}</p>` : ''}<p>${esc(g.how)}</p>${g.sets ? `<p><b>Sets:</b> ${esc(g.sets)}</p>` : ''}
+${g.play ? `<p class="actions"><a class="btn" href="${g.play}">Play ${esc(g.name)}</a></p>` : ''}</div>
+<ul class="hl"><li>${esc(g.privacy)}</li>${g.counting ? '<li>Visits and daily scores are counted anonymously. See <a href="/privacy/">Privacy</a>.</li>' : ''}${g.hosted ? '<li>Works on iPhone, iPad, Android and computer browsers. On a phone, add it to your home screen to play it like an app.</li>' : ''}</ul></div></li>`).join('\n');
   const body = `<h1>Games</h1>
-<p class="lead">Something to play when the work is done. Our games are free to play right in your browser.</p>
+<p class="lead">Something to play when the work is done.</p>
 <ul class="appfeats">${cards}</ul>
 <p class="ideanote"><b>More to come.</b> We're working on more games. Have one you'd like to see, or found a bug? ${mail('Game idea', 'Email us')}.</p>`;
-  return sitePage(`Games - ${C.shortName}`, body, `Games from ${C.name}: ${GAMES.map(g => g.name).join(', ')}, free to play in your browser.`, 'games/');
+  return sitePage(`Games - ${C.shortName}`, body, `Games from ${C.name}: ${GAMES.map(g => g.name).join(', ')}.`, 'games/');
 }
 
 // "Leave a review": one place that sends people to each app's store listing. The App Store link opens the
@@ -627,7 +683,7 @@ function deleteDataPage() {
 <h2>1. Delete the data on your device</h2>
 <dl><dt>iPhone or iPad</dt><dd>Touch and hold the app icon, tap <i>Remove App</i>, then <i>Delete App</i>. Or go to Settings &rsaquo; General &rsaquo; iPhone Storage, choose the app and tap <i>Delete App</i>.</dd>
 <dt>Android</dt><dd>Touch and hold the app icon, tap <i>App info</i>, then <i>Uninstall</i>. To erase the data but keep the app, choose <i>Storage</i> &rsaquo; <i>Clear storage</i> instead.</dd>
-<dt>Website versions and ${GAMES.map(g => g.name).join(', ')}</dt><dd>Clear the site's data in your browser settings (cookies and site data / website data).</dd>
+<dt>Website versions and ${HOSTED.map(g => g.name).join(', ')}</dt><dd>Clear the site's data in your browser settings (cookies and site data / website data).</dd>
 <dt>Windows or Mac (QuoteLedger desktop)</dt><dd>Uninstall the app, then delete the QuoteLedger folder in your user application-data folder.</dd></dl>
 <p>Backups and exports you made yourself (for example files you saved or shared, or your device's own iCloud or Google backup) are yours; delete them where you saved them.</p>
 <h2>2. Ask us to delete anything held by our service providers</h2>
@@ -647,7 +703,7 @@ function sitePrivacyPage() {
 <p>Each app has its own Privacy Policy that says exactly what it does with information:</p>
 <ul>${apps.map(a => `<li><a href="/${a.slug}/privacy.html">${a.name} Privacy Policy</a></li>`).join('')}</ul>
 <h2>Our games</h2>
-<p>${GAMES.map(g => esc([g.privacy, g.counting].filter(Boolean).join(' '))).join(' ')} Our games are hosted by GitHub Pages, like this website (see below).</p>
+<p>${HOSTED.map(g => esc([g.privacy, g.counting].filter(Boolean).join(' '))).join(' ')} ${and(HOSTED.map(g => g.name))} ${HOSTED.length > 1 ? 'are' : 'is'} hosted by GitHub Pages, like this website (see below).</p>
 <h2>QuoteLedger in your browser</h2>
 <p>The free web version of QuoteLedger keeps the quotes, customer details and business details you type only in your own browser, on your device. They are not sent to us, and we cannot see or recover them. It also remembers there how many quotes you made this month. Clearing your browsing data deletes your quotes. The <a href="/quoteledger/privacy.html">QuoteLedger Privacy Policy</a> applies to it too.</p>
 <h2>This website</h2>
@@ -683,7 +739,7 @@ write(join(out, 'support', 'index.html'), supportPage());
 write(join(out, 'reviews', 'index.html'), reviewsPage());
 write(join(out, 'games', 'index.html'), gamesPage());
 // Each game is a finished copy from its own repository in assets/games/<slug>, published as docs/<slug>/.
-for (const g of GAMES) cpSync(join(root, 'assets', 'games', g.slug), join(out, g.slug), { recursive: true });
+for (const g of HOSTED) cpSync(join(root, 'assets', 'games', g.slug), join(out, g.slug), { recursive: true });
 for (const g of GAMES) { mkdirSync(join(out, 'icons'), { recursive: true }); copyFileSync(join(root, 'assets', 'icons', `${g.slug}.png`), join(out, 'icons', `${g.slug}.png`)); }
 // The free web version of QuoteLedger (see README).
 cpSync(join(root, 'assets', 'web', 'quoteledger-try'), join(out, 'quoteledger', 'try'), { recursive: true });
@@ -697,8 +753,12 @@ write(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${C.publicBase
 write(join(out, 'app-ads.txt'), C.admobPublisherId
   ? `google.com, ${C.admobPublisherId}, DIRECT, f08c47fec0942fa0\n`
   : `# ${C.name} - authorized ad sellers for our apps (IAB app-ads.txt).\n# Add the AdMob publisher ID (pub-...) to company.json as admobPublisherId and rebuild.\n`);
-const sitemapPaths = ['', 'games/', ...GAMES.map(g => `${g.slug}/`), 'custom-tools/', 'reviews/', 'client-privacy/', 'ideas/', 'support/', 'privacy/', 'delete-data/', ...apps.flatMap(a => [`${a.slug}/`, ...(a.web ? [`${a.slug}/${a.web.path}`] : []), `${a.slug}/terms.html`, `${a.slug}/privacy.html`])];
+const sitemapPaths = ['', 'games/', ...HOSTED.map(g => `${g.slug}/`), ...previews.map(a => `${a.slug}/`), 'custom-tools/', 'reviews/', 'client-privacy/', 'ideas/', 'support/', 'privacy/', 'delete-data/', ...apps.flatMap(a => [`${a.slug}/`, ...(a.web ? [`${a.slug}/${a.web.path}`] : []), `${a.slug}/terms.html`, `${a.slug}/privacy.html`])];
 write(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapPaths.map(p => `<url><loc>${C.publicBaseUrl}/${p}</loc></url>`).join('\n')}\n</urlset>\n`);
+for (const a of previews) {
+  if (hasIcon(a)) { mkdirSync(join(out, 'icons'), { recursive: true }); copyFileSync(join(root, 'assets', 'icons', `${a.slug}.png`), join(out, 'icons', `${a.slug}.png`)); }
+  write(join(out, a.slug, 'index.html'), appIndex(a));
+}
 for (const a of apps) {
   if (hasIcon(a)) { mkdirSync(join(out, 'icons'), { recursive: true }); copyFileSync(join(root, 'assets', 'icons', `${a.slug}.png`), join(out, 'icons', `${a.slug}.png`)); }
   write(join(out, a.slug, 'index.html'), appIndex(a));
