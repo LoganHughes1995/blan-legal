@@ -1,30 +1,35 @@
 export default {
   slug: 'knottedup',
-  effectiveDate: 'December 25, 2026',
+  effectiveDate: 'December 26, 2026',
   name: 'KnottedUp',
   tagline: 'A knot-tying trainer: watch each knot tied, trace it yourself, then tie it freelance while the app checks your work.',
   listing: {
     subtitle: 'Learn knots by tying them',
-    short: 'Watch a knot, trace it, then tie it freelance. The app names what you tied.',
+    short: 'Watch a knot, trace it, then tie it yourself on the rope board. 110 knots.',
     description: `Most knot apps show you a knot. KnottedUp makes you tie it.
 
-Every knot has three levels. Watch it tied one crossing at a time. Trace the rope yourself and choose over or under at each crossing. Then tie the whole knot freelance on a blank board. If it is wrong, KnottedUp tells you what you tied instead (yes, it knows a granny when it sees one) and replays the step where it went wrong.
+Seventy of its 110 knots go on the rope board. Watch one tied a crossing at a time. Then trace the rope yourself and choose over or under at each crossing. Thirty of them you can also tie freelance on a blank board. If it is wrong, KnottedUp tells you what you tied instead (yes, it knows a granny when it sees one) and replays the step where it went wrong. The other forty are taught step by step.
 
-THREE LEVELS FOR EVERY KNOT
+ON THE ROPE BOARD
 • Watch: the knot tied slowly, with a caption for every crossing
 • Trace: drag the rope end along the path and pick over or under. Hints on the first run, none after
-• Freelance: a blank board. Draw the rope your own way and tap each crossing to set it
+• Freelance, on thirty knots: a blank board. Draw the rope your own way and tap each crossing to set it
 
 IT CHECKS THE KNOT, NOT THE DRAWING
 • Draw it big, small, lopsided or mirrored: the app reads how the rope crosses, not how neat it is
 • Wrong knots get named where it can tell: a granny, half a knot, or no knot at all
 • "Show me where" replays the knot and stops on the step that went wrong
 
-NINE KNOTS TO START
+NINE KNOTS FREE
 • Stoppers: overhand, figure eight
 • Joining knots: square knot, sheet bend
 • Loops: bowline
 • Hitches: clove hitch, cow hitch, two half hitches, round turn and two half hitches
+• Three rounds of the Which knot? game
+• One unlock opens the other 101 knots and the whole game. Pay once, no subscription
+
+WHICH KNOT?
+• Read a situation, pick the knot that fits it, then go and tie it
 
 FIND MY KNOT
 • Say what you are trying to do and get the right knot, with the reason
@@ -36,7 +41,7 @@ EASY TO USE
 • Left-handed view
 • Works offline and keeps your progress on your device
 
-KnottedUp teaches general-purpose knots for camp, garden and gear. It is not for climbing, rescue, lifting people or any use where a failed knot could hurt someone.
+KnottedUp teaches general-purpose knots for camp, garden, boats, fishing and gear. Knots used in climbing, rescue and tree work are described for reference only. The app is not for climbing, rescue, lifting people or any use where a failed knot could hurt someone.
 
 Terms of Use: https://blanservicesllc.com/knottedup/terms.html
 Privacy Policy: https://blanservicesllc.com/knottedup/privacy.html`,
@@ -44,10 +49,10 @@ Privacy Policy: https://blanservicesllc.com/knottedup/privacy.html`,
   about: {
     who: 'Campers, scouts, gardeners and anyone who has tied a granny and called it a square knot.',
     highlights: [
-      'Three levels for every knot: watch it, trace it choosing over or under at each crossing, then tie it freelance on a blank board',
+      '110 knots, 70 of them on the rope board: watch one tied, trace it choosing over or under at each crossing, and tie thirty of them freelance on a blank board',
       'Freelance checking that reads how the rope crosses, so a big, small, lopsided or mirrored drawing still counts',
       'Wrong knots named where the app can tell (a granny, half a knot, no knot at all), with a replay of the step that went wrong',
-      'Nine knots to start: stoppers, joining knots, a loop and hitches',
+      'Nine knots free: stoppers, joining knots, a loop and hitches. One unlock opens the rest',
       'Find my knot: say what you are doing and get the right knot with the reason',
       'Jobs such as a tarp ridgeline and a food bag hang, each step linked to the knot it uses',
     ],
@@ -55,7 +60,11 @@ Privacy Policy: https://blanservicesllc.com/knottedup/privacy.html`,
   stores: { appStore: '', googlePlay: '' },
   audience: 'general',
   minorsNote: 'Minors may use KnottedUp only with the permission and supervision of a parent or guardian who accepts these Terms.',
-  purchases: { model: 'free' },
+  purchases: {
+    model: 'free+iap',
+    iap: 'The free version covers nine knots (overhand, figure eight, square knot, sheet bend, bowline, clove hitch, cow hitch, two half hitches, and round turn and two half hitches), three rounds of the Which knot? game, the knot chooser and the jobs. <b>KnottedUp Full</b> is a one-time, non-consumable in-app purchase (US $2.99, or the price the store shows in your currency) that unlocks every other knot and every round of the game. It is not a subscription. Content may change or be added over time.',
+    testing: 'Nothing is sold yet. Test builds and the website version may include every knot and the whole game at no charge; that does not entitle anyone to them free in the store versions.',
+  },
   terms: {
     whatItIs: `<p>KnottedUp provides general educational information about tying knots: animated demonstrations, practice exercises, step-by-step pictures and written steps, a knot chooser, a quiz game and step-by-step tasks. Some knots are drawn as flat diagrams and tied on a screen; others are described in words and pictures only. <b>A knot tied on a screen is practice, not proof that you can tie it in rope</b>, and the App cannot see or check a knot tied in real rope.</p>
 <p>The App's check of a practice knot is automated and can be wrong: it can accept a knot that is not correct or reject one that is. Its suggestions about which knot suits a task, including the answers in the game, are general guidance only. Photographs of real knots come from other people, are credited in the App, and can show a variation of the knot or a knot that is not fully tightened. <b>The written steps, pictures and captions can contain mistakes</b> and have not been reviewed by a certified instructor. Whether a knot holds depends on the rope, its condition and thickness, how the knot is dressed and tightened, the load and the conditions, none of which the App knows.</p>
@@ -78,11 +87,11 @@ Privacy Policy: https://blanservicesllc.com/knottedup/privacy.html`,
   privacy: {
     summary: 'KnottedUp collects nothing about you. It has no accounts, ads, analytics or tracking. Your progress and settings stay on your device.',
     collect: '<p>Nothing. We do not receive, store, sell or share any information about you or how you use the App.</p>',
-    device: '<p>Which levels you have finished for each knot, your place in a job, your Which knot? totals, your settings (left-handed view, light or dark look, hints, loop size, reference picture, which lists are open) and the version of the Terms you accepted are saved on your device. They are never sent to us. Erase them any time with "Reset my progress" in the App, or by clearing the site data or deleting the App.</p>',
+    device: '<p>Which levels you have finished for each knot, your place in a job, your Which knot? totals and which situations have come up, your settings (left-handed view, light or dark look, hints, loop size, reference picture, which lists are open) and the version of the Terms you accepted are saved on your device. They are never sent to us. Erase them any time with "Reset my progress" in the App, or by clearing the site data or deleting the App.</p>',
     permissions: [],
     thirdParties: [
       '<b>Links out:</b> the App can start an email to us and can open our public pages in your browser. Those use your email app and browser, which have their own privacy practices.',
-      '<b>Photographs of knots:</b> some knots are shown with a photograph taken by someone else and shared on Wikimedia Commons under an open licence. The photographs are stored inside the App, so viewing them sends nothing anywhere. Each credit has links to the photograph\'s page on Wikimedia Commons and to its licence at creativecommons.org; if you tap one, that site opens in your browser under its own privacy practices.',
+      '<b>Photographs of knots:</b> some knots are shown with a photograph taken by someone else and shared on Wikimedia Commons under an open license. The photographs are stored inside the App, so viewing them sends nothing anywhere. Each credit has links to the photograph\'s page on Wikimedia Commons and to its license at creativecommons.org; if you tap one, that site opens in your browser under its own privacy practices.',
     ],
   },
 };
