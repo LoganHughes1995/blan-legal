@@ -1,5 +1,7 @@
-// Copied from the RungOut repository (docs/legal/rungout.mjs) on Dec 26, 2026. Not published as Terms or Privacy yet:
-// the site shows only its card and page. To publish its Terms and Privacy, move this file to apps/.
+// Copied from the RungOut repository (docs/legal/rungout.mjs, which still says free) on Dec 26, 2026, and changed
+// here for the one-time unlock Logan set on Dec 26. The app has no purchase code yet and the free/paid split is not
+// settled, so the Terms call the unlock planned. When it is built: drop planned, say what is free, add the purchase
+// check to privacy, bump effectiveDate, and copy this back to the RungOut repo.
 export default {
   slug: 'rungout',
   effectiveDate: 'December 26, 2026',
@@ -55,9 +57,11 @@ Privacy Policy: https://blanservicesllc.com/rungout/privacy.html`,
   stores: { appStore: '', googlePlay: '' },
   audience: 'general',
   minorsNote: 'Minors may use RungOut only with the permission and supervision of a parent or guardian who accepts these Terms.',
-  // Dec 26: Logan set a one-time $4.99 unlock; what is free and what is paid is not settled yet.
-  priceSet: true,
-  purchases: { model: 'free+iap' },
+  purchases: {
+    model: 'free+iap',
+    planned: true,
+    iap: 'The planned unlock, <b>RungOut Full</b>, is a one-time, non-consumable in-app purchase (US $4.99 at the time of writing). It will not be a subscription.',
+  },
   terms: {
     whatItIs: `<p>RungOut is an educational simulation of ladder logic and low-voltage and 120 volt control circuits. The controller, the machine, the wiring, the meter and every fault in the App are simulated. <b>Finding a fault in the App is practice. It is not a work procedure, and it does not qualify, certify or authorize anyone to work on real equipment.</b></p>
 <p>The simulation is simplified. Real controllers, drives, motors, sensors, power supplies and meters behave differently from the ones in the App and from each other, and instructions with the same name can work differently from one make, model or version to the next. The explanations, hints, scores and automated checks <b>can contain mistakes</b> and have not been reviewed by a licensed engineer or a certified instructor. Always check the manual for the actual equipment.</p>

@@ -1,6 +1,6 @@
 export default {
   slug: 'flockbook',
-  effectiveDate: 'December 20, 2026',
+  effectiveDate: 'December 26, 2026',
   name: 'FlockBook',
   tagline: 'A one-tap egg log for backyard flocks, with flock records, hatching, cost per dozen and care guides.',
   listing: {
@@ -67,11 +67,13 @@ Privacy Policy: https://blanservicesllc.com/flockbook/privacy.html`,
   stores: { appStore: '', googlePlay: '' },
   audience: 'adult',
   minorsNote: 'FlockBook is intended for adults. Children may use Kids mode only with a parent or guardian who accepts these Terms.',
-  // No price is set and nothing is sold yet (src/lib/billing.ts paywall is off). When the owner sets a price and
-  // switches purchases on: model 'free+iap', with iap text from the app's unlock screen (free keeps up to 2 hens;
-  // FlockBook Full, one time, adds the rest; counting eggs, cost per dozen, care guides, backups and spreadsheets
-  // always free), then bump effectiveDate and recopy.
-  purchases: { model: 'free' },
+  // Dec 26: priced at a one-time $4.99 (price sheet). The purchase is built (RevenueCat) but switched off
+  // (src/lib/billing.ts paywall). The free hen limit is left unnamed here: the code says 2, the price sheet says 3.
+  purchases: {
+    model: 'free+iap',
+    iap: 'The free version keeps records for a small number of hens; the App shows how many before you buy. Counting eggs, cost per dozen, the care guides, backups and spreadsheets are free in every version. <b>FlockBook Full</b> is a one-time, non-consumable in-app purchase (US $4.99 at the time of writing) that adds the rest of your flock. It is not a subscription.',
+    testing: 'Test builds and the website version may include every feature at no charge; that does not entitle anyone to them free in the store versions.',
+  },
   terms: {
     whatItIs: `<p>FlockBook is a record-keeping app with general care information drawn from U.S. Cooperative Extension services, USDA, CDC and state agencies. It <b>is not a veterinarian</b> and does not diagnose, treat or prevent any disease. Figures for space, feed, light, hatching, costs and store prices are general guidelines and can be wrong for your birds, breed, climate or situation.</p>
 <p>Egg-sale rules are summarized for North Carolina only and are not legal advice. Rules differ by state, county, town and homeowners association. FlockBook is independent and is not sponsored by or affiliated with any agency, university or company it mentions.</p>`,

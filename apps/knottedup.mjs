@@ -1,6 +1,6 @@
 export default {
   slug: 'knottedup',
-  effectiveDate: 'December 25, 2026',
+  effectiveDate: 'December 26, 2026',
   name: 'KnottedUp',
   tagline: 'A knot-tying trainer: watch each knot tied, trace it yourself, then tie it freelance while the app checks your work.',
   listing: {
@@ -55,7 +55,14 @@ Privacy Policy: https://blanservicesllc.com/knottedup/privacy.html`,
   stores: { appStore: '', googlePlay: '' },
   audience: 'general',
   minorsNote: 'Minors may use KnottedUp only with the permission and supervision of a parent or guardian who accepts these Terms.',
-  purchases: { model: 'free' },
+  // Dec 24: Logan set a one-time $2.99 unlock. js/app.js has the split (first nine knots and 3 Which knot? rounds
+  // free) but no store purchase yet, so the Terms call it planned. When the store purchase is built: drop planned,
+  // add the purchase check to privacy, bump effectiveDate.
+  purchases: {
+    model: 'free+iap',
+    planned: true,
+    iap: 'The planned unlock, <b>KnottedUp Full</b>, is a one-time, non-consumable in-app purchase (US $2.99 at the time of writing). As planned, the first nine knots and three rounds of Which knot? stay free, and the unlock opens every knot and every Which knot? situation. It will not be a subscription.',
+  },
   terms: {
     whatItIs: `<p>KnottedUp provides general educational information about tying knots: animated demonstrations, practice exercises, step-by-step pictures and written steps, a knot chooser, a quiz game and step-by-step tasks. Some knots are drawn as flat diagrams and tied on a screen; others are described in words and pictures only. <b>A knot tied on a screen is practice, not proof that you can tie it in rope</b>, and the App cannot see or check a knot tied in real rope.</p>
 <p>The App's check of a practice knot is automated and can be wrong: it can accept a knot that is not correct or reject one that is. Its suggestions about which knot suits a task, including the answers in the game, are general guidance only. Photographs of real knots come from other people, are credited in the App, and can show a variation of the knot or a knot that is not fully tightened. <b>The written steps, pictures and captions can contain mistakes</b> and have not been reviewed by a certified instructor. Whether a knot holds depends on the rope, its condition and thickness, how the knot is dressed and tightened, the load and the conditions, none of which the App knows.</p>
