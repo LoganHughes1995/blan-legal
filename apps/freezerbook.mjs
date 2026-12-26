@@ -1,6 +1,6 @@
 export default {
   slug: 'freezerbook',
-  effectiveDate: 'December 21, 2026',
+  effectiveDate: 'December 26, 2026',
   name: 'FreezerBook',
   tagline: 'Your deer and ten more animals, from the field to the freezer.',
   listing: {
@@ -68,7 +68,14 @@ Privacy Policy: https://blanservicesllc.com/freezerbook/privacy.html`,
   stores: { appStore: '', googlePlay: '' },
   audience: 'adult',
   minorsNote: 'FreezerBook is intended for adults. Minors may use it only under the direct supervision of a parent or guardian who accepts these Terms.',
-  purchases: { model: 'free' },
+  // Dec 26: Logan set a one-time $4.99 unlock (price sheet; whole deer and the safety and CWD pages free). The
+  // purchase is built (RevenueCat) but nothing is locked yet and the split is not in the code, so the Terms call it
+  // planned. When the split is built: drop planned, say what is free, bump effectiveDate and recopy.
+  purchases: {
+    model: 'free+iap',
+    planned: true,
+    iap: 'The planned unlock, <b>FreezerBook Full</b>, is a one-time, non-consumable in-app purchase (US $4.99 at the time of writing). It will not be a subscription.',
+  },
   terms: {
     whatItIs: `<p>FreezerBook provides general educational information about handling a deer or other animal (wild game, fish, or a goat or sheep you raised): field dressing, cooling, aging, butchering, grinding, wrapping, freezer storage, pressure canning and cooking, plus a cut chart, a yield estimate, a processor cut sheet, a freezer list and a list of state wildlife agencies. Its instructions, weights, temperatures and times are <b>general guidelines drawn from published sources, not guaranteed procedures</b>. Yield figures are estimates; real yields vary with the deer, the shot and the butchering.</p>
 <p><b>Canning steps are not a recipe.</b> The App's canning guide describes the general pattern of tested pressure-canning recipes. You must follow a tested, published recipe (such as the USDA Complete Guide to Home Canning, the National Center for Home Food Preservation or your extension office) and your canner's manual exactly. Improperly canned meat can cause botulism, which can be fatal.</p>
@@ -87,14 +94,15 @@ Privacy Policy: https://blanservicesllc.com/freezerbook/privacy.html`,
     thirdParty: `<p>The "Watch it done" videos are made by other people and are linked for reference only. We do not make, check or endorse them or their channels, and they may differ from the App's steps; where they do, follow the App's steps.</p>`,
   },
   privacy: {
-    summary: 'FreezerBook collects nothing about you. It has no accounts, ads, analytics, tracking or location, and your animals, cut sheet and freezer list stay on your device unless you export them yourself.',
-    collect: '<p>We do not receive, store, sell or share any information about you or how you use the App. FreezerBook never uses your location. Nothing you enter leaves your device unless you export or share it yourself (sections 2 and 4), or send us a problem report yourself (section 4).</p>',
+    summary: 'FreezerBook collects nothing about you. It has no accounts, ads, analytics, tracking or location, and your animals, cut sheet and freezer list stay on your device unless you export them yourself. The store apps will check whether you bought FreezerBook Full once purchases are switched on.',
+    collect: '<p>We do not receive, store, sell or share any information about you or how you use the App. FreezerBook never uses your location. Nothing you enter leaves your device unless you export or share it yourself (sections 2 and 4), or send us a problem report yourself (section 4), apart from, in the store apps once purchases are switched on, the check of your FreezerBook Full purchase (section 4).</p>',
     device: '<p>Your animals (dates, weights, state, processor name and phone number, CWD notes and your notes), your cut sheet, your freezer list, your progress through the guides, your chosen state and your settings are saved only on your device and are never uploaded. They leave your device only if you export them yourself, as a CSV file (your freezer list or your animals) or a backup file of everything. An export downloads a file on the website or opens your phone\'s share sheet in the app, so you choose where it goes. Restoring a backup only reads the file or text you give it.</p>',
     permissions: [
       '<b>Notifications (optional):</b> used only for the monthly reminder to eat the oldest packages first. It is scheduled on your device; nothing is sent to us.',
       '<b>Read aloud:</b> in the phone apps, steps are spoken by your phone\'s own text-to-speech voice. On the website, Read aloud plays recordings that come from the FreezerBook site itself, fetched only when a step is read; if one can\'t play, your browser\'s own voice reads instead. Nothing you say is recorded, and we do not receive any audio.',
     ],
     thirdParties: [
+      '<b>Purchases (store apps, once switched on):</b> RevenueCat, a purchase-checking service working for us, receives an anonymous app-generated ID, your purchase status and store receipt, your IP address and basic technical details (app version, device model, OS). See revenuecat.com/privacy.',
       `<b>Watch it done videos:</b> The "Watch it done" videos are links to YouTube. Nothing loads from YouTube until you tap a link; it then opens on YouTube, where YouTube's (Google's) own privacy policy applies, not this one. The videos are made by other people and linked for reference only; we do not make, check or endorse them.`,
       '<b>App store ratings:</b> in the store apps, after you finish something the App may now and then show Apple\'s or Google\'s own rating sheet. Your rating goes straight to the store under Apple\'s or Google\'s privacy policy; the App never sees it, and we do not offer anything in return for a rating. The website never asks.',
       '<b>Sharing you start:</b> when you share a cut sheet, the App hands the text to your phone\'s share sheet, messages or email app, and it goes only to the people you send it to. When you tap Call, your phone app opens with the processor\'s number.',

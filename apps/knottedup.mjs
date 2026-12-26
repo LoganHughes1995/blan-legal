@@ -60,10 +60,13 @@ Privacy Policy: https://blanservicesllc.com/knottedup/privacy.html`,
   stores: { appStore: '', googlePlay: '' },
   audience: 'general',
   minorsNote: 'Minors may use KnottedUp only with the permission and supervision of a parent or guardian who accepts these Terms.',
+  // Dec 24: Logan set a one-time $2.99 unlock. js/app.js has the split (first nine knots and 3 Which knot? rounds
+  // free) but no store purchase yet, so the Terms call it planned. When the store purchase is built: drop planned,
+  // add the purchase check to privacy, bump effectiveDate.
   purchases: {
     model: 'free+iap',
-    iap: 'The free version covers nine knots (overhand, figure eight, square knot, sheet bend, bowline, clove hitch, cow hitch, two half hitches, and round turn and two half hitches), three rounds of the Which knot? game, the knot chooser and the jobs. <b>KnottedUp Full</b> is a one-time, non-consumable in-app purchase (US $2.99, or the price the store shows in your currency) that unlocks every other knot and every round of the game. It is not a subscription. Content may change or be added over time.',
-    testing: 'Nothing is sold yet. Test builds and the website version may include every knot and the whole game at no charge; that does not entitle anyone to them free in the store versions.',
+    planned: true,
+    iap: 'The planned unlock, <b>KnottedUp Full</b>, is a one-time, non-consumable in-app purchase (US $2.99 at the time of writing). As planned, the first nine knots and three rounds of Which knot? stay free, and the unlock opens every knot and every Which knot? situation. It will not be a subscription.',
   },
   terms: {
     whatItIs: `<p>KnottedUp provides general educational information about tying knots: animated demonstrations, practice exercises, step-by-step pictures and written steps, a knot chooser, a quiz game and step-by-step tasks. Some knots are drawn as flat diagrams and tied on a screen; others are described in words and pictures only. <b>A knot tied on a screen is practice, not proof that you can tie it in rope</b>, and the App cannot see or check a knot tied in real rope.</p>

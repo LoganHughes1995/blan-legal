@@ -144,7 +144,11 @@ function purchases(a) {
   const p = a.purchases || { model: 'free' };
   const stores = `Apple (App Store) or Google (Google Play) processes every payment under its own terms. We never see your card or billing details. Refund requests go to the store you bought from: Apple at reportaproblem.apple.com, Google in Google Play under Payments &amp; subscriptions. We cannot issue store refunds ourselves.`;
   const parts = [];
-  if (p.model === 'free+iap') parts.push(`<p>${a.name} is free to download. Some features need an optional in-app purchase; the store shows the price in your currency before you buy.</p>`);
+  // planned: the unlock is decided but not on sale yet (no store purchase in the app, or no split of free and paid
+  // features), so the terms say so rather than describe a lock the App does not have.
+  if (p.model === 'free+iap') parts.push(p.planned
+    ? `<p>${a.name} is free to download. A one-time in-app purchase is planned but is not on sale yet, and until it is, every feature is free. Before it goes on sale, these terms will be updated with the final details, and the store will show the price in your currency before you buy.</p>`
+    : `<p>${a.name} is free to download. Some features need an optional in-app purchase; the store shows the price in your currency before you buy.</p>`);
   if (p.model === 'free') parts.push(`<p>${a.name} is currently free. If we add paid features later, the price will be shown before you buy and these terms will be updated first.</p>`);
   if (p.model === 'paid' || p.model === 'paid+iap') parts.push(`<p>${a.name} is a paid download${p.price ? ` (${p.price} in the U.S. at the time of writing; the store shows the current price in your currency before you buy)` : ''}.</p>`);
   if (p.model === 'paid+iap' || p.model === 'free+iap') parts.push(`<p>${p.iap}</p>`);
@@ -261,7 +265,7 @@ const subscription = a => a.purchases?.model === 'subscription';
 const usesRevenueCat = a => JSON.stringify(a.privacy).includes('RevenueCat');
 const platforms = a => ['iPhone', 'iPad', 'Android', ...(a.desktop ? ['Windows', 'Mac'] : [])].join(', ');
 // An app file may set purchases.label to say the price its own way (QuoteLedger: a free plan and a Pro subscription).
-const priceLabel = a => a.purchases?.label || ({ free: 'Free', 'free+iap': 'Free, with optional in-app purchase', subscription: 'Free to try, then subscription', paid: 'Paid', 'paid+iap': 'Paid, with in-app purchases' })[a.purchases?.model || 'free'];
+const priceLabel = a => a.purchases?.label || (a.purchases?.planned ? 'Free to download. A one-time unlock is planned, and nothing is sold yet' : null) || ({ free: 'Free', 'free+iap': 'Free, with optional in-app purchase', subscription: 'Free to try, then subscription', paid: 'Paid', 'paid+iap': 'Paid, with in-app purchases' })[a.purchases?.model || 'free'];
 
 // App icons live in assets/icons/<slug>.png and are copied to docs/icons/.
 const hasIcon = a => existsSync(join(root, 'assets', 'icons', `${a.slug}.png`));
@@ -278,12 +282,14 @@ const GROUPS = [
   { id: 'family', name: 'Crafts and kids', slugs: ['basketcraft', 'wonderhouse'] },
 ];
 const groupOf = a => GROUPS.find(g => g.slugs.includes(a.slug));
-for (const a of [...apps.filter(a => a.listing), ...previews]) if (!groupOf(a)) throw new Error(`${a.slug}: add it to a group in GROUPS (build.mjs)`);
+// Games with a store listing (game: true) get an app page with their Terms and Privacy, but are listed on /games/.
+const storeApps = apps.filter(a => a.listing && !a.game);
+for (const a of [...storeApps, ...previews]) if (!groupOf(a)) throw new Error(`${a.slug}: add it to a group in GROUPS (build.mjs)`);
 const byName = (x, y) => x.name.localeCompare(y.name, 'en', { sensitivity: 'base' });
 const inGroup = (g, list) => list.filter(a => g.slugs.includes(a.slug)).sort(byName);
-const featured = GROUPS.flatMap(g => inGroup(g, apps.filter(a => a.listing)));
-const listed = GROUPS.flatMap(g => inGroup(g, [...apps.filter(a => a.listing), ...previews]));
-const others = apps.filter(a => !a.listing);
+const featured = GROUPS.flatMap(g => inGroup(g, storeApps));
+const listed = GROUPS.flatMap(g => inGroup(g, [...storeApps, ...previews]));
+const others = apps.filter(a => !a.listing && !a.game);
 // The price in a few words for the short cards in the list (the app page gives it in full).
 const shortPrice = a => a.preview && !a.priceSet ? '' : ({ free: 'Free', 'free+iap': 'Free to download', subscription: 'Free to try' })[a.purchases?.model || 'free'];
 
@@ -323,9 +329,9 @@ function reviewButtons(a) {
 // Questions shared by the app pages and the support page. Only the ones that apply to an app are shown.
 function faq(a) {
   const q = [...(a.faq || [])];   // the app's own questions (apps/<slug>.mjs, faq: [[question, answer html], ...]) come first
-  if (paid(a)) q.push(['How do I restore a purchase on a new phone?', `Install ${a.name} signed in to the same Apple ID or Google account you bought with, then use <i>Restore purchases</i> in the app's settings or menu. Purchases do not move between Apple and Google.`]);
+  if (paid(a) && !a.purchases.planned) q.push(['How do I restore a purchase on a new phone?', `Install ${a.name} signed in to the same Apple ID or Google account you bought with, then use <i>Restore purchases</i> in the app's settings or menu. Purchases do not move between Apple and Google.`]);
   if (subscription(a)) q.push(['How do I cancel my subscription?', `On iPhone or iPad: Settings &rsaquo; your name &rsaquo; Subscriptions. On Android: Google Play &rsaquo; your profile picture &rsaquo; Payments &amp; subscriptions &rsaquo; Subscriptions. Deleting the app does not cancel a subscription. You keep access until the end of the period you already paid for.`]);
-  if (paid(a)) q.push(['How do I get a refund?', `Apple and Google handle every payment, so refunds are requested from the store you bought from: Apple at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>, Google in Google Play under Payments &amp; subscriptions (or at <a href="https://support.google.com/googleplay/answer/2479637">Google Play Help</a>). We cannot issue store refunds ourselves, but we are glad to help if something is not working.`]);
+  if (paid(a) && !a.purchases.planned) q.push(['How do I get a refund?', `Apple and Google handle every payment, so refunds are requested from the store you bought from: Apple at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>, Google in Google Play under Payments &amp; subscriptions (or at <a href="https://support.google.com/googleplay/answer/2479637">Google Play Help</a>). We cannot issue store refunds ourselves, but we are glad to help if something is not working.`]);
   q.push(['Do I need an account?', `No. ${a.name} has no sign-up or account. Your information is saved on your own device.`]);
   q.push(['How do I delete my data?', `Delete the app from your device, which erases everything it saved. See <a href="/delete-data/">Delete your data</a> for step-by-step instructions${usesRevenueCat(a) ? ' and how to ask us to erase the anonymous purchase record' : ''}.`]);
   q.push(['I found a bug or wrong information.', `Please ${mail(a.name + ' problem', 'email us')} with the app name, your device and its system version, the app version (shown in the app's settings or menu) and what happened. A screenshot helps.`]);
@@ -339,6 +345,7 @@ const webButton = a => (a.web ? `<p class="actions"><a class="btn" href="/${a.sl
 // "Back to apps" on each app page. If the visitor came from the list, it goes back in history, so the list opens
 // where they left it, with their filter on. Otherwise it opens the list with the last filter they used.
 const BACK_LINK = '<a class="backlink" href="/#apps" data-back>&lsaquo; Back to apps</a>';
+const backLink = a => (a.game ? `<a class="backlink" href="/games/#game-${a.slug}">&lsaquo; Back to games</a>` : BACK_LINK);
 const BACK_JS = `<script>(function(){var f;try{f=sessionStorage.getItem('blanApps')}catch(e){}
 document.querySelectorAll('[data-back]').forEach(function(a){if(f&&f!=='all')a.href='/?apps='+encodeURIComponent(f)+'#apps';
 a.addEventListener('click',function(e){try{var r=new URL(document.referrer);if(r.origin===location.origin&&r.pathname==='/'&&history.length>1){e.preventDefault();history.back()}}catch(x){}})})})();</script>`;
@@ -349,7 +356,7 @@ function appIndex(a) {
   const facts = `<aside class="facts"><dl><dt>Works on</dt><dd>${platforms(a)}</dd><dt>Price</dt><dd>${a.preview && !a.priceSet ? 'Set at launch' : priceLabel(a)}</dd>
 <dt>Privacy at a glance</dt><dd>${a.privacy.summary}</dd>${kids ? `<dt>For parents</dt><dd>${a.name} is made for children. Anything that leaves the app (links, email, purchases) is behind a parent gate. Please read the <a href="privacy.html">Privacy Policy</a> and supervise any real-world activity the app suggests.</dd>` : ''}
 ${a.preview ? `<dt>Legal</dt><dd>The Terms of Use and Privacy Policy go up on this page before ${a.name} comes out.</dd>` : `<dt>Legal</dt><dd><a href="terms.html">Terms of Use</a> (includes safety notices and a release of liability)<br><a href="privacy.html">Privacy Policy</a><br><a href="/delete-data/">Delete your data</a></dd>`}</dl></aside>`;
-  const body = `<p class="crumb">${BACK_LINK}</p>
+  const body = `<p class="crumb">${backLink(a)}</p>
 <section class="apphead">${appIcon(a, 104, false)}<div><h1>${a.name}</h1>${L ? `<p class="sub">${esc(L.subtitle)}</p>` : ''}<p class="lead">${a.tagline}</p>
 ${webButton(a)}${storeButtons(a)}</div></section>
 <div class="${L ? 'cols' : ''}">${L ? `<article class="desc">${listingHtml(L.description)}</article>` : ''}${facts}</div>
@@ -359,7 +366,7 @@ ${storeButtons(a)}${reviewButtons(a)}</section>
 <section class="band" id="support"><h2>Support</h2>
 <p>Email ${mail(a.name + ' support')}. We usually reply ${C.supportResponse}.</p>
 ${faqHtml(faq(a))}</section>
-<p class="crumb backfoot">${BACK_LINK}</p>${BACK_JS}`;
+<p class="crumb backfoot">${backLink(a)}</p>${a.game ? '' : BACK_JS}`;
   return sitePage(`${a.name} - ${C.shortName}`, body, esc(L ? L.short : a.tagline), `${a.slug}/`);
 }
 
@@ -625,6 +632,7 @@ const GAMES = [{
   how: 'Play on two phones, pass one phone back and forth, or play by yourself against the phone. The phones never connect, so it works at camp, in the car or anywhere with no signal.',
   sets: 'Ten sets of 36 characters. Backwoods is free. The other nine each get one free game, then one unlock opens all of them.',
   privacy: 'Mash Heads collects no personal information from children or anyone else. The game is saved only on your device. No ads, analytics, tracking, chat or accounts.',
+  page: '/mashheads/',
 }];
 const HOSTED = GAMES.filter(g => g.hosted);
 const gameIcon = (g, size) => `<img class="appicon" src="/icons/${g.slug}.png" width="${size}" height="${size}" alt="${esc(g.name)} icon">`;
@@ -632,7 +640,7 @@ function gamesPage() {
   const cards = GAMES.map(g => `<li class="card appfeat" id="game-${g.slug}"><div class="afhead">${gameIcon(g, 72)}
 <div><h3>${esc(g.name)}</h3><p class="sub">${esc(g.sub)}</p><p class="muted">${g.hosted ? 'Free to play in your browser' : esc(g.status)}</p></div>${g.hosted ? '' : '<span class="pill">Coming soon</span>'}</div>
 <div class="afbody"><div><p>${esc(g.blurb)}</p>${g.daily ? `<p><b>Daily pit:</b> ${esc(g.daily)}</p>` : ''}<p>${esc(g.how)}</p>${g.sets ? `<p><b>Sets:</b> ${esc(g.sets)}</p>` : ''}
-${g.play ? `<p class="actions"><a class="btn" href="${g.play}">Play ${esc(g.name)}</a></p>` : ''}</div>
+${g.play ? `<p class="actions"><a class="btn" href="${g.play}">Play ${esc(g.name)}</a></p>` : ''}${g.page ? `<p class="muted"><a href="${g.page}">Details and support</a> &middot; <a href="${g.page}terms.html">Terms of Use</a> &middot; <a href="${g.page}privacy.html">Privacy Policy</a></p>` : ''}</div>
 <ul class="hl"><li>${esc(g.privacy)}</li>${g.counting ? '<li>Visits and daily scores are counted anonymously. See <a href="/privacy/">Privacy</a>.</li>' : ''}${g.hosted ? '<li>Works on iPhone, iPad, Android and computer browsers. On a phone, add it to your home screen to play it like an app.</li>' : ''}</ul></div></li>`).join('\n');
   const body = `<h1>Games</h1>
 <p class="lead">Something to play when the work is done.</p>
