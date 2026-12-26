@@ -285,7 +285,7 @@ const featured = GROUPS.flatMap(g => inGroup(g, apps.filter(a => a.listing)));
 const listed = GROUPS.flatMap(g => inGroup(g, [...apps.filter(a => a.listing), ...previews]));
 const others = apps.filter(a => !a.listing);
 // The price in a few words for the short cards in the list (the app page gives it in full).
-const shortPrice = a => a.preview ? '' : ({ free: 'Free', 'free+iap': 'Free to download', subscription: 'Free to try' })[a.purchases?.model || 'free'];
+const shortPrice = a => a.preview && !a.priceSet ? '' : ({ free: 'Free', 'free+iap': 'Free to download', subscription: 'Free to try' })[a.purchases?.model || 'free'];
 
 // Turns the store description (plain text: blank-line paragraphs, ALL-CAPS section titles, "• " bullets) into HTML.
 // The Terms/Privacy URL lines at the end are left out because the page links to both already.
@@ -346,7 +346,7 @@ a.addEventListener('click',function(e){try{var r=new URL(document.referrer);if(r
 function appIndex(a) {
   const kids = a.audience === 'kids';
   const L = a.listing;
-  const facts = `<aside class="facts"><dl><dt>Works on</dt><dd>${platforms(a)}</dd><dt>Price</dt><dd>${a.preview ? 'Set at launch' : priceLabel(a)}</dd>
+  const facts = `<aside class="facts"><dl><dt>Works on</dt><dd>${platforms(a)}</dd><dt>Price</dt><dd>${a.preview && !a.priceSet ? 'Set at launch' : priceLabel(a)}</dd>
 <dt>Privacy at a glance</dt><dd>${a.privacy.summary}</dd>${kids ? `<dt>For parents</dt><dd>${a.name} is made for children. Anything that leaves the app (links, email, purchases) is behind a parent gate. Please read the <a href="privacy.html">Privacy Policy</a> and supervise any real-world activity the app suggests.</dd>` : ''}
 ${a.preview ? `<dt>Legal</dt><dd>The Terms of Use and Privacy Policy go up on this page before ${a.name} comes out.</dd>` : `<dt>Legal</dt><dd><a href="terms.html">Terms of Use</a> (includes safety notices and a release of liability)<br><a href="privacy.html">Privacy Policy</a><br><a href="/delete-data/">Delete your data</a></dd>`}</dl></aside>`;
   const body = `<p class="crumb">${BACK_LINK}</p>

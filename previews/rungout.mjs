@@ -55,7 +55,9 @@ Privacy Policy: https://blanservicesllc.com/rungout/privacy.html`,
   stores: { appStore: '', googlePlay: '' },
   audience: 'general',
   minorsNote: 'Minors may use RungOut only with the permission and supervision of a parent or guardian who accepts these Terms.',
-  purchases: { model: 'free' },
+  // Dec 26: Logan set a one-time $4.99 unlock; what is free and what is paid is not settled yet.
+  priceSet: true,
+  purchases: { model: 'free+iap' },
   terms: {
     whatItIs: `<p>RungOut is an educational simulation of ladder logic and low-voltage and 120 volt control circuits. The controller, the machine, the wiring, the meter and every fault in the App are simulated. <b>Finding a fault in the App is practice. It is not a work procedure, and it does not qualify, certify or authorize anyone to work on real equipment.</b></p>
 <p>The simulation is simplified. Real controllers, drives, motors, sensors, power supplies and meters behave differently from the ones in the App and from each other, and instructions with the same name can work differently from one make, model or version to the next. The explanations, hints, scores and automated checks <b>can contain mistakes</b> and have not been reviewed by a licensed engineer or a certified instructor. Always check the manual for the actual equipment.</p>
