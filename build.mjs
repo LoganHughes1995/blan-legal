@@ -233,10 +233,10 @@ function privacy(a) {
   s.push(`<h2>4. Services that receive information</h2>
 ${P.thirdParties?.length ? list(P.thirdParties) : ''}
 <p>Apple, Google and our web host (GitHub Pages) deliver the App and, like any online service, may log technical information such as your IP address under their own privacy policies. We do not receive it.</p>
-${P.ads || '<p>The App contains <b>no advertising, analytics, tracking or data-broker software</b>, and we do not sell or share your personal information, or use it for targeted advertising.</p>'}`);
+${P.ads || P.counting || '<p>The App contains <b>no advertising, analytics, tracking or data-broker software</b>, and we do not sell or share your personal information, or use it for targeted advertising.</p>'}`);
   s.push(`<h2>5. Children</h2>${P.children || `<p>${a.name} is not directed to children under 13, and we do not knowingly collect personal information from anyone, including children. If you believe a child has sent us personal information, contact us and we will delete it.</p>`}`);
   s.push(`<h2>6. Your choices and rights</h2>
-<p>Because we do not keep personal information about you, you control your data directly on your device as described above. Depending on where you live (for example California, other U.S. states, or the EU/UK), you may have rights to know, access, correct or delete personal information and to opt out of its sale or sharing; we honor those requests, and since we hold none, the answer will normally be that there is nothing to provide. Email us to make a request. ${P.ads ? 'You can stop personalized ads at any time as described in section 4.' : 'The App does not respond to "Do Not Track" signals because it does not track you.'}</p>`);
+<p>Because we do not keep personal information about you, you control your data directly on your device as described above. Depending on where you live (for example California, other U.S. states, or the EU/UK), you may have rights to know, access, correct or delete personal information and to opt out of its sale or sharing; we honor those requests, and since we hold none, the answer will normally be that there is nothing to provide. Email us to make a request. ${P.ads ? 'You can stop personalized ads at any time as described in section 4.' : P.counting ? 'You can turn off the anonymous counting as described in section 1; the App also honors Global Privacy Control.' : 'The App does not respond to "Do Not Track" signals because it does not track you.'}</p>`);
   s.push(`<h2>7. Security</h2><p>Information on your device is protected by your device's own security, such as its screen lock and encryption. Connections the App makes are encrypted (HTTPS). No method of storage or transmission is perfectly secure.</p>`);
   s.push(`<h2>8. Changes</h2><p>If this policy changes, the new version will be posted in the App and at the public address above with a new effective date. If a change would let us collect information we do not collect today, we will update this policy and ask for your consent first where the law requires it.</p>`);
   s.push(`<h2>9. Contact</h2>${contact}`);
@@ -346,6 +346,8 @@ const webButton = a => (a.web ? `<p class="actions"><a class="btn" href="/${a.sl
 // "Back to apps" on each app page. If the visitor came from the list, it goes back in history, so the list opens
 // where they left it, with their filter on. Otherwise it opens the list with the last filter they used.
 const BACK_LINK = '<a class="backlink" href="/#apps" data-back>&lsaquo; Back to apps</a>';
+// Where an app's page is. A game played on the website (hosted) has none: its address opens the game, so its card on /games/ stands in.
+const homeOf = a => (a.hosted ? `/games/#game-${a.slug}` : `/${a.slug}/`);
 const backLink = a => (a.game ? `<a class="backlink" href="/games/#game-${a.slug}">&lsaquo; Back to games</a>` : BACK_LINK);
 const BACK_JS = `<script>(function(){var f;try{f=sessionStorage.getItem('blanApps')}catch(e){}
 document.querySelectorAll('[data-back]').forEach(function(a){if(f&&f!=='all')a.href='/?apps='+encodeURIComponent(f)+'#apps';
@@ -624,9 +626,9 @@ const GAMES = [{
   blurb: 'Drop crates into the pit and fill a whole layer with no holes to make it vanish. There are no levels, just one question: how long can your run last?',
   daily: 'A new pit every day, with the same 30 crates for everyone and one try to set your score. Share your result and see who can beat it.',
   how: 'On a phone, drag to move, tap to spin and swipe down to drop. With a mouse, drag a crate where you want it and let go to drop it, or click to spin. The shadow shows where each crate will land, and you can undo as often as you like: the first two are free, then each one costs a bit more of your score.',
-  play: '/cratepit/', hosted: true,
+  play: '/cratepit/', page: '/cratepit/', hosted: true,
   privacy: 'CratePit has no accounts, ads or cookies. Your best run, daily pit and settings are saved on your device.',
-  counting: 'CratePit counts visits and daily pit scores anonymously, so we can see how many people play. Once a day it sends the date you first played and today\'s date, and when you finish a daily pit it sends that score. No name, account or device ID goes with it. The totals are kept by Supabase, our database host, which, like any web host, may log technical information such as your IP address. To opt out, open the game once with ?nocount at the end of its address, or turn on Global Privacy Control in your browser.',
+  counting: 'CratePit counts visits and daily pit scores anonymously, so we can see how many people play. Once a day it sends the date you first played and today\'s date, and when you finish a daily pit it sends that score with the layers cleared and crates placed. No name, account or device ID goes with it. The totals are kept by Supabase, our database host, which, like any web host, may log technical information such as your IP address. To opt out, open the game once with ?nocount at the end of its address, or turn on Global Privacy Control in your browser.',
 }, {
   slug: 'mashheads', name: 'Mash Heads', sub: 'Guess the mixed-up character', status: 'Coming soon to the App Store and Google Play',
   blurb: 'Everyone gets a secret character that is a mash-up of two things, like a Raccoon Game Warden. Take turns asking yes or no questions, cross off the ones it can\'t be, and make your guess. First to win 3 rounds takes the match.',
@@ -641,8 +643,8 @@ function gamesPage() {
   const cards = GAMES.map(g => `<li class="card appfeat" id="game-${g.slug}"><div class="afhead">${gameIcon(g, 72)}
 <div><h3>${esc(g.name)}</h3><p class="sub">${esc(g.sub)}</p><p class="muted">${g.hosted ? 'Free to play in your browser' : esc(g.status)}</p></div>${g.hosted ? '' : '<span class="pill">Coming soon</span>'}</div>
 <div class="afbody"><div><p>${esc(g.blurb)}</p>${g.daily ? `<p><b>Daily pit:</b> ${esc(g.daily)}</p>` : ''}<p>${esc(g.how)}</p>${g.sets ? `<p><b>Sets:</b> ${esc(g.sets)}</p>` : ''}
-${g.play ? `<p class="actions"><a class="btn" href="${g.play}">Play ${esc(g.name)}</a></p>` : ''}${g.page ? `<p class="muted"><a href="${g.page}">Details and support</a> &middot; <a href="${g.page}terms.html">Terms of Use</a> &middot; <a href="${g.page}privacy.html">Privacy Policy</a></p>` : ''}</div>
-<ul class="hl"><li>${esc(g.privacy)}</li>${g.counting ? '<li>Visits and daily scores are counted anonymously. See <a href="/privacy/">Privacy</a>.</li>' : ''}${g.hosted ? '<li>Works on iPhone, iPad, Android and computer browsers. On a phone, add it to your home screen to play it like an app.</li>' : ''}</ul></div></li>`).join('\n');
+${g.play ? `<p class="actions"><a class="btn" href="${g.play}">Play ${esc(g.name)}</a></p>` : ''}${g.page ? `<p class="muted">${g.hosted ? '' : `<a href="${g.page}">Details and support</a> &middot; `}<a href="${g.page}terms.html">Terms of Use</a> &middot; <a href="${g.page}privacy.html">Privacy Policy</a></p>` : ''}</div>
+<ul class="hl"><li>${esc(g.privacy)}</li>${g.counting ? '<li>Visits and daily scores are counted anonymously. See the <a href="' + g.page + 'privacy.html">Privacy Policy</a>.</li>' : ''}${g.hosted ? '<li>Works on iPhone, iPad, Android and computer browsers. On a phone, add it to your home screen to play it like an app.</li>' : ''}</ul></div></li>`).join('\n');
   const body = `<h1>Games</h1>
 <p class="lead">Something to play when the work is done.</p>
 <ul class="appfeats">${cards}</ul>
@@ -678,7 +680,7 @@ function supportPage() {
 <h2>Common questions</h2>
 ${faqHtml(shared)}
 <h2>Help for each app</h2>
-<ul>${apps.filter(a => !a.unlisted).map(a => `<li><a href="/${a.slug}/#support">${a.name}</a> &middot; <a href="/${a.slug}/terms.html">Terms</a> &middot; <a href="/${a.slug}/privacy.html">Privacy</a></li>`).join('')}</ul>
+<ul>${apps.filter(a => !a.unlisted).map(a => `<li><a href="${a.hosted ? homeOf(a) : `/${a.slug}/#support`}">${a.name}</a> &middot; <a href="/${a.slug}/terms.html">Terms</a> &middot; <a href="/${a.slug}/privacy.html">Privacy</a></li>`).join('')}</ul>
 <h2>Contact</h2>${contact}`;
   return sitePage(`Support - ${C.shortName}`, body, `Get help with ${C.shortName} apps: contact, purchases, refunds, subscriptions and data deletion.`, 'support/');
 }
@@ -687,7 +689,7 @@ function deleteDataPage() {
   const withPurchases = apps.filter(usesRevenueCat);
   const ads = apps.filter(a => a.privacy.ads);
   const body = `<h1>Delete your data</h1>
-<p class="muted">For every app published by ${C.name} (developer name on the App Store and Google Play: ${C.shortName}): ${apps.filter(a => !a.unlisted).map(a => a.name).join(', ')}.</p>
+<p class="muted">For every app published by ${C.name} (developer name on the App Store and Google Play: ${C.shortName}): ${apps.filter(a => !a.unlisted && !a.hosted).map(a => a.name).join(', ')}.</p>
 <div class="box"><b>Our apps have no accounts.</b> There is no username, password or profile to close. Everything you enter is saved only on your device, so deleting the app deletes your data.</div>
 <h2>1. Delete the data on your device</h2>
 <dl><dt>iPhone or iPad</dt><dd>Touch and hold the app icon, tap <i>Remove App</i>, then <i>Delete App</i>. Or go to Settings &rsaquo; General &rsaquo; iPhone Storage, choose the app and tap <i>Delete App</i>.</dd>
@@ -762,7 +764,7 @@ write(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${C.publicBase
 write(join(out, 'app-ads.txt'), C.admobPublisherId
   ? `google.com, ${C.admobPublisherId}, DIRECT, f08c47fec0942fa0\n`
   : `# ${C.name} - authorized ad sellers for our apps (IAB app-ads.txt).\n# Add the AdMob publisher ID (pub-...) to company.json as admobPublisherId and rebuild.\n`);
-const sitemapPaths = ['', 'games/', ...HOSTED.map(g => `${g.slug}/`), ...previews.map(a => `${a.slug}/`), 'custom-tools/', 'reviews/', 'client-privacy/', 'ideas/', 'support/', 'privacy/', 'delete-data/', ...apps.filter(a => !a.unlisted).flatMap(a => [`${a.slug}/`, ...(a.web ? [`${a.slug}/${a.web.path}`] : []), `${a.slug}/terms.html`, `${a.slug}/privacy.html`])];
+const sitemapPaths = ['', 'games/', ...HOSTED.map(g => `${g.slug}/`), ...previews.map(a => `${a.slug}/`), 'custom-tools/', 'reviews/', 'client-privacy/', 'ideas/', 'support/', 'privacy/', 'delete-data/', ...apps.filter(a => !a.unlisted).flatMap(a => [...(a.hosted ? [] : [`${a.slug}/`]), ...(a.web ? [`${a.slug}/${a.web.path}`] : []), `${a.slug}/terms.html`, `${a.slug}/privacy.html`])];
 write(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapPaths.map(p => `<url><loc>${C.publicBaseUrl}/${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 for (const a of previews) {
   if (hasIcon(a)) { mkdirSync(join(out, 'icons'), { recursive: true }); copyFileSync(join(root, 'assets', 'icons', `${a.slug}.png`), join(out, 'icons', `${a.slug}.png`)); }
@@ -770,7 +772,7 @@ for (const a of previews) {
 }
 for (const a of apps) {
   if (hasIcon(a)) { mkdirSync(join(out, 'icons'), { recursive: true }); copyFileSync(join(root, 'assets', 'icons', `${a.slug}.png`), join(out, 'icons', `${a.slug}.png`)); }
-  write(join(out, a.slug, 'index.html'), appIndex(a));
+  if (!a.hosted) write(join(out, a.slug, 'index.html'), appIndex(a));   // hosted: that address is the game itself
   write(join(out, a.slug, 'terms.html'), terms(a));
   write(join(out, a.slug, 'privacy.html'), privacy(a));
   // Files an app downloads from the website (QuoteLedger's catalog price list): assets/files/<slug>/<name> is

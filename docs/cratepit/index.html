@@ -4,7 +4,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Crate Pit">
-<meta name="theme-color" content="#121d17"><meta name="cratepit-version" content="2026-12-23.6"><title>Crate Pit: free 3D falling-crates puzzle with a new daily pit</title>
+<meta name="theme-color" content="#121d17"><meta name="cratepit-version" content="2026-12-27.1"><title>Crate Pit: free 3D falling-crates puzzle with a new daily pit</title>
 <meta name="description" content="Drop crates into the pit and fill whole layers to vanish them. Play free in your browser, with a new daily pit every day: the same 30 crates for everyone, one try.">
 <link rel="canonical" href="https://blanservicesllc.com/cratepit/"><meta property="og:title" content="Crate Pit"><meta property="og:type" content="website"><meta property="og:url" content="https://blanservicesllc.com/cratepit/">
 <meta property="og:description" content="A free 3D falling-crates puzzle with a new daily pit every day. Same 30 crates for everyone, one try."><meta property="og:image" content="https://blanservicesllc.com/cratepit/icons/icon-512.png">
@@ -91,6 +91,7 @@ body.hand-left .padrow #drop{order:-1}
 #game{cursor:grab}#game.dragging{cursor:grabbing}
 .formouse{display:none}@media(hover:hover) and (pointer:fine){.formouse{display:block}.fortouch{display:none}}
 .bylink{color:inherit;font-size:14px;margin-top:14px;display:inline-block}
+.legal a{color:inherit;display:inline-block;padding:6px 2px}
 .homelink{margin:0;padding:10px 8px;min-height:40px;box-sizing:border-box}#start .homelink{position:absolute;top:6px;left:8px}.homelink .sm{display:none}#sheet .homelink{display:table;margin:0 0 6px -8px}
 /* tips + menu */
 #tips{position:absolute;inset:10px;z-index:9;display:none;background:var(--cream);border-radius:14px;padding:16px 18px;overflow-y:auto;touch-action:pan-y}
@@ -140,7 +141,7 @@ body.hand-left .padrow #drop{order:-1}
 <p>Shadow shows the landing: <b class="g">green</b> clean, <b class="y">yellow</b> pocket, <b class="r">red</b> sealed void.</p>
 <p>Fill a whole layer and it vanishes. The first one only has 5 holes. How long can your run last?</p>
 <p>Undo any time: <b>the first 2 are free</b>.</p>
-<p class="go">Press Start below, or play today's pit:</p><button id="dailystart">Daily pit</button><p class="small">Same 30 crates for everyone. One try a day.</p></div>
+<p class="go">Press Start below, or play today's pit:</p><button id="dailystart">Daily pit</button><p class="small">Same 30 crates for everyone. One try a day.</p><p class="small legal">By playing you agree to the <a href="https://blanservicesllc.com/cratepit/terms.html" target="_blank" rel="noopener">Terms of Use</a> and <a href="https://blanservicesllc.com/cratepit/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p></div>
 <div id="msg"><h2 id="msgtitle">Pit full!</h2><p id="final"></p><div class="stats" id="finalstats"></div><p id="endtip"></p><div class="endrow"><button class="primary" id="share" style="display:none">Share result</button><button class="primary" id="again">Play again</button><button id="dailyend">Daily pit</button></div><a class="bylink" href="https://blanservicesllc.com/">‹ BLAN Services home</a></div></div>
 <div class="pad">
 <div class="padrow"><button id="spin"><svg class="i" aria-hidden="true"><use href="#i-spin"/></svg><span>Spin</span></button><button id="fliplr"><svg class="i" aria-hidden="true"><use href="#i-fliplr"/></svg><span>Flip L/R</span></button>
@@ -163,7 +164,7 @@ body.hand-left .padrow #drop{order:-1}
 <div class="toggles"><button id="minimodebtn">Minimap: Fullest layer</button></div>
 <div class="toggles"><button id="soundbtn">Sound: Off</button><button id="vibebtn">Vibrate: Off</button></div>
 <button id="restart">Restart run</button>
-<button class="primary" id="resume">Resume</button><div style="text-align:center"><a class="bylink" href="https://blanservicesllc.com/">‹ BLAN Services home</a></div><div class="help" id="countnote" style="margin-top:8px;text-align:center"></div></div>
+<button class="primary" id="resume">Resume</button><div style="text-align:center"><a class="bylink" href="https://blanservicesllc.com/">‹ BLAN Services home</a></div><div class="help" id="countnote" style="margin-top:8px;text-align:center"></div><div class="help legal" style="margin-top:4px;text-align:center"><a href="https://blanservicesllc.com/cratepit/terms.html" target="_blank" rel="noopener">Terms of Use</a> · <a href="https://blanservicesllc.com/cratepit/privacy.html" target="_blank" rel="noopener">Privacy Policy</a></div></div>
 <script>
 'use strict';
 const W=5,D=5,H=11; // taller pit = more drop room/time
