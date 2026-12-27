@@ -149,6 +149,7 @@ function purchases(a) {
   if (p.model === 'free+iap') parts.push(p.planned
     ? `<p>${a.name} is free to download. A one-time in-app purchase is planned but is not on sale yet, and until it is, every feature is free. Before it goes on sale, these terms will be updated with the final details, and the store will show the price in your currency before you buy.</p>`
     : `<p>${a.name} is free to download. Some features need an optional in-app purchase; the store shows the price in your currency before you buy.</p>`);
+  if (p.model === 'included') parts.push(`<p>${p.iap}</p>`); // a part of another app, opened by that app's purchase
   if (p.model === 'free') parts.push(`<p>${a.name} is currently free. If we add paid features later, the price will be shown before you buy and these terms will be updated first.</p>`);
   if (p.model === 'paid' || p.model === 'paid+iap') parts.push(`<p>${a.name} is a paid download${p.price ? ` (${p.price} in the U.S. at the time of writing; the store shows the current price in your currency before you buy)` : ''}.</p>`);
   if (p.model === 'paid+iap' || p.model === 'free+iap') parts.push(`<p>${p.iap}</p>`);
@@ -260,7 +261,7 @@ const sitePage = (title, body, description, path) => page(title, header + body +
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const and = xs => xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' and ' + xs.at(-1);
-const paid = a => (a.purchases?.model || 'free') !== 'free';
+const paid = a => !['free', 'included'].includes(a.purchases?.model || 'free');
 const subscription = a => a.purchases?.model === 'subscription';
 const usesRevenueCat = a => JSON.stringify(a.privacy).includes('RevenueCat');
 const platforms = a => ['iPhone', 'iPad', 'Android', ...(a.desktop ? ['Windows', 'Mac'] : [])].join(', ');
@@ -289,7 +290,7 @@ const byName = (x, y) => x.name.localeCompare(y.name, 'en', { sensitivity: 'base
 const inGroup = (g, list) => list.filter(a => g.slugs.includes(a.slug)).sort(byName);
 const featured = GROUPS.flatMap(g => inGroup(g, storeApps));
 const listed = GROUPS.flatMap(g => inGroup(g, [...storeApps, ...previews]));
-const others = apps.filter(a => !a.listing && !a.game);
+const others = apps.filter(a => !a.listing && !a.game && !a.unlisted); // unlisted: pages stay up, nothing on the site points to them
 // The price in a few words for the short cards in the list (the app page gives it in full).
 const shortPrice = a => a.preview && !a.priceSet ? '' : ({ free: 'Free', 'free+iap': 'Free to download', subscription: 'Free to try' })[a.purchases?.model || 'free'];
 
@@ -358,11 +359,11 @@ function appIndex(a) {
 ${a.preview ? `<dt>Legal</dt><dd>The Terms of Use and Privacy Policy go up on this page before ${a.name} comes out.</dd>` : `<dt>Legal</dt><dd><a href="terms.html">Terms of Use</a> (includes safety notices and a release of liability)<br><a href="privacy.html">Privacy Policy</a><br><a href="/delete-data/">Delete your data</a></dd>`}</dl></aside>`;
   const body = `<p class="crumb">${backLink(a)}</p>
 <section class="apphead">${appIcon(a, 104, false)}<div><h1>${a.name}</h1>${L ? `<p class="sub">${esc(L.subtitle)}</p>` : ''}<p class="lead">${a.tagline}</p>
-${webButton(a)}${storeButtons(a)}</div></section>
+${a.unlisted ? '' : webButton(a) + storeButtons(a)}</div></section>
 <div class="${L ? 'cols' : ''}">${L ? `<article class="desc">${listingHtml(L.description)}</article>` : ''}${facts}</div>
-<section class="band getit" id="get"><h2>Get ${a.name}</h2>
+${a.unlisted ? `<section class="band"><p>${a.unlisted}</p></section>` : `<section class="band getit" id="get"><h2>Get ${a.name}</h2>
 <p>${isLive(a) ? `Download ${a.name} from your phone's app store. If it earns a spot on your home screen, a quick review helps other people find it.` : `${a.name} is on its way to the App Store and Google Play. Download and review buttons go live here on launch day.`}</p>
-${storeButtons(a)}${reviewButtons(a)}</section>
+${storeButtons(a)}${reviewButtons(a)}</section>`}
 <section class="band" id="support"><h2>Support</h2>
 <p>Email ${mail(a.name + ' support')}. We usually reply ${C.supportResponse}.</p>
 ${faqHtml(faq(a))}</section>
@@ -677,7 +678,7 @@ function supportPage() {
 <h2>Common questions</h2>
 ${faqHtml(shared)}
 <h2>Help for each app</h2>
-<ul>${apps.map(a => `<li><a href="/${a.slug}/#support">${a.name}</a> &middot; <a href="/${a.slug}/terms.html">Terms</a> &middot; <a href="/${a.slug}/privacy.html">Privacy</a></li>`).join('')}</ul>
+<ul>${apps.filter(a => !a.unlisted).map(a => `<li><a href="/${a.slug}/#support">${a.name}</a> &middot; <a href="/${a.slug}/terms.html">Terms</a> &middot; <a href="/${a.slug}/privacy.html">Privacy</a></li>`).join('')}</ul>
 <h2>Contact</h2>${contact}`;
   return sitePage(`Support - ${C.shortName}`, body, `Get help with ${C.shortName} apps: contact, purchases, refunds, subscriptions and data deletion.`, 'support/');
 }
@@ -686,7 +687,7 @@ function deleteDataPage() {
   const withPurchases = apps.filter(usesRevenueCat);
   const ads = apps.filter(a => a.privacy.ads);
   const body = `<h1>Delete your data</h1>
-<p class="muted">For every app published by ${C.name} (developer name on the App Store and Google Play: ${C.shortName}): ${apps.map(a => a.name).join(', ')}.</p>
+<p class="muted">For every app published by ${C.name} (developer name on the App Store and Google Play: ${C.shortName}): ${apps.filter(a => !a.unlisted).map(a => a.name).join(', ')}.</p>
 <div class="box"><b>Our apps have no accounts.</b> There is no username, password or profile to close. Everything you enter is saved only on your device, so deleting the app deletes your data.</div>
 <h2>1. Delete the data on your device</h2>
 <dl><dt>iPhone or iPad</dt><dd>Touch and hold the app icon, tap <i>Remove App</i>, then <i>Delete App</i>. Or go to Settings &rsaquo; General &rsaquo; iPhone Storage, choose the app and tap <i>Delete App</i>.</dd>
@@ -709,7 +710,7 @@ function sitePrivacyPage() {
 <p class="muted">Effective ${C.effectiveDate}.</p>
 <h2>Our apps</h2>
 <p>Each app has its own Privacy Policy that says exactly what it does with information:</p>
-<ul>${apps.map(a => `<li><a href="/${a.slug}/privacy.html">${a.name} Privacy Policy</a></li>`).join('')}</ul>
+<ul>${apps.filter(a => !a.unlisted).map(a => `<li><a href="/${a.slug}/privacy.html">${a.name} Privacy Policy</a></li>`).join('')}</ul>
 <h2>Our games</h2>
 <p>${HOSTED.map(g => esc([g.privacy, g.counting].filter(Boolean).join(' '))).join(' ')} ${and(HOSTED.map(g => g.name))} ${HOSTED.length > 1 ? 'are' : 'is'} hosted by GitHub Pages, like this website (see below).</p>
 <h2>QuoteLedger in your browser</h2>
@@ -761,7 +762,7 @@ write(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${C.publicBase
 write(join(out, 'app-ads.txt'), C.admobPublisherId
   ? `google.com, ${C.admobPublisherId}, DIRECT, f08c47fec0942fa0\n`
   : `# ${C.name} - authorized ad sellers for our apps (IAB app-ads.txt).\n# Add the AdMob publisher ID (pub-...) to company.json as admobPublisherId and rebuild.\n`);
-const sitemapPaths = ['', 'games/', ...HOSTED.map(g => `${g.slug}/`), ...previews.map(a => `${a.slug}/`), 'custom-tools/', 'reviews/', 'client-privacy/', 'ideas/', 'support/', 'privacy/', 'delete-data/', ...apps.flatMap(a => [`${a.slug}/`, ...(a.web ? [`${a.slug}/${a.web.path}`] : []), `${a.slug}/terms.html`, `${a.slug}/privacy.html`])];
+const sitemapPaths = ['', 'games/', ...HOSTED.map(g => `${g.slug}/`), ...previews.map(a => `${a.slug}/`), 'custom-tools/', 'reviews/', 'client-privacy/', 'ideas/', 'support/', 'privacy/', 'delete-data/', ...apps.filter(a => !a.unlisted).flatMap(a => [`${a.slug}/`, ...(a.web ? [`${a.slug}/${a.web.path}`] : []), `${a.slug}/terms.html`, `${a.slug}/privacy.html`])];
 write(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapPaths.map(p => `<url><loc>${C.publicBaseUrl}/${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 for (const a of previews) {
   if (hasIcon(a)) { mkdirSync(join(out, 'icons'), { recursive: true }); copyFileSync(join(root, 'assets', 'icons', `${a.slug}.png`), join(out, 'icons', `${a.slug}.png`)); }

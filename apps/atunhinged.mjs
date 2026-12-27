@@ -2,6 +2,7 @@ import { trailRisk } from './at-map.mjs';
 
 export default {
   slug: 'atunhinged',
+  unlisted: 'ATUnhinged is no longer being made and is not coming to the stores.', // the owner stopped this one (Dec 27, 2026); its pages stay for old copies that link to them
   name: 'ATUnhinged',
   tagline: 'A comedy survival game: hike the Appalachian Trail from Springer Mountain to Katahdin.',
   audience: 'general',

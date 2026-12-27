@@ -16,7 +16,6 @@ const quoteJob = ['Skip for now', '+ New job', 'type:.sheet input[data-key=custo
 
 export default {
   'at-map': app('AT-Map', { icon: 'assets/icon-192.png', shots: [{ name: 'map', tap: [] }, { name: 'passport', tap: ['css:#menuBtn', 'Trail Passport'] }] }),
-  atunhinged: app('ATUnhinged', { icon: 'assets/icon-192.png' }),
   basketcraft: app('BasketPro', { icon: 'public/icons/icon-192.png' }),
   canner: app('Canner', { icon: 'icon-192.png' }),
   cratepit: app('CratePit', { shots: [{ name: 'play', tap: ['css:button:has-text("Start") >> visible=true', 'css:#drop'] }] }),
@@ -30,7 +29,8 @@ export default {
   meathacker: app('MeatHacker'),
   quoteledger: app('QuoteLedger', { shots: [{ name: 'quotes', tap: [...quoteJob, 'css::text-is("Quotes") >> visible=true >> nth=-1'] }, { name: 'preview', tap: [...quoteJob, 'Preview and send', '?Continue anyway'] }] }),
   rungout: app('RungOut', { shots: [{ name: 'home', tap: [] }, { name: 'ladder', tap: ['Fix the logic', 'It only runs while', 'css:button:text-is("Go to it")'] }] }),
-  snagmap: app('SnagMap-WNC', { test: null, icon: 'assets/icon-192.png' }),
+  // SnagMap is the fishing maps inside AT Map now: only its bundled Terms and Privacy are checked.
+  snagmap: app('AT-Map', { test: null, legalOnly: '_fishing' }),
   supperdice: app('WhatsForSupper', { icon: 'public/icons/icon-192.png' }),
   trapsmith: app('TrapSmith', { icon: 'public/icons/icon-192.png' }),
   wonderhouse: app('wonder-house', { shots: [{ name: 'home', tap: [] }, { name: 'home-bottom', tap: ['scroll:bottom'] }, { name: 'garden', tap: ['Garden'] }] }),

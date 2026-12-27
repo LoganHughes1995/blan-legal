@@ -54,7 +54,7 @@ function versions(slug, dir) {
 
 function legal(slug, dir) {
   if (!all[slug]) return;
-  const where = ['', 'public', 'assets/legal'].map((d) => join(dir, d)).find((d) => existsSync(join(d, 'terms.html')));
+  const where = (WHERE[slug].legalOnly ? [WHERE[slug].legalOnly] : ['', 'public', 'assets/legal']).map((d) => join(dir, d)).find((d) => existsSync(join(d, 'terms.html')));
   if (!where) return add(slug, 'LOOK', 'No bundled terms.html found in the app');
   const stale = ['terms.html', 'privacy.html'].filter((f) => read(join(where, f)) !== read(join(root, 'docs', slug, f)));
   if (stale.length) add(slug, 'FIX', `The app's own ${stale.join(' and ')} no longer match the website (node build.mjs --copy ${slug} <app folder>)`);
@@ -170,15 +170,17 @@ async function live() {
   if (unsure.length) add('website', 'SKIP', `Outside links that could not be tested from here: ${[...new Set(unsure)].join(', ')}`);
 }
 
-const slugs = args.length ? args : [...new Set([...Object.keys(all), ...Object.keys(SLIDES)])];
+// Apps marked unlisted are left out, unless apps.mjs says which part of them is still in use.
+const slugs = (args.length ? args : [...new Set([...Object.keys(all), ...Object.keys(SLIDES)])]).filter((s) => args.length || !all[s]?.unlisted || WHERE[s]);
 for (const slug of slugs) {
   if (!WHERE[slug]) { add(slug, 'FIX', 'Not set up: add it to tools/release/apps.mjs'); pictures(slug, null); continue; }
   const dir = repoDir(slug); const here = existsSync(dir);
+  if (WHERE[slug].legalOnly) { if (here) legal(slug, dir); else add(slug, 'SKIP', `Repository ${WHERE[slug].repo} is not here`); continue; }
   if (here) { versions(slug, dir); legal(slug, dir); priceCheck(slug, dir); launchDoc(slug, dir); }
   else add(slug, 'SKIP', `Repository ${WHERE[slug].repo} is not here, so only the website side was checked`);
   pictures(slug, here ? dir : null);
 }
-await Promise.all([icons(slugs.filter((s) => WHERE[s])), (async () => build())(), offline ? null : live().catch((e) => add('website', 'SKIP', `Live site not checked: ${e.message.split('\n')[0]}`))]);
+await Promise.all([icons(slugs.filter((s) => WHERE[s] && !WHERE[s].legalOnly)), (async () => build())(), offline ? null : live().catch((e) => add('website', 'SKIP', `Live site not checked: ${e.message.split('\n')[0]}`))]);
 
 const rank = { FIX: 0, LOOK: 1, SKIP: 2, OK: 3 };
 for (const s of ['website', ...slugs]) {

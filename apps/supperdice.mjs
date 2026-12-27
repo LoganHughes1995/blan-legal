@@ -21,7 +21,7 @@ YOUR PANTRY
 • See exactly what to pick up on the way home
 
 A REAL RECIPE BOOK
-• 77 simple recipes, sorted by meal: pancakes and breakfast burritos, tuna melts and BLTs, cheeseburger pasta, chicken and dumplings, pot roast and more
+• 123 simple recipes, sorted by meal: pancakes and breakfast burritos, tuna melts and BLTs, cheeseburger pasta, chicken and dumplings, pot roast and more
 • Plain steps with safe cooking temperatures. Open any 2 recipes free each week, and the whole book with SupperDice Full
 
 NEVER AGAIN
@@ -45,7 +45,7 @@ Privacy Policy: https://blanservicesllc.com/supperdice/privacy.html`,
     highlights: [
       'A dice roll that picks breakfast, lunch or supper, with three re-rolls and then it is settled',
       "A pantry that favors meals you can make and rescues food that's about to turn",
-      '77 simple home-style recipes, sorted by meal, with plain steps and safe cooking temperatures',
+      '123 simple home-style recipes, sorted by meal, with plain steps and safe cooking temperatures',
       'A never-suggest list and a rotation that skips what you just had',
       'Free with ads; SupperDice Full removes them and unlocks every recipe, the family vote, Text it and the leftover planner, as a one-time unlock',
     ],

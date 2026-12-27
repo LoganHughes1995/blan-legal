@@ -10,10 +10,10 @@ data-deletion page, website privacy, and each app's **Terms of Use** (with safet
 | App | Support URL and Marketing URL | Privacy Policy URL | Terms of Use (EULA) |
 |---|---|---|---|
 | AT Map | https://blanservicesllc.com/at-map/ | https://blanservicesllc.com/at-map/privacy.html | https://blanservicesllc.com/at-map/terms.html |
-| ATUnhinged | https://blanservicesllc.com/atunhinged/ | https://blanservicesllc.com/atunhinged/privacy.html | https://blanservicesllc.com/atunhinged/terms.html |
+| ATUnhinged (stopped, unlisted) | https://blanservicesllc.com/atunhinged/ | https://blanservicesllc.com/atunhinged/privacy.html | https://blanservicesllc.com/atunhinged/terms.html |
 | DopeBook | https://blanservicesllc.com/dopebook/ | https://blanservicesllc.com/dopebook/privacy.html | https://blanservicesllc.com/dopebook/terms.html |
 | HideTan | https://blanservicesllc.com/hidetan/ | https://blanservicesllc.com/hidetan/privacy.html | https://blanservicesllc.com/hidetan/terms.html |
-| SnagMap WNC | https://blanservicesllc.com/snagmap/ | https://blanservicesllc.com/snagmap/privacy.html | https://blanservicesllc.com/snagmap/terms.html |
+| SnagMap (fishing maps inside AT Map, unlisted) | https://blanservicesllc.com/snagmap/ | https://blanservicesllc.com/snagmap/privacy.html | https://blanservicesllc.com/snagmap/terms.html |
 | QuoteLedger | https://blanservicesllc.com/quoteledger/ | https://blanservicesllc.com/quoteledger/privacy.html | https://blanservicesllc.com/quoteledger/terms.html |
 | Wonder House: Kids Science | https://blanservicesllc.com/wonderhouse/ | https://blanservicesllc.com/wonderhouse/privacy.html | https://blanservicesllc.com/wonderhouse/terms.html |
 | FreezerBook | https://blanservicesllc.com/freezerbook/ | https://blanservicesllc.com/freezerbook/privacy.html | https://blanservicesllc.com/freezerbook/terms.html |
