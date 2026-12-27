@@ -56,7 +56,7 @@ Privacy Policy: https://blanservicesllc.com/wonderhouse/privacy.html`,
   audience: 'kids',
   purchases: {
     model: 'free+iap',
-    iap: 'The free version includes two complete rooms. <b>Unlock all rooms</b> is a one-time, non-consumable in-app purchase (US $3.99 at the time of writing). It is offered only in the grown-ups area, behind a parent gate, so children cannot buy it. It is not a subscription.',
+    iap: 'The free version includes three rooms: the Science Lab, the Kitchen and My Room. <b>Unlock all rooms</b> is a one-time, non-consumable in-app purchase (US $3.99 at the time of writing). It is offered only in the grown-ups area, behind a parent gate, so children cannot buy it. It is not a subscription.',
     testing: 'Test builds and the website version may include every room at no charge; that does not entitle anyone to them free in the store versions.',
   },
   terms: {

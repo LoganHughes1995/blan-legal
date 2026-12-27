@@ -1,6 +1,6 @@
 // Copied from the RungOut repository (docs/legal/rungout.mjs, which still says free) on Dec 26, 2026, and changed
-// here for the one-time unlock Logan set on Dec 26. The app has no purchase code yet and the free/paid split is not
-// settled, so the Terms call the unlock planned. When it is built: drop planned, say what is free, add the purchase
+// here for the one-time unlock Logan set on Dec 26. The app has no purchase code yet, so the Terms
+// call the unlock planned. Free (Logan, Dec 27): 2 logic and 2 wiring work orders. When it is built: drop planned, add the purchase
 // check to privacy, bump effectiveDate, and copy this back to the RungOut repo.
 export default {
   slug: 'rungout',
@@ -60,7 +60,7 @@ Privacy Policy: https://blanservicesllc.com/rungout/privacy.html`,
   purchases: {
     model: 'free+iap',
     planned: true,
-    iap: 'The planned unlock, <b>RungOut Full</b>, is a one-time, non-consumable in-app purchase (US $4.99 at the time of writing). It will not be a subscription.',
+    iap: 'The planned unlock, <b>RungOut Full</b>, is a one-time, non-consumable in-app purchase (US $4.99 at the time of writing). As planned, two logic work orders and two wiring work orders stay free. It will not be a subscription.',
   },
   terms: {
     whatItIs: `<p>RungOut is an educational simulation of ladder logic and low-voltage and 120 volt control circuits. The controller, the machine, the wiring, the meter and every fault in the App are simulated. <b>Finding a fault in the App is practice. It is not a work procedure, and it does not qualify, certify or authorize anyone to work on real equipment.</b></p>
