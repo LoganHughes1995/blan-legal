@@ -1,6 +1,7 @@
 export default {
   slug: 'dopebook',
   name: 'DopeBook',
+  privacyDate: 'December 27, 2026',
   tagline: 'Long-range rifle ballistics calculator, dope book and Hunt Sim.',
   // Store page text (App Store / Google Play listing, Dec 15, 2026). Shown on the app's web page.
   listing: {
@@ -82,7 +83,7 @@ Privacy Policy: https://blanservicesllc.com/dopebook/privacy.html`,
   privacy: {
     summary: 'DopeBook keeps your rifles, loads and shot log on your own device. It has no accounts, ads, analytics or tracking. Your location is sent only to a free weather service, and only when you ask for local weather.',
     collect: '<p>We do not collect your personal information. We do not receive, store, sell or share your rifles, loads, shot log, location or anything else you enter. The only information that leaves your device is the weather lookup and, in the store apps once purchases are switched on, the purchase check (section 4).</p>',
-    device: '<p>Your rifles, scopes, loads, shot log, range cards, settings and the last weather reading are saved on your device. They leave it only if you export a backup or CSV file yourself.</p>',
+    device: '<p>Your rifles, scopes, loads, shot log, range cards, settings, the last weather reading and the last location used for it are saved on your device. A logged shot also keeps the location that was filled in when you logged it. They leave it only if you export a backup or CSV file yourself.</p>',
     permissions: [
       '<b>Location (only while using the App):</b> used when you tap <i>Get local weather</i> or turn on weather at launch. Your latitude and longitude are sent over an encrypted connection to the weather service (section 4). Your latitude is also used on the device for the compass (magnetic to true north) and the Coriolis correction.',
       '<b>Motion and compass sensors:</b> read on the device to measure shot direction and angle. This data is not stored or sent anywhere.',

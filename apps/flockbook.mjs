@@ -1,6 +1,6 @@
 export default {
   slug: 'flockbook',
-  effectiveDate: 'December 26, 2026',
+  effectiveDate: 'December 27, 2026',
   name: 'FlockBook',
   tagline: 'A one-tap egg log for backyard flocks, with flock records, hatching, cost per dozen and care guides.',
   listing: {
@@ -68,10 +68,10 @@ Privacy Policy: https://blanservicesllc.com/flockbook/privacy.html`,
   audience: 'adult',
   minorsNote: 'FlockBook is intended for adults. Children may use Kids mode only with a parent or guardian who accepts these Terms.',
   // Dec 26: priced at a one-time $4.99 (price sheet). The purchase is built (RevenueCat) but switched off
-  // (src/lib/billing.ts paywall). The free hen limit is left unnamed here: the code says 2, the price sheet says 3.
+  // (src/lib/billing.ts paywall). Free for 2 hens (owner, Dec 27, 2026).
   purchases: {
     model: 'free+iap',
-    iap: 'The free version keeps records for a small number of hens; the App shows how many before you buy. Counting eggs, cost per dozen, the care guides, backups and spreadsheets are free in every version. <b>FlockBook Full</b> is a one-time, non-consumable in-app purchase (US $4.99 at the time of writing) that adds the rest of your flock. It is not a subscription.',
+    iap: 'The free version keeps records for up to 2 hens. Counting eggs, cost per dozen, the care guides, backups and spreadsheets are free in every version. <b>FlockBook Full</b> is a one-time, non-consumable in-app purchase (US $4.99 at the time of writing) that adds the rest of your flock. It is not a subscription.',
     testing: 'Test builds and the website version may include every feature at no charge; that does not entitle anyone to them free in the store versions.',
   },
   terms: {
