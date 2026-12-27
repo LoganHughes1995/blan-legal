@@ -24,6 +24,9 @@ if (unknown.length) { console.error(`Unknown app: ${unknown.join(', ')}. Known: 
 
 const results = [];
 const add = (app, level, what) => results.push({ app, level, what });
+// An app's folder, whatever capitals it was cloned with (CratePit or cratepit).
+const folders = readdirSync(appsDir);
+const repoDir = (slug) => { const want = WHERE[slug].repo; return join(appsDir, folders.find((f) => f === want) ?? folders.find((f) => f.toLowerCase() === want.toLowerCase()) ?? want); };
 const read = (f) => (existsSync(f) ? readFileSync(f, 'utf8') : null);
 const git = (dir, ...a) => execFileSync('git', ['-C', dir, ...a], { maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'] });
 const load = async (f) => (await import(pathToFileURL(join(root, f)).href)).default;
@@ -98,8 +101,8 @@ function pictures(slug, dir) {
 
 // The website's icon against the app's, both drawn at 64 x 64: 0 is identical, 255 is black against white.
 async function icons(list) {
-  const pairs = list.map((s) => ({ s, site: join(root, 'assets/icons', `${s}.png`), app: join(appsDir, WHERE[s].repo, WHERE[s].icon) }))
-    .filter((p) => existsSync(p.site) && existsSync(join(appsDir, WHERE[p.s].repo)));
+  const pairs = list.map((s) => ({ s, site: join(root, 'assets/icons', `${s}.png`), app: join(repoDir(s), WHERE[s].icon) }))
+    .filter((p) => existsSync(p.site) && existsSync(repoDir(p.s)));
   if (!pairs.length) return;
   let browser;
   try { const { createRequire } = await import('node:module'); browser = await createRequire(import.meta.url)('playwright').chromium.launch(); }
@@ -170,7 +173,7 @@ async function live() {
 const slugs = args.length ? args : [...new Set([...Object.keys(all), ...Object.keys(SLIDES)])];
 for (const slug of slugs) {
   if (!WHERE[slug]) { add(slug, 'FIX', 'Not set up: add it to tools/release/apps.mjs'); pictures(slug, null); continue; }
-  const dir = join(appsDir, WHERE[slug].repo); const here = existsSync(dir);
+  const dir = repoDir(slug); const here = existsSync(dir);
   if (here) { versions(slug, dir); legal(slug, dir); priceCheck(slug, dir); launchDoc(slug, dir); }
   else add(slug, 'SKIP', `Repository ${WHERE[slug].repo} is not here, so only the website side was checked`);
   pictures(slug, here ? dir : null);

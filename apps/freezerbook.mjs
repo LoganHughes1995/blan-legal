@@ -33,7 +33,7 @@ CUT SHEET FOR YOUR PROCESSOR
 
 FREEZER, OLDEST FIRST
 • Log every package with its animal and date, see what to thaw first, and get a monthly reminder to eat the oldest before it becomes a mystery package
-• My deer keeps one record per animal: weights, CWD test for deer, elk and moose, your processor with a Call button, and its packages
+• My animals keeps one record per animal: weights, CWD test for deer, elk and moose, your processor with a Call button, and its packages
 
 EASY TO FIND YOUR PLACE
 • Pick up where you left off: your deer and any guide you started wait at the top. Swipe a row left to clear it
