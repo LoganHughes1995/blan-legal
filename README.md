@@ -148,3 +148,18 @@ When only an app's privacy policy changes, set `privacyDate` in its app file ins
 `effectiveDate`.
 
 Not legal advice: have a North Carolina attorney review these pages before the apps go on sale.
+
+## Release checker
+
+Checks that this website tells the truth about the apps as they are today: facts, prices, pictures, icons, Terms and
+Privacy, version numbers and links. It reports and changes nothing.
+
+- **Ask Claude Code** (in a session on this repository, with the app repositories beside it): "Use the release-checker
+  on QuoteLedger", or "on every app". The agent is `.claude/agents/release-checker.md`.
+- **Just the quick part:** `node tools/release/check.mjs [slug ...]` takes a few seconds and ends with an error if
+  something needs fixing. It needs the full history of each repository to judge the age of a picture.
+- **Pictures side by side:** `node tools/release/shots.mjs <folder outside this repository> [slug ...]` puts the
+  website's picture beside the app's current screens, taken from its test website. Needs Playwright.
+- **A new slide picture:** `node tools/release/shots.mjs --slide <slug> <back.png> <front.png> <out.webp>`.
+
+A new app needs one line in `tools/release/apps.mjs`: its repository, icon and which screens to take.
