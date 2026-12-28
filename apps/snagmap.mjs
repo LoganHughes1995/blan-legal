@@ -2,7 +2,7 @@ const fishingRisk = `<p>Fishing, wading, boating and travel in the mountains are
 export { fishingRisk };
 
 // SnagMap is no longer its own app: it is the fishing maps inside AppaMap, opened by AppaMap's paid unlock (owner, Dec 27,
-// 2026). These pages stay because the fishing maps link to them; `node build.mjs --copy snagmap ../AT-Map/_fishing`.
+// 2026). These pages stay because the fishing maps link to them; `node build.mjs --copy snagmap ../AppaMap/_fishing`.
 // It covers 14 states, so it has its own wording.
 const snagRisk = `<p>Fishing, wading, boating and travel in the mountains are dangerous activities that can cause serious injury, illness or death. Risks include drowning; slipping on wet or mossy rocks; falls from banks, cliffs and waterfalls; sudden high water from rain or dam releases; cold water and hypothermia; heat illness; lightning; hooks and sharp tools; boat and paddle-craft accidents; wildlife (including bears, moose, venomous snakes and ticks that carry disease); contaminated water; getting lost; lack of cell service; delayed rescue; narrow, steep and unpaved roads; and the actions of other people. Stream flows, water temperatures, fishing regulations, stocking, access areas, parking, roads and land ownership change, close or move without notice. Much of the land along streams in the regions the App covers is private property.</p>`;
 

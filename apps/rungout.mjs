@@ -1,6 +1,6 @@
-// The app has no purchase code yet, so the Terms call the unlock planned. What is free (Logan, Dec 28, 2026): 2 logic and
-// 2 wiring work orders, 1 mystery fault, the element library, the beginner lessons and solving a buddy's fault. When it is
-// built: drop planned, add the purchase check to privacy, bump effectiveDate, and copy this back to the RungOut repo.
+// The unlock is built but switched off, so the Terms call it planned. What is free (Logan, Dec 28, 2026): 2 logic and
+// 2 wiring work orders, 1 mystery fault, the element library, the beginner lessons and solving a buddy's fault. When it goes
+// on sale: drop planned, bump effectiveDate, and copy this back to the RungOut repo.
 export default {
   slug: 'rungout',
   effectiveDate: 'December 28, 2026',
@@ -83,11 +83,12 @@ Privacy Policy: https://blanservicesllc.com/rungout/privacy.html`,
   privacy: {
     summary: 'RungOut collects nothing about you. It has no accounts, ads, analytics or tracking. Your programs, scores and settings stay on your device unless you choose to send one to someone.',
     collect: '<p>Nothing. We do not receive, store, sell or share any information about you or how you use the App.</p>',
-    device: '<p>Your best scores, the programs you save, the program you are working on, which mystery faults you have had lately, your settings (instruction names, green power flow, colors) and the version of the Terms you accepted are saved on your device. They are never sent to us. Erase them any time with "Erase my progress" in the App, or by clearing the site data or deleting the App.</p>',
+    device: '<p>Your best scores, the programs you save, the program you are working on, which mystery faults you have had lately, your settings (instruction names, green power flow, colors) the version of the Terms you accepted, whether you have the unlock and which free mystery fault you were given are saved on your device. They are never sent to us. Erase your scores, programs and settings any time with "Erase my progress" in the App. Clearing the site data or deleting the App removes everything.</p>',
     permissions: [
       '<b>Camera (optional):</b> used only while you are scanning a QR code that a friend made. The picture is read on your device to find the code. It is not saved and not sent anywhere. You can type or paste the code or choose a picture instead.',
     ],
     thirdParties: [
+      '<b>Purchases (planned):</b> the one-time unlock will be sold and processed by Apple or Google. To check whether it was bought, the App will ask Apple\'s or Google\'s own purchase system on the device; no information is sent to us or to any other company.',
       '<b>Sending a program or fault:</b> if you share one, the App makes a code, QR code or file and hands it to the app you pick, such as messages or email. It holds the program, the title and any note you typed. That app has its own privacy practices.',
       '<b>Links out:</b> the App can start an email to us and can open our public pages in your browser. Those use your email app and browser, which have their own privacy practices.',
     ],
