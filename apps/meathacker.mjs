@@ -1,6 +1,7 @@
 export default {
   slug: 'meathacker',
-  effectiveDate: 'December 23, 2026',
+  effectiveDate: 'December 28, 2026',
+  privacyDate: 'December 23, 2026',   // privacy only; the terms keep effectiveDate
   name: 'MeatHacker',
   tagline: 'Cut sheets and order tracking for meat and wild game processors.',
   listing: {
@@ -86,7 +87,8 @@ Privacy Policy: https://blanservicesllc.com/meathacker/privacy.html`,
   terms: {
     whatItIs: `<p>MeatHacker lets a meat or wild game processor take cut sheets from customers, keep track of orders and customers, and see sales summaries. Prices it shows are <b>estimates</b> calculated from the price sheet the shop sets; they are not quotes or bills. MeatHacker <b>does not take or process payments</b>.</p>
 <p><b>The shop is 100% responsible</b> for its prices, for what it tells customers, for confirming every cut sheet with the customer, and for how it processes, stores, labels and hands out meat. The cut guide and yield figures are general information drawn from extension and government sources; real yields vary with the animal and the cutting.</p>
-<p><b>MeatHacker is not the law.</b> It does not check food-safety, inspection, licensing, labeling, wildlife tagging, chronic wasting disease or record-keeping rules. You are responsible for following the federal, state, tribal and local rules that apply to your shop and to each animal.</p>`,
+<p><b>MeatHacker is not the law.</b> It does not check food-safety, inspection, licensing, labeling, wildlife tagging, chronic wasting disease or record-keeping rules. You are responsible for following the federal, state, tribal and local rules that apply to your shop and to each animal.</p>
+<p><b>Pictures may be AI-generated.</b> Some pictures and cut charts in MeatHacker may have been made with AI. They may not show every cut, or its size, shape or place on the animal, correctly. Use them to help explain the choices, and confirm each cut with the customer in words before you cut. Never use a knife or a saw based on a picture alone.</p>`,
     safetyTitle: 'your shop and your customers\' orders',
     safety: `<ul><li>Read each cut sheet back to the customer, or have them check it, before you cut.</li>
 <li>Set your own prices in the price sheet. The sample prices are examples, not advice.</li>

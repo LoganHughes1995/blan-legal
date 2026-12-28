@@ -1,6 +1,7 @@
 export default {
   slug: 'freezerbook',
-  effectiveDate: 'December 26, 2026',
+  effectiveDate: 'December 28, 2026',
+  privacyDate: 'December 26, 2026',   // privacy only; the terms keep effectiveDate
   name: 'FreezerBook',
   tagline: 'Your deer and ten more animals, from the field to the freezer.',
   listing: {
@@ -80,7 +81,8 @@ Privacy Policy: https://blanservicesllc.com/freezerbook/privacy.html`,
     whatItIs: `<p>FreezerBook provides general educational information about handling a deer or other animal (wild game, fish, or a goat or sheep you raised): field dressing, cooling, aging, butchering, grinding, wrapping, freezer storage, pressure canning and cooking, plus a cut chart, a yield estimate, a processor cut sheet, a freezer list and a list of state wildlife agencies. Its instructions, weights, temperatures and times are <b>general guidelines drawn from published sources, not guaranteed procedures</b>. Yield figures are estimates; real yields vary with the deer, the shot and the butchering.</p>
 <p><b>Canning steps are not a recipe.</b> The App's canning guide describes the general pattern of tested pressure-canning recipes. You must follow a tested, published recipe (such as the USDA Complete Guide to Home Canning, the National Center for Home Food Preservation or your extension office) and your canner's manual exactly. Improperly canned meat can cause botulism, which can be fatal.</p>
 <p><b>FreezerBook is not the law.</b> It does not state current seasons, bag limits, tagging and check-in rules, chronic wasting disease (CWD) testing or carcass transport rules, or where hunting is allowed. These differ by state, zone and year and change often. You are responsible for following the current federal, state, tribal and local regulations that apply to you.</p>
-<p>Nothing in the App is medical, veterinary, food-safety certification, legal or firearms advice. FreezerBook is independent and is not sponsored by, paid by, endorsed by or affiliated with any wildlife or food-safety agency, university, processor or brand it mentions.</p>`,
+<p>Nothing in the App is medical, veterinary, food-safety certification, legal or firearms advice. FreezerBook is independent and is not sponsored by, paid by, endorsed by or affiliated with any wildlife or food-safety agency, university, processor or brand it mentions.</p>
+<p><b>Pictures may be AI-generated.</b> Some pictures in FreezerBook may have been made with AI. They are there to help you follow along and may not show every detail correctly, such as where a cut goes, where an organ or gland sits or what good meat looks like. If a picture and the written step do not match, go by the written step. Never decide where to put a knife, or whether meat is safe to eat, based on a picture alone.</p>`,
     safetyTitle: 'knives, raw meat and the outdoors',
     safety: `<ul><li>Read and follow your state's current regulations on tagging, check-in, CWD testing and moving a carcass before you hunt and before you travel with a deer.</li>
 <li>Knives and saws cause serious cuts. Cut away from yourself, keep blades sharp and wear cut-resistant gloves.</li>

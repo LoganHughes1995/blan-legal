@@ -1,6 +1,7 @@
 export default {
   slug: 'basketcraft',
-  effectiveDate: 'December 20, 2026',
+  effectiveDate: 'December 28, 2026',
+  privacyDate: 'December 20, 2026',   // privacy only; the terms keep effectiveDate
   name: 'BasketCraft',
   tagline: 'Basket weaving techniques, four baskets to build start to finish, and the calculators, timers and tracker to go with them.',
   listing: {
@@ -88,7 +89,8 @@ Privacy Policy: https://blanservicesllc.com/basketcraft/privacy.html`,
   terms: {
     whatItIs: `<p>BasketCraft provides general educational information about basket weaving: step-by-step guides, calculators, timers and a project tracker. Its instructions, measurements and amounts are <b>starting guidelines, not guaranteed procedures</b>. Every material, supplier, pattern and pair of hands is different, and results are never guaranteed.</p>
 <p>Nothing in the App is professional, medical, chemical-safety or legal advice. Calculators and timers are planning aids based on commonly published methods and supplier tables and can be wrong for your materials, pattern or tension. Always buy a little extra material. BasketCraft is independent and is not sponsored by, paid by, endorsed by or affiliated with any supplier, guild, manufacturer or brand it mentions.</p>
-<p>The "Watch it done" videos are made by other people and are linked for reference only. We do not make, check or endorse them or their channels, and they may differ from the App's steps; where they do, follow the App's steps.</p>`,
+<p>The "Watch it done" videos are made by other people and are linked for reference only. We do not make, check or endorse them or their channels, and they may differ from the App's steps; where they do, follow the App's steps.</p>
+<p><b>Pictures may be AI-generated.</b> Some pictures in BasketCraft may have been made with AI. They are there to help you follow along and may not show every detail correctly, such as how the weavers cross, how many stakes there are or how a tool is held. If a picture and the written step do not match, go by the written step and its measurements. Never use a blade, bleach, dye or finish based on a picture alone; read the step and the product label first.</p>`,
     safetyTitle: 'tools, hot water and chemicals',
     safety: `<ul><li>Read and follow every product label and Safety Data Sheet (SDS) for bleach, dyes, stains and finishes. Where a label differs from the App, follow the label.</li>
 <li>Cut away from your body and keep knives, awls, shears and packing tools sharp, stored safely and away from children and pets.</li>

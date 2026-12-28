@@ -1,6 +1,7 @@
 export default {
   slug: 'knottedup',
-  effectiveDate: 'December 26, 2026',
+  effectiveDate: 'December 28, 2026',
+  privacyDate: 'December 26, 2026',   // privacy only; the terms keep effectiveDate
   name: 'KnottedUp',
   tagline: 'A knot-tying trainer: watch each knot tied, trace it yourself, then tie it freelance while the app checks your work.',
   listing: {
@@ -73,7 +74,8 @@ Privacy Policy: https://blanservicesllc.com/knottedup/privacy.html`,
 <p>The App's check of a practice knot is automated and can be wrong: it can accept a knot that is not correct or reject one that is. Its suggestions about which knot suits a task, including the answers in the game, are general guidance only. Photographs of real knots come from other people, are credited in the App, and can show a variation of the knot or a knot that is not fully tightened. <b>The written steps, pictures and captions can contain mistakes</b> and have not been reviewed by a certified instructor. Whether a knot holds depends on the rope, its condition and thickness, how the knot is dressed and tightened, the load and the conditions, none of which the App knows.</p>
 <p><b>Reference-only knots.</b> The App describes some knots that are used in climbing, mountaineering, rappelling, rescue, fall protection and tree work, and marks them "Reference only". They are included so that you can recognize them and understand what they are for. <b>Reading about, practicing or being quizzed on a knot in the App does not make you competent to use it where a person's safety depends on it, and you must not rely on the App for that.</b></p>
 <p><b>KnottedUp is not for climbing, mountaineering, rappelling, rescue, fall protection, tree work, rigging, lifting or towing, sailing or boating safety, or any other use where a failed knot could injure or kill a person or damage property.</b> Those activities need in-person instruction from a qualified person and equipment rated for the purpose. Nothing in the App is professional advice.</p>
-<p><b>Methods tied around the body.</b> A few methods are shown tied around your own waist or body, for practice. Practice them only standing on the ground, with no load on the rope and nothing that could pull it tight. Never rely on a knot tied from the App to hold your weight or anyone else's.</p>`,
+<p><b>Methods tied around the body.</b> A few methods are shown tied around your own waist or body, for practice. Practice them only standing on the ground, with no load on the rope and nothing that could pull it tight. Never rely on a knot tied from the App to hold your weight or anyone else's.</p>
+<p><b>Pictures may be AI-generated.</b> Some drawings and pictures in KnottedUp may have been made with AI. They may not show every detail correctly, including which strand goes over and which goes under. If a picture and the written steps do not match, go by the written steps, then tie the knot in real rope and test it. A knot tied wrong can slip or fail. Never trust a knot with a load or with anyone's safety based on a picture alone.</p>`,
     safetyTitle: 'rope and knots',
     safety: `<ul><li>Never use a knot learned in the App to hold a person or anything overhead. That includes every knot marked "Reference only".</li>
 <li>Practice a method tied around your waist or body only on the ground with no load on the rope, and never tie yourself to anything that can move, fall or pull.</li>
