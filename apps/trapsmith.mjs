@@ -1,6 +1,7 @@
 export default {
   slug: 'trapsmith',
-  effectiveDate: 'December 21, 2026',
+  effectiveDate: 'December 28, 2026',
+  privacyDate: 'December 21, 2026',   // privacy only; the terms keep effectiveDate
   name: 'TrapSmith',
   tagline: 'Trapping and fur handling, taught step by step, from the sign to the fur buyer.',
   listing: {
@@ -72,7 +73,8 @@ Privacy Policy: https://blanservicesllc.com/trapsmith/privacy.html`,
     whatItIs: `<p>TrapSmith provides general educational information about trapping and handling furbearers: species guides, step-by-step set guides with still pictures, fur handling, a logbook and a list of state wildlife agencies. Its instructions, sizes and times are <b>starting guidelines, not guaranteed procedures</b>, and results are never guaranteed.</p>
 <p><b>TrapSmith is not the law.</b> It does not state current seasons, limits, licence rules, trap types or sizes, check intervals or where trapping is allowed. These differ by state, zone and year and change often. You are responsible for reading and following the current federal, state, tribal and local regulations that apply to you, and for any licence, education course or permission they require. The survival section is education for genuine emergencies only; many of its methods are illegal for ordinary hunting, trapping and fishing.</p>
 <p>Nothing in the App is legal, veterinary, medical or firearms advice. TrapSmith is independent and is not sponsored by, paid by, endorsed by or affiliated with any wildlife agency, manufacturer, fur buyer or brand it mentions.</p>
-<p>The "Watch it done" videos are made by other people and are linked for reference only. We do not make, check or endorse them or their channels, and they may differ from the App's steps; where they do, follow the App's steps.</p>`,
+<p>The "Watch it done" videos are made by other people and are linked for reference only. We do not make, check or endorse them or their channels, and they may differ from the App's steps; where they do, follow the App's steps.</p>
+<p><b>Pictures may be AI-generated.</b> Some pictures in TrapSmith may have been made with AI. They are there to help you follow along and may not show every detail correctly, such as how a trap is set, where your hands go, or what an animal or its track looks like. If a picture and the written step do not match, go by the written step, the trap maker's instructions and your state's current rules. Never set, handle or release a trap, or decide what an animal is, based on a picture alone.</p>`,
     safetyTitle: 'traps, firearms, water and wild animals',
     safety: `<ul><li>Read and follow your state's current trapping regulations before setting any trap, and check traps as often as they require.</li>
 <li>Body-grip traps and springs can cause serious injury. Use setting tools and safety catches, and keep a release tool with you.</li>

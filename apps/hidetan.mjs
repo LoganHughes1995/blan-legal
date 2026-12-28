@@ -1,6 +1,7 @@
 export default {
   slug: 'hidetan',
-  effectiveDate: 'December 21, 2026',
+  effectiveDate: 'December 28, 2026',
+  privacyDate: 'December 21, 2026',   // privacy only; the terms keep effectiveDate
   name: 'HideTan',
   tagline: 'Hide tanning, step by step: every method, then one hide start to finish.',
   listing: {
@@ -72,7 +73,8 @@ Privacy Policy: https://blanservicesllc.com/hidetan/privacy.html`,
   terms: {
     whatItIs: `<p>HideTan provides general educational information about hide tanning: step-by-step guides, calculators, timers and a project tracker. Its instructions, amounts and times are <b>starting guidelines, not guaranteed procedures</b>. Every hide, animal, climate, water supply and product is different, and results are never guaranteed.</p>
 <p>Nothing in the App is professional, medical, chemical-safety, veterinary or legal advice. Calculators and timers are planning aids based on commonly published ratios and can be wrong for your hide, water, temperature or product. HideTan is independent and is not sponsored by, paid by, endorsed by or affiliated with any manufacturer, retailer or brand it mentions.</p>
-<p>The "Watch it done" videos are made by other people and are linked for reference only. We do not make, check or endorse them or their channels, and they may differ from the App's steps; where they do, follow the App's steps.</p>`,
+<p>The "Watch it done" videos are made by other people and are linked for reference only. We do not make, check or endorse them or their channels, and they may differ from the App's steps; where they do, follow the App's steps.</p>
+<p><b>Pictures may be AI-generated.</b> Some pictures in HideTan may have been made with AI. They are there to help you follow along and may not show every detail correctly, such as where a cut goes, how a tool is held, what protective gear to wear or how a finished hide should look. If a picture and the written step do not match, go by the written step and the product label. Never use a knife or a chemical based on a picture alone.</p>`,
     safetyTitle: 'tools, chemicals and animal tissue',
     safety: `<ul><li>Read and follow every product label and Safety Data Sheet (SDS). Where a label differs from the App, follow the label.</li>
 <li>Wear eye protection, chemical-resistant gloves and protective clothing, and work with good ventilation. Keep chemicals, blades and hides away from children and pets.</li>

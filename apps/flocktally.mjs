@@ -76,7 +76,8 @@ Privacy Policy: https://blanservicesllc.com/flocktally/privacy.html`,
   },
   terms: {
     whatItIs: `<p>FlockTally is a record-keeping app with general care information drawn from U.S. Cooperative Extension services, USDA, CDC and state agencies. It <b>is not a veterinarian</b> and does not diagnose, treat or prevent any disease. Figures for space, feed, light, hatching, costs and store prices are general guidelines and can be wrong for your birds, breed, climate or situation.</p>
-<p>Egg-sale rules are summarized for North Carolina only and are not legal advice. Rules differ by state, county, town and homeowners association. FlockTally is independent and is not sponsored by or affiliated with any agency, university or company it mentions.</p>`,
+<p>Egg-sale rules are summarized for North Carolina only and are not legal advice. Rules differ by state, county, town and homeowners association. FlockTally is independent and is not sponsored by or affiliated with any agency, university or company it mentions.</p>
+<p><b>Pictures may be AI-generated.</b> Some pictures in FlockTally may have been made with AI. They may not show every detail correctly, such as a breed's colors and comb or what a healthy or sick bird looks like. Never identify a breed, or decide whether a bird is sick or well, based on a picture alone. For a sick or hurt bird, call a licensed veterinarian, your county extension office or your state veterinarian.</p>`,
     safetyTitle: 'birds, eggs and sick birds',
     safety: `<ul><li>Wash your hands with soap and water after touching birds, eggs or anything in their area. CDC advises that children under 5 not handle poultry.</li>
 <li>For a sick, hurt or dying bird, call a licensed veterinarian, your county extension office or your state veterinarian. Suspected bird flu must be reported; the USDA sick bird hotline is 1-866-536-7593.</li>

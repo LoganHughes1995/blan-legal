@@ -1,6 +1,7 @@
 export default {
   slug: 'dopesim',
   name: 'DopeSim',
+  effectiveDate: 'December 28, 2026',
   privacyDate: 'December 28, 2026',
   tagline: 'Long-range rifle ballistics calculator, dope book and Hunt Sim.',
   // Store page text (App Store / Google Play listing, Dec 15, 2026). Shown on the app's web page.
@@ -68,7 +69,8 @@ Privacy Policy: https://blanservicesllc.com/dopesim/privacy.html`,
   terms: {
     whatItIs: `<p>DopeSim is a rifle ballistics calculator. It produces <b>predictions</b> of bullet drop, wind drift and holds from the data you enter and from published or estimated figures (ballistic coefficients, muzzle velocities, drag models, atmosphere and weather readings) that can be wrong, incomplete or out of date. Missing data is estimated, and every estimate is a guess. A prediction is not a substitute for confirming your dope by live fire.</p>
 <p>The <b>Hunt Sim</b> is a game. Its scenarios, animal reactions, hit-placement outcomes, tracking distances, blood trails, recovery odds and ethics notes are simplified simulations for practice and entertainment. They are not hunting, veterinary, tracking or legal advice and must not be followed or relied on in the field.</p>
-<p>Nothing in the App is firearms training, gunsmithing, reloading, legal or professional advice.</p>`,
+<p>Nothing in the App is firearms training, gunsmithing, reloading, legal or professional advice.</p>
+<p><b>Pictures may be AI-generated.</b> Some drawings in DopeSim may have been made with AI. The animals are drawn for a game, and their shape, their size and where their vitals are shown may not be correct. Never choose where to aim at a real animal based on a DopeSim drawing; learn shot placement from a hunter-education course and qualified hunters.</p>`,
     safetyTitle: 'firearms',
     safety: `<ul><li>Treat every firearm as if it is loaded. Never point the muzzle at anything you are not willing to destroy. Keep your finger off the trigger until you are ready to shoot.</li>
 <li>Be sure of your target and what is beyond it. A calculated hold never replaces positive identification of your target and a safe backstop.</li>

@@ -68,7 +68,8 @@ Privacy Policy: https://blanservicesllc.com/canner/privacy.html`,
   },
   terms: {
     whatItIs: `<p>Canner teaches the <b>method</b> of home canning. It does not replace a tested recipe. Amounts, jar sizes, headspace, processing times, pressure and altitude adjustments must always come from a current tested USDA, Extension or Ball recipe, and your canner manufacturer's instructions.</p>
-<p>By continuing you agree you are responsible for following a tested recipe and safe canning practice. BLAN Services, LLC is not responsible for food canned without following tested guidance.</p>`,
+<p>By continuing you agree you are responsible for following a tested recipe and safe canning practice. BLAN Services, LLC is not responsible for food canned without following tested guidance.</p>
+<p><b>Pictures may be AI-generated.</b> Some pictures in Canner may have been made with AI. They are there to help you follow along and may not show every detail correctly, such as headspace, jar and lid parts, how full a canner is or what a gauge reads. Never take an amount, headspace, time or pressure from a picture, and never decide a jar is safe because it looks like one. Go by your current tested recipe and your canner manufacturer's instructions. A canning mistake can cause botulism, which can be fatal.</p>`,
     safetyTitle: 'tested recipes, pressure and botulism',
     safety: `<ul><li>Low-acid food (plain vegetables, beans, soups, meats) is <b>pressure-canned only</b>.</li>
 <li>Never use oven, inversion, open-kettle or dishwasher methods.</li>
