@@ -156,7 +156,7 @@ function purchases(a) {
   if (p.model === 'subscription') parts.push(`<p>${p.subscription}</p>
 <p><b>Automatic renewal.</b> A subscription renews automatically for the same period at the then-current price unless you cancel at least 24 hours before the end of the current period. Your Apple ID or Google account is charged for renewal within 24 hours before the period ends. Cancel any time in your Apple ID settings (Settings &rsaquo; your name &rsaquo; Subscriptions) or in Google Play (Payments &amp; subscriptions &rsaquo; Subscriptions). Deleting the app does not cancel a subscription. After you cancel you keep access until the end of the period you already paid for. If we change the price, the store will notify you as its rules require.</p>`);
   if (p.testing) parts.push(`<p>${p.testing}</p>`);
-  if (p.model !== 'free') parts.push(`<p>${stores}</p><p>A purchase belongs to the Apple ID or Google account that made it and can be restored on your other devices signed in to that account. Purchases do not move between Apple and Google.</p>`);
+  if (p.model !== 'free') parts.push(`<p>${stores}</p><p>A purchase belongs to the Apple ID or Google account that made it and can be restored on your other devices signed in to that account. ${p.moves ?? 'Purchases do not move between Apple and Google.'}</p>`);
   return parts.join('\n');
 }
 
@@ -236,7 +236,7 @@ ${P.thirdParties?.length ? list(P.thirdParties) : ''}
 ${P.ads || P.counting || '<p>The App contains <b>no advertising, analytics, tracking or data-broker software</b>, and we do not sell or share your personal information, or use it for targeted advertising.</p>'}`);
   s.push(`<h2>5. Children</h2>${P.children || `<p>${a.name} is not directed to children under 13, and we do not knowingly collect personal information from anyone, including children. If you believe a child has sent us personal information, contact us and we will delete it.</p>`}`);
   s.push(`<h2>6. Your choices and rights</h2>
-<p>Because we do not keep personal information about you, you control your data directly on your device as described above. Depending on where you live (for example California, other U.S. states, or the EU/UK), you may have rights to know, access, correct or delete personal information and to opt out of its sale or sharing; we honor those requests, and since we hold none, the answer will normally be that there is nothing to provide. Email us to make a request. ${P.ads ? 'You can stop personalized ads at any time as described in section 4.' : P.counting ? 'You can turn off the anonymous counting as described in section 1; the App also honors Global Privacy Control.' : 'The App does not respond to "Do Not Track" signals because it does not track you.'}</p>`);
+<p>${P.rights ?? 'Because we do not keep personal information about you, you control your data directly on your device as described above. Depending on where you live (for example California, other U.S. states, or the EU/UK), you may have rights to know, access, correct or delete personal information and to opt out of its sale or sharing; we honor those requests, and since we hold none, the answer will normally be that there is nothing to provide. Email us to make a request.'} ${P.ads ? 'You can stop personalized ads at any time as described in section 4.' : P.counting ? 'You can turn off the anonymous counting as described in section 1; the App also honors Global Privacy Control.' : 'The App does not respond to "Do Not Track" signals because it does not track you.'}</p>`);
   s.push(`<h2>7. Security</h2><p>Information on your device is protected by your device's own security, such as its screen lock and encryption. Connections the App makes are encrypted (HTTPS). No method of storage or transmission is perfectly secure.</p>`);
   s.push(`<h2>8. Changes</h2><p>If this policy changes, the new version will be posted in the App and at the public address above with a new effective date. If a change would let us collect information we do not collect today, we will update this policy and ask for your consent first where the law requires it.</p>`);
   s.push(`<h2>9. Contact</h2>${contact}`);
@@ -263,6 +263,7 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const and = xs => xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' and ' + xs.at(-1);
 const paid = a => !['free', 'included'].includes(a.purchases?.model || 'free');
 const subscription = a => a.purchases?.model === 'subscription';
+const withAccount = apps.filter(a => a.account); // apps with an optional sign-in
 const usesRevenueCat = a => JSON.stringify(a.privacy).includes('RevenueCat');
 const platforms = a => ['iPhone', 'iPad', 'Android', ...(a.desktop ? ['Windows', 'Mac'] : [])].join(', ');
 // An app file may set purchases.label to say the price its own way (QuoteLedger: a free plan and a Pro subscription).
@@ -330,11 +331,11 @@ function reviewButtons(a) {
 // Questions shared by the app pages and the support page. Only the ones that apply to an app are shown.
 function faq(a) {
   const q = [...(a.faq || [])];   // the app's own questions (apps/<slug>.mjs, faq: [[question, answer html], ...]) come first
-  if (paid(a) && !a.purchases.planned) q.push(['How do I restore a purchase on a new phone?', `Install ${a.name} signed in to the same Apple ID or Google account you bought with, then use <i>Restore purchases</i> in the app's settings or menu. Purchases do not move between Apple and Google.`]);
+  if (paid(a) && !a.purchases.planned) q.push(['How do I restore a purchase on a new phone?', `Install ${a.name} signed in to the same Apple ID or Google account you bought with, then use <i>Restore purchases</i> in the app's settings or menu. ${a.purchases.moves ?? 'Purchases do not move between Apple and Google.'}`]);
   if (subscription(a)) q.push(['How do I cancel my subscription?', `On iPhone or iPad: Settings &rsaquo; your name &rsaquo; Subscriptions. On Android: Google Play &rsaquo; your profile picture &rsaquo; Payments &amp; subscriptions &rsaquo; Subscriptions. Deleting the app does not cancel a subscription. You keep access until the end of the period you already paid for.`]);
   if (paid(a) && !a.purchases.planned) q.push(['How do I get a refund?', `Apple and Google handle every payment, so refunds are requested from the store you bought from: Apple at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>, Google in Google Play under Payments &amp; subscriptions (or at <a href="https://support.google.com/googleplay/answer/2479637">Google Play Help</a>). We cannot issue store refunds ourselves, but we are glad to help if something is not working.`]);
-  q.push(['Do I need an account?', `No. ${a.name} has no sign-up or account. Your information is saved on your own device.`]);
-  q.push(['How do I delete my data?', `Delete the app from your device, which erases everything it saved. See <a href="/delete-data/">Delete your data</a> for step-by-step instructions${usesRevenueCat(a) ? ' and how to ask us to erase the anonymous purchase record' : ''}.`]);
+  if (!a.account) q.push(['Do I need an account?', `No. ${a.name} has no sign-up or account. Your information is saved on your own device.`]);
+  q.push(['How do I delete my data?', `Delete the app from your device, which erases everything it saved. ${a.account ? `If you signed in, first delete your account in the app under ${a.account.where}. ` : ''}See <a href="/delete-data/">Delete your data</a> for step-by-step instructions${usesRevenueCat(a) ? ' and how to ask us to erase the purchase record' : ''}.`]);
   q.push(['I found a bug or wrong information.', `Please ${mail(a.name + ' problem', 'email us')} with the app name, your device and its system version, the app version (shown in the app's settings or menu) and what happened. A screenshot helps.`]);
   return q;
 }
@@ -471,7 +472,7 @@ ${deckBlock()}
 
 <section class="band"><h2>What we do</h2>
 <div class="two"><div class="panel"><h3>Apps that do one job well</h3>
-<p>Each of our apps is built around a single job: pricing work, running a meat processing shop, troubleshooting ladder logic, dialing in a rifle, tanning a hide, running a trapline, getting a deer from the field to the freezer, tying knots, weaving a basket, exploring the Appalachian Trail, keeping up a house, logging eggs, canning safely, picking what's for supper and sparking a kid's curiosity. No accounts, no clutter, and your information stays on your device.</p>
+<p>Each of our apps is built around a single job: pricing work, running a meat processing shop, troubleshooting ladder logic, dialing in a rifle, tanning a hide, running a trapline, getting a deer from the field to the freezer, tying knots, weaving a basket, exploring the Appalachian Trail, keeping up a house, logging eggs, canning safely, picking what's for supper and sparking a kid's curiosity. No sign-up, no clutter, and what you enter stays on your device.</p>
 <p><a href="#apps">See the apps &rsaquo;</a></p></div>
 <div class="panel"><h3>Custom tools for small businesses</h3>
 <p>Most businesses have a task that eats an hour a day, or a step that's easy to get wrong. We build small, focused software that takes it off your plate, shaped around the way you already work.</p>
@@ -491,7 +492,7 @@ ${others.length ? `<p class="muted">Also from ${C.shortName}: ${and(others.map(a
 <p class="actions"><a class="btn" href="/custom-tools/">How custom tools work</a>${mailBtn('Custom tool idea', 'Tell us what\'s bugging you', 'btn ghost')}</p></section>
 
 <section class="band"><h2>Built the way we'd want it</h2>
-<ul class="checks"><li><b>No accounts.</b> None of our apps make you sign up or log in.</li>
+<ul class="checks"><li><b>No sign-up needed.</b> None of our apps make you sign up or log in to use them.${withAccount.length ? ` ${and(withAccount.map(a => a.name))} has an optional sign-in, only for using one subscription on more than one device.` : ''}</li>
 <li><b>Your data stays on your device.</b> What you enter is saved on your phone, tablet or computer, not on our servers.</li>
 <li><b>Nothing sold or shared.</b> We don't sell or share your personal information. Each app's Privacy Policy lists exactly which outside services it uses, if any.</li>
 ${hasOffline.length ? `<li><b>Made for places with no signal.</b> ${and(hasOffline)} keep working offline.</li>` : ''}</ul></section>
@@ -672,7 +673,7 @@ function supportPage() {
     ['How do I restore a purchase?', 'Install the app signed in to the same Apple ID or Google account you bought with, then use <i>Restore purchases</i> in the app\'s settings or menu. Purchases do not move between Apple and Google.'],
     ['How do I cancel a subscription?', 'On iPhone or iPad: Settings &rsaquo; your name &rsaquo; Subscriptions. On Android: Google Play &rsaquo; your profile picture &rsaquo; Payments &amp; subscriptions &rsaquo; Subscriptions. Deleting an app does not cancel its subscription.'],
     ['How do I get a refund?', 'Apple and Google process every payment, so refunds are requested from the store: Apple at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>, Google in Google Play under Payments &amp; subscriptions. We cannot issue store refunds ourselves.'],
-    ['How do I delete my data?', 'Our apps have no accounts and keep your information on your device, so deleting the app deletes it. See <a href="/delete-data/">Delete your data</a>.'],
+    ['How do I delete my data?', 'Our apps keep your information on your device, so deleting the app deletes it.' + (withAccount.length ? ` ${and(withAccount.map(a => a.name))} has an optional sign-in: if you used it, delete that account too.` : '') + ' See <a href="/delete-data/">Delete your data</a>.'],
     ['I want to report a safety problem or something that is wrong in an app.', `Please ${mail('Safety or content report', 'email us')} right away with the app name and what you saw. We read every report.`],
   ];
   const body = `<h1>Support</h1>
@@ -690,21 +691,26 @@ function deleteDataPage() {
   const ads = apps.filter(a => a.privacy.ads);
   const body = `<h1>Delete your data</h1>
 <p class="muted">For every app published by ${C.name} (developer name on the App Store and Google Play: ${C.shortName}): ${apps.filter(a => !a.unlisted && !a.hosted).map(a => a.name).join(', ')}.</p>
-<div class="box"><b>Our apps have no accounts.</b> There is no username, password or profile to close. Everything you enter is saved only on your device, so deleting the app deletes your data.</div>
+<div class="box"><b>You do not need an account to use our apps.</b> What you enter is saved only on your device, so deleting the app deletes it.${withAccount.length ? ` ${and(withAccount.map(a => a.name))} has an optional sign-in by email. If you used it, delete that account too: see <a href="#account">Delete your account</a> below.` : ' There is no username, password or profile to close.'}</div>
 <h2>1. Delete the data on your device</h2>
 <dl><dt>iPhone or iPad</dt><dd>Touch and hold the app icon, tap <i>Remove App</i>, then <i>Delete App</i>. Or go to Settings &rsaquo; General &rsaquo; iPhone Storage, choose the app and tap <i>Delete App</i>.</dd>
 <dt>Android</dt><dd>Touch and hold the app icon, tap <i>App info</i>, then <i>Uninstall</i>. To erase the data but keep the app, choose <i>Storage</i> &rsaquo; <i>Clear storage</i> instead.</dd>
 <dt>Website versions and ${HOSTED.map(g => g.name).join(', ')}</dt><dd>Clear the site's data in your browser settings (cookies and site data / website data).</dd>
 <dt>Windows or Mac (QuoteLedger desktop)</dt><dd>Uninstall the app, then delete the QuoteLedger folder in your user application-data folder.</dd></dl>
 <p>Backups and exports you made yourself (for example files you saved or shared, or your device's own iCloud or Google backup) are yours; delete them where you saved them.</p>
-<h2>2. Ask us to delete anything held by our service providers</h2>
-<p>We do not keep personal information on our own servers. ${withPurchases.length ? `In ${and(withPurchases.map(a => a.name))}, a purchase-checking service working for us (RevenueCat) keeps an anonymous app-generated ID with your purchase status and store receipt. ` : ''}If you have emailed us, we have that email.</p>
-<p>To have these deleted, ${mail('Data deletion request', 'email us')} with the subject "Data deletion request", the app name, and (for purchases) the date of purchase or the anonymous ID shown in the app's settings, if it shows one. We will confirm and delete it within 30 days.</p>
+${withAccount.map(a => `<h2 id="account">Delete your ${a.name} account</h2>
+<p>Only if you chose to sign in to ${a.name}. The account holds ${a.account.keeps}. It holds none of your jobs, customers or prices.</p>
+<ul><li><b>In the app:</b> ${a.account.where}. It is deleted right away.</li>
+<li><b>Without the app:</b> ${mail(`Delete my ${a.name} account`, 'email us')} from the email address you signed in with, with the subject "Delete my ${a.name} account". We will confirm and delete it within 30 days.</li></ul>
+<p>Deleting the account removes all of that, and the purchase record kept under its ID. The sign-in service's ordinary logs and backups may hold traces for a short time after. It does <b>not</b> cancel a subscription (Apple or Google does that, in your store account settings) and does not touch what is saved on your devices.</p>
+`).join('')}<h2>2. Ask us to delete anything held by our service providers</h2>
+<p>${withPurchases.length ? `In ${and(withPurchases.map(a => a.name))}, a purchase-checking service working for us (RevenueCat) keeps a random ID with your purchase status and store receipt. ` : ''}If you have emailed us, we have that email.</p>
+<p>To have these deleted, ${mail('Data deletion request', 'email us')} with the subject "Data deletion request", the app name, and (for purchases) the date of purchase or the ID shown in the app's settings, if it shows one. We will confirm and delete it within 30 days.</p>
 <ul><li><b>What is deleted:</b> the purchase-checking record and your emails with us.</li>
 <li><b>What may be kept:</b> records we must keep by law (for example tax or accounting records, for as long as the law requires). Apple and Google keep their own purchase records under their privacy policies; deleting our record does not cancel a subscription or remove a purchase from your Apple ID or Google account. After deletion, use <i>Restore purchases</i> to unlock a paid feature again.</li></ul>
 ${ads.length ? `<h2>3. Advertising data</h2><p>${and(ads.map(a => a.name))} shows ads from Google AdMob in the iPhone and Android apps. We do not receive that data. To limit it: on iPhone, turn off Settings &rsaquo; Privacy &amp; Security &rsaquo; Tracking for the app; on Android, delete or reset your advertising ID in Settings &rsaquo; Privacy &rsaquo; Ads. Google's controls are at <a href="https://myadcenter.google.com">myadcenter.google.com</a>.</p>` : ''}
 <h2>Questions</h2>${contact}`;
-  return sitePage(`Delete your data - ${C.shortName}`, body, `How to delete your data from ${C.shortName} apps. No accounts; data is on your device.`, 'delete-data/');
+  return sitePage(`Delete your data - ${C.shortName}`, body, `How to delete your data, and a QuoteLedger account if you made one, from ${C.shortName} apps.`, 'delete-data/');
 }
 
 function sitePrivacyPage() {
