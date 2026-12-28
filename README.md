@@ -25,7 +25,7 @@ Same for every app:
 
 - **Company website** (Apple developer account, Google Play developer website, AdMob): https://blanservicesllc.com
 - **Support email:** blanservicesllc@blanservicesllc.com
-- **Google Play "Delete account URL" / Data safety deletion link:** https://blanservicesllc.com/delete-data/ (our apps have no accounts;
+- **Google Play "Delete account URL" / Data safety deletion link:** https://blanservicesllc.com/delete-data/ (QuoteLedger has an optional sign-in, and the page says how to delete that account; our other apps have no accounts;
   the page explains how to delete on-device data and how to ask us to delete anything a service provider holds)
 - **App Store terms:** in App Store Connect, App Information, either keep Apple's standard EULA and put the Terms
   link at the end of the app description, or paste the terms as a custom EULA. Subscription apps (QuoteLedger) must
