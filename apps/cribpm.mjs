@@ -1,6 +1,7 @@
 export default {
   slug: 'cribpm',
-  effectiveDate: 'December 23, 2026',
+  effectiveDate: 'December 28, 2026',
+  privacyDate: 'December 23, 2026',   // privacy only; the terms keep effectiveDate
   name: 'CribPM',
   tagline: 'Home and garage upkeep reminders on a picture of your own house.',
   listing: {
@@ -47,7 +48,7 @@ ALSO
 • Export a spreadsheet or a full backup at any time, free
 • If something ever breaks, you can send a crash report from your own email. Nothing is sent unless you send it.
 
-Try everything free for one month, then US $9.99 a year. If the subscription ends, nothing is locked away: you can still see and use everything you already have, reminders keep coming, and you can always export. Only adding new tasks, vehicles and equipment pauses until you subscribe again.
+Try everything free for one month, then US $14.99 a year. If the subscription ends, nothing is locked away: you can still see and use everything you already have, reminders keep coming, and you can always export. Only adding new tasks, vehicles and equipment pauses until you subscribe again.
 
 Intervals are common rules of thumb, not a substitute for your owner's manuals or a professional inspection. For adults 18 and older.
 
@@ -70,7 +71,7 @@ Privacy Policy: https://blanservicesllc.com/cribpm/privacy.html`,
   minorsNote: 'CribPM is intended for adults. Minors may use it only under the supervision of a parent or guardian who accepts these Terms.',
   purchases: {
     model: 'subscription',
-    subscription: 'CribPM is free to download and starts with a one-month free trial of the <b>CribPM yearly subscription</b>, then US $9.99 per year at the time of writing. The trial and the subscription renew automatically: unless you cancel at least 24 hours before the free month ends, the yearly price is charged to your Apple ID or Google Play account, and it renews each year unless you turn it off at least 24 hours before the end of the year. The store shows the current price in your currency before you start, and prices can differ by country and can change. Without an active subscription or trial, nothing you entered is locked away or deleted: you can still see your house, garage, tasks and history, log work as done, change or remove what is there, receive reminders for the tasks you already have, and export or back up your records. Only adding new tasks, vehicles and equipment (including starting a house and Quick setup) is paused until you subscribe. If the store cannot confirm a subscription you had, for example while a renewal is processing or your device is offline, everything stays available for 14 days before adding is paused. Cancel in your App Store or Google Play account settings; Apple or Google handles payment, receipts and refunds under their own rules.',
+    subscription: 'CribPM is free to download and starts with a one-month free trial of the <b>CribPM yearly subscription</b>, then US $14.99 per year at the time of writing. The trial and the subscription renew automatically: unless you cancel at least 24 hours before the free month ends, the yearly price is charged to your Apple ID or Google Play account, and it renews each year unless you turn it off at least 24 hours before the end of the year. The store shows the current price in your currency before you start, and prices can differ by country and can change. Without an active subscription or trial, nothing you entered is locked away or deleted: you can still see your house, garage, tasks and history, log work as done, change or remove what is there, receive reminders for the tasks you already have, and export or back up your records. Only adding new tasks, vehicles and equipment (including starting a house and Quick setup) is paused until you subscribe. If the store cannot confirm a subscription you had, for example while a renewal is processing or your device is offline, everything stays available for 14 days before adding is paused. Cancel in your App Store or Google Play account settings; Apple or Google handles payment, receipts and refunds under their own rules.',
     testing: 'Test builds and the website version may include every feature at no charge; that does not entitle anyone to them free in the store versions.',
   },
   terms: {
