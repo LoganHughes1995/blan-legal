@@ -342,7 +342,7 @@ function faq(a) {
 const faqHtml = qs => qs.map(([q, ans]) => `<details><summary>${q}</summary><p>${ans}</p></details>`).join('\n');
 
 // An app with a free version in the browser (web in its app file): a button on its page and a line on the home page.
-const webButton = a => (a.web ? `<p class="actions"><a class="btn" href="/${a.slug}/${a.web.path}">Try it free in your browser</a></p>\n<p class="muted">${a.web.note}</p>` : '');
+const webButton = a => (a.web ? `<p class="actions"><a class="btn" href="/${a.slug}/${a.web.path}">${a.web.button || 'Try it free in your browser'}</a></p>\n<p class="muted">${a.web.note}</p>` : '');
 
 // "Back to apps" on each app page. If the visitor came from the list, it goes back in history, so the list opens
 // where they left it, with their filter on. Otherwise it opens the list with the last filter they used.
@@ -482,7 +482,7 @@ ${deckBlock()}
 <p class="intro">Each one is coming to iPhone, iPad and Android. Pick a group, or tap an app for what it does, its price and support.</p>
 ${filter}
 <div class="appgroups">${groups}</div>${filterJs}
-<p class="ideanote">Taking a break? Play today's <a href="/cratepit/">CratePit daily pit</a>: the same 30 crates for everyone, one try, free in your browser. Mash Heads, a family guessing game, is on its way to the stores. <a href="/games/">See our games &rsaquo;</a></p>
+<p class="ideanote">Taking a break? Play today's <a href="/cratepit/">CratePit daily pit</a>: the same 30 crates for everyone, one try, free in your browser. Or play <a href="/mashheads/play/">Mash Heads</a>, our family guessing game, against the computer while the app is on its way to the stores. <a href="/games/">See our games &rsaquo;</a></p>
 <p class="ideanote">Have an idea for an app that doesn't exist yet? <a href="/ideas/">We'd like to hear it &rsaquo;</a></p>
 ${others.length ? `<p class="muted">Also from ${C.shortName}: ${and(others.map(a => `<a href="/${a.slug}/">${a.name}</a>`))}.</p>` : ''}</section>
 
@@ -631,21 +631,21 @@ const GAMES = [{
   privacy: 'CratePit has no accounts, ads or cookies. Your best run, daily pit and settings are saved on your device.',
   counting: 'CratePit counts visits and daily pit scores anonymously, so we can see how many people play. Once a day it sends the date you first played and today\'s date, and when you finish a daily pit it sends that score with the layers cleared and crates placed. No name, account or device ID goes with it. The totals are kept by Supabase, our database host, which, like any web host, may log technical information such as your IP address. To opt out, open the game once with ?nocount at the end of its address, or turn on Global Privacy Control in your browser.',
 }, {
-  slug: 'mashheads', name: 'Mash Heads', sub: 'Guess the mixed-up character', status: 'Coming soon to the App Store and Google Play',
+  slug: 'mashheads', name: 'Mash Heads', sub: 'Guess the mixed-up character', status: 'Free to play in your browser',
   blurb: 'Everyone gets a secret character that is a mash-up of two things, like a Raccoon Game Warden. Take turns asking yes or no questions, cross off the ones it can\'t be, and make your guess. First to win 3 rounds takes the match.',
-  how: 'Play on two phones, pass one phone back and forth, or play by yourself against the phone. The phones never connect, so it works at camp, in the car or anywhere with no signal.',
-  sets: 'Ten sets of 36 characters. Backwoods is free. The other nine each get one free game, then one unlock opens all of them.',
+  how: 'Here, you play a match against the computer. The app will let you play on two phones or pass one back and forth, with no signal needed.',
+  sets: 'You get the free Backwoods set here. The app has ten sets of 36 characters. The other nine each get one free game, then one unlock opens all of them.',
   privacy: 'Mash Heads collects no personal information from children or anyone else. The game is saved only on your device. No ads, analytics, tracking, chat or accounts.',
-  page: '/mashheads/',
+  page: '/mashheads/', play: '/mashheads/play/',
 }];
 const HOSTED = GAMES.filter(g => g.hosted);
 const gameIcon = (g, size) => `<img class="appicon" src="/icons/${g.slug}.png" width="${size}" height="${size}" alt="${esc(g.name)} icon">`;
 function gamesPage() {
   const cards = GAMES.map(g => `<li class="card appfeat" id="game-${g.slug}"><div class="afhead">${gameIcon(g, 72)}
-<div><h3>${esc(g.name)}</h3><p class="sub">${esc(g.sub)}</p><p class="muted">${g.hosted ? 'Free to play in your browser' : esc(g.status)}</p></div>${g.hosted ? '' : '<span class="pill">Coming soon</span>'}</div>
+<div><h3>${esc(g.name)}</h3><p class="sub">${esc(g.sub)}</p><p class="muted">${g.hosted ? 'Free to play in your browser' : esc(g.status)}</p></div>${g.hosted ? '' : `<span class="pill">${g.play ? 'App coming soon' : 'Coming soon'}</span>`}</div>
 <div class="afbody"><div><p>${esc(g.blurb)}</p>${g.daily ? `<p><b>Daily pit:</b> ${esc(g.daily)}</p>` : ''}<p>${esc(g.how)}</p>${g.sets ? `<p><b>Sets:</b> ${esc(g.sets)}</p>` : ''}
 ${g.play ? `<p class="actions"><a class="btn" href="${g.play}">Play ${esc(g.name)}</a></p>` : ''}${g.page ? `<p class="muted">${g.hosted ? '' : `<a href="${g.page}">Details and support</a> &middot; `}<a href="${g.page}terms.html">Terms of Use</a> &middot; <a href="${g.page}privacy.html">Privacy Policy</a></p>` : ''}</div>
-<ul class="hl"><li>${esc(g.privacy)}</li>${g.counting ? '<li>Visits and daily scores are counted anonymously. See the <a href="' + g.page + 'privacy.html">Privacy Policy</a>.</li>' : ''}${g.hosted ? '<li>Works on iPhone, iPad, Android and computer browsers. On a phone, add it to your home screen to play it like an app.</li>' : ''}</ul></div></li>`).join('\n');
+<ul class="hl"><li>${esc(g.privacy)}</li>${g.counting ? '<li>Visits and daily scores are counted anonymously. See the <a href="' + g.page + 'privacy.html">Privacy Policy</a>.</li>' : ''}${g.play && !g.hosted ? '<li>Plays on iPhone, iPad, Android and computer browsers.</li>' : ''}${g.hosted ? '<li>Works on iPhone, iPad, Android and computer browsers. On a phone, add it to your home screen to play it like an app.</li>' : ''}</ul></div></li>`).join('\n');
   const body = `<h1>Games</h1>
 <p class="lead">Something to play when the work is done.</p>
 <ul class="appfeats">${cards}</ul>
@@ -723,8 +723,10 @@ function sitePrivacyPage() {
 <p>${HOSTED.map(g => esc([g.privacy, g.counting].filter(Boolean).join(' '))).join(' ')} ${and(HOSTED.map(g => g.name))} ${HOSTED.length > 1 ? 'are' : 'is'} hosted by GitHub Pages, like this website (see below).</p>
 <h2>QuoteLedger in your browser</h2>
 <p>The free web version of QuoteLedger keeps the quotes, customer details and business details you type only in your own browser, on your device. They are not sent to us, and we cannot see or recover them. It also remembers there how many quotes you made this month. Clearing your browsing data deletes your quotes. The <a href="/quoteledger/privacy.html">QuoteLedger Privacy Policy</a> applies to it too.</p>
+<h2>Mash Heads in your browser</h2>
+<p>The free web version of Mash Heads keeps the game in progress and its score only in your own browser, on your device. Nothing is sent to us. Clearing your browsing data deletes it. The <a href="/mashheads/privacy.html">Mash Heads Privacy Policy</a> applies to it too.</p>
 <h2>This website</h2>
-<p>Apart from the anonymous counting in our games and the web version of QuoteLedger described above, this website (${C.domain}) has no accounts, forms, cookies, ads, analytics or tracking. It is hosted by GitHub Pages, which, like any web host, may log technical information such as your IP address to deliver and secure the site; see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>. We do not receive those logs.</p>
+<p>Apart from the anonymous counting in our games and the web versions of QuoteLedger and Mash Heads described above, this website (${C.domain}) has no accounts, forms, cookies, ads, analytics or tracking. It is hosted by GitHub Pages, which, like any web host, may log technical information such as your IP address to deliver and secure the site; see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>. We do not receive those logs.</p>
 <p>If you email us, we receive your email address and whatever you write, and use it only to answer you, to keep records the law requires, and to fix problems you report. We do not sell or share it, or add you to a mailing list. Our email is hosted by Google Workspace. To have your emails deleted, see <a href="/delete-data/">Delete your data</a>.</p>
 <h2>Custom work</h2>
 <p>If your business shares information with us for a custom software project, see <a href="/client-privacy/">Client privacy</a> for how we use, protect and delete it.</p>
@@ -760,6 +762,8 @@ for (const g of HOSTED) cpSync(join(root, 'assets', 'games', g.slug), join(out, 
 for (const g of GAMES) { mkdirSync(join(out, 'icons'), { recursive: true }); copyFileSync(join(root, 'assets', 'icons', `${g.slug}.png`), join(out, 'icons', `${g.slug}.png`)); }
 // The free web version of QuoteLedger (see README).
 cpSync(join(root, 'assets', 'web', 'quoteledger-try'), join(out, 'quoteledger', 'try'), { recursive: true });
+// Mash Heads against the computer, free set only (see README).
+cpSync(join(root, 'assets', 'web', 'mashheads-play'), join(out, 'mashheads', 'play'), { recursive: true });
 write(join(out, 'custom-tools', 'index.html'), customToolsPage());
 write(join(out, 'ideas', 'index.html'), ideasPage());
 write(join(out, 'client-privacy', 'index.html'), clientPrivacyPage());

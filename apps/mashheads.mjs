@@ -43,6 +43,8 @@ Privacy Policy: https://blanservicesllc.com/mashheads/privacy.html`,
       'No ads, no accounts, no chat and no data collection',
     ],
   },
+  // The match against the computer on the website. It is not the app itself (see README).
+  web: { path: 'play/', button: 'Play Mash Heads', note: 'Play a match against the computer, right here in your browser. It uses the free Backwoods set, and your game stays on your device.' },
   stores: { appStore: '', googlePlay: '' },
   audience: 'kids',
   purchases: {
