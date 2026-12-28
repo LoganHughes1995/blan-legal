@@ -1,9 +1,9 @@
 {
  "app": "quoteledger-prices",
- "version": "2026-12",
- "date": "2026-12-22",
+ "version": "2026-12.2",
+ "date": "2026-12-28",
  "note": "Ballpark big-box prices",
- "csv_sha256": "ed64ca72cc18540a92770caffa3f9642dae9c96be47e2a85dd732d2ad59f2554",
+ "csv_sha256": "998a68a992ae80b3e91a42bb919b845ba7334f0b4f1a4e19439bc617689c91b0",
  "items": [
   {"item_id":"PL-PEXB-12-300","price":85},
   {"item_id":"PL-PEXB-12-500","price":140},
@@ -1773,6 +1773,9 @@
   {"item_id":"LS-WALL-ADHESIVE","price":7},
   {"item_id":"LS-WALL-BLOCK-12","price":5.5},
   {"item_id":"LS-WALL-CAP","price":5},
+  {"item_id":"LS-HYDROSEED-SQFT","price":0.12,"since":"2026-12.2","name":"Hydroseeding, sprayed, per sq ft","job_type":"landscape","category":"turf","unit":"sqft","pro_discount_pct":"0","tax_pct":"0","store":"Hydroseeding company","source_url":"https://www.lawnstarter.com/blog/cost/hydroseeding-price/","notes":"Typical price from a hydroseeding company with seed, mulch, starter fertilizer, tackifier and spraying: $0.07 to $0.21 a sq ft (LawnStarter, Oct 2026), $0.12 to $0.35 (HomeGuide). Set your own."},
+  {"item_id":"LS-HYDROSEED-ACRE","price":4500,"since":"2026-12.2","name":"Hydroseeding, sprayed, per acre","job_type":"landscape","category":"turf","unit":"acre","pro_discount_pct":"0","tax_pct":"0","store":"Hydroseeding company","source_url":"https://www.lawnstarter.com/blog/cost/hydroseeding-price/","notes":"Typical price from a hydroseeding company: $2,136 to $4,897 an acre (LawnStarter, Oct 2026). Big areas cost less a sq ft than small yards. Set your own."},
+  {"item_id":"LS-HYDROSEED-FEE","price":400,"since":"2026-12.2","name":"Hydroseeding minimum job charge","job_type":"landscape","category":"turf","unit":"job","pro_discount_pct":"0","tax_pct":"0","store":"Hydroseeding company","source_url":"https://www.homeguide.com/costs/hydroseeding-cost","notes":"Most hydroseeding companies charge at least $300 to $500 a job (HomeGuide, LawnStarter). A small lawn is priced at this instead when it comes to less. Set your own."},
   {"item_id":"PL-CU-12-10","price":24},
   {"item_id":"PL-CU-34-10","price":39},
   {"item_id":"PL-CU-FIT-12","price":1.9},
