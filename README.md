@@ -133,6 +133,14 @@ nothing anywhere: quotes stay in the visitor's browser. Do not edit `assets/web/
 `npm run build:web -- <this repository>/assets/web/quoteledger-try`, then `node build.mjs` here. Its prices are the ones
 in QuoteLedger's catalog on the day it was built.
 
+## Mash Heads in the browser
+
+https://blanservicesllc.com/mashheads/play/ is a match against the computer with the free Backwoods set. Nothing from the paid sets
+is in its files, and it sells nothing. The game in progress is saved only in the visitor's browser. `web` in `apps/mashheads.mjs`
+puts its button on the Mash Heads page and its address in the sitemap; `play` in its `GAMES` entry in `build.mjs` puts the button
+on the Games page. Do not edit `assets/web/mashheads-play/` by hand: in the MashHeads repository run
+`node scripts/play-page.mjs <empty folder>`, copy the files here, then run `node build.mjs`.
+
 ## The rolling slides on the home page
 
 The words, colors and picture descriptions are in `slides.mjs`, one entry per app; the phone screens are

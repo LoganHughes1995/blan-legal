@@ -1,0 +1,213 @@
+/* Mash Heads. Copyright (c) 2026 BLAN Services, LLC. All rights reserved. */
+@font-face{font-family:"Saira Stencil One";src:url(saira-stencil-one.woff2) format("woff2");font-display:block}
+:root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--pb:max(10px,calc(var(--sb) - 10px));
+  color-scheme:dark;--ink:#2a2018;--cream:#FBF5E6;--tile:#efe4c9;--edge:#d8bd8a;--rust:#B0522A;--rustd:#7d3517;--gold:#ffd98a;
+  --bg:#1D2E24;--bgd:#121d17;--panel:#2c4a39;--panel2:#3c5747;--board:#7a5232;--boardd:#54361f;--head:#c9b083;--burst1:#e3b154;--burst2:#d9a141}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--cream);font:17px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overflow-x:hidden}
+/* A home screen app on an iPhone can report itself shorter than the screen. Use the whole screen there. */
+@media (display-mode:standalone){html,body{height:100vh}.full,.modal,.gate{height:100vh}}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,p,ol,ul{margin:0}
+h1,h2,.name,.btn,.big{font-family:"Saira Stencil One",system-ui,sans-serif;font-weight:400}
+h2{font-size:24px;line-height:1.1}
+#app{min-height:100%;max-width:600px;margin:0 auto;display:flex;flex-direction:column;gap:10px;padding:max(10px,var(--st)) max(14px,var(--sr)) var(--pb) max(14px,var(--sl))}
+#app>*{flex:none}
+.btn{min-height:52px;border-radius:14px;border:2px solid var(--ink);font-size:20px;line-height:1.1;padding:6px 14px;background:var(--cream);color:var(--ink);box-shadow:0 4px 0 var(--edge)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
+.btn.main{background:var(--rust);color:#fff;border-color:var(--gold);box-shadow:0 4px 0 var(--rustd)}
+.btn.main:active{box-shadow:0 1px 0 var(--rustd)}
+.btn:disabled{opacity:.45}
+.ib{background:var(--panel);border:1px solid var(--panel2);color:var(--cream);border-radius:12px;min-height:44px;min-width:44px;padding:0 12px;font-weight:700;font-size:16px}
+.ib:disabled{opacity:.4;cursor:default}
+.ib svg{width:22px;height:22px;display:block;margin:auto}
+
+/* home */
+.scene{position:relative;margin:calc(-1*max(10px,var(--st))) calc(-1*max(14px,var(--sr))) 0 calc(-1*max(14px,var(--sl)));aspect-ratio:39/29;max-height:45vh;min-height:230px;overflow:hidden}
+#app>.scene{flex:1 0 auto}   /* a taller phone gets a taller picture, so the buttons sit lower */
+.scene>svg{position:absolute;inset:0;width:100%;height:100%}
+.scene h1{position:absolute;left:0;right:0;top:calc(max(12px,var(--st)) + 2.2%);text-align:center;font-size:clamp(46px,14vw,74px);line-height:1;color:var(--cream);text-shadow:0 3px 0 var(--ink),2px 0 0 var(--ink),-2px 0 0 var(--ink),0 -2px 0 var(--ink)}
+.cast{position:absolute;left:0;right:0;bottom:0;height:min(56%,min(43vw,258px));display:flex;justify-content:center;align-items:flex-end}
+.cast svg{height:100%;aspect-ratio:1;width:auto;margin:0 -1.5%}
+.cast svg:nth-child(2){height:118%;z-index:1}
+.lead{margin-top:auto;font-weight:600;text-align:center;text-wrap:balance}
+.setrow{display:grid;gap:4px;background:var(--panel);border:1px solid var(--panel2);border-radius:14px;padding:10px 12px}
+.setrow .r{display:flex;align-items:center;gap:10px}
+.setrow label,.setrow .lab{font-weight:700;white-space:nowrap}
+.setrow select{flex:1;min-height:46px;border-radius:12px;border:2px solid var(--ink);color-scheme:light;-webkit-appearance:none;appearance:none;background:var(--cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1 L6 6.500 L11 1' fill='none' stroke='%23B0522A' stroke-width='2.400' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center/14px;color:var(--ink);padding:0 36px 0 12px;font-weight:700}
+.setrow .now{flex:1;font-family:"Saira Stencil One",system-ui,sans-serif;font-size:21px}
+.sm{font-size:15px;opacity:.92}
+.modes{display:grid;gap:10px}
+.modes .btn{display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:center;text-align:left;min-height:62px}
+.modes .btn svg{width:42px;height:42px}
+.modes small{display:block;font:600 14px/1.25 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;opacity:.85}
+.foot{display:flex;gap:10px;margin-top:auto;padding-top:4px}
+.foot .ib{flex:1}
+
+/* board */
+.top{display:flex;align-items:center;gap:7px;margin-top:calc(var(--drop,0px)*.6)}   /* --drop: see fit() in js/app.js */
+#mine{margin-top:calc(var(--drop,0px)*.4)}
+.top .t{flex:1;line-height:1.15}
+.top h2{font-size:clamp(16px,4.6vw,24px);line-height:1.05;text-wrap:balance}
+.top .s{font-size:14px;font-weight:700;opacity:.95;white-space:nowrap}
+.score{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:15px}
+.score .pips{display:flex;gap:4px}
+.score i{width:12px;height:12px;border-radius:50%;border:2px solid var(--gold);display:block}
+.score i.on{background:var(--gold)}
+.mine{display:flex;align-items:center;gap:10px;background:var(--cream);color:var(--ink);border-radius:14px;border:2px solid var(--ink);box-shadow:0 3px 0 var(--edge);padding:6px 10px 6px 6px}
+.mart{width:62px;height:62px;flex:none;border:0;padding:0;border-radius:10px;background:var(--tile);display:grid;place-items:center;color:var(--rust)}
+.mart svg{width:100%;height:100%;display:block;border-radius:10px}
+.q{font:400 40px/1 "Saira Stencil One",system-ui,sans-serif}
+.mtxt{flex:1;line-height:1.15}
+.mtxt small{display:block;font-weight:700;font-size:13px;opacity:.8}
+.mtxt b{display:block;font:400 21px/1.1 "Saira Stencil One",system-ui,sans-serif}
+.mine .ib,.idea .ib,.box .ib{background:var(--tile);border-color:var(--edge);color:var(--ink)}
+.grid{--hd:clamp(43px,12.5vw,62px);position:relative;display:grid;grid-template-columns:var(--hd) repeat(6,minmax(0,1fr));gap:3px;padding:0 7px 7px 0}
+.grid::before{content:"";position:absolute;grid-area:2/2/8/8;inset:-7px;background:var(--board);border:3px solid var(--boardd);border-radius:14px}
+.cell{aspect-ratio:1;border:0;padding:0;border-radius:8px;position:relative;overflow:hidden}
+.cell{background:var(--tile)}
+.hd{position:relative;z-index:1;display:grid;place-items:center;padding:0;border:2px solid var(--ink);border-radius:12px;background:var(--gold);color:#fff}
+.tophd{height:calc(var(--hd) + 2px);margin-bottom:12px;padding-bottom:5px}
+.sidehd{margin-right:10px;padding-right:5px}
+.hd .fl{position:absolute;width:20px;height:20px;padding:3px;border-radius:50%;background:var(--rust);border:2px solid var(--ink)}
+.tophd .fl{bottom:-12px;left:calc(50% - 10px)}
+.sidehd .fl{right:-13px;top:calc(50% - 10px)}
+.hd .fb,.hd.off .fx{display:none}.hd.off .fb{display:inline}
+.hd.off{background:none;border:2px dashed var(--gold)}.hd.off>svg:first-child{opacity:.35;filter:grayscale(1)}.hd.off .fl{background:var(--gold);color:var(--ink)}
+.cnr{font-size:11px;line-height:1.1;font-weight:700;text-align:center;align-self:center;padding:0 8px 8px 0}
+.cell svg{width:100%;height:100%;display:block}
+.hd>svg:first-child{width:min(100%,46px);aspect-ratio:1;height:auto;display:block}
+.cell.x{background:var(--boardd)}
+.cell.x svg{opacity:.2;filter:grayscale(1)}
+.cell.x::after{content:"";position:absolute;inset:14%;background:linear-gradient(45deg,transparent 43%,#e0663a 43% 57%,transparent 57%),linear-gradient(-45deg,transparent 43%,#e0663a 43% 57%,transparent 57%)}
+.gm .cell:not(.x){box-shadow:inset 0 0 0 3px var(--rust)}
+.gm .hd{opacity:.35;cursor:default}
+.status{font-weight:600;font-size:15.5px;min-height:2.7em;display:grid;align-items:center;text-align:center;text-wrap:balance}
+.tray{position:sticky;bottom:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px;padding:8px 0 max(4px,calc(var(--sb) - 10px));margin-top:auto;margin-bottom:calc(-1*var(--pb));background:var(--bg);z-index:2}
+.tray .wide{grid-column:1/-1}
+.idea{grid-column:1/-1;background:var(--cream);color:var(--ink);border-radius:14px;border:2px solid var(--ink);padding:8px 10px;display:grid;gap:8px}
+.idea .r{display:flex;gap:8px;align-items:center}
+.idea p{flex:1;font-weight:700;line-height:1.25}
+.idea p small{display:block;font-weight:600;font-size:13px;opacity:.8}
+.idea .yn .ib{flex:1}
+.idea .yn .ib.yes{background:#2f6b3f;border-color:#1f4a2b;color:#fff}
+.idea .yn .ib.no{background:#7d3517;border-color:#54230f;color:#fff}
+.chip{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:15px;line-height:1.15;background:var(--panel);border:1px solid var(--panel2);border-radius:12px;min-height:46px;padding:4px 10px}
+.chip i{width:20px;height:20px;border-radius:50%;background:var(--gold);border:3px solid var(--cream);flex:none}
+.chip.used i{background:transparent;border-style:dashed}
+
+/* full screens: hand the phone over, your card, winning */
+.full{position:fixed;inset:0;z-index:5;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:max(18px,var(--st)) 18px max(18px,var(--pb));background:var(--bg)}
+.full>*{flex:none}
+.full .push{margin-top:auto;padding-top:clamp(0px,calc((100vh - 680px)*.2),50px)}
+.full>.push:first-child{padding-top:clamp(0px,calc((100vh - 620px)*.4),110px)}
+.full .hm{align-self:flex-start;position:sticky;top:0;z-index:2}
+.full .btns{display:flex;gap:10px;width:min(100%,480px);margin-top:auto}
+.full .btns .btn{flex:1;min-height:60px}
+.full .art{width:min(76vw,42vh);aspect-ratio:1;background:var(--cream);border:4px solid var(--ink);border-radius:28px;overflow:hidden}
+.full .art svg,.pair svg{width:100%;height:100%;display:block}
+.full p{max-width:32em;text-wrap:balance;font-weight:600}
+.name{font-size:clamp(32px,9.5vw,60px);line-height:1.05;text-wrap:balance}
+.big{font-size:min(34vw,170px);line-height:1;color:var(--gold)}
+.sun{color:var(--ink);background:var(--burst1);background:repeating-conic-gradient(from 0deg at 50% 46%,var(--burst1) 0 10deg,var(--burst2) 10deg 20deg)}
+.sun .score i{border-color:var(--ink)}.sun .score i.on{background:var(--ink)}
+.pair{display:flex;gap:12px;justify-content:center}
+.pair div{width:min(38vw,24vh);aspect-ratio:1;background:var(--cream);border:4px solid var(--ink);border-radius:22px;overflow:hidden}
+.trio{display:flex;gap:10px;justify-content:center}
+.trio div{width:min(27vw,20vh);aspect-ratio:1;background:var(--cream);border:3px solid var(--ink);border-radius:18px;overflow:hidden}
+.trio svg{width:100%;height:100%;display:block}
+.pop{animation:pop .5s ease-out}
+@keyframes pop{0%{transform:scale(.5) rotate(-12deg)}70%{transform:scale(1.05) rotate(2deg)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.pop{animation:none}}
+
+/* pop-ups */
+.modal{position:fixed;inset:0;z-index:9;background:rgba(10,16,12,.72);display:flex;padding:max(14px,var(--st)) 14px max(14px,var(--sb));overflow:auto}
+.box{margin:auto;background:var(--cream);color:var(--ink);border:2px solid var(--ink);border-radius:20px;padding:18px;width:min(100%,430px);display:grid;gap:12px;text-align:center}
+.box.lft{text-align:left}
+.box .art{width:140px;height:140px;margin:0 auto;background:var(--tile);border-radius:16px;overflow:hidden}
+.box .art svg{width:100%;height:100%;display:block}
+.box .btns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.box .btn:not(.main){background:var(--tile)}
+.box ol,.box ul{padding-left:1.25em;display:grid;gap:8px}
+.box h3{font:400 18px/1.2 "Saira Stencil One",system-ui,sans-serif;margin:4px 0 -4px}
+.qs{display:grid;gap:7px}
+.qs .ib{text-align:left;padding:8px 12px;font-weight:600;line-height:1.25}
+.sets{display:grid;gap:8px}
+.sets .row{scroll-margin-bottom:150px;display:grid;grid-template-columns:repeat(3,46px) 1fr;gap:4px;align-items:center;text-align:left;width:100%;padding:6px;border:2px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink)}
+.sets .row.used{background:transparent;border-color:var(--edge)}
+.sets svg{width:46px;height:46px;background:var(--tile);border-radius:9px;display:block}
+.sets b{display:block;font:400 18px/1.1 "Saira Stencil One",system-ui,sans-serif}
+.sets span{padding-left:5px;font-size:14px;line-height:1.2}
+.sets em{display:block;font-style:normal;font-weight:700;color:var(--rustd)}
+.stick{position:sticky;bottom:calc(-1*max(14px,var(--sb)));display:grid;gap:10px;background:var(--cream);margin:0 -18px -18px;padding:10px 18px 18px;border-top:2px solid var(--edge);border-radius:0 0 18px 18px}
+@media (max-height:480px){.stick{grid-template-columns:2fr 1fr}}
+.set{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.set small{display:block;font-size:14px}
+.box input{width:100%;min-height:50px;border-radius:12px;border:2px solid var(--ink);background:#fff;color:var(--ink);text-align:center;font-size:22px}
+.legal{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.err{color:#8d2413;font-weight:700;min-height:1.4em}
+
+/* first run */
+.gate{position:fixed;inset:0;z-index:20;background:#1D2E24;display:none;overflow:auto;padding:max(20px,var(--st)) 18px max(20px,var(--sb))}
+.gate.on{display:flex}
+.gate .in{margin:auto;max-width:460px;display:grid;gap:14px}
+.gate h1{font-size:46px;line-height:1;text-align:center}
+.gate ul{padding-left:1.2em;display:grid;gap:8px}
+.gate .links button{background:none;border:0;padding:6px 0;text-decoration:underline;color:var(--gold);font-weight:700}
+
+@media (max-height:700px){.try~.btn{display:none}}
+@media (max-width:374px){.top{gap:5px}.top .ib{min-width:40px}.ib{padding:0 9px}.btn{font-size:18px}.mine .ib{padding:0 9px}}
+@media (min-width:700px) and (min-height:900px){body{font-size:19px}#app{max-width:700px}.mart{width:84px;height:84px}.scene{border-radius:0 0 22px 22px}}
+@media (max-height:430px) and (orientation:landscape){.tray{position:static}.full .art{width:44vh}.scene{aspect-ratio:auto;height:230px;max-height:none}.scene h1{font-size:46px}.name{font-size:34px}}
+
+/* the website's match against the computer */
+#app>.scene{position:relative}
+.site{position:absolute;z-index:1;top:max(10px,var(--st));left:max(14px,var(--sl));display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:12px;background:var(--panel);border:1px solid var(--panel2);color:var(--cream);font-weight:700;font-size:15px;text-decoration:none}
+.site:focus-visible,.fine a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.scene h1{top:calc(max(12px,var(--st)) + 50px)}
+.fine{font-size:14px;line-height:1.45;text-align:center;opacity:.95;text-wrap:balance}
+.fine a{color:var(--gold);font-weight:700}
+.go{min-height:62px;font-size:24px}
+.brd{display:contents}
+.sd{display:contents}
+.idea .yn .ib.kind{background:#5d5230;border-color:#3d351d;color:#fff}
+.idea .yn .ib{min-height:50px;padding:0 6px}
+.idea .mart{border:2px solid var(--ink)}
+.cpu{animation:come .28s ease-out}
+@keyframes come{from{transform:translateY(14px);opacity:.2}}
+@media (prefers-reduced-motion:reduce){.cpu{animation:none}}
+.top .s{white-space:normal}
+.score{white-space:nowrap}
+
+/* A wide screen, or a phone on its side: the board on the left and everything else beside it. */
+@media (min-width:860px),(min-width:560px) and (orientation:landscape){
+  #app.two{--b:min(56vw,calc(100vh - 60px),700px);max-width:none;display:grid;grid-template-columns:var(--b) minmax(0,390px);grid-template-rows:auto auto auto 1fr;gap:12px 28px;justify-content:center;align-content:center;padding-top:20px;padding-bottom:20px}
+  #app.two .brd{display:block;grid-area:1/1/5/2}
+  #app.two .grid{--hd:clamp(34px,calc(var(--b)*.095),66px)}
+  #app.two .sd{display:flex;flex-direction:column;gap:12px;grid-area:1/2}
+  #app.two .status{grid-area:2/2}
+  #app.two .tray{grid-area:3/2;position:static;margin:0;padding:0}
+  #app.two .top,#app.two #mine{margin-top:0}
+}
+@media (min-width:700px) and (min-height:640px){
+  #app:not(.two){max-width:720px;justify-content:center}
+  #app>.scene{flex:none;aspect-ratio:auto;height:clamp(300px,calc(100vh - 330px),600px);max-height:none;border-radius:0}
+  .lead{margin-top:0}
+  .scene h1{font-size:84px;top:58px}
+  .cast{height:52%}
+}
+@media (max-height:480px) and (orientation:landscape){
+  #app.two{--b:min(50vw,calc(100vh - 14px));gap:6px 16px;padding-top:6px;padding-bottom:6px;grid-template-columns:var(--b) minmax(0,420px)}
+  #app.two .grid{--hd:clamp(30px,10vh,44px)}
+  #app.two .tophd{margin-bottom:8px}
+  #app.two .sd{gap:6px}
+  #app.two .mart{width:44px;height:44px}
+  #app.two .status{font-size:14px;min-height:0}
+  #app.two .btn{min-height:44px;font-size:17px}
+  #app.two .idea{padding:6px 8px;gap:6px}
+  #app.two .idea .yn .ib{min-height:44px}
+  .scene h1{top:14px}
+}
