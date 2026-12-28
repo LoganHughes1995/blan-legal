@@ -30,7 +30,7 @@ MAKE IT YOURS
 • Change quantities, swap items and add your own lines, with undo and redo
 • Save your usual add-ons: dumpster, permit, stain and more
 • Rename, hide or preset the inputs for each job type
-• A catalog of 1,918 standard items with ballpark prices. Load your own prices, or import and export them as a spreadsheet (CSV)
+• A catalog of 1,900+ standard items with ballpark prices. Load your own prices, or import and export them as a spreadsheet (CSV)
 • Standard prices can keep themselves up to date; a price you set is never changed, and you can turn updates off
 
 QUOTES CUSTOMERS TAKE SERIOUSLY
@@ -72,7 +72,7 @@ Privacy Policy: https://blanservicesllc.com/quoteledger/privacy.html`,
       "Checked with more than 300,000 simulated test jobs, with deck sizes from the national code tables and a pick-your-state setting",
       "Materials, labor, travel, tax and your target margin on one clean PDF quote with your logo",
       "Customers sign on your screen or send back a signed PDF, then you send the deposit and final invoices",
-      "A catalog of 1,918 standard items with ballpark prices that can keep themselves up to date, or load your own",
+      "A catalog of 1,900+ standard items with ballpark prices that can keep themselves up to date, or load your own",
       "Win rate, profit and profit per labor hour, so you know which jobs paid",
       "Works with no signal. Free for 3 new quotes a month; Pro is $12.99 a month or $129.99 a year",
     ],
