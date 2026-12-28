@@ -25,10 +25,11 @@ TAP A ROOM
 • Pinch to zoom on the house, tap a room to open it
 
 THE GARAGE
-• Vehicles and equipment, each on its own side: trucks, cars, SUVs, motorcycles, ATVs, tractors, mini excavators, mowers, chainsaws, trimmers, generators and more
+• Vehicles and equipment, each on its own side: trucks, cars, SUVs, motorcycles, ATVs, RVs, campers, trailers, boats, tractors, mini excavators, mowers, chainsaws, trimmers, generators and more
 • Pick the type, year, make and model from a list, or type your own if it's not listed
 • Most are drawn in the paint color you pick
 • Upkeep by date, by miles or by engine hours, whichever comes first: oil changes, greasing, filters, inspections
+• Property tax reminders for the house, vehicles, campers, trailers and boats, on dates you can set to your own bill
 • Export one vehicle's full service record when you sell it
 
 WHEN DID I LAST...?
