@@ -3,10 +3,10 @@
 // the same solid color as `bg`. Slides show in the home page's app order, games last. A slide with no app is skipped.
 //   bg, accent: slide colors   points: three short points   stats: [number, label] x3   alt: what the screens show
 export default {
-  dopebook: { bg: '#060d11', accent: '#19c3e6', tag: 'Long-range shooting', title: 'Your rifle’s memory, kept straight.',
+  dopesim: { bg: '#060d11', accent: '#19c3e6', tag: 'Long-range shooting', title: 'Your rifle’s memory, kept straight.',
     points: ['Pick your rifle, scope and ammo', 'Dope from a real solver', 'Local weather and phone sensors'],
     stats: [['89', 'rifle models'], ['69', 'scopes'], ['297', 'factory loads']],
-    alt: 'DopeBook screens: elevation and wind holds at 500 yards, and the live reticle showing where to hold.' },
+    alt: 'DopeSim screens: elevation and wind holds at 500 yards, and the live reticle showing where to hold.' },
   trapsmith: { bg: '#1d2e24', accent: '#d9773f', tag: 'Trapping & fur', title: 'Trapping, taught right.',
     points: ['12 species field guides', 'Seven sets, step by step', 'Start-to-finish walk per animal'],
     stats: [['12', 'furbearers'], ['7', 'trap sets'], ['50', 'state wildlife agencies linked']],
@@ -35,10 +35,10 @@ export default {
     points: ['A house that glows', 'Garage for vehicles and machines', 'Schedules by days, miles or hours'],
     stats: [['60', 'preset upkeep tasks'], ['8', 'house areas'], ['12', 'vehicle and machine types']],
     alt: 'CribPM screens: a cutaway house with rooms glowing by what they need, and one room’s upkeep schedule.' },
-  flockbook: { bg: '#1d2e24', accent: '#d9773f', tag: 'Backyard flocks', title: 'Flock records without the notebook.',
+  flocktally: { bg: '#1d2e24', accent: '#d9773f', tag: 'Backyard flocks', title: 'Flock records without the notebook.',
     points: ['One-tap daily egg count', 'Flock records, bird by bird', 'Breed finder with pictures'],
     stats: [['37', 'breeds and crosses'], ['12', 'care guides'], ['3', 'birds: chickens, ducks, quail']],
-    alt: 'FlockBook screens: today’s egg count, and a breed page with hen and rooster pictures.' },
+    alt: 'FlockTally screens: today’s egg count, and a breed page with hen and rooster pictures.' },
   basketcraft: { bg: '#1d2e24', accent: '#d9773f', tag: 'Basket weaving', title: 'Basket weaving, woven into sense.',
     points: ['Four baskets, start to finish', 'Exact cut lists and counts', 'Stake calculator for any base'],
     stats: [['4', 'baskets, start to finish'], ['94', 'build steps'], ['14', 'techniques']],

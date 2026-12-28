@@ -1,12 +1,12 @@
 export default {
-  slug: 'flockbook',
-  effectiveDate: 'December 27, 2026',
-  name: 'FlockBook',
+  slug: 'flocktally',
+  effectiveDate: 'December 28, 2026',
+  name: 'FlockTally',
   tagline: 'A one-tap egg log for backyard flocks, with flock records, hatching, cost per dozen and care guides.',
   listing: {
     subtitle: 'Egg & flock log',
     short: 'Count eggs in one tap, keep flock records and see what a dozen really costs.',
-    description: `Count your eggs in one tap and see what a dozen really costs. FlockBook keeps your backyard flock's records on your phone, with no account and no subscription. The hens do the hard part.
+    description: `Count your eggs in one tap and see what a dozen really costs. FlockTally keeps your backyard flock's records on your phone, with no account and no subscription. The hens do the hard part.
 
 ONE-TAP EGG LOG
 • Tap + for each egg, type a number, or tap "No eggs today"
@@ -48,10 +48,10 @@ YOURS, ON THIS PHONE
 • Bigger or smaller text, your choice
 • Save a backup and export to a spreadsheet (Excel or CSV) any time
 
-FlockBook is a record keeper, not a veterinarian. For a sick bird, call a vet or your extension office. For adults 18 and older.
+FlockTally is a record keeper, not a veterinarian. For a sick bird, call a vet or your extension office. For adults 18 and older.
 
-Terms of Use: https://blanservicesllc.com/flockbook/terms.html
-Privacy Policy: https://blanservicesllc.com/flockbook/privacy.html`,
+Terms of Use: https://blanservicesllc.com/flocktally/terms.html
+Privacy Policy: https://blanservicesllc.com/flocktally/privacy.html`,
   },
   about: {
     who: 'Backyard chicken, duck and quail keepers who want their egg count, hatches and costs without a spreadsheet.',
@@ -66,17 +66,17 @@ Privacy Policy: https://blanservicesllc.com/flockbook/privacy.html`,
   },
   stores: { appStore: '', googlePlay: '' },
   audience: 'adult',
-  minorsNote: 'FlockBook is intended for adults. Children may use Kids mode only with a parent or guardian who accepts these Terms.',
+  minorsNote: 'FlockTally is intended for adults. Children may use Kids mode only with a parent or guardian who accepts these Terms.',
   // Dec 26: priced at a one-time $4.99 (price sheet). The purchase is built (RevenueCat) but switched off
   // (src/lib/billing.ts paywall). Free for 2 hens (owner, Dec 27, 2026).
   purchases: {
     model: 'free+iap',
-    iap: 'The free version keeps records for up to 2 hens. Counting eggs, cost per dozen, the care guides, backups and spreadsheets are free in every version. <b>FlockBook Full</b> is a one-time, non-consumable in-app purchase (US $4.99 at the time of writing) that adds the rest of your flock. It is not a subscription.',
+    iap: 'The free version keeps records for up to 2 hens. Counting eggs, cost per dozen, the care guides, backups and spreadsheets are free in every version. <b>FlockTally Full</b> is a one-time, non-consumable in-app purchase (US $4.99 at the time of writing) that adds the rest of your flock. It is not a subscription.',
     testing: 'Test builds and the website version may include every feature at no charge; that does not entitle anyone to them free in the store versions.',
   },
   terms: {
-    whatItIs: `<p>FlockBook is a record-keeping app with general care information drawn from U.S. Cooperative Extension services, USDA, CDC and state agencies. It <b>is not a veterinarian</b> and does not diagnose, treat or prevent any disease. Figures for space, feed, light, hatching, costs and store prices are general guidelines and can be wrong for your birds, breed, climate or situation.</p>
-<p>Egg-sale rules are summarized for North Carolina only and are not legal advice. Rules differ by state, county, town and homeowners association. FlockBook is independent and is not sponsored by or affiliated with any agency, university or company it mentions.</p>`,
+    whatItIs: `<p>FlockTally is a record-keeping app with general care information drawn from U.S. Cooperative Extension services, USDA, CDC and state agencies. It <b>is not a veterinarian</b> and does not diagnose, treat or prevent any disease. Figures for space, feed, light, hatching, costs and store prices are general guidelines and can be wrong for your birds, breed, climate or situation.</p>
+<p>Egg-sale rules are summarized for North Carolina only and are not legal advice. Rules differ by state, county, town and homeowners association. FlockTally is independent and is not sponsored by or affiliated with any agency, university or company it mentions.</p>`,
     safetyTitle: 'birds, eggs and sick birds',
     safety: `<ul><li>Wash your hands with soap and water after touching birds, eggs or anything in their area. CDC advises that children under 5 not handle poultry.</li>
 <li>For a sick, hurt or dying bird, call a licensed veterinarian, your county extension office or your state veterinarian. Suspected bird flu must be reported; the USDA sick bird hotline is 1-866-536-7593.</li>
@@ -88,8 +88,8 @@ Privacy Policy: https://blanservicesllc.com/flockbook/privacy.html`,
     indemnityFocus: 'your flock, eggs you sell or give away, and any care you give your birds',
   },
   privacy: {
-    summary: 'FlockBook collects nothing about you. It has no accounts, ads, analytics or tracking, and your flock records stay on your device. The store apps check whether you bought FlockBook Full once purchases are switched on.',
-    collect: '<p>We do not receive, store, sell or share any information about you or how you use the App. Nothing leaves your device unless you export it or email us yourself, apart from, in the store apps once purchases are switched on, the check of your FlockBook Full purchase (section 4).</p>',
+    summary: 'FlockTally collects nothing about you. It has no accounts, ads, analytics or tracking, and your flock records stay on your device. The store apps check whether you bought FlockTally Full once purchases are switched on.',
+    collect: '<p>We do not receive, store, sell or share any information about you or how you use the App. Nothing leaves your device unless you export it or email us yourself, apart from, in the store apps once purchases are switched on, the check of your FlockTally Full purchase (section 4).</p>',
     device: '<p>Your birds, egg counts, costs, sales, health notes, hatch records, photos you add and settings, including any seller name and address you type for a carton label, are saved on your device. They leave it only when you export them yourself: Backup and export (in Settings) saves a spreadsheet (Excel or CSV) or a backup file, made on your device, and it goes only where you choose to save or send it. Bird photos stay on the device and are left out of backups.</p>',
     permissions: [
       '<b>Photos and camera (optional):</b> used only when you choose to add a picture of a bird. The picture stays on your device.',
@@ -99,7 +99,7 @@ Privacy Policy: https://blanservicesllc.com/flockbook/privacy.html`,
       '<b>App store ratings:</b> in the store apps, after you finish something the App may now and then show Apple\'s or Google\'s own rating sheet. Your rating goes straight to the store under Apple\'s or Google\'s privacy policy; the App never sees it, and we do not offer anything in return for a rating. The website never asks.',
       '<b>Purchases (store apps, once switched on):</b> RevenueCat, a purchase-checking service working for us, receives an anonymous app-generated ID, your purchase status and store receipt, your IP address and basic technical details (app version, device model, OS). See revenuecat.com/privacy.',
       '<b>Problem and crash reports:</b> Report a problem (in Settings) and Send a crash report (after something goes wrong) open your own email app with a message to us filled in: the app version, the screen, the date and time, the kind of device (on the website, the description your browser gives of itself) and, after a crash, the error message and the first lines of where it happened. Your flock records are not included. You read the email and choose whether to send it; nothing is sent on its own.',
-      '<b>Read aloud (website):</b> plays recorded clips that come from FlockBook\'s own site, only when you tap it. Nothing is recorded and the microphone is never used.',
+      '<b>Read aloud (website):</b> plays recorded clips that come from FlockTally\'s own site, only when you tap it. Nothing is recorded and the microphone is never used.',
       '<b>Links out:</b> care guides link to extension, USDA, CDC and state pages, which open in your browser; phone numbers open your phone app; Contact starts an email to us. Those apps and sites have their own privacy practices.',
     ],
   },

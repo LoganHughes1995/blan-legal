@@ -278,8 +278,8 @@ const appIcon = (a, size, lazy = true) => hasIcon(a)
 // A to Z. Every app with a store listing must be in a group: the build stops if one is missing.
 const GROUPS = [
   { id: 'work', name: 'Work and trades', slugs: ['quoteledger', 'meathacker', 'rungout'] },
-  { id: 'outdoors', name: 'Hunting and outdoors', slugs: ['dopebook', 'hidetan', 'trapsmith', 'freezerbook', 'knottedup', 'at-map'] },
-  { id: 'home', name: 'Home and homestead', slugs: ['cribpm', 'flockbook', 'canner', 'supperdice'] },
+  { id: 'outdoors', name: 'Hunting and outdoors', slugs: ['dopesim', 'hidetan', 'trapsmith', 'freezerbook', 'knottedup', 'at-map'] },
+  { id: 'home', name: 'Home and homestead', slugs: ['cribpm', 'flocktally', 'canner', 'supperdice'] },
   { id: 'family', name: 'Crafts and kids', slugs: ['basketcraft', 'wonderhouse'] },
 ];
 const groupOf = a => GROUPS.find(g => g.slugs.includes(a.slug));
@@ -459,7 +459,7 @@ document.querySelectorAll('.appcard-link').forEach(function(a){a.addEventListene
 set(new URLSearchParams(location.search).get('apps')||'all',true);
 window.addEventListener('pageshow',function(){set(new URLSearchParams(location.search).get('apps')||'all',true)})})();</script>`;
   const tools = TOOLS.slice(0, 6).map(([t, d]) => `<li class="card tool"><h3>${t}</h3><p>${d}</p></li>`).join('\n');
-  const hasOffline = ['QuoteLedger', 'DopeBook', 'HideTan', 'TrapSmith', 'BasketCraft', 'AT Map'].filter(n => apps.some(a => a.name === n));
+  const hasOffline = ['QuoteLedger', 'DopeSim', 'HideTan', 'TrapSmith', 'BasketCraft', 'AT Map'].filter(n => apps.some(a => a.name === n));
   const body = `<section class="hero withlogo"><div>
 <p class="eyebrow">Software from ${C.cityState}</p>
 <h1>Software that handles the tedious part, so you can get back to the work.</h1>
@@ -782,6 +782,19 @@ for (const a of apps) {
     if (['index.html', 'terms.html', 'privacy.html'].includes(f)) throw new Error(`assets/files/${a.slug}/${f} would replace a generated page`);
     if (f.endsWith('.json')) JSON.parse(readFileSync(join(files, f), 'utf8'));   // a damaged file must not be published
     copyFileSync(join(files, f), join(out, a.slug, f));
+  }
+}
+// Apps that changed name: the old addresses (in emails, old test builds, search results) lead to the new pages.
+const RENAMED = { dopebook: 'dopesim', flockbook: 'flocktally' };
+for (const [old, now] of Object.entries(RENAMED)) {
+  const name = apps.find(a => a.slug === now).name;
+  for (const [file, page] of [['index.html', ''], ['terms.html', 'terms.html'], ['privacy.html', 'privacy.html']]) {
+    const to = `${C.publicBaseUrl}/${now}/${page}`;
+    write(join(out, old, file), `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Now ${esc(name)}</title><link rel="canonical" href="${to}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=${to}"></head>
+<body><p>This app is now called ${esc(name)}. <a href="${to}">Go to its page</a>.</p></body></html>
+`);
   }
 }
 console.log(`docs/: ${apps.length} apps (${apps.map(a => a.slug).join(', ')})`);

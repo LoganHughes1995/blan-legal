@@ -1,13 +1,13 @@
 export default {
-  slug: 'dopebook',
-  name: 'DopeBook',
-  privacyDate: 'December 27, 2026',
+  slug: 'dopesim',
+  name: 'DopeSim',
+  privacyDate: 'December 28, 2026',
   tagline: 'Long-range rifle ballistics calculator, dope book and Hunt Sim.',
   // Store page text (App Store / Google Play listing, Dec 15, 2026). Shown on the app's web page.
   listing: {
     subtitle: "Long-range dope, wind & holds",
     short: "Rifle dope in MIL or MOA, range cards and a shot log that work offline.",
-    description: `Know your hold before you squeeze. Pick your rifle and factory load from the menus, and DopeBook gives you elevation and wind in MIL or MOA, plus the exact clicks for your scope.
+    description: `Know your hold before you squeeze. Pick your rifle and factory load from the menus, and DopeSim gives you elevation and wind in MIL or MOA, plus the exact clicks for your scope.
 
 Made for hunters and long-range shooters who want dope they can trust without typing in a spec sheet. It works offline at the range and keeps everything on your phone.
 
@@ -35,15 +35,15 @@ GET BETTER EVERY TRIP
 • Log the dope that actually hit
 • True your muzzle velocity or BC from real impacts
 
-HUNT SIM (in DopeBook Full)
+HUNT SIM (in DopeSim Full)
 Practice the shot before the season: 20 game species, 9 hunt areas, 49 set scenarios and a steel range, solved with your own rifle and load. Uphill and downhill shots, gusting wind, mirage and range estimation included. The Hunt Sim is a practice game, not hunting advice.
 
-Free with one rifle. DopeBook Full is a one-time unlock, not a subscription: unlimited rifles, range cards, the shot log and the Hunt Sim.
+Free with one rifle. DopeSim Full is a one-time unlock, not a subscription: unlimited rifles, range cards, the shot log and the Hunt Sim.
 
 Ballistic solutions are predictions. Always confirm your dope with live fire.
 
-Terms of Use: https://blanservicesllc.com/dopebook/terms.html
-Privacy Policy: https://blanservicesllc.com/dopebook/privacy.html`,
+Terms of Use: https://blanservicesllc.com/dopesim/terms.html
+Privacy Policy: https://blanservicesllc.com/dopesim/privacy.html`,
   },
   // A short "who it's for" line and highlights for the home page, taken from the store text above.
   about: {
@@ -62,11 +62,11 @@ Privacy Policy: https://blanservicesllc.com/dopebook/privacy.html`,
   minorsNote: 'Anyone younger may use the App only under the direct supervision of a parent or guardian who accepts these Terms, and must follow all firearm laws that apply to minors.',
   purchases: {
     model: 'free+iap',
-    iap: 'The free version includes the ballistic calculator and tools for one rifle. <b>DopeBook Full</b> is a one-time, non-consumable in-app purchase (US $7.99 at the time of writing) that unlocks unlimited rifles, range cards, the shot log and the Hunt Sim. It is not a subscription. Features may change or be added over time.',
+    iap: 'The free version includes the ballistic calculator and tools for one rifle. <b>DopeSim Full</b> is a one-time, non-consumable in-app purchase (US $7.99 at the time of writing) that unlocks unlimited rifles, range cards, the shot log and the Hunt Sim. It is not a subscription. Features may change or be added over time.',
     testing: 'Test builds and the website version may include every feature at no charge; that does not entitle anyone to them free in the store versions.',
   },
   terms: {
-    whatItIs: `<p>DopeBook is a rifle ballistics calculator. It produces <b>predictions</b> of bullet drop, wind drift and holds from the data you enter and from published or estimated figures (ballistic coefficients, muzzle velocities, drag models, atmosphere and weather readings) that can be wrong, incomplete or out of date. Missing data is estimated, and every estimate is a guess. A prediction is not a substitute for confirming your dope by live fire.</p>
+    whatItIs: `<p>DopeSim is a rifle ballistics calculator. It produces <b>predictions</b> of bullet drop, wind drift and holds from the data you enter and from published or estimated figures (ballistic coefficients, muzzle velocities, drag models, atmosphere and weather readings) that can be wrong, incomplete or out of date. Missing data is estimated, and every estimate is a guess. A prediction is not a substitute for confirming your dope by live fire.</p>
 <p>The <b>Hunt Sim</b> is a game. Its scenarios, animal reactions, hit-placement outcomes, tracking distances, blood trails, recovery odds and ethics notes are simplified simulations for practice and entertainment. They are not hunting, veterinary, tracking or legal advice and must not be followed or relied on in the field.</p>
 <p>Nothing in the App is firearms training, gunsmithing, reloading, legal or professional advice.</p>`,
     safetyTitle: 'firearms',
@@ -81,7 +81,7 @@ Privacy Policy: https://blanservicesllc.com/dopebook/privacy.html`,
     thirdParty: '<p>Weather comes from free government services (the U.S. National Weather Service and MET Norway); their data can be wrong or unavailable. Factory ammunition figures are copied from published manufacturer data and may differ from your rifle, lot and conditions.</p>',
   },
   privacy: {
-    summary: 'DopeBook keeps your rifles, loads and shot log on your own device. It has no accounts, ads, analytics or tracking. Your location is sent only to a free weather service, and only when you ask for local weather.',
+    summary: 'DopeSim keeps your rifles, loads and shot log on your own device. It has no accounts, ads, analytics or tracking. Your location is sent only to a free weather service, and only when you ask for local weather.',
     collect: '<p>We do not collect your personal information. We do not receive, store, sell or share your rifles, loads, shot log, location or anything else you enter. The only information that leaves your device is the weather lookup and, in the store apps once purchases are switched on, the purchase check (section 4).</p>',
     device: '<p>Your rifles, scopes, loads, shot log, range cards, settings, the last weather reading and the last location used for it are saved on your device. A logged shot also keeps the location that was filled in when you logged it. They leave it only if you export a backup or CSV file yourself.</p>',
     permissions: [
@@ -91,7 +91,7 @@ Privacy Policy: https://blanservicesllc.com/dopebook/privacy.html`,
     ],
     thirdParties: [
       '<b>Weather:</b> the U.S. National Weather Service (api.weather.gov), or MET Norway (api.met.no) outside the U.S., receives the coordinates of a weather request. The request carries no name, account or device ID.',
-      '<b>Purchases (store apps, once switched on):</b> RevenueCat, a purchase-checking service working for us, receives an anonymous app-generated ID, your purchase status and store receipt, your IP address and basic technical details (app version, device model, OS) to confirm whether DopeBook Full is unlocked. See revenuecat.com/privacy.',
+      '<b>Purchases (store apps, once switched on):</b> RevenueCat, a purchase-checking service working for us, receives an anonymous app-generated ID, your purchase status and store receipt, your IP address and basic technical details (app version, device model, OS) to confirm whether DopeSim Full is unlocked. See revenuecat.com/privacy.',
     ],
   },
 };

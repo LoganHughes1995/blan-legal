@@ -1,10 +1,9 @@
-// Copied from the RungOut repository (docs/legal/rungout.mjs, which still says free) on Dec 26, 2026, and changed
-// here for the one-time unlock Logan set on Dec 26. The app has no purchase code yet, so the Terms
-// call the unlock planned. Free (Logan, Dec 27): 2 logic and 2 wiring work orders. When it is built: drop planned, add the purchase
-// check to privacy, bump effectiveDate, and copy this back to the RungOut repo.
+// The app has no purchase code yet, so the Terms call the unlock planned. What is free (Logan, Dec 28, 2026): 2 logic and
+// 2 wiring work orders, 1 mystery fault, the element library, the beginner lessons and solving a buddy's fault. When it is
+// built: drop planned, add the purchase check to privacy, bump effectiveDate, and copy this back to the RungOut repo.
 export default {
   slug: 'rungout',
-  effectiveDate: 'December 26, 2026',
+  effectiveDate: 'December 28, 2026',
   name: 'RungOut',
   tagline: 'A ladder logic and control wiring trainer: read the complaint, find the fault, fix it, and prove it.',
   listing: {
@@ -60,7 +59,7 @@ Privacy Policy: https://blanservicesllc.com/rungout/privacy.html`,
   purchases: {
     model: 'free+iap',
     planned: true,
-    iap: 'The planned unlock, <b>RungOut Full</b>, is a one-time, non-consumable in-app purchase (US $4.99 at the time of writing). As planned, two logic work orders and two wiring work orders stay free. It will not be a subscription.',
+    iap: 'The planned unlock, <b>RungOut Full</b>, is a one-time, non-consumable in-app purchase (US $4.99 at the time of writing). As planned, two logic work orders, two wiring work orders, one mystery fault, the element library, the beginner lessons and solving a fault a friend sends you stay free; the unlock opens every work order, unlimited mystery faults, making and sending faults, and Build your own. It will not be a subscription.',
   },
   terms: {
     whatItIs: `<p>RungOut is an educational simulation of ladder logic and low-voltage and 120 volt control circuits. The controller, the machine, the wiring, the meter and every fault in the App are simulated. <b>Finding a fault in the App is practice. It is not a work procedure, and it does not qualify, certify or authorize anyone to work on real equipment.</b></p>
