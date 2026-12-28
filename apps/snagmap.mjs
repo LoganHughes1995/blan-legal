@@ -1,22 +1,22 @@
 const fishingRisk = `<p>Fishing, wading, boating and travel in the mountains are dangerous activities that can cause serious injury, illness or death. Risks include drowning; slipping on wet or mossy rocks; falls from banks, cliffs and waterfalls; sudden high water from rain or dam releases; cold water and hypothermia; heat illness; lightning; hooks and sharp tools; boat and paddle-craft accidents; wildlife (including bears, venomous snakes and ticks that carry disease); contaminated water; getting lost; lack of cell service; delayed rescue; narrow, steep and unpaved roads; and the actions of other people. Stream flows, water temperatures, fishing regulations, stocking, access areas, parking, roads and land ownership change, close or move without notice. Much of the land along streams in Western North Carolina is private property.</p>`;
 export { fishingRisk };
 
-// SnagMap is no longer its own app: it is the fishing maps inside AT Map, opened by AT Map's paid unlock (owner, Dec 27,
+// SnagMap is no longer its own app: it is the fishing maps inside AppaMap, opened by AppaMap's paid unlock (owner, Dec 27,
 // 2026). These pages stay because the fishing maps link to them; `node build.mjs --copy snagmap ../AT-Map/_fishing`.
 // It covers 14 states, so it has its own wording.
 const snagRisk = `<p>Fishing, wading, boating and travel in the mountains are dangerous activities that can cause serious injury, illness or death. Risks include drowning; slipping on wet or mossy rocks; falls from banks, cliffs and waterfalls; sudden high water from rain or dam releases; cold water and hypothermia; heat illness; lightning; hooks and sharp tools; boat and paddle-craft accidents; wildlife (including bears, moose, venomous snakes and ticks that carry disease); contaminated water; getting lost; lack of cell service; delayed rescue; narrow, steep and unpaved roads; and the actions of other people. Stream flows, water temperatures, fishing regulations, stocking, access areas, parking, roads and land ownership change, close or move without notice. Much of the land along streams in the regions the App covers is private property.</p>`;
 
 export default {
   slug: 'snagmap',
-  effectiveDate: 'December 27, 2026',
-  unlisted: 'SnagMap is part of <a href="/at-map/">AT Map</a> now. Its fishing maps open with Remove Ads + Fishing Maps in the AT Map app.',
+  effectiveDate: 'December 28, 2026',
+  unlisted: 'SnagMap is part of <a href="/appamap/">AppaMap</a> now. Its fishing maps open with Remove Ads + Fishing Maps in the AppaMap app.',
   name: 'SnagMap',
-  tagline: 'The funny, semi-accurate fishing maps inside AT Map, from North Georgia to Maine.',
+  tagline: 'The funny, semi-accurate fishing maps inside AppaMap, from North Georgia to Maine.',
   audience: 'general',
   purchases: {
     model: 'included',
-    label: 'Included with Remove Ads + Fishing Maps in AT Map',
-    iap: 'SnagMap is the fishing maps inside AT Map. It opens with <b>Remove Ads + Fishing Maps</b>, an optional one-time, non-consumable in-app purchase in AT Map (US $4.99 at the time of writing; the store shows the price in your currency before you buy). It is not a subscription and SnagMap is not sold separately. Test versions may open it at no charge; that does not entitle anyone to it free in the store versions.',
+    label: 'Included with Remove Ads + Fishing Maps in AppaMap',
+    iap: 'SnagMap is the fishing maps inside AppaMap. It opens with <b>Remove Ads + Fishing Maps</b>, an optional one-time, non-consumable in-app purchase in AppaMap (US $4.99 at the time of writing; the store shows the price in your currency before you buy). It is not a subscription and SnagMap is not sold separately. Test versions may open it at no charge; that does not entitle anyone to it free in the store versions.',
   },
   terms: {
     whatItIs: `<p>SnagMap is an illustrated, humorous fishing map of mountain regions along the Appalachian Trail, from North Georgia to Maine, for <b>entertainment and trip-planning inspiration only</b>. Stream, lake, highway and trail locations, names, elevations, trout water classifications, access points, parking, species, bait and lure suggestions, regulation summaries and live stream-gauge readings are approximate, simplified, may be incomplete or out of date, and may be wrong. Jokes and stories are fictional.</p>

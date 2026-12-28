@@ -9,13 +9,13 @@ data-deletion page, website privacy, and each app's **Terms of Use** (with safet
 
 | App | Support URL and Marketing URL | Privacy Policy URL | Terms of Use (EULA) |
 |---|---|---|---|
-| AT Map | https://blanservicesllc.com/at-map/ | https://blanservicesllc.com/at-map/privacy.html | https://blanservicesllc.com/at-map/terms.html |
+| AppaMap | https://blanservicesllc.com/appamap/ | https://blanservicesllc.com/appamap/privacy.html | https://blanservicesllc.com/appamap/terms.html |
 | ATUnhinged (stopped, unlisted) | https://blanservicesllc.com/atunhinged/ | https://blanservicesllc.com/atunhinged/privacy.html | https://blanservicesllc.com/atunhinged/terms.html |
 | DopeSim | https://blanservicesllc.com/dopesim/ | https://blanservicesllc.com/dopesim/privacy.html | https://blanservicesllc.com/dopesim/terms.html |
 | HideTan | https://blanservicesllc.com/hidetan/ | https://blanservicesllc.com/hidetan/privacy.html | https://blanservicesllc.com/hidetan/terms.html |
-| SnagMap (fishing maps inside AT Map, unlisted) | https://blanservicesllc.com/snagmap/ | https://blanservicesllc.com/snagmap/privacy.html | https://blanservicesllc.com/snagmap/terms.html |
+| SnagMap (fishing maps inside AppaMap, unlisted) | https://blanservicesllc.com/snagmap/ | https://blanservicesllc.com/snagmap/privacy.html | https://blanservicesllc.com/snagmap/terms.html |
 | QuoteLedger | https://blanservicesllc.com/quoteledger/ | https://blanservicesllc.com/quoteledger/privacy.html | https://blanservicesllc.com/quoteledger/terms.html |
-| Wonder House: Kids Science | https://blanservicesllc.com/wonderhouse/ | https://blanservicesllc.com/wonderhouse/privacy.html | https://blanservicesllc.com/wonderhouse/terms.html |
+| Wonder Cabin: Kids Science | https://blanservicesllc.com/wondercabin/ | https://blanservicesllc.com/wondercabin/privacy.html | https://blanservicesllc.com/wondercabin/terms.html |
 | FreezerBook | https://blanservicesllc.com/freezerbook/ | https://blanservicesllc.com/freezerbook/privacy.html | https://blanservicesllc.com/freezerbook/terms.html |
 | FlockTally | https://blanservicesllc.com/flocktally/ | https://blanservicesllc.com/flocktally/privacy.html | https://blanservicesllc.com/flocktally/terms.html |
 | MeatHacker | https://blanservicesllc.com/meathacker/ | https://blanservicesllc.com/meathacker/privacy.html | https://blanservicesllc.com/meathacker/terms.html |

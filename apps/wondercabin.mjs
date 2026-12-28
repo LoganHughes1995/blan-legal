@@ -1,12 +1,13 @@
 export default {
-  slug: 'wonderhouse',
-  name: 'Wonder House: Kids Science',
-  tagline: 'A playful house of discovery for kids ages 5 to 8, with real-world activities for grown-ups to share.',
+  slug: 'wondercabin',
+  effectiveDate: 'December 28, 2026',
+  name: 'Wonder Cabin: Kids Science',
+  tagline: 'A playful cabin of discovery for kids ages 5 to 8, with real-world activities for grown-ups to share.',
   // Store page text (App Store / Google Play listing, Dec 15, 2026). Shown on the app's web page.
   listing: {
     subtitle: "Mix, cook & build at home",
-    short: "Mix, cook and build in a pretend house, then try real science at home. Ages 5-8",
-    description: `A cozy house full of science for kids ages 5 to 8. Kids mix, cook and build in a pretend house, then do the real thing at home with a grown-up.
+    short: "Mix, cook and build in a pretend cabin, then try real science at home. Ages 5-8",
+    description: `A cozy cabin full of science for kids ages 5 to 8. Kids mix, cook and build in a pretend cabin, then do the real thing at home with a grown-up.
 
 Every activity starts with a guess, so kids learn to wonder first and find out second. Everything can be read aloud, with big buttons and picture choices for early readers.
 
@@ -37,8 +38,8 @@ FOR GROWN-UPS
 • Purchases and grown-up settings sit behind a parent gate
 • Real-world activities use common kitchen supplies and always need an adult
 
-Terms of Use: https://blanservicesllc.com/wonderhouse/terms.html
-Privacy Policy: https://blanservicesllc.com/wonderhouse/privacy.html`,
+Terms of Use: https://blanservicesllc.com/wondercabin/terms.html
+Privacy Policy: https://blanservicesllc.com/wondercabin/privacy.html`,
   },
   // A short "who it's for" line and highlights for the home page, taken from the store text above.
   about: {
@@ -60,7 +61,7 @@ Privacy Policy: https://blanservicesllc.com/wonderhouse/privacy.html`,
     testing: 'Test builds and the website version may include every room at no charge; that does not entitle anyone to them free in the store versions.',
   },
   terms: {
-    whatItIs: `<p>Wonder House: Kids Science is an educational app for children ages 5 to 8, meant to be enjoyed with a grown-up. It contains simulations (for example, mixing in the kitchen, building, gardening and games) and suggestions for real-world activities. Simulations are simplified and are not instructions to repeat in real life without an adult. Educational content is general information, not professional, medical, nutritional or safety advice.</p>
+    whatItIs: `<p>Wonder Cabin: Kids Science is an educational app for children ages 5 to 8, meant to be enjoyed with a grown-up. It contains simulations (for example, mixing in the kitchen, building, gardening and games) and suggestions for real-world activities. Simulations are simplified and are not instructions to repeat in real life without an adult. Educational content is general information, not professional, medical, nutritional or safety advice.</p>
 <p>The App has no ads, no chat, no social features and no links out of the App for children. The grown-ups area, including the only purchase, is protected by a parent gate.</p>`,
     safetyTitle: 'real-world activities',
     safety: `<ul><li>An adult must supervise every real-world activity the App suggests, including cooking, building, crafts, gardening and outdoor play.</li>
@@ -71,7 +72,7 @@ Privacy Policy: https://blanservicesllc.com/wonderhouse/privacy.html`,
     indemnityFocus: 'any real-world activity you or your child carry out',
   },
   privacy: {
-    summary: 'Wonder House: Kids Science collects no personal information from children or anyone else. Progress, badges and photos are saved only on your device. No ads, analytics, tracking, chat or social features.',
+    summary: 'Wonder Cabin: Kids Science collects no personal information from children or anyone else. Progress, badges and photos are saved only on your device. No ads, analytics, tracking, chat or social features.',
     collect: '<p>None. The App does not ask for a name, email address, birthday, location, contacts or any other personal information, and it does not send any information about how it is used to us or to anyone else.</p>',
     device: '<p>To remember your child\'s progress the App saves discoveries, dishes, builds, badges, daily missions, saved designs, settings (such as read-aloud and sound) and any photos a grown-up adds. You can erase it all in Grown-ups &rsaquo; Erase all progress.</p>',
     permissions: [
@@ -81,6 +82,6 @@ Privacy Policy: https://blanservicesllc.com/wonderhouse/privacy.html`,
     thirdParties: [
       '<b>Purchases:</b> the one-time unlock is sold and processed by Apple or Google. To check whether it was bought, the App asks Apple\'s or Google\'s own purchase system on the device; no information is sent to us or to any other company.',
     ],
-    children: `<p>Wonder House: Kids Science is designed for children ages 5 to 8. It is built to comply with the U.S. Children's Online Privacy Protection Act (COPPA), Apple's Kids Category rules and the Google Play Families Policy. Because we do not collect personal information from children, there is nothing for us to review, share or delete. If we ever add a feature that would collect personal information from children, we will update this policy first and obtain verifiable parental consent before any collection begins. Parents may contact us at any time with questions.</p>`,
+    children: `<p>Wonder Cabin: Kids Science is designed for children ages 5 to 8. It is built to comply with the U.S. Children's Online Privacy Protection Act (COPPA), Apple's Kids Category rules and the Google Play Families Policy. Because we do not collect personal information from children, there is nothing for us to review, share or delete. If we ever add a feature that would collect personal information from children, we will update this policy first and obtain verifiable parental consent before any collection begins. Parents may contact us at any time with questions.</p>`,
   },
 };

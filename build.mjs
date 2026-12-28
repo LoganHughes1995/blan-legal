@@ -278,9 +278,9 @@ const appIcon = (a, size, lazy = true) => hasIcon(a)
 // A to Z. Every app with a store listing must be in a group: the build stops if one is missing.
 const GROUPS = [
   { id: 'work', name: 'Work and trades', slugs: ['quoteledger', 'meathacker', 'rungout'] },
-  { id: 'outdoors', name: 'Hunting and outdoors', slugs: ['dopesim', 'hidetan', 'trapsmith', 'freezerbook', 'knottedup', 'at-map'] },
+  { id: 'outdoors', name: 'Hunting and outdoors', slugs: ['dopesim', 'hidetan', 'trapsmith', 'freezerbook', 'knottedup', 'appamap'] },
   { id: 'home', name: 'Home and homestead', slugs: ['cribpm', 'flocktally', 'canner', 'supperdice'] },
-  { id: 'family', name: 'Crafts and kids', slugs: ['basketcraft', 'wonderhouse'] },
+  { id: 'family', name: 'Crafts and kids', slugs: ['basketcraft', 'wondercabin'] },
 ];
 const groupOf = a => GROUPS.find(g => g.slugs.includes(a.slug));
 // Games with a store listing (game: true) get an app page with their Terms and Privacy, but are listed on /games/.
@@ -459,7 +459,7 @@ document.querySelectorAll('.appcard-link').forEach(function(a){a.addEventListene
 set(new URLSearchParams(location.search).get('apps')||'all',true);
 window.addEventListener('pageshow',function(){set(new URLSearchParams(location.search).get('apps')||'all',true)})})();</script>`;
   const tools = TOOLS.slice(0, 6).map(([t, d]) => `<li class="card tool"><h3>${t}</h3><p>${d}</p></li>`).join('\n');
-  const hasOffline = ['QuoteLedger', 'DopeSim', 'HideTan', 'TrapSmith', 'BasketCraft', 'AT Map'].filter(n => apps.some(a => a.name === n));
+  const hasOffline = ['QuoteLedger', 'DopeSim', 'HideTan', 'TrapSmith', 'BasketCraft', 'AppaMap'].filter(n => apps.some(a => a.name === n));
   const body = `<section class="hero withlogo"><div>
 <p class="eyebrow">Software from ${C.cityState}</p>
 <h1>Software that handles the tedious part, so you can get back to the work.</h1>
@@ -785,7 +785,7 @@ for (const a of apps) {
   }
 }
 // Apps that changed name: the old addresses (in emails, old test builds, search results) lead to the new pages.
-const RENAMED = { dopebook: 'dopesim', flockbook: 'flocktally' };
+const RENAMED = { dopebook: 'dopesim', flockbook: 'flocktally', 'at-map': 'appamap', wonderhouse: 'wondercabin' };
 for (const [old, now] of Object.entries(RENAMED)) {
   const name = apps.find(a => a.slug === now).name;
   for (const [file, page] of [['index.html', ''], ['terms.html', 'terms.html'], ['privacy.html', 'privacy.html']]) {

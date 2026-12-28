@@ -3,9 +3,9 @@ export { trailRisk };
 import { fishingRisk } from './snagmap.mjs';
 
 export default {
-  slug: 'at-map',
-  effectiveDate: 'December 18, 2026',
-  name: 'AT Map',
+  slug: 'appamap',
+  effectiveDate: 'December 28, 2026',
+  name: 'AppaMap',
   tagline: 'A funny, friendly illustrated map of the Appalachian Trail, Springer Mountain to Katahdin.',
   // Store page text (App Store / Google Play listing, Dec 15, 2026). Shown on the app's web page.
   listing: {
@@ -36,10 +36,10 @@ COLLECT AND SHARE
 FISHING MAPS
 A one-time purchase removes the ads and unlocks fishing maps for 12 regions from Georgia to Maine: creeks, rivers, lakes, public access points, live stream gauges and what's biting, in the same painted style.
 
-AT Map is for fun and trip-planning inspiration. It is not a navigation tool: carry a real map and guide on the trail. AT Map is independent and is not affiliated with or endorsed by the Appalachian Trail Conservancy or the National Park Service.
+AppaMap is for fun and trip-planning inspiration. It is not a navigation tool: carry a real map and guide on the trail. AppaMap is independent and is not affiliated with or endorsed by the Appalachian Trail Conservancy or the National Park Service.
 
-Terms of Use: https://blanservicesllc.com/at-map/terms.html
-Privacy Policy: https://blanservicesllc.com/at-map/privacy.html`,
+Terms of Use: https://blanservicesllc.com/appamap/terms.html
+Privacy Policy: https://blanservicesllc.com/appamap/privacy.html`,
   },
   // A short "who it's for" line and highlights for the home page, taken from the store text above.
   about: {
@@ -57,13 +57,13 @@ Privacy Policy: https://blanservicesllc.com/at-map/privacy.html`,
   audience: 'general',
   purchases: {
     model: 'free+iap',
-    iap: 'AT Map is supported by banner ads in the iPhone and Android apps. <b>Remove Ads + Fishing Maps</b> is an optional one-time, non-consumable in-app purchase (US $4.99 at the time of writing) that turns the ads off and unlocks the fishing maps. It is not a subscription. We do not choose or endorse the advertisers; ads are provided by Google AdMob, and a purchase or click on an ad is between you and the advertiser.',
+    iap: 'AppaMap is supported by banner ads in the iPhone and Android apps. <b>Remove Ads + Fishing Maps</b> is an optional one-time, non-consumable in-app purchase (US $4.99 at the time of writing) that turns the ads off and unlocks the fishing maps. It is not a subscription. We do not choose or endorse the advertisers; ads are provided by Google AdMob, and a purchase or click on an ad is between you and the advertiser.',
     testing: 'Test builds may show test ads or no ads. The website version shows no ads and does not include the fishing maps.',
   },
   terms: {
-    whatItIs: `<p>AT Map is an illustrated, humorous map of the Appalachian Trail for <b>entertainment and trip-planning inspiration only</b>. Mileages, elevations, water sources, shelter capacities, access points, parking and town services are approximate, simplified and may be out of date. Characters, jokes and stories are fictional. The virtual hike is a game.</p>
+    whatItIs: `<p>AppaMap is an illustrated, humorous map of the Appalachian Trail for <b>entertainment and trip-planning inspiration only</b>. Mileages, elevations, water sources, shelter capacities, access points, parking and town services are approximate, simplified and may be out of date. Characters, jokes and stories are fictional. The virtual hike is a game.</p>
 <p>The <b>fishing maps</b> (included with Remove Ads + Fishing Maps) show streams, rivers, lakes, highways, public access points, live stream-gauge readings, species, bait and lure suggestions and plain-language regulation summaries for regions along the trail. They are also approximate, simplified, may be incomplete or out of date, and may be wrong. <b>They are not a source of fishing regulations:</b> the official rules of each state's wildlife agency (and of the National Park Service or tribal authorities where they apply) and posted signs always control, and a point or line on the map does not mean land is public or that you may enter it. When you first open the fishing maps you are also asked to accept their own fishing Terms of Use.</p>
-<p><b>AT Map is not a navigation tool.</b> Do not use it to navigate, to find water or shelter, or to make safety decisions. AT Map is not affiliated with or endorsed by the Appalachian Trail Conservancy, the National Park Service, the U.S. Forest Service or any trail club, and uses no official logos or blazes.</p>`,
+<p><b>AppaMap is not a navigation tool.</b> Do not use it to navigate, to find water or shelter, or to make safety decisions. AppaMap is not affiliated with or endorsed by the Appalachian Trail Conservancy, the National Park Service, the U.S. Forest Service or any trail club, and uses no official logos or blazes.</p>`,
     safetyTitle: 'on the trail',
     safety: `<ul><li>Before any hike, check current official sources (the Appalachian Trail Conservancy, the National Park Service, the land manager and local trail clubs) for route, closures, water, weather, permits and regulations.</li>
 <li>Carry a real map and compass or a dedicated navigation device, and know how to use them. Tell someone your plan.</li>
@@ -88,6 +88,6 @@ Privacy Policy: https://blanservicesllc.com/at-map/privacy.html`,
       '<b>U.S. Geological Survey (fishing maps, live stream gauges):</b> when you open a gauge or a water with a gauge, the App asks USGS Water Services for that gauge\'s latest readings. USGS receives your IP address and the gauge number, like any website visit. See usgs.gov/privacy-policy.',
       '<b>Links out:</b> in the menu, "Support the trail" opens the Appalachian Trail Conservancy\'s own donation page in your browser; the App sends nothing with it, and any donation is made with the ATC, never through the App or us. In the fishing maps, "Directions" opens Google Maps with the access point\'s coordinates (not your location), and some links open state wildlife agency sites or waterdata.usgs.gov. Those sites have their own privacy policies.',
     ],
-    ads: '<p><b>Ads and your choices.</b> The iPhone and Android apps show banner ads from Google AdMob. The website version has no ads. On iPhone, ads are personalized only if you tap <i>Allow</i> when the App asks to track; otherwise they are not, and you can change this in Settings &rsaquo; Privacy &amp; Security &rsaquo; Tracking. On Android you can delete or reset your advertising ID in Settings &rsaquo; Privacy &rsaquo; Ads. In the EU, UK and Switzerland the App asks for your consent first, and you can change it from the menu (Ad privacy choices). Ads are never shown to people who buy Remove Ads + Fishing Maps. We do not sell your personal information, and AT Map is not directed to children.</p>',
+    ads: '<p><b>Ads and your choices.</b> The iPhone and Android apps show banner ads from Google AdMob. The website version has no ads. On iPhone, ads are personalized only if you tap <i>Allow</i> when the App asks to track; otherwise they are not, and you can change this in Settings &rsaquo; Privacy &amp; Security &rsaquo; Tracking. On Android you can delete or reset your advertising ID in Settings &rsaquo; Privacy &rsaquo; Ads. In the EU, UK and Switzerland the App asks for your consent first, and you can change it from the menu (Ad privacy choices). Ads are never shown to people who buy Remove Ads + Fishing Maps. We do not sell your personal information, and AppaMap is not directed to children.</p>',
   },
 };

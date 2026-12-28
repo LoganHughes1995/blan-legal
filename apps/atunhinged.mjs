@@ -1,4 +1,4 @@
-import { trailRisk } from './at-map.mjs';
+import { trailRisk } from './appamap.mjs';
 
 export default {
   slug: 'atunhinged',
