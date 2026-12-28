@@ -29,7 +29,7 @@ BUILD YOUR OWN
 • One program, one routine, one task
 
 BREAK IT FOR A BUDDY
-• Plant a fault and send it by text, QR code or file. No account and no internet needed to open it
+• Plant a fault and send it by text, QR code or file. Your buddy needs no account to open it
 
 SLOW MOTION
 • Watch the controller work one rung at a time and see why the last rung wins
@@ -54,6 +54,7 @@ Privacy Policy: https://blanservicesllc.com/rungout/privacy.html`,
     ],
   },
   stores: { appStore: '', googlePlay: '' },
+  web: { path: 'play/', button: 'Try RungOut free in your browser', note: 'The free part of RungOut on any phone or computer: two logic work orders, two wiring work orders, one mystery fault, the beginner lessons and the element library. No sign-up, and your scores stay on your device.' },
   audience: 'general',
   minorsNote: 'Minors may use RungOut only with the permission and supervision of a parent or guardian who accepts these Terms.',
   purchases: {

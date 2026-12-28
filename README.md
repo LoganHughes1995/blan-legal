@@ -141,6 +141,15 @@ puts its button on the Mash Heads page and its address in the sitemap; `play` in
 on the Games page. Do not edit `assets/web/mashheads-play/` by hand: in the MashHeads repository run
 `node scripts/play-page.mjs <empty folder>`, copy the files here, then run `node build.mjs`.
 
+## RungOut in the browser
+
+https://blanservicesllc.com/rungout/play/ is the free part of RungOut: 2 logic and 2 wiring work orders, 1 mystery fault, the
+lessons, the element library and opening a buddy's hand-made fault. The other work orders, faults and answers are not in its files,
+and it sells nothing. Scores stay in the visitor's browser. `web` in `apps/rungout.mjs` puts its button on the RungOut page and its
+address in the sitemap. Do not edit `assets/web/rungout-play/` by hand: in the RungOut repository run
+`node scripts/play-page.mjs <empty folder>` (it stops if anything from the paid part is left in), copy the files here, then run
+`node build.mjs`. If what is free changes in the app, change it there and here together.
+
 ## The rolling slides on the home page
 
 The words, colors and picture descriptions are in `slides.mjs`, one entry per app; the phone screens are
