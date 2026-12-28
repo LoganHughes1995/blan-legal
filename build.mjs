@@ -725,8 +725,10 @@ function sitePrivacyPage() {
 <p>The free web version of QuoteLedger keeps the quotes, customer details and business details you type only in your own browser, on your device. They are not sent to us, and we cannot see or recover them. It also remembers there how many quotes you made this month. Clearing your browsing data deletes your quotes. The <a href="/quoteledger/privacy.html">QuoteLedger Privacy Policy</a> applies to it too.</p>
 <h2>Mash Heads in your browser</h2>
 <p>The free web version of Mash Heads keeps the game in progress and its score only in your own browser, on your device. Nothing is sent to us. Clearing your browsing data deletes it. The <a href="/mashheads/privacy.html">Mash Heads Privacy Policy</a> applies to it too.</p>
+<h2>RungOut in your browser</h2>
+<p>The free web version of RungOut keeps your scores, settings and the ladder you are working on only in your own browser, on your device. Nothing is sent to us. A code or file from a friend is read on your device. Clearing your browsing data deletes all of it. The <a href="/rungout/privacy.html">RungOut Privacy Policy</a> applies to it too.</p>
 <h2>This website</h2>
-<p>Apart from the anonymous counting in our games and the web versions of QuoteLedger and Mash Heads described above, this website (${C.domain}) has no accounts, forms, cookies, ads, analytics or tracking. It is hosted by GitHub Pages, which, like any web host, may log technical information such as your IP address to deliver and secure the site; see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>. We do not receive those logs.</p>
+<p>Apart from the anonymous counting in our games and the web versions of QuoteLedger, Mash Heads and RungOut described above, this website (${C.domain}) has no accounts, forms, cookies, ads, analytics or tracking. It is hosted by GitHub Pages, which, like any web host, may log technical information such as your IP address to deliver and secure the site; see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>. We do not receive those logs.</p>
 <p>If you email us, we receive your email address and whatever you write, and use it only to answer you, to keep records the law requires, and to fix problems you report. We do not sell or share it, or add you to a mailing list. Our email is hosted by Google Workspace. To have your emails deleted, see <a href="/delete-data/">Delete your data</a>.</p>
 <h2>Custom work</h2>
 <p>If your business shares information with us for a custom software project, see <a href="/client-privacy/">Client privacy</a> for how we use, protect and delete it.</p>
@@ -764,6 +766,8 @@ for (const g of GAMES) { mkdirSync(join(out, 'icons'), { recursive: true }); cop
 cpSync(join(root, 'assets', 'web', 'quoteledger-try'), join(out, 'quoteledger', 'try'), { recursive: true });
 // Mash Heads against the computer, free set only (see README).
 cpSync(join(root, 'assets', 'web', 'mashheads-play'), join(out, 'mashheads', 'play'), { recursive: true });
+// RungOut, the free part only (see README).
+cpSync(join(root, 'assets', 'web', 'rungout-play'), join(out, 'rungout', 'play'), { recursive: true });
 write(join(out, 'custom-tools', 'index.html'), customToolsPage());
 write(join(out, 'ideas', 'index.html'), ideasPage());
 write(join(out, 'client-privacy', 'index.html'), clientPrivacyPage());

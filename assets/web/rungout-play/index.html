@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Try RungOut in your browser - BLAN Services</title>
+<link rel="canonical" href="https://blanservicesllc.com/rungout/play/">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/icon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+<meta name="description" content="Try RungOut free in your browser: ladder logic and control wiring work orders, a mystery fault, and 36 instructions explained with live rungs.">
+<meta name="theme-color" content="#1D2E24">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+  <main class="wrap" id="main"><noscript><p>RungOut needs JavaScript turned on.</p></noscript></main>
+  <nav class="tabs" aria-label="Sections"><button type="button" data-go="home">Home</button><button type="button" data-go="library">Library</button><button type="button" data-go="buddy">Buddy</button><button type="button" data-go="more">More</button></nav>
+</div>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gatetitle">
+  <div class="in">
+    <a class="site" href="/rungout/">‹ BLAN Services</a>
+    <h1>Rung<b>Out</b></h1>
+    <h2 id="gatetitle">Before you start</h2>
+    <ul>
+      <li>RungOut is a trainer. The controller, the machine, the wiring and the meter are all simulated.</li>
+      <li><b>It is not a work procedure and it does not qualify you to work on live equipment.</b> Control voltages, 120 volts included, can kill you. On real equipment follow your lockout, your test gear rules and your site rules.</li>
+      <li>Real controllers and real machines behave differently from this one. Check anything you learn here against the maker’s manual before you use it at work.</li>
+      <li>You use the app at your own risk, and you release BLAN Services, LLC from claims as set out in the Terms of Use.</li>
+    </ul>
+    <p class="links">By tapping I agree you accept the <button type="button" data-blan-legal="terms">Terms of Use</button> and the <button type="button" data-blan-legal="privacy">Privacy Policy</button>.</p>
+    <button type="button" class="go" id="agree">I agree</button>
+  </div>
+</div>
+<script src="legal-viewer.js"></script>
+<script src="vendor/lz-string.min.js"></script>
+<script src="js/plc.js"></script>
+<script src="js/instructions.js"></script>
+<script src="js/machine.js"></script>
+<script src="js/circuit.js"></script>
+<script src="js/cell.js"></script>
+<script src="js/logic-cases.js"></script>
+<script src="js/circuit-cases.js"></script>
+<script src="js/share.js"></script>
+<script src="js/examples.js"></script>
+<script src="js/job.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ladder-view.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/circuit-view.js"></script>
+<script src="js/ladder-edit.js"></script>
+<script src="js/bench.js"></script>
+<script src="js/buddy.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
