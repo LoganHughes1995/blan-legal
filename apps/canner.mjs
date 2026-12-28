@@ -3,7 +3,7 @@
 // (tools/build_app.py), and Canner's harness checks that each one appears in this privacy page.
 export default {
   slug: 'canner',
-  effectiveDate: 'December 26, 2026',
+  effectiveDate: 'December 28, 2026',
   privacyDate: 'December 24, 2026',   // privacy only; the terms keep effectiveDate
   name: 'Canner',
   tagline: 'June\'s step-by-step field guide to safe home canning. Tested recipes only.',
@@ -59,12 +59,12 @@ Privacy Policy: https://blanservicesllc.com/canner/privacy.html`,
   },
   stores: { appStore: '', googlePlay: '' },
   audience: 'adult',
-  // Dec 26: Logan set a one-time $1.99 unlock (price sheet). Canner has no purchase code yet, so the Terms call it
+  // Dec 26: Logan set a one-time $1.99 unlock; Dec 28 he raised it to $2.99 (price sheet). Canner has no purchase code yet, so the Terms call it
   // planned. When it is built: drop planned, say what is free, add the purchase check to privacy, bump effectiveDate.
   purchases: {
     model: 'free+iap',
     planned: true,
-    iap: 'The planned unlock, <b>Canner Full</b>, is a one-time, non-consumable in-app purchase (US $1.99 at the time of writing). It will not be a subscription.',
+    iap: 'The planned unlock, <b>Canner Full</b>, is a one-time, non-consumable in-app purchase (US $2.99 at the time of writing). It will not be a subscription.',
   },
   terms: {
     whatItIs: `<p>Canner teaches the <b>method</b> of home canning. It does not replace a tested recipe. Amounts, jar sizes, headspace, processing times, pressure and altitude adjustments must always come from a current tested USDA, Extension or Ball recipe, and your canner manufacturer's instructions.</p>

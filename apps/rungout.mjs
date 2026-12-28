@@ -59,7 +59,7 @@ Privacy Policy: https://blanservicesllc.com/rungout/privacy.html`,
   purchases: {
     model: 'free+iap',
     planned: true,
-    iap: 'The planned unlock, <b>RungOut Full</b>, is a one-time, non-consumable in-app purchase (US $4.99 at the time of writing). As planned, two logic work orders, two wiring work orders, one mystery fault, the element library, the beginner lessons and solving a fault a friend sends you stay free; the unlock opens every work order, unlimited mystery faults, making and sending faults, and Build your own. It will not be a subscription.',
+    iap: 'The planned unlock, <b>RungOut Full</b>, is a one-time, non-consumable in-app purchase (US $9.99 at the time of writing). As planned, two logic work orders, two wiring work orders, one mystery fault, the element library, the beginner lessons and solving a fault a friend sends you stay free; the unlock opens every work order, unlimited mystery faults, making and sending faults, and Build your own. It will not be a subscription.',
   },
   terms: {
     whatItIs: `<p>RungOut is an educational simulation of ladder logic and low-voltage and 120 volt control circuits. The controller, the machine, the wiring, the meter and every fault in the App are simulated. <b>Finding a fault in the App is practice. It is not a work procedure, and it does not qualify, certify or authorize anyone to work on real equipment.</b></p>
