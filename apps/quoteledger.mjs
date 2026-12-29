@@ -16,6 +16,7 @@ ESTIMATE ANY COMMON JOB
 • Decks, patios, concrete slabs, holes and footings
 • Fencing, roofing, drywall and paint, flooring
 • Electrical, plumbing, cleanup, grading and landscape
+• The costs that get forgotten are on the form: tear-out and haul-off, subfloor prep, stairs, panel upgrades, permits, travel and tight access
 
 SKETCH IT, AND THE NUMBERS FOLLOW
 • Draw a deck with railings and stairs, a slab, a floor, a roof or a fence line on a grid
@@ -51,6 +52,10 @@ KNOW WHAT YOU'RE MAKING
 YOUR DATA, YOUR PHONE
 • No account needed: open it and start quoting
 • One-file backup and restore, plus an automatic copy each day on the device. Your jobs live only on your device, so save a backup file somewhere safe
+
+ENGLISH AND SPANISH
+• QuoteLedger will launch in English and Spanish (español)
+• The plan: work in one language and hand your customer a quote or invoice in the other
 
 FREE AND PRO
 • Free: 3 new quotes every month with the estimating and sketch tools, the catalog and your customers list. Quotes are a basic PDF with a small "Made with QuoteLedger" line
@@ -116,7 +121,7 @@ Privacy Policy: https://blanservicesllc.com/quoteledger/privacy.html`,
   terms: {
     whatItIs: `<p>QuoteLedger (formerly called Job Pricer) is a calculator that produces <b>rough estimates</b> from the information you enter. It is not a quote, bid, guarantee, or engineering, legal, tax, accounting or other professional advice.</p>
 <p><b>You are 100% responsible for every price you give anyone.</b> Before quoting, you must review and confirm every cost: materials, quantities, waste, current prices, labor hours and rates, travel and fuel, equipment, delivery, disposal, permits, inspections, taxes, fees, insurance and local building-code requirements. Catalog prices are ballpark figures that may be wrong, out of date or different where you work. Calculations, sketches and the hour predictor can contain mistakes or leave items out.</p>
-<p><b>Catalog prices can update by themselves.</b> The standard catalog comes with ballpark prices. A newer price list arrives with app updates and, when your device is online, the App downloads one from our website about once a day. An update changes only standard items whose price you have not changed. It never changes a price you set, and it never changes the prices already on a quote. You can choose Automatically, Ask me first or Off under Catalog &rsaquo; Price updates (also in Settings), and you can undo the last update. A price list is not a quote or offer from any store, may not match prices where you work, and may stop being published. Check current prices with your supplier before you quote.</p>
+<p><b>Catalog prices can update by themselves.</b> The standard catalog comes with ballpark prices. A newer price list arrives with app updates and, when your device is online, the App downloads one from our website about once a day. An update changes only standard items whose price you have not changed. It never changes a price you set, and it never changes the prices already on a quote. You can choose Automatically, Ask me first or Off under Catalog &rsaquo; Price updates (also in Settings), and you can undo the last update. Standard prices are our own estimates: they are not read from, supplied by or checked by any store. Each month we move them using U.S. government price indexes for each kind of material (and, if you choose a state, a U.S. government figure for how prices differ by state), which measure how prices change in general and not what any store charges. A price list is not a quote or offer from any store, may not match prices where you work, and may stop being published. Check current prices with your supplier before you quote.</p>
 <p><b>The math is an aid, not advice.</b> Totals, tax, margin, markup, deposit, profit and report figures are arithmetic on the numbers and rates you enter. They are not tax, legal or accounting advice, and the App does not know the tax rules, deposit limits or contract rules where you work.</p>
 <p><b>Sketches are estimates.</b> Material lists made from a sketch or from measurements you type are estimates. They depend on what you draw and enter and on general rules of thumb, and they are not engineering, structural design or a substitute for measuring and checking the job site.</p>
 <p><b>Signatures.</b> The App can record a signature drawn on your screen, keep a photo or scan of a signed paper copy, and, with Send for signature, make a PDF of the quote with a box that your customer signs and sends back to you outside the App. The App does not check who signed, does not confirm anyone's identity or authority to sign, and does not send, track or certify the signing. It is not a certified, notarized or audited electronic-signature service. Whether a signature obtained in any of these ways is enough for your contract under the law where you work is your responsibility.</p>
