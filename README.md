@@ -81,7 +81,11 @@ live site never points at a domain that does not work yet:
   are written in `build.mjs` under "website".
 - `build.mjs` - the shared templates. `node build.mjs` writes `docs/` (the public site).
 - `node build.mjs --copy <slug> <app-folder>` writes that app's `terms.html`, `privacy.html` and `legal-viewer.js`
-  into an app, so the app ships an offline copy that is identical to the public one.
+  into an app, so the app ships an offline copy with the same text as the public one (the public pages also carry
+  the share-picture tags below).
+- Share picture: `assets/share/blan-share.png` (the BLAN logo, 1200x630) is what Facebook, texts and the like show
+  when any page of the site is shared. The build adds its tags to every `.html` page in `docs/`, copied games and web
+  versions included, replacing any share picture a page had of its own.
 
 Never edit `docs/` by hand: the check workflow fails if it does not match `build.mjs`.
 
