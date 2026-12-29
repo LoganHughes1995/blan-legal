@@ -16,6 +16,7 @@ ESTIMATE ANY COMMON JOB
 • Decks, patios, concrete slabs, holes and footings
 • Fencing, roofing, drywall and paint, flooring
 • Electrical, plumbing, cleanup, grading and landscape
+• Walk me through it: answer one plain question at a time and the form fills in
 • The costs that get forgotten are on the form: tear-out and haul-off, subfloor prep, stairs, panel upgrades, permits, travel and tight access
 
 SKETCH IT, AND THE NUMBERS FOLLOW
