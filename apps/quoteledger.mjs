@@ -16,6 +16,7 @@ ESTIMATE ANY COMMON JOB
 • Decks, patios, concrete slabs, holes and footings
 • Fencing, roofing, drywall and paint, flooring
 • Electrical, plumbing, cleanup, grading and landscape
+• The costs that get forgotten are on the form: tear-out and haul-off, subfloor prep, stairs, panel upgrades, permits, travel and tight access
 
 SKETCH IT, AND THE NUMBERS FOLLOW
 • Draw a deck with railings and stairs, a slab, a floor, a roof or a fence line on a grid
@@ -51,6 +52,10 @@ KNOW WHAT YOU'RE MAKING
 YOUR DATA, YOUR PHONE
 • No account needed: open it and start quoting
 • One-file backup and restore, plus an automatic copy each day on the device. Your jobs live only on your device, so save a backup file somewhere safe
+
+ENGLISH AND SPANISH
+• QuoteLedger will launch in English and Spanish (español)
+• The plan: work in one language and hand your customer a quote or invoice in the other
 
 FREE AND PRO
 • Free: 3 new quotes every month with the estimating and sketch tools, the catalog and your customers list. Quotes are a basic PDF with a small "Made with QuoteLedger" line
