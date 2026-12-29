@@ -31,6 +31,7 @@ MAKE IT YOURS
 • Change quantities, swap items and add your own lines, with undo and redo
 • Save your usual add-ons: dumpster, permit, stain and more
 • Rename, hide or preset the inputs for each job type
+• A day look and a night look that follow your phone, or pick one in Settings
 • A catalog of 1,900+ standard items with ballpark prices. Load your own prices, or import and export them as a spreadsheet (CSV)
 • Standard prices can keep themselves up to date; a price you set is never changed, and you can turn updates off
 
