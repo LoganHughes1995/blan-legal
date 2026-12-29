@@ -4,6 +4,7 @@ export default {
   game: true,
   hosted: true,
   effectiveDate: 'December 27, 2026',
+  privacyDate: 'December 29, 2026',
   name: 'CratePit',
   tagline: 'A 3D falling-crates puzzle. Fill a whole layer with no holes to make it vanish.',
   stores: { appStore: '', googlePlay: '' },
@@ -25,7 +26,7 @@ export default {
 <li><b>When you finish a daily pit:</b> which day's pit it was, your score, how many layers you cleared and how many crates you placed.</li></ul>
 <p>No name, account, device ID or advertising ID is sent with them. We keep only the totals for each day and the list of daily scores.</p>
 <p><b>To turn counting off</b> on a device, open <a href="https://blanservicesllc.com/cratepit/?nocount">blanservicesllc.com/cratepit/?nocount</a> once in the browser you play in. The App also does not count browsers that send a Global Privacy Control signal.</p>`,
-    device: '<p>Your best score, today\'s daily pit so you can finish it later, your daily streak, your settings (sound, vibration, controls and map), the date you first played, and whether you turned counting off.</p>',
+    device: '<p>Your best score, today\'s daily pit so you can finish it later, your daily streak, your settings (sound, vibration, controls and map), whether you have finished the learning run, the date you first played, and whether you turned counting off.</p>',
     permissions: [],
     thirdParties: ['<b>Counting (Supabase):</b> the counts described in section 1 are kept in a database hosted for us by Supabase in the United States. Like any web host, Supabase may log technical information such as your IP address to deliver and secure its service. We do not put IP addresses in our counts. See the <a href="https://supabase.com/privacy">Supabase Privacy Policy</a>.'],
     counting: '<p>The App contains <b>no advertising, cookies or data-broker software</b>. The only measuring it does is the anonymous counting in section 1. We do not sell or share your personal information, or use it for targeted advertising.</p>',
