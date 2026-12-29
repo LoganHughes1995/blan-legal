@@ -126,7 +126,7 @@ details{border:1px solid var(--rule);border-radius:10px;padding:8px 14px;margin:
 function page(title, body, { nav = '', description = '', path = '', site = false } = {}) {
   const head = site ? `
 <meta name="description" content="${description}"><link rel="canonical" href="${C.publicBaseUrl}/${path}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#2f6b3f">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#2f6b3f">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${description}">
 <meta property="og:type" content="website"><meta property="og:url" content="${C.publicBaseUrl}/${path}">` : '';
   return `<!DOCTYPE html>
@@ -752,6 +752,8 @@ write(join(out, '.nojekyll'), '');
 write(join(out, 'CNAME'), C.domain + '\n');
 write(join(out, '404.html'), notFoundPage());
 write(join(out, 'favicon.svg'), FAVICON);
+// The same tile as picture files: phones do not use an SVG icon for tabs, bookmarks or the home screen (assets/favicon).
+for (const f of ['favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png']) copyFileSync(join(root, 'assets', 'favicon', f), join(out, f));
 write(join(out, 'blan-logo.js'), LOGO_JS);
 write(join(out, 'slides.js'), DECK_JS);
 mkdirSync(join(out, 'slides'), { recursive: true });
