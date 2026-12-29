@@ -482,7 +482,7 @@ ${deckBlock()}
 <p class="intro">Each one is coming to iPhone, iPad and Android. Pick a group, or tap an app for what it does, its price and support.</p>
 ${filter}
 <div class="appgroups">${groups}</div>${filterJs}
-<p class="ideanote">Taking a break? Play today's <a href="/cratepit/">CratePit daily pit</a>: the same 30 crates for everyone, one try, free in your browser. Or play <a href="/mashheads/play/">Mash Heads</a>, our family guessing game, against the computer while the app is on its way to the stores. <a href="/games/">See our games &rsaquo;</a></p>
+<p class="ideanote">Taking a break? Play today's <a href="/cratepit/">CratePit daily pit</a>: a new shape and a new goal every day, the same for everyone, one try, free in your browser. Or play <a href="/mashheads/play/">Mash Heads</a>, our family guessing game, against the computer while the app is on its way to the stores. <a href="/games/">See our games &rsaquo;</a></p>
 <p class="ideanote">Have an idea for an app that doesn't exist yet? <a href="/ideas/">We'd like to hear it &rsaquo;</a></p>
 ${others.length ? `<p class="muted">Also from ${C.shortName}: ${and(others.map(a => `<a href="/${a.slug}/">${a.name}</a>`))}.</p>` : ''}</section>
 
@@ -625,7 +625,7 @@ function ideasPage() {
 const GAMES = [{
   slug: 'cratepit', name: 'CratePit', sub: 'A 3D falling-crates puzzle',
   blurb: 'Drop crates into the pit and fill a whole layer with no holes to make it vanish. There are no levels, just one question: how long can your run last?',
-  daily: 'A new pit every day, with the same 30 crates for everyone and one try to set your score. Share your result and see who can beat it.',
+  daily: 'A new pit every day, with its own shape and its own goal. One day it might be a donut with gold crates to clear, the next a long trench with a blueprint to fill. Everyone gets the same pit and the same crates, with one try a day. Share your result and see who can beat it.',
   how: 'On a phone, drag to move, tap to spin and swipe down to drop. With a mouse, drag a crate where you want it and let go to drop it, or click to spin. The shadow shows where each crate will land, and you can undo as often as you like: the first two are free, then each one costs a bit more of your score.',
   play: '/cratepit/', page: '/cratepit/', hosted: true,
   privacy: 'CratePit has no accounts, ads or cookies. Your best run, daily pit and settings are saved on your device.',

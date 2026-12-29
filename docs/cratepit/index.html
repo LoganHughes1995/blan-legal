@@ -4,10 +4,10 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Crate Pit">
-<meta name="theme-color" content="#121d17"><meta name="cratepit-version" content="2026-12-27.1"><title>Crate Pit: free 3D falling-crates puzzle with a new daily pit</title>
-<meta name="description" content="Drop crates into the pit and fill whole layers to vanish them. Play free in your browser, with a new daily pit every day: the same 30 crates for everyone, one try.">
+<meta name="theme-color" content="#121d17"><meta name="cratepit-version" content="2026-12-29.3"><title>Crate Pit: free 3D falling-crates puzzle with a new daily pit</title>
+<meta name="description" content="Drop crates into the pit and fill whole layers to vanish them. Play free in your browser, with a new daily pit every day: a new shape, a new goal, the same for everyone, one try.">
 <link rel="canonical" href="https://blanservicesllc.com/cratepit/"><meta property="og:title" content="Crate Pit"><meta property="og:type" content="website"><meta property="og:url" content="https://blanservicesllc.com/cratepit/">
-<meta property="og:description" content="A free 3D falling-crates puzzle with a new daily pit every day. Same 30 crates for everyone, one try."><meta property="og:image" content="https://blanservicesllc.com/cratepit/icons/icon-512.png">
+<meta property="og:description" content="A free 3D falling-crates puzzle with a new daily pit every day. New shape, new goal, same for everyone, one try."><meta property="og:image" content="https://blanservicesllc.com/cratepit/icons/icon-512.png">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="icons/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" sizes="180x180"><link rel="manifest" href="manifest.webmanifest">
 <style>
@@ -77,15 +77,18 @@ body.hand-left .padrow #drop{order:-1}
 .pop.good{color:var(--clean)}.pop.bad{color:#ff8a7a}
 @keyframes poprise{0%{opacity:0;transform:translate(-50%,8px)}18%{opacity:1}100%{opacity:0;transform:translate(-50%,-34px)}}
 /* start / game over */
-#start,#msg{position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;flex-direction:column;background:rgba(14,24,18,.82);color:var(--cream);text-align:center;padding:20px}
-#msg{display:none}
+#start,#msg,#brief{position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;flex-direction:column;background:rgba(14,24,18,.82);color:var(--cream);text-align:center;padding:20px}
+#msg,#brief{display:none}
+/* taller than a small phone's pit: scroll instead of losing the top and bottom */
+#start,#msg,#brief{justify-content:flex-start;overflow-y:auto;scrollbar-width:none;touch-action:pan-y}#start>*,#msg>*,#brief>*{flex:none}:is(#start,#msg,#brief)::before,:is(#start,#msg,#brief)::after{content:"";margin:auto}
 #start h2,#msg h2{font-family:var(--stencil);font-weight:400;font-size:clamp(44px,15vw,68px);line-height:.9;margin:0 0 16px;color:var(--lamp)}
 #msg h2{font-size:46px;margin-bottom:8px}
 #start p{margin:0 0 11px;font-size:15px;line-height:1.5;max-width:330px}
 #start .go{font-weight:750;color:var(--lamp);margin:4px 0 0}
+#brief h2{font-family:var(--stencil);font-weight:400;font-size:44px;line-height:1;margin:0 0 14px;color:var(--lamp)}#briefn{margin:0 0 6px;font-size:15px;font-weight:700}#briefp svg{display:block;max-width:180px}#briefg{font-size:19px;font-weight:750;line-height:1.35;margin:16px 0 8px;max-width:310px}#briefs{font-size:13.5px;margin:0 0 18px;opacity:.88}#goalnow{font-size:15px;margin:4px 0 2px}
 #final{font-size:20px;font-weight:750;margin:0 0 10px}
 #msg .stats{font-size:15px;line-height:1.6;margin:0 0 18px;max-width:320px}
-.endrow{display:flex;flex-direction:column;gap:10px;width:min(260px,100%)}.endrow button,#dailystart{min-height:52px;font-size:17px;padding:6px 22px 11px;border-radius:14px}
+.endrow{display:flex;flex-wrap:wrap;gap:10px;width:min(280px,100%)}.endrow button{flex:1 1 100%}#msg #again,#msg #homeend{flex:1 1 40%;order:1;padding-left:8px;padding-right:8px;white-space:nowrap}#dailyend{order:2}.endrow button,#dailystart{min-height:52px;font-size:17px;padding:6px 22px 11px;border-radius:14px}
 #endtip{font-size:14px;line-height:1.45;margin:0 0 14px;max-width:320px;opacity:.92}#msg pre{font:inherit;font-size:17px;line-height:1.25;letter-spacing:1px;margin:10px 0}
 #dailystart{margin-top:10px}#start .small{font-size:13px;margin:8px 0 0;opacity:.85}
 #game{cursor:grab}#game.dragging{cursor:grabbing}
@@ -114,11 +117,12 @@ body.hand-left .padrow #drop{order:-1}
 #start .g{color:var(--clean)}#start .y{color:var(--pocket)}#start .r{color:#ff8a7a}
 @media(max-width:374px){#ptext{font-size:10px;gap:4px;padding:0 7px}#ptext b{font-size:12px}#s-score{font-size:16px!important}}
 @media(max-height:700px){#start h2 br{display:none}#start{padding:10px 16px}#dailystart{margin-top:4px}}
+@media(max-height:700px){#msg{padding:10px 16px}#msg h2{font-size:36px;margin-bottom:4px}#final{font-size:18px;margin-bottom:4px}#msg .stats{font-size:14px;line-height:1.45;margin-bottom:10px}#msg pre{font-size:15px;margin:6px 0}#msg .bylink{margin-top:8px}#brief{padding:10px 16px}#brief h2{font-size:36px;margin-bottom:8px}#briefg{margin:10px 0 6px}#briefs{margin-bottom:12px}}
 @media(max-height:640px){#start p{font-size:14px;margin-bottom:8px}#start h2{font-size:38px;margin-bottom:10px}#start .homelink{left:2px;top:2px}.homelink .lg{display:none}.homelink .sm{display:inline}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.pop{animation:none!important}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-spin" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v4.5h-4.5"/></symbol><symbol id="i-fliplr" viewBox="0 0 24 24"><path d="M3 8h17l-4-4M21 16H4l4 4"/></symbol><symbol id="i-flipfb" viewBox="0 0 24 24"><path d="M8 21V4L4 8M16 3v17l4-4"/></symbol><symbol id="i-rotate" viewBox="0 0 24 24"><path d="M12 6l5 2.7v5.6L12 17l-5-2.7V8.700zM7 8.700l5 2.700 5-2.700M12 11.400V17M3 17c2 3 5.500 4.500 9 4.500s7-1.500 9-4.500M21 21v-4h-4"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 4L3.500 8.500 8 13M4 8.500h10a5.500 5.500 0 0 1 0 11H8"/></symbol><symbol id="i-restart" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.600-5.900M4 3v4.500h4.500"/></symbol><symbol id="i-view" viewBox="0 0 24 24"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.500l12 7.500-12 7.500z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol><symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3v12M6.500 10l5.500 5.500 5.500-5.500M4 21h16"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol><symbol id="i-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="i-u" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></symbol><symbol id="i-d" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8.500 15C6.500 13.500 5.500 11.700 5.500 9.500a6.500 6.500 0 0 1 13 0c0 2.200-1 4-3 5.500z"/></symbol></svg>
-<div id="progress" aria-label="Game status"><div id="pfill"></div><div id="ptext"><b id="s-score">0</b><span><span id="s-bl">Best</span> <b id="s-best">0</b></span><span>Layers <b id="s-lines">0</b></span><b id="s-time">0:00</b><span>Full <b id="s-pct">0%</b></span><span id="s-next">Next</span></div></div>
+<div id="progress" aria-label="Game status"><div id="pfill"></div><div id="ptext"><b id="s-score">0</b><span><span id="s-bl">Best</span> <b id="s-best">0</b></span><span><span id="s-ll">Layers</span> <b id="s-lines">0</b></span><b id="s-time">0:00</b><span id="s-full">Full <b id="s-pct">0%</b></span><span id="s-next">Next</span></div></div>
 <div id="wrap" class="not-started"><canvas id="game"></canvas>
 <div id="banner"><b></b><span></span></div><div id="hint"></div>
 <div class="legend"><span><i style="background:var(--clean)"></i>clean</span><span><i style="background:var(--pocket)"></i>pocket</span><span><i style="background:var(--sealed)"></i>sealed void</span></div>
@@ -139,10 +143,11 @@ body.hand-left .padrow #drop{order:-1}
 <div id="start"><a class="bylink homelink" href="https://blanservicesllc.com/" aria-label="BLAN Services home">‹ <span class="lg">BLAN Services home</span><span class="sm">Home</span></a><h2>Crate<br>Pit</h2>
 <p class="fortouch">Drag to move · tap to spin · swipe down or DROP to drop.</p><p class="formouse">Drag the crate where you want it and let go to drop it. Click to spin. Arrow keys and Space work too.</p>
 <p>Shadow shows the landing: <b class="g">green</b> clean, <b class="y">yellow</b> pocket, <b class="r">red</b> sealed void.</p>
-<p>Fill a whole layer and it vanishes. The first one only has 5 holes. How long can your run last?</p>
-<p>Undo any time: <b>the first 2 are free</b>.</p>
-<p class="go">Press Start below, or play today's pit:</p><button id="dailystart">Daily pit</button><p class="small">Same 30 crates for everyone. One try a day.</p><p class="small legal">By playing you agree to the <a href="https://blanservicesllc.com/cratepit/terms.html" target="_blank" rel="noopener">Terms of Use</a> and <a href="https://blanservicesllc.com/cratepit/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p></div>
-<div id="msg"><h2 id="msgtitle">Pit full!</h2><p id="final"></p><div class="stats" id="finalstats"></div><p id="endtip"></p><div class="endrow"><button class="primary" id="share" style="display:none">Share result</button><button class="primary" id="again">Play again</button><button id="dailyend">Daily pit</button></div><a class="bylink" href="https://blanservicesllc.com/">‹ BLAN Services home</a></div></div>
+<p>Fill a whole layer and it vanishes. <span id="lesson"></span>How long can your run last?</p>
+<p id="undoline">Undo any time: <b>the first 2 are free</b>.</p>
+<p class="go">Press Start below, or play today's pit:</p><button id="dailystart">Daily pit</button><p class="small" id="todayis">Same pit for everyone. One try a day.</p><p class="small legal">By playing you agree to the <a href="https://blanservicesllc.com/cratepit/terms.html" target="_blank" rel="noopener">Terms of Use</a> and <a href="https://blanservicesllc.com/cratepit/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p></div>
+<div id="brief"><p id="briefn"></p><h2 id="brieft"></h2><div id="briefp"></div><p id="briefg"></p><p class="small" id="briefs"></p><div class="endrow"><button class="primary" id="briefgo">Start</button><button id="briefhome">Main screen</button></div></div>
+<div id="msg"><h2 id="msgtitle">Pit full!</h2><p id="final"></p><div class="stats" id="finalstats"></div><p id="endtip"></p><div class="endrow"><button class="primary" id="share" style="display:none">Share result</button><button class="primary" id="again">Play again</button><button id="dailyend">Daily pit</button><button id="homeend">Main screen</button></div><a class="bylink" href="https://blanservicesllc.com/">‹ BLAN Services home</a></div></div>
 <div class="pad">
 <div class="padrow"><button id="spin"><svg class="i" aria-hidden="true"><use href="#i-spin"/></svg><span>Spin</span></button><button id="fliplr"><svg class="i" aria-hidden="true"><use href="#i-fliplr"/></svg><span>Flip L/R</span></button>
 <button id="flipfb"><svg class="i" aria-hidden="true"><use href="#i-flipfb"/></svg><span>Flip F/B</span></button><button id="rotate"><svg class="i" aria-hidden="true"><use href="#i-rotate"/></svg><span>Rotate view</span></button></div>
@@ -154,20 +159,32 @@ body.hand-left .padrow #drop{order:-1}
 <div class="askrow"><button id="askyes">Restart</button><button class="primary" id="askno">Keep playing</button></div></div></div>
 <div id="sheet">
 <a class="bylink homelink" href="https://blanservicesllc.com/">‹ BLAN Services home</a>
-<button class="primary" id="dailymenu">Daily pit</button>
+<div class="help" id="goalnow" style="display:none"></div><button class="primary" id="dailymenu">Daily pit</button><button id="homemenu">Main screen</button>
 <h2>Menu · How to play</h2>
-<div class="help"><b>With a mouse:</b> press on the pit, drag the crate where you want it and let go to drop it. Click to spin. Changed your mind? Right-click or press Esc before you let go and the crate goes back where you picked it up. Keys: arrows move, Space drops, R spins, F and G flip, C rotates the view, U undoes, P pauses.</div><div class="help" style="margin-top:8px"><b>On the pit, by touch:</b> tap to spin · swipe down to drop · pinch to zoom. Shadow = landing spot: <b class="g">green</b> clean, <b class="y">yellow</b> fillable pocket, <b class="r">red</b> sealed void. Drag on the pit to move, or use the on-screen buttons: Left / Right in the bottom corners, Back/Front down the side, DROP on your hand side (swap with the left/right-hand setting below). Fill a whole layer and it vanishes, so the working field stays on the same plane. The number on a crate is its layer height; crates deeper in the pit look darker. The little top-down map top-left shows your fullest layer: <b class="r">red squares</b> are the holes still needed (only holes reachable from above; sealed voids are ignored). Tap the minimap to expand it (pauses); Menu can switch it to iso red-voids or off. Tap the lightbulb for tips. Flip L/R tips the crate sideways; Flip F/B tips it forward/back — spin, flips and Rotate view pause the fall briefly so you can grasp the new orientation. Pause just pauses (no instructions) so you can bounce between Iso/Top and Rotate view to inspect the pit. There are no levels: it's a longest-run game, and the drop only creeps faster the more layers you clear. In Top view, dragging left/right/up/down always moves that way on screen, whatever corner orientation you're in. <b>Undo:</b> undo as often as you like. The first 2 are free, then each one costs a growing share of your score (5%, 10%, 15%, up to 50%). Undo takes back the last crate you placed (score, layers and streak go back too) and drops it again from the top — it works while playing and while paused. <b>Restart</b> starts a fresh run with 3 new undos.</div>
+<div class="help"><b>With a mouse:</b> press on the pit, drag the crate where you want it and let go to drop it. Click to spin. Changed your mind? Right-click or press Esc before you let go and the crate goes back where you picked it up. Keys: arrows move, Space drops, R spins, F and G flip, C rotates the view, U undoes, P pauses.</div><div class="help" style="margin-top:8px"><b>On the pit, by touch:</b> tap to spin · swipe down to drop · pinch to zoom. Shadow = landing spot: <b class="g">green</b> clean, <b class="y">yellow</b> fillable pocket, <b class="r">red</b> sealed void. Drag on the pit to move, or use the on-screen buttons: Left / Right in the bottom corners, Back/Front down the side, DROP on your hand side (swap with the left/right-hand setting below). Fill a whole layer and it vanishes, so the working field stays on the same plane. The number on a crate is its layer height; crates deeper in the pit look darker. The little top-down map top-left shows your fullest layer: <b class="r">red squares</b> are the holes still needed (only holes reachable from above; sealed voids are ignored). Tap the minimap to expand it (pauses); Menu can switch it to iso red-voids or off. Tap the lightbulb for tips. Flip L/R tips the crate sideways; Flip F/B tips it forward/back — spin, flips and Rotate view pause the fall briefly so you can grasp the new orientation. Pause just pauses (no instructions) so you can bounce between Iso/Top and Rotate view to inspect the pit. There are no levels: it's a longest-run game, and the drop only creeps faster the more layers you clear. In Top view, dragging left/right/up/down always moves that way on screen, whatever corner orientation you're in. <b>Undo:</b> undo as often as you like. The first 2 are free, then each one costs a growing share of your score (5%, 10%, 15%, up to 50%). Undo takes back the last crate you placed (score, layers and streak go back too) and drops it again from the top — it works while playing and while paused. <b>Restart</b> starts a fresh run with 2 new free undos.</div>
 <div class="help" style="margin-top:8px"><b>Streaks:</b> back-to-back <b class="g">green</b> landings build a clean streak — bonus points each time the crate also lands low in the pit (within a layer of the lowest spot), and clearing a layer with a streak going multiplies the layer points. Yellow, or a green landing high on a tower, holds your streak, red breaks it.</div>
-<div class="help" style="margin-top:8px"><b>Daily pit:</b> everyone gets the same pit and the same 30 crates each day, and one try. Highest score wins, so take your time. Leave whenever you like: your progress is saved until midnight. Undos work until the last crate lands, and cost the same for everyone.</div>
+<div class="help" style="margin-top:8px"><b>Daily pit:</b> a new shape and a new goal every day, the same for everyone, and one try. Hit the goal with crates to spare for bonus points. Solid ground in the middle of a pit is no wall: keep pushing and the crate goes across. Leave whenever you like: your progress is saved until midnight. Undos work until the last crate lands, and cost the same for everyone.</div>
 <div class="sheetrow"><button id="view2">View: Iso</button><button id="rotate2">Rotate view</button></div>
 <div class="toggles"><button id="handbtn">Right-hand controls</button></div>
 <div class="toggles"><button id="minimodebtn">Minimap: Fullest layer</button></div>
 <div class="toggles"><button id="soundbtn">Sound: Off</button><button id="vibebtn">Vibrate: Off</button></div>
-<button id="restart">Restart run</button>
+<button id="restart">Restart run</button><button id="lessonbtn">Play the easy learning run</button>
 <button class="primary" id="resume">Resume</button><div style="text-align:center"><a class="bylink" href="https://blanservicesllc.com/">‹ BLAN Services home</a></div><div class="help" id="countnote" style="margin-top:8px;text-align:center"></div><div class="help legal" style="margin-top:4px;text-align:center"><a href="https://blanservicesllc.com/cratepit/terms.html" target="_blank" rel="noopener">Terms of Use</a> · <a href="https://blanservicesllc.com/cratepit/privacy.html" target="_blank" rel="noopener">Privacy Policy</a></div></div>
 <script>
 'use strict';
-const W=5,D=5,H=11; // taller pit = more drop room/time
+let W=5,D=5;const H=11; // floor size changes with the daily pit; taller pit = more drop room/time
+/* The pit's floor plan. null = the normal square; otherwise rows of # (pit) and . (solid ground).
+   solid[y][x] is true where no crate can ever go. AREA = spaces in one layer. */
+let solid=null,AREA=25;
+const isOpen=(x,y)=>x>=0&&x<W&&y>=0&&y<D&&!(solid&&solid[y][x]);
+function setPit(rows){
+ solid=rows?rows.map(r=>[...r].map(c=>c!=='#')):null;
+ W=rows?rows[0].length:5;D=rows?rows.length:5;
+ AREA=0;for(let y=0;y<D;y++)for(let x=0;x<W;x++)if(isOpen(x,y))AREA++;
+}
+const layerFill=l=>{let n=0;for(const row of l)for(const v of row)if(v)n++;return n;};
+// W and D as they lie on screen: turning the view a quarter swaps them
+const viewDims=()=>corner%2?[D,W]:[W,D];
 const SHAPES=[
  {n:'Single',c:[[0,0,0]],col:'#f0b830'},
  {n:'Pair',c:[[0,0,0],[1,0,0]],col:'#e87a34'},
@@ -205,18 +222,47 @@ function emptyGrid(){return Array.from({length:H},()=>Array.from({length:D},()=>
    a new player feels clever before it gets hard. */
 const OPEN_HOLES=[[0,0],[2,1],[4,2],[1,3],[3,4]];
 const OPEN_QUEUE=[0,0,0,0,0,1,0,1,1,0,1,0]; // shape indexes: Single/Pair only
+/* That slow lesson is for new players. It stops for good once somebody has
+   vanished a layer (or already had a score that needs one); from then on a run
+   opens at a real pace, on a floor that is different every time. */
+let learning=false,replayLesson=false,openQueue=[];
+function hasLearned(){return recall('cratepit-learned')===1||best>=150;}
+/* A floor that is full except for gaps cut in the shapes of the given crates,
+   so there is always a way to clear it with exactly those. In a small pit where
+   they can't all fit, the last ones go without a gap. */
+const CRATE_COLS=['#c4965a','#b08248','#cda566','#a87642'];
+function gapFloor(shapes,rnd){
+ let g,fit=0,want=shapes.length;
+ for(let tries=1;fit<want;tries++){ // start over if the gaps did not all fit
+   if(tries%80===0)want--;
+   g=emptyGrid();fit=0;
+   for(let y=0;y<D;y++)for(let x=0;x<W;x++)if(isOpen(x,y))g[0][y][x]=CRATE_COLS[(x+y)%4];
+   for(const s of shapes.slice(0,want))for(let t=0;t<60;t++){
+     let c=SHAPES[s].c;for(let r=Math.floor(rnd()*4);r>0;r--)c=normalize(c.map(p=>[-p[1],p[0],0]));
+     const x=Math.floor(rnd()*W),y=Math.floor(rnd()*D);
+     if(c.every(p=>x+p[0]<W&&y+p[1]<D&&g[0][y+p[1]][x+p[0]])){c.forEach(p=>g[0][y+p[1]][x+p[0]]=null);fit++;break;}
+   }
+ }
+ return g;
+}
 function drawShape(){
- if(daily)return openIdx<DAILY_N?SHAPES[daily.queue[openIdx++]]:null;
- if(openIdx<OPEN_QUEUE.length)return SHAPES[OPEN_QUEUE[openIdx++]];
+ if(daily)return openIdx<daily.n?SHAPES[daily.queue[openIdx++]]:null;
+ if(openIdx<openQueue.length)return SHAPES[openQueue[openIdx++]];
  return randShape();
 }
 function openingGrid(){
- const g=emptyGrid(),cols=['#c4965a','#b08248','#cda566','#a87642'];
- for(let y=0;y<D;y++)for(let x=0;x<W;x++)
-   if(!OPEN_HOLES.some(([hx,hy])=>hx===x&&hy===y))g[0][y][x]=cols[(x+y)%cols.length];
- return g;
+ if(learning){
+   openQueue=OPEN_QUEUE;const g=emptyGrid();
+   for(let y=0;y<D;y++)for(let x=0;x<W;x++)
+     if(!OPEN_HOLES.some(([hx,hy])=>hx===x&&hy===y))g[0][y][x]=CRATE_COLS[(x+y)%4];
+   return g;
+ }
+ openQueue=Array.from({length:3+Math.floor(Math.random()*2)},()=>SHAPES.indexOf(randShape()));
+ return gapFloor(openQueue,Math.random);
 }
 function speedFor(){
+ if(daily&&!daily.old)return 900; // steady: the day's goal is the test, not the clock
+ if(!learning&&!daily)return Math.max(380,900-lines*30-Math.floor(locks/40)*10);
  // slower than before -> current 1300ms by layer 2-3 -> original ~900ms deep
  if(lines===0)return 1700;
  if(lines===1)return 1500;
@@ -267,7 +313,7 @@ function scorePop(text,cls){
 const calm=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
 let slabs=[],shake=0,off={x:0,y:0,z:0}; // visual only: never read by the rules
 function slide(x,y,z){if(x==null||calm)off={x:0,y:0,z:0};else off={x:off.x+x,y:off.y+y,z:off.z+z};}
-function lowestColumn(){let m=H;for(let y=0;y<D;y++)for(let x=0;x<W;x++){let h=0;for(let z=H-1;z>=0;z--)if(grid[z][y][x]){h=z+1;break;}m=Math.min(m,h);}return m;}
+function lowestColumn(){let m=H;for(let y=0;y<D;y++)for(let x=0;x<W;x++){if(!isOpen(x,y))continue;let h=0;for(let z=H-1;z>=0;z--)if(grid[z][y][x]){h=z+1;break;}m=Math.min(m,h);}return m;}
 function puff(x,y,n,cols,pow){
  if(calm)return;
  for(let i=0;i<n&&particles.length<260;i++)particles.push({x,y,vx:(Math.random()-.5)*pow,vy:-Math.random()*pow*.7,life:.35+Math.random()*.4,col:cols[i%cols.length],r:1.5+Math.random()*2.5,a:Math.random()*6});
@@ -288,7 +334,7 @@ function burstLayers(zs){
  shake=calm?0:7;
  for(const z of zs){
    slabs.push({z,life:.45,max:.45});
-   if(view==='iso')for(let y=0;y<D;y++)for(let x=0;x<W;x++)puff(...scenePoint(x,y,z+.5),4,[grid[z][y][x],'#e9d9b6','#8a6236'],260);
+   if(view==='iso')for(let y=0;y<D;y++)for(let x=0;x<W;x++)if(isOpen(x,y))puff(...scenePoint(x,y,z+.5),4,[grid[z][y][x],'#e9d9b6','#8a6236'],260);
  }
 }
 const mouseFirst=matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -297,21 +343,38 @@ const HINTS=[mouseFirst?'Drag the crate, let go to drop · click to spin':'Drag 
              (mouseFirst?'Let go to drop, or press Space':'Swipe down or hit DROP')+' · fill a whole layer and it vanishes'];
 function updateHint(){
  const el=$('hint');
+ if(daily&&!daily.old&&started&&!over&&!locks){el.textContent=daily.line;el.classList.add('show');clearTimeout(hintTimer);hintTimer=setTimeout(()=>el.classList.remove('show'),6000);return;}
  if(!started||hintsSeen||locks>=HINTS.length||over){el.classList.remove('show');
    if(!hintsSeen&&locks>=HINTS.length){hintsSeen=true;localStorage.setItem('cratepit2-hints','1');}return;}
  el.textContent=HINTS[locks];el.classList.add('show');
  clearTimeout(hintTimer);hintTimer=setTimeout(()=>el.classList.remove('show'),6000);
 }
 function cells(p){return p.cells.map(c=>[p.x+c[0],p.y+c[1],p.z+c[2]])}
-function collides(p){return cells(p).some(([x,y,z])=>x<0||x>=W||y<0||y>=D||z<0||(z<H&&grid[z][y][x]))}
+function collides(p){return cells(p).some(([x,y,z])=>!isOpen(x,y)||z<0||(z<H&&grid[z][y][x]))}
 function spawn(){
  const s=nextShape||drawShape(); nextShape=drawShape();freshTurns();
  piece={shape:s,cells:s.c.map(c=>c.slice()),x:1,y:1,z:H-1};
  // center-ish: shift so shape fits
- while(collides(piece)&&piece.x>0)piece.x--;
- while(collides(piece)&&piece.y>0)piece.y--;
+ if(W===5&&D===5&&!solid){
+   while(collides(piece)&&piece.x>0)piece.x--;
+   while(collides(piece)&&piece.y>0)piece.y--;
+ }else placeSpawn();
  if(collides(piece)){gameOver()}
  sync();
+}
+/* Shaped pits: start as close to the middle as the crate fits, lying as drawn if
+   it can, spun a quarter if not, stood on end only when no flat spot is wide enough. */
+function placeSpawn(){
+ const flat=piece.cells,spun=normalize(flat.map(c=>[-c[1],c[0],c[2]])),up=q=>normalize(q.map(c=>[c[2],c[1],-c[0]]));
+ for(const cs of [flat,spun,up(flat),up(spun)]){
+   let at=null,near=1e9;
+   for(let y=0;y<D;y++)for(let x=0;x<W;x++){
+     const t={...piece,cells:cs,x,y};if(collides(t))continue;
+     let far=0;for(const c of cs)far+=Math.abs(2*(x+c[0])-W+1)+Math.abs(2*(y+c[1])-D+1);
+     if(far<near){near=far;at=t;}
+   }
+   if(at){piece=at;return;}
+ }
 }
 function normalize(cs){
  const mx=Math.min(...cs.map(c=>c[0])),my=Math.min(...cs.map(c=>c[1])),mz=Math.min(...cs.map(c=>c[2]));
@@ -328,10 +391,15 @@ function tryTransform(fn){
  }
  piece=old;return false;
 }
-function move(dx,dy){
+/* One step. Solid ground inside a shaped pit is no dead end: the crate is carried
+   across it to the next spot where it fits, but never through other crates. */
+function move(dx,dy,most){
  if(locked())return;
- const t={...piece,x:piece.x+dx,y:piece.y+dy};
- if(!collides(t)){piece=t;slide(-dx,-dy,0);draw()}
+ for(let k=1;k<=(solid?most||Math.max(W,D):1);k++){
+   const t={...piece,x:piece.x+dx*k,y:piece.y+dy*k};
+   if(!collides(t)){piece=t;slide(-dx*k,-dy*k,0);draw();return;}
+   if(cells(t).some(([x,y,z])=>isOpen(x,y)&&z<H&&grid[z][y][x]))return;
+ }
 }
 function landingZ(){
  let z=piece.z;
@@ -377,8 +445,9 @@ function lock(){
  // full layers first, remove them all at once (adjacent, separated, or
  // non-bottom alike), let everything above settle down preserving order,
  // and pad the top with fresh empty layers.
- const gone=[];grid.forEach((l,z)=>{if(l.every(row=>row.every(v=>v)))gone.push(z)});
- const kept=grid.filter(layer=>!layer.every(row=>row.every(v=>v)));
+ const stay=daily&&daily.goal==='blueprint'; // building to a plan: nothing vanishes
+ const gone=[];if(!stay)grid.forEach((l,z)=>{if(layerFill(l)===AREA)gone.push(z)});
+ const kept=grid.filter((l,z)=>!gone.includes(z));
  const cleared=H-kept.length;
  if(cleared){
    burstLayers(gone);
@@ -390,6 +459,7 @@ function lock(){
  if(kind==='clean'&&low){streak++;comboBonus=Math.min(streak-1,10)*5;}
  else if(kind==='sealed')streak=0;
  const firstClear=cleared&&lines===0;
+ if(cleared&&!hasLearned())store('cratepit-learned',1);
  if(cleared){
    lines+=cleared;streak+=cleared;
    const mult=1+Math.min(streak,10)*0.1; // streak multiplies layer points
@@ -409,7 +479,11 @@ function lock(){
  dropMs=speedFor(); // easy-start curve: slow -> current by layer 2-3 -> original deep
  if(!daily&&score>best){best=score;localStorage.setItem('cratepit2-best',best)}
  updateHint();
- if(daily){daily.marks+=cleared?'L':kind[0];if(locks>=DAILY_N){finishDaily();return;}}
+ if(daily){
+   daily.marks+=cleared>1&&daily.goal==='double'?'D':cleared?'L':kind[0];
+   const g=goalState();
+   if(g.met||g.lost||locks>=daily.n){finishDaily(g.met);return;}
+ }
  spawn();if(daily&&!over)saveDaily();
  draw();
 }
@@ -432,18 +506,18 @@ const END_TIPS=['Rotate the view before you drop: holes behind tall stacks show 
 if(mouseFirst)END_TIPS.push('Changed your mind while dragging? Right-click or press Esc and the crate goes back.');
 function endTip(){
  const i=(recall('cratepit-tip')||0)%END_TIPS.length;store('cratepit-tip',i+1);
- $('endtip').innerHTML='<b>Tip:</b> '+(!daily&&lines===0?'Fill the 5 holes in the floor first: one full layer and it vanishes.':bestStreak<2&&locks>8?'Aim for a green shadow. Yellow leaves a pocket, red seals a hole you can\'t reach.':END_TIPS[i]);
+ $('endtip').innerHTML='<b>Tip:</b> '+(learning&&lines===0?'Fill the 5 holes in the floor first: one full layer and it vanishes.':bestStreak<2&&locks>8?'Aim for a green shadow. Yellow leaves a pocket, red seals a hole you can\'t reach.':END_TIPS[i]);
 }
 function gameOver(){
- if(daily){finishDaily();return;}
- $('msgtitle').textContent='Pit full!';$('again').textContent='Play again';$('share').style.display='none';$('dailyend').style.display='';dailyLabels();
+ if(daily){finishDaily(false);return;}
+ $('msgtitle').textContent='Pit full!';$('again').textContent='Play again';$('homeend').style.display='';$('share').style.display='none';$('dailyend').style.display='';dailyLabels();
  over=true;$('wrap').classList.add('is-over');$('banner').classList.remove('show');updateHint();
  const newBest=score>bestAtStart&&bestAtStart>0;
  $('final').textContent=(newBest?'New best! ':'')+'Score '+score;
  let filled=0,fullest=0;
- for(let z=0;z<H;z++){let n=0;for(const row of grid[z])for(const v of row)if(v)n++;filled+=n;fullest=Math.max(fullest,n);}
- const pitPct=Math.round(filled/(W*D*H)*100),layerPct=Math.round(fullest/(W*D)*100);
- const need=W*D-fullest;
+ for(const l of grid){const n=layerFill(l);filled+=n;fullest=Math.max(fullest,n);}
+ const pitPct=Math.round(filled/(AREA*H)*100),layerPct=Math.round(fullest/AREA*100);
+ const need=AREA-fullest;
  const soClose=lines>0&&need>0&&need<=6?'So close! Your fullest layer needed only <b>'+need+' more space'+(need===1?'':'s')+'</b>!<br>':'';
  const toBest=bestAtStart>score?' · <b>'+(bestAtStart-score)+' pts</b> from your best':'';
  $('finalstats').innerHTML='Best <b>'+best+'</b> · Layers cleared <b>'+lines+'</b><br>'+
@@ -474,17 +548,19 @@ function tempPause(ms){
 function startGame(){
  if(started||over)return;
  started=true;paused=false;acc=0;$('wrap').classList.remove('not-started');
- $('start').style.display='none';setPause('Pause');
+ $('start').style.display='none';$('brief').style.display='none';setPause('Pause');
  updateHint();draw();
 }
 function restart(startNow){
- grid=daily?daily.grid.map(l=>l.map(r=>r.slice())):openingGrid();score=0;lines=0;dropMs=1700;openIdx=0;acc=0;undoUsed=0;undoStack=[];over=false;nextShape=null;runMs=0;
- streak=0;bestStreak=0;locks=0;bag=[];lastDrawn=null;particles=[];slabs=[];bestAtStart=best;$('wrap').classList.remove('is-over');
+ setPit(daily?daily.rows:null);learning=!daily&&(replayLesson||!hasLearned());if(startNow!==false)replayLesson=false;
+ bag=[];lastDrawn=null;grid=daily?daily.grid.map(l=>l.map(r=>r.slice())):openingGrid();score=0;lines=0;locks=0;dropMs=speedFor();openIdx=0;acc=0;undoUsed=0;undoStack=[];over=false;nextShape=null;runMs=0;
+ streak=0;bestStreak=0;particles=[];slabs=[];bestAtStart=best;$('wrap').classList.remove('is-over');
  clearTempPause();
  started=startNow!==false;paused=!started;
+ setBtn('restart2',daily?'Quit':'Restart',daily?'l':'restart');$('restart').style.display=daily?'none':'';$('goalnow').style.display=daily?'':'none';if(daily)$('goalnow').innerHTML='<b>'+pitTitle()+(daily.old?'':': '+daily.name)+'.</b> '+goalLine();
  $('banner').classList.remove('show');
  $('msg').style.display='none';
- $('start').style.display=started?'none':'flex';$('wrap').classList.toggle('not-started',!started);
+ $('start').style.display=started||daily?'none':'flex';$('brief').style.display='none';$('lesson').textContent=learning?'The first one only has 5 holes. ':'';$('undoline').style.display=learning?'':'none';$('wrap').classList.toggle('not-started',!started);
  setPause(started?'Pause':'Start');
  sheetOpen=false;const sh=$('sheet');if(sh)sh.classList.remove('open');
  tipsOpen=false;const tp=$('tips');if(tp)tp.classList.remove('open');
@@ -501,10 +577,9 @@ let miniExpanded=false,miniPrevPaused=true;
 function voidCells(){const out=[];for(let y=0;y<D;y++)for(let x=0;x<W;x++){let top=-1;for(let z=H-1;z>=0;z--)if(grid[z][y][x]){top=z;break;}for(let z=0;z<top;z++)if(!grid[z][y][x])out.push({x,y,z});}return out;}
 function minimapInfo(){
  let bestZ=0,bestN=-1;
- for(let z=0;z<H;z++){let n=0;for(const row of grid[z])for(const v of row)if(v)n++;
-   if(n<W*D&&n>bestN){bestN=n;bestZ=z;}}
+ for(let z=0;z<H;z++){const n=layerFill(grid[z]);if(n<AREA&&n>bestN){bestN=n;bestZ=z;}}
  const holes=[];
- for(let y=0;y<D;y++)for(let x=0;x<W;x++)if(!grid[bestZ][y][x]){
+ for(let y=0;y<D;y++)for(let x=0;x<W;x++)if(isOpen(x,y)&&!grid[bestZ][y][x]){
    let covered=false;for(let z=bestZ+1;z<H;z++)if(grid[z][y][x])covered=true;
    holes.push({x,y,covered});
  }
@@ -512,13 +587,13 @@ function minimapInfo(){
 }
 function drawMinimap(){
  const c=$('minimap');if(!c||!grid)return null;
- const info=minimapInfo(),size=300,cell=size/W;
+ const info=minimapInfo(),size=300,[vw,vd]=viewDims(),cell=size/Math.max(vw,vd),mx=(size-vw*cell)/2,my=(size-vd*cell)/2;
  const wrap=$('minimapwrap');if(wrap){wrap.classList.toggle('off',minimode==='off');wrap.classList.toggle('turned',view==='iso'&&minimode==='layer');}
  if(minimode==='off')return info;
  if(c.width!==size){c.width=size;c.height=size;}
  const g=c.getContext('2d');g.clearRect(0,0,size,size);
  if(minimode==='voids'){
-   const voids=voidCells(),tw=size/8.6,th=tw*0.5,ch=th*0.55,ox=size/2,oy=size*0.52; // fits full iso pit incl. bottom corner + tall stacks
+   const voids=voidCells(),tw=size/(1.72*(W+D)/2),th=tw*0.5,ch=th*0.55,ox=size/2+(vd-vw)*tw/4,oy=size*0.52; // fits full iso pit incl. bottom corner + tall stacks
    const iso=(x,y,z)=>{const[vx,vy]=rotCell(x,y);return[ox+(vx-vy)*tw/2,oy+(vx+vy)*th/2-z*ch];};
    // faint filled stack
    const filled=[];for(let z=0;z<H;z++)for(let y=0;y<D;y++)for(let x=0;x<W;x++)if(grid[z][y][x])filled.push({x,y,z});
@@ -536,34 +611,44 @@ function drawMinimap(){
  // In the Iso view a corner of the pit faces you, so the map is turned the same way: near corner at the bottom.
  g.save();
  if(view==='iso'){g.translate(size/2,size/2);g.rotate(Math.PI/4);g.scale(Math.SQRT1_2,Math.SQRT1_2);g.translate(-size/2,-size/2);}
+ const plan=daily&&daily.goal==='blueprint'?daily.plan:null;
  for(let y=0;y<D;y++)for(let x=0;x<W;x++){
+   if(!isOpen(x,y))continue;
    const[vx,vy]=rotCell(x,y),filled=!!grid[info.z][y][x];
+   if(plan){ // how many more crates high each space still has to go
+     let n=0;for(let z=0;z<plan[y][x];z++)if(!grid[z][y][x])n++;
+     g.fillStyle=n?'#2f7fd6':'#5d8069';g.fillRect(mx+vx*cell+2,my+vy*cell+2,cell-4,cell-4);
+     if(n){const cx=mx+(vx+.5)*cell,cy=my+(vy+.5)*cell;g.save();g.translate(cx,cy);if(view==='iso')g.rotate(-Math.PI/4);
+       g.fillStyle='#fff';g.font='800 '+Math.round(cell*.62)+'px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText(n,0,2);g.restore();}
+     continue;
+   }
    const hole=info.holes.find(hh=>hh.x===x&&hh.y===y);
    g.fillStyle=filled?'#5d8069':(hole&&hole.covered?'#26382e':'#ff5a48'); // sealed/unreachable holes disregarded, not red
-   g.fillRect(vx*cell+2,vy*cell+2,cell-4,cell-4);
+   g.fillRect(mx+vx*cell+2,my+vy*cell+2,cell-4,cell-4);
    g.strokeStyle='rgba(29,46,36,.5)';g.lineWidth=2;
-   g.strokeRect(vx*cell+2,vy*cell+2,cell-4,cell-4);
+   g.strokeRect(mx+vx*cell+2,my+vy*cell+2,cell-4,cell-4);
  }
  if(piece&&!over){ // where the falling crate lands, if in this layer
    const lz=landingZ();
    g.strokeStyle='#ffd94d';g.lineWidth=6;
-   for(const[x,y,z]of cells({...piece,z:lz}))if(z===info.z){
+   for(const[x,y,z]of cells({...piece,z:lz}))if(plan||z===info.z){
      const[vx,vy]=rotCell(x,y);
-     g.strokeRect(vx*cell+5,vy*cell+5,cell-10,cell-10);
+     g.strokeRect(mx+vx*cell+5,my+vy*cell+5,cell-10,cell-10);
    }
  }
  g.restore();
+ if(plan){$('minilabel').textContent='Crates'+(miniExpanded?' ':'\n')+'to go'+(miniExpanded?' · tap to shrink':'');return info;}
  $('minilabel').textContent='Layer '+(info.z+1)+(miniExpanded?' · ':'\n')+info.reachable+(info.reachable===1?' hole':' holes')+(miniExpanded?' · tap to shrink':'');
  return info;
 }
 function sync(){
  // All top information condensed to ONE line; blue fill = fullest layer %.
  let fullest=0;
- if(grid)for(let z=0;z<H;z++){let n=0;for(const row of grid[z])for(const v of row)if(v)n++;fullest=Math.max(fullest,n);}
- const pct=Math.round(fullest/(W*D)*100);
- $('pfill').style.width=pct+'%';
+ if(grid)for(const l of grid)fullest=Math.max(fullest,layerFill(l));
+ const pct=Math.round(fullest/AREA*100),goal=daily&&!daily.old?goalState():null;
+ $('pfill').style.width=(goal?Math.round(goal.part*100):pct)+'%';
  {const left=FREE_UNDOS-undoUsed,say=left>0?'Undo: '+left+' free left':'Undo: costs '+undoPct()+'% of your score';setBtn('undo',left>0?'Undo '+left:'−'+undoPct()+'%');$('undo').title=say;$('undo').setAttribute('aria-label',say);}$('undo').disabled=(daily&&over)||!(started&&undoStack.length);
- $('s-score').textContent=score;$('s-bl').textContent=daily?'Left':'Best';$('s-best').textContent=daily?DAILY_N-locks:best;$('s-lines').textContent=lines;
+ $('s-score').textContent=score;$('s-bl').textContent=daily?'Left':'Best';$('s-best').textContent=daily?daily.n-locks:best;$('s-ll').textContent=goal?goal.word:'Layers';$('s-lines').textContent=goal?goal.count:lines;$('s-full').style.display=goal?'none':'';
  $('s-time').textContent=fmtTime(runMs);$('s-pct').textContent=pct+'%';
  if(!nextShape&&$('s-next').title!=='none'){$('s-next').title='none';$('s-next').textContent='Last';}
  if(nextShape&&$('s-next').title!==nextShape.n){
@@ -586,6 +671,7 @@ function shadowInfo(){
  const lz=landingZ();
  const after=grid.map(layer=>layer.map(row=>row.slice()));
  for(const [x,y,z] of cells({...piece,z:lz}))if(z<H)after[z][y][x]='#000000';
+ if(daily&&daily.goal==='roof'&&overLine(after))return{kind:'sealed',line:'#ff5a48',fill:'rgba(255,90,72,.55)',over:true};
  const before=roofedVoids(grid);
  const fresh=[...roofedVoids(after)].filter(k=>!before.has(k))
    .map(k=>k.split(',').map(Number));
@@ -593,7 +679,7 @@ function shadowInfo(){
  const sealed=fresh.some(([x,y,z])=>
    [[1,0],[-1,0],[0,1],[0,-1]].every(([dx,dy])=>{
      const nx=x+dx,ny=y+dy;
-     return nx<0||nx>=W||ny<0||ny>=D||after[z][ny][nx];
+     return !isOpen(nx,ny)||after[z][ny][nx];
    }));
  return sealed?{kind:'sealed',line:'#ff5a48',fill:'rgba(255,90,72,.55)'}
               :{kind:'pocket',line:'#ffd93d',fill:'rgba(255,217,61,.5)'};
@@ -671,27 +757,65 @@ function drawIso(w,h){
  // more from above. Scene extents in tile-widths: width = (W+D)/2 = 5,
  // height = H*0.627 (stack) + 3.3 (floor). Fitted at 93% so the pit is
  // zoomed out a bit more, with the close corner still down by the buttons.
- const sceneH=H*0.627+3.3;
- const tw=Math.min((w-14)/5,(h-14)/sceneH)*0.93, th=tw*0.66, ch=th*0.95;
+ const [vw,vd]=viewDims(),wide=(vw+vd)/2,deep=(vw+vd)*.33,sceneH=H*0.627+deep;
+ const tw=Math.min((w-14)/wide,(h-14)/sceneH)*0.93, th=tw*0.66, ch=th*0.95;
  // Anchor the corner facing the player almost all the way down to the
- // buttons (front corner P(W,D,0) sits 6px above the canvas bottom), so
+ // buttons (front corner P(vw,vd,0) sits 6px above the canvas bottom), so
  // the crate has the longest possible fall on screen.
- const ox=w/2, oy=h-6-3.3*tw;
+ const ox=w/2+(vd-vw)*tw/4, oy=h-6-deep*tw;
  const P=(x,y,z)=>[ox+(x-y)*tw/2, oy+(x+y)*th/2-z*ch]; // view-space point
  isoGeo=P;
- // timber-shored back walls: one plank per layer, darker toward the bottom
- for(let z=0;z<H;z++){
-   const lit=.55+.45*z/H,odd=z%2?1:.93;
-   poly([P(0,0,z),P(W,0,z),P(W,0,z+1),P(0,0,z+1)],shade('#5a4a34',lit*odd),'rgba(15,20,14,.55)',1);
-   poly([P(0,0,z),P(0,D,z),P(0,D,z+1),P(0,0,z+1)],shade('#4a3d2c',lit*odd),'rgba(15,20,14,.55)',1);
+ const pit=[]; // which on-screen spots are pit and which are solid ground
+ for(let y=0;y<vd;y++)pit.push(Array(vw).fill(false));
+ for(let y=0;y<D;y++)for(let x=0;x<W;x++)if(isOpen(x,y)){const[a,b]=rotCell(x,y);pit[b][a]=true;}
+ const isPit=(x,y)=>x>=0&&x<vw&&y>=0&&y<vd&&pit[y][x];
+ // solid ground around and inside a shaped pit
+ for(let y=0;y<vd;y++)for(let x=0;x<vw;x++)if(!pit[y][x]){
+   poly([P(x,y,0),P(x+1,y,0),P(x+1,y+1,0),P(x,y+1,0)],'#2b4335','#3d5a48',1);
+   ctx.strokeStyle='#3d5a48';ctx.lineWidth=1.4;ctx.beginPath();
+   for(const t of [.33,.67]){ctx.moveTo(...P(x+t,y,0));ctx.lineTo(...P(x,y+t,0));ctx.moveTo(...P(x+1,y+t,0));ctx.lineTo(...P(x+t,y+1,0));}
+   ctx.stroke();
  }
- // upright posts
+ // timber-shored back walls: one plank per layer, darker toward the bottom.
+ // A wall that would stand in front of another part of the pit is left out.
+ const walls=[];
+ for(let y=0;y<vd;y++)for(let x=0;x<vw;x++)if(pit[y][x])for(const left of [false,true]){
+   if(left?isPit(x-1,y):isPit(x,y-1))continue;
+   let hides=false;
+   for(let b=0;b<vd;b++)for(let a=0;a<vw;a++)if(pit[b][a]&&a+b<x+y&&Math.abs((a-b)-(left?x-y-.5:x-y+.5))<=1)hides=true;
+   if(!hides)walls.push([x,y,left]);
+ }
+ walls.sort((a,b)=>a[0]+a[1]-b[0]-b[1]);
+ for(const [x,y,left] of walls){
+   const e=left?[x,y+1]:[x+1,y];
+   for(let z=0;z<H;z++){
+     const lit=.55+.45*z/H,odd=z%2?1:.93;
+     poly([P(x,y,z),P(...e,z),P(...e,z+1),P(x,y,z+1)],shade(left?'#4a3d2c':'#5a4a34',lit*odd),null);
+     ctx.strokeStyle='rgba(15,20,14,.55)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(...P(x,y,z+1));ctx.lineTo(...P(...e,z+1));ctx.stroke();
+   }
+ }
+ // upright posts wherever a wall starts, ends or turns
  ctx.strokeStyle='#2c2519';ctx.lineWidth=Math.max(3,tw*.09);ctx.lineCap='round';
- for(const [a,b] of [[0,0],[W,0],[0,D]]){ctx.beginPath();ctx.moveTo(...P(a,b,0));ctx.lineTo(...P(a,b,H));ctx.stroke();}
+ const ends={};
+ for(const [x,y,left] of walls)for(const q of [[x,y],left?[x,y+1]:[x+1,y]]){const k=q.join();(ends[k]=ends[k]||{q,l:0,r:0})[left?'l':'r']++;}
+ for(const k in ends){const e=ends[k];if(e.l===2&&!e.r||e.r===2&&!e.l)continue;
+   ctx.beginPath();ctx.moveTo(...P(...e.q,0));ctx.lineTo(...P(...e.q,H));ctx.stroke();}
  ctx.lineCap='butt';
  // packed-earth floor
- for(let y=0;y<D;y++)for(let x=0;x<W;x++)
+ for(let y=0;y<vd;y++)for(let x=0;x<vw;x++)if(pit[y][x])
    poly([P(x,y,0),P(x+1,y,0),P(x+1,y+1,0),P(x,y+1,0)],(x+y)%2?'#6d5a3f':'#786448','rgba(35,26,14,.7)',1);
+ // outline of the pit at height z: the edges behind it, or the ones facing you
+ const outline=(z,front,rim)=>{ // rim: only the edges no crate can stand in front of
+   ctx.beginPath();
+   for(let y=0;y<vd;y++)for(let x=0;x<vw;x++)if(pit[y][x]){
+     const es=front?[!isPit(x,y+1)&&[x,y+1,x+1,y+1],!isPit(x+1,y)&&[x+1,y,x+1,y+1]]:[!isPit(x,y-1)&&[x,y,x+1,y],!isPit(x-1,y)&&[x,y,x,y+1]];
+     for(const e of es)if(e&&(!rim||(e[1]===vd&&e[3]===vd)||(e[0]===vw&&e[2]===vw))){ctx.moveTo(...P(e[0],e[1],z));ctx.lineTo(...P(e[2],e[3],z));}
+   }
+   ctx.stroke();
+ };
+ const roof=daily&&daily.goal==='roof'?daily.roof:0,plan=daily&&daily.goal==='blueprint'?daily.plan:null;
+ if(solid){ctx.strokeStyle='rgba(216,189,138,.55)';ctx.lineWidth=1.6;outline(0,false);ctx.strokeStyle='#d8bd8a';ctx.lineWidth=2.4;outline(0,true);}
+ if(roof){ctx.strokeStyle='#ff5a48';ctx.lineWidth=2.6;outline(roof,false);}
  const at=(f,u,v)=>{ // point inside a face; u,v run 0..1
    const a=f[0],b=f[1],c=f[2],d=f[3];
    return[(a[0]*(1-u)+b[0]*u)*(1-v)+(d[0]*(1-u)+c[0]*u)*v,(a[1]*(1-u)+b[1]*u)*(1-v)+(d[1]*(1-u)+c[1]*u)*v];
@@ -703,7 +827,7 @@ function drawIso(w,h){
    poly(quad(f,.15,.15,.85,.85),shade(col,.74),null);
    poly([at(f,.15,.72),at(f,.72,.15),at(f,.85,.15),at(f,.85,.28),at(f,.28,.85),at(f,.15,.85)],shade(col,.95),null);
  };
- const filledAt=(x,y,z)=>x>=0&&x<W&&y>=0&&y<D&&z<H&&grid[z][y][x];
+ const filledAt=(x,y,z)=>isOpen(x,y)&&z<H&&grid[z][y][x];
  const cube=(x,y,z,col,alpha,label,falling)=>{
    let hideL=false,hideR=false;
    if(!falling){ // skip faces another crate covers
@@ -713,10 +837,19 @@ function drawIso(w,h){
    const [tx,ty]=falling?rotCell(x+off.x,y+off.y):rotCell(x,y);
    if(falling)z+=off.z;
    const t=[P(tx,ty,z+1),P(tx+1,ty,z+1),P(tx+1,ty+1,z+1),P(tx,ty+1,z+1)];
-   const depth=falling?1.04:.8+.2*Math.min(z,5)/5; // deeper crates sit in shade
-   const c=mixHex(col,'#7a5230',.16);
+   if(alpha<1){ // a space the blueprint still wants filled
+     const l=[P(tx,ty+1,z+1),P(tx+1,ty+1,z+1),P(tx+1,ty+1,z),P(tx,ty+1,z)],q=[P(tx+1,ty+1,z+1),P(tx+1,ty,z+1),P(tx+1,ty,z),P(tx+1,ty+1,z)];
+     for(const f of [l,q])poly(f,'rgba(70,150,235,.10)','rgba(130,195,255,.55)',1);
+     poly(t,label?'rgba(90,170,250,.30)':null,'rgba(150,208,255,.8)',1.2);return;
+   }
+   const gold=col===GOLD,depth=falling?1.04:.8+.2*Math.min(z,5)/5; // deeper crates sit in shade
+   const c=gold?GOLD:mixHex(col,'#7a5230',.16);
    if(!hideL)side([P(tx,ty+1,z+1),P(tx+1,ty+1,z+1),P(tx+1,ty+1,z),P(tx,ty+1,z)],shade(c,.62*depth));
    if(!hideR)side([P(tx+1,ty+1,z+1),P(tx+1,ty,z+1),P(tx+1,ty,z),P(tx+1,ty+1,z)],shade(c,.82*depth));
+   if(gold&&!falling){ // gold crates carry a star on the side, so a buried one still shows
+     ctx.fillStyle='#5b3a00';ctx.font=`${tw*.42}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';
+     if(!hideL)ctx.fillText('\u2605',...P(tx+.5,ty+1,z+.48));if(!hideR)ctx.fillText('\u2605',...P(tx+1,ty+.5,z+.48));
+   }
    if(!falling&&label==null)return; // top is covered by the crate above
    const top=shade(mixHex(c,'#fff0cf',.2),1.06*depth),dark=shade(top,.74);
    poly(t,top,shade(top,.42),1.4);
@@ -756,6 +889,12 @@ function drawIso(w,h){
      const exposed=z===H-1||!grid[z+1][y][x];
      items.push([x,y,z,grid[z][y][x],1,exposed?z+1:null]);
    }
+ // a hole with pit all round it: a stone pillar level with the lowest crate beside it, so it is never lost behind the stack
+ if(solid)for(let y=1;y<D-1;y++)for(let x=1;x<W-1;x++)if(!isOpen(x,y)&&isOpen(x-1,y)&&isOpen(x+1,y)&&isOpen(x,y-1)&&isOpen(x,y+1)){
+   let up=0;while(up<H&&grid[up][y-1][x]&&grid[up][y+1][x]&&grid[up][y][x-1]&&grid[up][y][x+1])up++;
+   for(let z=0;z<up;z++)items.push([x,y,z,'#46604f',1,z===up-1?'':null]);
+ }
+ if(plan)for(let y=0;y<D;y++)for(let x=0;x<W;x++)for(let z=0;z<plan[y][x];z++)if(!grid[z][y][x])items.push([x,y,z,'#4a96eb',.3,z===plan[y][x]-1]);
  if(piece&&!over)for(const [x,y,z] of cells(piece))if(z<H)items.push([x,y,z,piece.shape.col,1,null,true]);
  items.sort((a,b)=>{
    const [ax,ay]=rotCell(a[0],a[1]),[bx,by]=rotCell(b[0],b[1]);
@@ -786,10 +925,9 @@ function drawIso(w,h){
      ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
    }
  }
- // pit rim at z=0
- ctx.strokeStyle='#d8bd8a';ctx.lineWidth=2.4;ctx.beginPath();
- let rim=[P(0,D,0),P(W,D,0),P(W,0,0)];
- ctx.moveTo(...rim[0]);ctx.lineTo(...rim[1]);ctx.lineTo(...rim[2]);ctx.stroke();
+ // pit rim at z=0, and the front of the low-roof line
+ ctx.strokeStyle='#d8bd8a';ctx.lineWidth=2.4;outline(0,true,true);
+ if(roof){ctx.strokeStyle='#ff5a48';ctx.lineWidth=2.6;ctx.setLineDash([8,5]);outline(roof,true);ctx.setLineDash([]);}
 }
 /* Drop streaks and the flash where a layer vanished. */
 function drawSlabs(P){
@@ -800,14 +938,20 @@ function drawSlabs(P){
      poly([P(tx,ty+1,z0+1),P(tx+1,ty,z0+1),P(tx+1,ty,z1+1),P(tx,ty+1,z1+1)],`rgba(255,236,190,${a*.3})`,null);
    }else{
      const z=q.z,f=`rgba(255,226,150,${a*.85})`;
-     poly([P(0,D,z),P(0,D,z+1),P(0,0,z+1),P(W,0,z+1),P(W,0,z),P(W,D,z)],f,null);
+     for(let y=0;y<D;y++)for(let x=0;x<W;x++)if(isOpen(x,y)){
+       const[a,b]=rotCell(x,y),[fx,fy]=VIEW_VEC[corner][1],[rx,ry]=VIEW_VEC[corner][0];
+       poly([P(a,b,z+1),P(a+1,b,z+1),P(a+1,b+1,z+1),P(a,b+1,z+1)],f,null);
+       if(!isOpen(x+fx,y+fy))poly([P(a,b+1,z+1),P(a+1,b+1,z+1),P(a+1,b+1,z),P(a,b+1,z)],f,null);
+       if(!isOpen(x+rx,y+ry))poly([P(a+1,b+1,z+1),P(a+1,b,z+1),P(a+1,b,z),P(a+1,b+1,z)],f,null);
+     }
    }
  }
 }
 function drawTop(w,h){
- const s=Math.min((w-20)/W,(h-56)/D),ox=(w-s*W)/2,oy=Math.max(10,(h-34-s*D)/2);
+ const [vw,vd]=viewDims(),s=Math.min((w-20)/vw,(h-56)/vd),ox=(w-s*vw)/2,oy=Math.max(10,(h-34-s*vd)/2);
+ const plan=daily&&daily.goal==='blueprint'?daily.plan:null;
  isoGeo=null;
- ctx.fillStyle='#2c2519';ctx.fillRect(ox-6,oy-6,s*W+12,s*D+12);
+ ctx.fillStyle='#2c2519';ctx.fillRect(ox-6,oy-6,s*vw+12,s*vd+12);
  const tile=(vx,vy,col,inset)=>{ // crate lid seen from straight above
    const x=ox+vx*s+inset,y=oy+vy*s+inset,k=s-inset*2;
    ctx.fillStyle=col;ctx.fillRect(x,y,k,k);
@@ -820,10 +964,18 @@ function drawTop(w,h){
    let top=null,ht=0;
    for(let z=H-1;z>=0;z--)if(grid[z][y][x]){top=grid[z][y][x];ht=z+1;break}
    const [vx,vy]=rotCell(x,y);
+   if(!isOpen(x,y)){ctx.fillStyle='#24382c';ctx.fillRect(ox+vx*s-1,oy+vy*s-1,s+2,s+2);continue;}
+   if(plan&&ht<plan[y][x]){ // blueprint: blue frame and the height wanted
+     if(ht)tile(vx,vy,shade(mixHex(top,'#fff0cf',.2),.7+.3*Math.min(ht,6)/6),1);
+     else{ctx.fillStyle='#786448';ctx.fillRect(ox+vx*s+1,oy+vy*s+1,s-2,s-2);}
+     ctx.fillStyle='rgba(47,127,214,.55)';ctx.fillRect(ox+vx*s+1,oy+vy*s+1,s-2,s-2);
+     ctx.fillStyle='#fff';ctx.font=`800 ${Math.max(12,s*.3)}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';
+     ctx.fillText(ht+'/'+plan[y][x],ox+(vx+.5)*s,oy+(vy+.5)*s+1);continue;
+   }
    if(!ht){ctx.fillStyle=(vx+vy)%2?'#6d5a3f':'#786448';ctx.fillRect(ox+vx*s+1,oy+vy*s+1,s-2,s-2);continue;}
-   tile(vx,vy,shade(mixHex(top,'#fff0cf',.2),.7+.3*Math.min(ht,6)/6),1);
+   tile(vx,vy,shade(mixHex(top,top===GOLD?GOLD:'#fff0cf',.2),.7+.3*Math.min(ht,6)/6),1);
    ctx.fillStyle='rgba(32,20,8,.9)';ctx.font=`${Math.max(14,s*.42)}px "Saira Stencil One",system-ui`;
-   ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(ht,ox+(vx+.5)*s,oy+(vy+.5)*s+1);
+   ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(top===GOLD?'\u2605'+ht:ht,ox+(vx+.5)*s,oy+(vy+.5)*s+1);
  }
  if(piece&&!over){
    // crate first, then the landing colour as a frame around it
@@ -834,8 +986,8 @@ function drawTop(w,h){
      ctx.fillStyle=sh.line;ctx.fillRect(ox+vx*s+1,oy+vy*s+1,s-2,s-2);
      tile(vx,vy,shade(piece.shape.col,1.05),Math.max(5,s*.11));
    }
-   ctx.fillStyle='#FBF5E6';ctx.font='650 13px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
-   ctx.fillText('Top '+(corner+1)+'/4 · number = height',w/2,oy+s*D+20);
+   ctx.fillStyle='#FBF5E6';ctx.font='700 13px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+   ctx.fillText('Top '+(corner+1)+'/4 · number = height'+(plan?' / wanted':''),w/2,oy+s*vd+20);
  }
 }
 function rgbHex(c){return c[0]==='#'?c:'#'+c.match(/\d+/g).slice(0,3).map(n=>(+n).toString(16).padStart(2,'0')).join('');}
@@ -861,7 +1013,7 @@ function flipLR(){if(tryTransform(c=>[c[2],c[1],-c[0]])){sfx('spin');tempPause(5
 function flipFB(){if(tryTransform(c=>[c[0],-c[2],c[1]])){sfx('spin');tempPause(550);}}  // tip forward/back
 $('fliplr').onclick=flipLR;$('flipfb').onclick=flipFB;
 $('drop').onclick=hardDrop;
-$('restart').onclick=askRestart;$('restart2').onclick=askRestart;$('again').onclick=()=>leaveDaily();
+$('restart').onclick=askRestart;$('restart2').onclick=askRestart;$('again').onclick=()=>{if(daily&&daily.practice)goPractice(daily.num);else leaveDaily();};
 /* Restart asks first, but only when there is a run to lose. The fall is held
    while the question is up; Keep playing goes back to exactly what was there. */
 let askOpen=false,askPrevPaused=false,askThen=null;
@@ -872,14 +1024,21 @@ function ask(title,html,yes,no,then){
  $('ask').classList.add('open');$('askno').focus({preventScroll:true});
 }
 function askRestart(){
- if(daily){
-   if(over)leaveDaily();
-   else ask('Leave the daily pit?','You get one try a day, so it can\'t be restarted. Your progress is saved: finish it any time before midnight.','Leave','Keep playing',()=>leaveDaily(false));
-   return;
- }
+ if(daily){askQuit();return;} // one try a day: a daily can be left, not restarted
  if(!started||over){restart();return;}
  ask('Restart this run?','Are you sure you want to restart? You\'ll lose this run and its score of <b>'+score+'</b>.','Restart','Keep playing',()=>restart());
 }
+/* Back to the main screen from anywhere; a game in progress asks first. */
+function goHome(){if(sheetOpen)setSheet(false);leaveDaily(false);}
+function askQuit(){
+ if(!started||over){goHome();return;}
+ ask('Do you want to quit this game?',daily?(daily.practice?'This practice pit is not saved.':'Your progress is saved. Finish today\'s pit any time before midnight.'):'You\'ll lose this run and its score of <b>'+score+'</b>.','Quit','Keep playing',goHome);
+}
+for(const id of ['homemenu','homeend','briefhome'])$(id).onclick=askQuit;
+$('lessonbtn').onclick=()=>{
+ const go=()=>{replayLesson=true;daily=null;restart();};
+ if(started&&!over&&!daily&&locks>0)ask('Leave this run?','The learning run starts over from the beginning. You\'ll lose this run and its score of <b>'+score+'</b>.','Start learning run','Keep playing',go);else go();
+};
 function closeAsk(){
  if(!askOpen)return;
  askOpen=false;$('ask').classList.remove('open');paused=askPrevPaused;setPause(paused?'Resume':'Pause');draw();
@@ -1040,7 +1199,7 @@ function cancelGrab(){ // changed your mind: back to where it was picked up, sti
 cv.addEventListener('contextmenu',e=>{if(mouseFirst)e.preventDefault();});
 function dragCells(px,py){ // pointer travel in pixels -> whole cells [right, front] as seen on screen
  px/=userZoom;py/=userZoom;
- if(view!=='iso'){const c=Math.min((cv.clientWidth-20)/W,(cv.clientHeight-56)/D);return[Math.round(px/c),Math.round(py/c)];}
+ if(view!=='iso'){const[vw,vd]=viewDims(),c=Math.min((cv.clientWidth-20)/vw,(cv.clientHeight-56)/vd);return[Math.round(px/c),Math.round(py/c)];}
  const o=isoGeo(0,0,0),i=isoGeo(1,0,0),hx=i[0]-o[0],hy=i[1]-o[1];
  return[Math.round((px/hx+py/hy)/2),Math.round((py/hy-px/hx)/2)];
 }
@@ -1061,8 +1220,8 @@ cv.addEventListener('pointermove',e=>{
  const [a,b]=dragCells(dx,dy),[r,f]=VIEW_VEC[corner],tx=grab.px+a*r[0]+b*f[0],ty=grab.py+a*r[1]+b*f[1];
  for(let n=0;n<W+D;n++){ // one cell at a time, so it slides along walls and stacks instead of jumping through them
    const x0=piece.x,y0=piece.y;
-   if(tx!==piece.x)move(Math.sign(tx-piece.x),0);
-   if(ty!==piece.y)move(0,Math.sign(ty-piece.y));
+   if(tx!==piece.x)move(Math.sign(tx-piece.x),0,Math.abs(tx-piece.x));
+   if(ty!==piece.y)move(0,Math.sign(ty-piece.y),Math.abs(ty-piece.y));
    if(piece.x===x0&&piece.y===y0)break;
  }
 });
@@ -1095,7 +1254,7 @@ function loop(tsNow){
  runMs+=dt; // longest-run clock, only while actually playing
  if(Math.floor(runMs/1000)!==loop._sec){loop._sec=Math.floor(runMs/1000);sync();}
  acc+=dt;
- const interval=dropMs*(locks<5?1.25:1); // opening crates fall extra gently
+ const interval=dropMs*((learning||daily&&daily.old)&&locks<5?1.25:1); // a new player's first crates fall extra gently
  if(acc>=interval){acc=0;stepDown();}
 }
 addEventListener('resize',resize);
@@ -1104,81 +1263,231 @@ if(window.visualViewport)visualViewport.addEventListener('resize',resize);
 if(window.ResizeObserver)new ResizeObserver(resize).observe(document.getElementById('wrap'));
 /* ---------- daily pit ----------
    No update or server involved: the date itself is the seed, so every phone
-   works out the same pit and the same DAILY_N crates for that calendar day.
-   One try per day; progress is saved after every crate. */
-const DAILY_N=30,DAILY_BASE=Date.UTC(2026,11,22)/864e5; // pit #1 = 23 Dec 2026
+   works out the same pit, goal and crates for that calendar day.
+   One try per day; progress is saved after every crate.
+   Every day has a floor plan (PITS) and a goal (GOALS). They step on together,
+   so both change every day and a pairing comes back only after 45 days, with
+   other crates. Change anything that decides a pit only for days still to come,
+   and run tests/check-pits.mjs: it plays the days ahead and wins each one. */
+const DAILY_BASE=Date.UTC(2026,11,22)/864e5; // pit #1 = 23 Dec 2026
+const SHAPED_FROM=8; // pits 1 to 7 were the plain square with 30 crates
+const GOLD='#ffc21a';
+// skip: a crate too long to ever lie flat in that pit, left out of its queue
+const PITS=[
+ {n:'The L',r:['#####','#####','#####','###..','###..']},
+ {n:'The Donut',r:['#####','#####','##.##','#####','#####']},
+ {n:'The Trench',r:['#######','#######','#######']},
+ {n:'The Crossroads',r:['..##..','..##..','######','######','..##..','..##..']},
+ {n:'Twin Shafts',r:['###.###','###.###','###.###'],skip:7,note:'Both shafts together make one layer.'},
+ {n:'The Staircase',r:['##....','##....','####..','####..','######','######']},
+ {n:'The Diamond',r:['..##..','.####.','######','######','.####.','..##..']},
+ {n:'The Horseshoe',r:['##..##','##..##','##..##','##..##','######']},
+ {n:'The Dogleg',r:['####..','####..','..####','..####']}
+];
+const GOALS=['clear','gold','blueprint','roof','double'];
 function dayNum(){const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5;}
 function seeded(n){let a=Math.imul(n,2654435761)^0x5f3759df;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
-function makeDaily(day){
- const rnd=seeded(day),queue=[];
- while(queue.length<DAILY_N){ // same fair bag as the endless game: every shape once per nine
-   const b=SHAPES.map((_,i)=>i);
+function dailyQueue(rnd,n,skip){
+ const queue=[];
+ while(queue.length<n){ // same fair bag as the endless game: every shape once per nine
+   const b=SHAPES.map((_,i)=>i).filter(i=>i!==skip);
    for(let i=b.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[b[i],b[j]]=[b[j],b[i]];}
    if(b[0]===queue[queue.length-1])b.push(b.shift());
    queue.push(...b);
  }
- queue.length=DAILY_N;
- // The floor starts full except for gaps cut in the shapes of the first four
- // crates, so there is always a way to clear it with exactly those.
- const cols=['#c4965a','#b08248','#cda566','#a87642'];let g,fit=0;
- while(fit<4){ // start over if the four gaps did not all fit
-   g=emptyGrid();fit=0;
-   for(let y=0;y<D;y++)for(let x=0;x<W;x++)g[0][y][x]=cols[(x+y)%cols.length];
-   for(const s of queue.slice(0,4))for(let t=0;t<60;t++){
-     let c=SHAPES[s].c;for(let r=Math.floor(rnd()*4);r>0;r--)c=normalize(c.map(p=>[-p[1],p[0],0]));
-     const x=Math.floor(rnd()*W),y=Math.floor(rnd()*D);
-     if(c.every(p=>x+p[0]<W&&y+p[1]<D&&g[0][y+p[1]][x+p[0]])){c.forEach(p=>g[0][y+p[1]][x+p[0]]=null);fit++;break;}
-   }
+ queue.length=n;return queue;
+}
+function makeOldDaily(day){ // the first week's pit; also finishes a pit that was begun before the update
+ setPit(null);
+ const rnd=seeded(day),queue=dailyQueue(rnd,30);
+ return{day,num:day-DAILY_BASE,old:true,n:30,rows:null,queue,grid:gapFloor(queue.slice(0,4),rnd),marks:''};
+}
+// Every way a crate can lie: spin and the two flips, over and over, until nothing new turns up.
+function allTurns(shape){
+ const seen=new Set(),out=[normalize(SHAPES[shape].c)],key=q=>q.map(c=>c.join('')).sort().join();
+ seen.add(key(out[0]));
+ for(let i=0;i<out.length;i++)for(const f of [c=>[-c[1],c[0],c[2]],c=>[c[2],c[1],-c[0]],c=>[c[0],-c[2],c[1]]]){
+   const q=normalize(out[i].map(f)),k=key(q);if(!seen.has(k)){seen.add(k);out.push(q);}
  }
- return{day,num:day-DAILY_BASE,queue,grid:g,marks:''};
+ return out;
+}
+/* A pile that the given crates finish exactly: start from full layers and lift the
+   crates back out, last one first. tall: the last crate must stand in two layers. */
+function carve(shapes,layers,rnd,tall){
+ const h=Array.from({length:D},(_,y)=>Array.from({length:W},(_,x)=>isOpen(x,y)?layers:0));
+ for(let i=shapes.length-1;i>=0;i--){
+   const fits=[];
+   for(const q of allTurns(shapes[i])){
+     const top={};for(const c of q){const k=c[0]+','+c[1];top[k]=Math.max(top[k]??-1,c[2]);}
+     const cols=Object.keys(top).map(k=>[...k.split(',').map(Number),top[k]]);
+     for(let y=0;y<D;y++)for(let x=0;x<W;x++){
+       if(!cols.every(c=>isOpen(x+c[0],y+c[1])))continue;
+       const z=h[y+cols[0][1]][x+cols[0][0]]-1-cols[0][2];
+       if(z<0||!cols.every(c=>h[y+c[1]][x+c[0]]-1-c[2]===z))continue;
+       if(tall&&i===shapes.length-1&&Math.max(...q.map(c=>c[2]))<1)continue;
+       fits.push(q.map(c=>[x+c[0],y+c[1]]));
+     }
+   }
+   if(!fits.length)return null;
+   for(const [x,y] of fits[Math.floor(rnd()*fits.length)])h[y][x]--;
+ }
+ return h;
+}
+function pile(h){
+ const g=emptyGrid();
+ for(let y=0;y<D;y++)for(let x=0;x<W;x++)for(let z=0;z<h[y][x];z++)g[z][y][x]=CRATE_COLS[(x+y+z)%4];
+ return g;
+}
+// Fewest crates of this day's queue that hold this many cubes.
+function cratesFor(queue,cubes){let n=0;while(cubes>0&&n<queue.length)cubes-=SHAPES[queue[n++]].c.length;return n;}
+const cap=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
+/* The heights a blueprint asks for: 1 to 3 crates, rising along the pit, to one
+   corner, to the middle, or to the rim. */
+function drawPlan(rnd){
+ const kind=Math.floor(rnd()*4),fx=rnd()<.5,fy=rnd()<.5,all=[];
+ for(let y=0;y<D;y++)for(let x=0;x<W;x++)if(isOpen(x,y)){
+   const a=fx?x:W-1-x,b=fy?y:D-1-y,mid=Math.abs(2*x-W+1)+Math.abs(2*y-D+1);
+   all.push({x,y,s:(kind===0?a*10:kind===1?(a+b)*10:kind===2?-mid*10:mid*10)*100+y*W+x});
+ }
+ all.sort((p,q)=>q.s-p.s);
+ const extra=Math.min(36,Math.round(AREA*1.7))-AREA,three=Math.floor(extra/3),two=extra-2*three;
+ const plan=Array.from({length:D},()=>Array(W).fill(0));
+ all.forEach((c,i)=>plan[c.y][c.x]=i<three?3:i<three+two?2:1);
+ return plan;
+}
+/* num picks the shape and the goal; seed picks the crates. They only differ in a
+   practice pit (?try=8), so practising never shows a day's real crates. */
+function makePit(num,seed){
+ const turn=num-SHAPED_FROM,m=(a,b)=>((a%b)+b)%b,pit=PITS[m(turn,PITS.length)],goal=GOALS[m(turn,GOALS.length)];
+ setPit(pit.r);
+ const rnd=seeded(seed),queue=dailyQueue(rnd,30,pit.skip);
+ const d={num,name:pit.n,note:pit.note||'',rows:pit.r,goal,marks:''};
+ if(goal==='clear'){
+   d.need=AREA<=18?4:3;d.grid=gapFloor(queue.slice(0,4),rnd);
+   const cut=AREA-layerFill(d.grid[0]);
+   d.n=cap(cratesFor(queue,(cut+AREA*(d.need-1))/.72)+1,10,30);
+   d.line='Clear '+d.need+' layers with '+d.n+' crates.';
+ }else if(goal==='gold'){
+   let h,tops;
+   for(let t=0;;t++){ // every layer needs a gap, and an open spot on top for its gold crate
+     h=carve(queue.slice(0,8-Math.floor(t/300)),3,rnd);if(!h)continue;
+     const flat=h.flat(),open=[];for(let y=0;y<D;y++)for(let x=0;x<W;x++)if(isOpen(x,y))open.push([x,y]);
+     tops=[1,2,3].map(z=>open.filter(([x,y])=>h[y][x]===z));
+     if(tops.every(t=>t.length)&&open.some(([x,y])=>h[y][x]===0))break;
+   }
+   d.grid=pile(h);
+   tops.forEach((t,z)=>{const [x,y]=t[Math.floor(rnd()*t.length)];d.grid[z][y][x]=GOLD;});
+   d.n=15;d.line='Clear the 3 layers that hold a gold crate. You get '+d.n+' crates.';
+ }else if(goal==='blueprint'){
+   d.grid=emptyGrid();d.plan=drawPlan(rnd);
+   d.n=cap(cratesFor(queue,d.plan.flat().reduce((a,b)=>a+b,0)/.68),10,30);
+   d.line='Fill every blue space with '+d.n+' crates. Full layers stay put today.';
+ }else if(goal==='roof'){
+   d.grid=gapFloor(queue.slice(0,4),rnd);d.roof=3;d.n=20;
+   d.line='Place all '+d.n+' crates without stacking past the red line.';
+ }else{
+   let k=AREA>=22?4:6,h=null;const flat=()=>[0,3,7].includes(queue[k-1]); // singles and bars can't fill exactly two layers
+   while(flat())k++;
+   for(let t=1;!h;t++){h=carve(queue.slice(0,k),2,rnd,true);if(t%200===0)do k++;while(flat());}
+   d.grid=pile(h);d.need=2;
+   let cut=0;for(const s of queue.slice(0,k))cut+=SHAPES[s].c.length;
+   d.n=cap(cratesFor(queue,(cut+AREA*2)/.72)+2,14,30);
+   d.line='Clear 2 layers with one crate, twice. You get '+d.n+' crates.';
+ }
+ d.queue=queue.slice(0,d.n);return d;
+}
+function makeDaily(day,old){return old||day-DAILY_BASE<SHAPED_FROM?makeOldDaily(day):{day,...makePit(day-DAILY_BASE,day)};}
+const overLine=g=>g.slice(daily.roof).some(l=>layerFill(l)>0);
+/* Where the day's goal stands, always read off the pit itself, so an undo or a
+   reload can never disagree with it. part = how far along, 0 to 1. */
+function goalState(){
+ const say=(word,a,b,lost)=>({word,count:a+'/'+b,part:a/b,met:a>=b&&!lost,lost:!!lost});
+ if(daily.old)return{met:false,lost:false};
+ if(daily.goal==='clear')return say('Layers',Math.min(lines,daily.need),daily.need);
+ if(daily.goal==='gold'){let left=0;for(const l of grid)for(const r of l)for(const v of r)if(v===GOLD)left++;return say('Gold',3-left,3);}
+ if(daily.goal==='double')return say('Doubles',Math.min(daily.marks.split('D').length-1,daily.need),daily.need);
+ if(daily.goal==='roof')return say('Placed',locks,daily.n,overLine(grid));
+ let want=0,has=0;daily.plan.forEach((r,y)=>r.forEach((h,x)=>{for(let z=0;z<h;z++){want++;if(grid[z][y][x])has++;}}));
+ return say('Blue',has,want);
 }
 function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 function recall(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}}
 function savedDaily(){const s=recall('cratepit-daily');return s&&s.day===dayNum()?s:null;}
 function saveDaily(done){
+ if(daily.practice)return;
  const ix=s=>s?SHAPES.indexOf(s):-1;
- store('cratepit-daily',{day:daily.day,done:!!done,marks:daily.marks,grid,score,lines,streak,bestStreak,locks,runMs,openIdx,undoUsed,
+ store('cratepit-daily',{v:daily.old?undefined:2,day:daily.day,done:!!done,won:daily.won,marks:daily.marks,grid,score,lines,streak,bestStreak,locks,runMs,openIdx,undoUsed,
    next:ix(nextShape),shape:piece?ix(piece.shape):-1});
 }
 function goDaily(){
  const s=savedDaily();
- daily=makeDaily(s?s.day:dayNum());restart(true);
- if(!s){saveDaily();return;}
- daily.marks=s.marks;grid=s.grid;score=s.score;lines=s.lines;streak=s.streak;bestStreak=s.bestStreak;locks=s.locks;runMs=s.runMs;undoUsed=s.undoUsed??Math.max(0,3-(s.undos??3)); // saved by the 3-undo version
- dropMs=speedFor();
- if(s.done){piece=null;nextShape=null;over=true;showDailyResult();}
- else{nextShape=SHAPES[s.shape];openIdx=s.openIdx-(s.next<0?0:1);spawn();updateHint();}
- draw();
+ daily=makeDaily(s?s.day:dayNum(),s&&!s.v);restart(false); // a pit begun before the update is finished as it was
+ if(s){
+   daily.marks=s.marks;daily.won=s.won;grid=s.grid;score=s.score;lines=s.lines;streak=s.streak;bestStreak=s.bestStreak;locks=s.locks;runMs=s.runMs;undoUsed=s.undoUsed??Math.max(0,3-(s.undos??3)); // saved by the 3-undo version
+   dropMs=speedFor();
+   if(s.done){started=true;$('wrap').classList.remove('not-started');piece=null;nextShape=null;over=true;showDailyResult();draw();return;}
+   nextShape=SHAPES[s.shape];openIdx=s.openIdx-(s.next<0?0:1);spawn();
+ }
+ showBrief();draw();
 }
+function goPractice(num){
+ daily={...makePit(num,-1-num),day:-1,practice:true};restart(false);showBrief();draw();
+}
+/* What today asks for, before the first crate falls. Start (either button) begins. */
+function planSvg(rows){
+ rows=rows||Array(5).fill('#####');const w=rows[0].length,h=rows.length;
+ return '<svg viewBox="0 0 '+w*10+' '+h*10+'" style="height:'+h*13+'px" aria-hidden="true">'+rows.map((r,y)=>[...r].map((c,x)=>c==='#'?'<rect x="'+(x*10+.7)+'" y="'+(y*10+.7)+'" width="8.6" height="8.6" rx="1.6" fill="'+CRATE_COLS[(x+y)%4]+'"/>':'').join('')).join('')+'</svg>';
+}
+const pitTitle=()=>daily.practice?'Practice pit':'Daily pit #'+daily.num;
+const goalLine=()=>daily.old?'Highest score with 30 crates.':daily.line;
+function showBrief(){
+ $('briefn').textContent=pitTitle();$('brieft').textContent=daily.old?'The Square':daily.name;
+ $('briefp').innerHTML=planSvg(daily.rows);$('briefg').textContent=goalLine();
+ const g=daily.old||!locks?null:goalState();
+ $('briefs').textContent=daily.practice?'Just for practice: nothing is saved or counted.':locks?'You are '+locks+' crates in'+(g?' · '+g.word+' '+g.count:'')+'.':(daily.note?daily.note+' ':'')+'Same pit for everyone. One try today.';
+ $('briefgo').textContent=locks?'Keep going':'Start';
+ $('brief').style.display='flex';
+}
+$('briefgo').onclick=()=>{if(!savedDaily())saveDaily();startGame();};
 function openDaily(){
- if(daily&&!over){setSheet(false);return;}
+ if(daily&&!over&&!daily.practice){setSheet(false);return;}
  if(started&&!over&&locks>0)ask('Leave this run?','Starting the daily pit ends this run and its score of <b>'+score+'</b>.','Go to daily','Keep playing',goDaily);
  else goDaily();
 }
 function leaveDaily(startNow){daily=null;restart(startNow);}
-function finishDaily(){
+function finishDaily(won){
+ daily.won=!!won;
+ if(won)score+=100+40*(daily.n-locks); // crates left over are worth points
  over=true;piece=null;nextShape=null;
- const w=recall('cratepit-dailystreak');
- store('cratepit-dailystreak',{last:daily.day,days:w&&w.last===daily.day-1?w.days+1:1});
- saveDaily(true);
- send('cp_daily',{p_day:daily.day,p_score:score,p_layers:lines,p_crates:Math.max(1,locks)});
- sfx(locks>=DAILY_N?'clear':'over');buzz([60,50,60]);
+ if(!daily.practice){
+   const w=recall('cratepit-dailystreak');
+   store('cratepit-dailystreak',{last:daily.day,days:w&&w.last===daily.day-1?w.days+1:1});
+   saveDaily(true);
+   send('cp_daily',{p_day:daily.day,p_score:Math.min(score,10000),p_layers:Math.min(lines,10),p_crates:Math.max(1,locks)});
+ }
+ sfx(won||daily.old&&locks>=daily.n?'clear':'over');buzz(won?[50,60,50,60,90]:[60,50,60]);if(won)spawnParticles(50);
  showDailyResult();draw();
 }
-function marksGrid(){const m={L:'🎉',c:'🟩',p:'🟨',s:'🟥'};return(daily.marks.match(/.{1,10}/g)||[]).map(r=>[...r].map(c=>m[c]).join('')).join('\n');}
+function marksGrid(){const m={D:'⭐',L:'🎉',c:'🟩',p:'🟨',s:'🟥'};return(daily.marks.match(/.{1,10}/g)||[]).map(r=>[...r].map(c=>m[c]).join('')).join('\n');}
 function untilTomorrow(){const n=new Date(),m=Math.ceil((new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)-n)/6e4);return m>=60?Math.floor(m/60)+'h '+m%60+'m':m+'m';}
 function showDailyResult(){
  const w=recall('cratepit-dailystreak'),days=w&&w.last===daily.day?w.days:1;
  $('wrap').classList.add('is-over');$('banner').classList.remove('show');
- $('msgtitle').textContent='Daily pit #'+daily.num;
+ const left=daily.n-locks,g=goalState();
+ $('msgtitle').textContent=daily.old?pitTitle():daily.won?'Goal met!':'Not this time';
  $('final').textContent='Score '+score;
- $('finalstats').innerHTML=(locks<DAILY_N?'The pit filled up after <b>'+locks+'</b> of '+DAILY_N+' crates':'All <b>'+DAILY_N+'</b> crates placed')+'<br>Layers cleared <b>'+lines+'</b> · Best clean streak <b>×'+bestStreak+'</b>'+
-   (days>1?'<br><b>'+days+' days</b> in a row':'')+'<pre>'+marksGrid()+'</pre>New pit in <b>'+untilTomorrow()+'</b>';
- $('share').textContent='Share result';$('share').style.display='';$('dailyend').style.display='none';$('again').textContent='Play endless';
- endTip();$('msg').style.display='flex';setPause('Pause');
+ $('finalstats').innerHTML=(daily.old?(left>0?'The pit filled up after <b>'+locks+'</b> of '+daily.n+' crates':'All <b>'+daily.n+'</b> crates placed')
+     :pitTitle()+' · '+daily.name+'<br>'+daily.line+'<br>'+(daily.won?(left?'Done with <b>'+left+'</b> crate'+(left===1?'':'s')+' to spare':'Done with the last crate')
+       :g.lost?'A crate stood past the red line after <b>'+locks+'</b> of '+daily.n
+       :(left>0?'The pit filled up':'Out of crates')+' at '+g.word.toLowerCase()+' <b>'+g.count+'</b>'))+
+   '<br>Layers cleared <b>'+lines+'</b> · Best clean streak <b>×'+bestStreak+'</b>'+
+   (days>1&&!daily.practice?'<br><b>'+days+' days</b> in a row':'')+'<pre>'+marksGrid()+'</pre>'+(daily.practice?'':'New pit in <b>'+untilTomorrow()+'</b>');
+ $('share').textContent='Share result';$('share').style.display=daily.practice?'none':'';$('dailyend').style.display='none';$('homeend').style.display='';$('again').textContent=daily.practice?'Try it again':'Play endless';
+ if(daily.old)endTip();else $('endtip').textContent='';
+ $('msg').style.display='flex';setPause('Pause');
 }
 async function shareDaily(){
- const text='Crate Pit Daily #'+daily.num+'\nScore '+score+' · '+lines+' layer'+(lines===1?'':'s')+'\n'+marksGrid()+'\nhttps://blanservicesllc.com/cratepit/';
+ const text='Crate Pit Daily #'+daily.num+(daily.old?'':': '+daily.name+'\n'+daily.line+'\n'+(daily.won?'Goal met':'Missed it'))+'\nScore '+score+' · '+lines+' layer'+(lines===1?'':'s')+'\n'+marksGrid()+'\nhttps://blanservicesllc.com/cratepit/';
  if(navigator.share){try{await navigator.share({text});return;}catch(e){if(e.name==='AbortError')return;}}
  try{await navigator.clipboard.writeText(text);$('share').textContent='Copied!';}catch(e){$('share').textContent='Could not copy';}
 }
@@ -1186,6 +1495,8 @@ function dailyLabels(){
  const s=savedDaily(),n='Daily pit #'+(dayNum()-DAILY_BASE);
  const t=s&&s.done?n+' · done, '+s.score:s&&s.locks?n+' · continue':n;
  for(const id of ['dailystart','dailymenu','dailyend'])$(id).textContent=t;
+ // building a pit sets the floor plan, so only look today up while nothing is being played
+ if(!daily&&!started){const d=makeDaily(dayNum(),s&&!s.v);setPit(null);$('todayis').innerHTML=d.old?'Same 30 crates for everyone. One try a day.':'<b>'+d.name+'.</b> '+d.line+' One try a day.';}
 }
 $('dailystart').onclick=$('dailymenu').onclick=$('dailyend').onclick=openDaily;
 $('share').onclick=shareDaily;
@@ -1210,8 +1521,10 @@ async function countVisit(){
  visitBusy=false;
 }
 $('countnote').textContent=noCount?'This device is not counted in visit totals.':counting()?'Visits and daily scores are counted anonymously: no name, account or device ID.':'';
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){dailyLabels();countVisit();}});
-countVisit();dailyLabels();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(!daily)dailyLabels();countVisit();}});
+countVisit();
 if(document.fonts)document.fonts.load('20px "Saira Stencil One"').then(()=>draw()).catch(()=>{});
-updateViewButtons();restart(false);resize();requestAnimationFrame(loop);
+updateViewButtons();restart(false);
+{const n=+new URLSearchParams(location.search).get('try');if(n>=SHAPED_FROM&&n<1e5&&n%1===0)goPractice(n);} // ?try=8 opens a practice pit with that day's shape and goal
+resize();requestAnimationFrame(loop);
 </script></body></html>
