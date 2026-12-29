@@ -811,6 +811,23 @@ for (const [old, now] of Object.entries(RENAMED)) {
 `);
   }
 }
+// The picture shown when any page of the site is shared as a link (Facebook, texts, X and the like): the BLAN logo,
+// 1200x630, whole and centered, so a square preview crops to the full logo. Every .html page gets the same tags,
+// the copied games and web versions included; any share picture a page had of its own is replaced.
+mkdirSync(join(out, 'share'), { recursive: true });
+copyFileSync(join(root, 'assets', 'share', 'blan-share.png'), join(out, 'share', 'blan-share.png'));
+const SHARE_IMG = `${C.publicBaseUrl}/share/blan-share.png`, SHARE_ALT = `${C.name} logo`;
+const SHARE_TAGS = `<meta property="og:image" content="${SHARE_IMG}"><meta property="og:image:type" content="image/png">` +
+  `<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(SHARE_ALT)}">` +
+  `<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${SHARE_IMG}"><meta name="twitter:image:alt" content="${esc(SHARE_ALT)}">`;
+for (const e of readdirSync(out, { withFileTypes: true, recursive: true })) {
+  if (!e.isFile() || !e.name.endsWith('.html')) continue;
+  const p = join(e.parentPath ?? e.path, e.name);
+  const html = readFileSync(p, 'utf8')
+    .replace(/[ \t]*<meta\s[^>]*(?:property|name)=["'](?:og:image(?::[a-z_]+)?|twitter:image(?::[a-z_]+)?|twitter:card)["'][^>]*>[ \t]*\r?\n?/gi, '');
+  if (!html.includes('</head>')) throw new Error(`${p} has no </head> for the share picture`);
+  writeFileSync(p, html.replace('</head>', SHARE_TAGS + '</head>'));
+}
 console.log(`docs/: ${apps.length} apps (${apps.map(a => a.slug).join(', ')})`);
 
 const ci = process.argv.indexOf('--copy');
