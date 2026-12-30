@@ -402,8 +402,8 @@ ${faqHtml(faq(a))}</section>
 // The English version governs. Every Spanish page carries a notice that says so, the English Terms and Privacy
 // Policy of an app with a translation say so too ("Language"), and each page links to its other language.
 //
-// The app's own button and menu names stay in English inside <span class="ui-en">...</span> until the app's Spanish
-// screens are final: search the app file and this section for ui-en to find them.
+// Button and menu names are each app's own Spanish labels. Words that stay in English (such as a line printed on a
+// customer's paper) are inside <span class="ui-en">...</span>.
 const ES = C.es;   // the company facts that read differently in Spanish (company.json)
 const ES_MONTHS = { January: 'enero', February: 'febrero', March: 'marzo', April: 'abril', May: 'mayo', June: 'junio', July: 'julio', August: 'agosto', September: 'septiembre', October: 'octubre', November: 'noviembre', December: 'diciembre' };
 // "December 30, 2026" -> "30 de diciembre de 2026"
@@ -487,7 +487,7 @@ function termsEs(app, copy = false) {
   s.push(`<h1>Términos de uso de ${a.name}</h1>
 <p class="muted">Vigentes desde el ${dateEs(a.effectiveDate ?? C.effectiveDate)}. Publicados por ${C.name}. Copia pública: <a href="${esUrl(a.slug, 'terms.html')}">${esUrl(a.slug, 'terms.html')}</a></p>
 ${notice}
-<div class="box"><b>Lea estos términos con atención.</b> Incluyen una <b>asunción de riesgos y exención de responsabilidad</b> (sección 4), una <b>exclusión de garantías</b> (sección 5), un <b>límite a nuestra responsabilidad</b> (sección 6) y reglas sobre <b>dónde se resuelven las disputas</b> (sección 12). ${kids ? 'Están escritos para el padre, la madre o el tutor que descarga la Aplicación para un niño.' : 'Al tocar "<span class="ui-en">I agree</span>" o al descargar, abrir o usar la Aplicación, usted los acepta. Si no está de acuerdo, no use la Aplicación.'}</div>`);
+<div class="box"><b>Lea estos términos con atención.</b> Incluyen una <b>asunción de riesgos y exención de responsabilidad</b> (sección 4), una <b>exclusión de garantías</b> (sección 5), un <b>límite a nuestra responsabilidad</b> (sección 6) y reglas sobre <b>dónde se resuelven las disputas</b> (sección 12). ${kids ? 'Están escritos para el padre, la madre o el tutor que descarga la Aplicación para un niño.' : 'Al tocar "Acepto" ("I agree") o al descargar, abrir o usar la Aplicación, usted los acepta. Si no está de acuerdo, no use la Aplicación.'}</div>`);
 
   s.push(`<h2>1. Quiénes somos y qué cubren estos términos</h2>
 <p>Estos Términos de uso (los "Términos") son un acuerdo entre usted y ${C.name}, una compañía de responsabilidad limitada de ${ES.state} ("BLAN Services", "nosotros", "nos"), sobre ${a.name} en iPhone, iPad, Android, la web${a.desktop ? ', Windows y Mac' : ''} y cualquier actualización (la "Aplicación"). Nuestra <a href="${privacyHref}">Política de privacidad</a> forma parte de estos Términos.</p>
@@ -595,7 +595,7 @@ function reviewButtonsEs(a) {
 function faqEs(a) {
   const q = [...(a.faq || [])];
   const ap = appleEs(a);
-  if (paid(a) && !a.purchases.planned) q.push(['¿Cómo restauro una compra en un teléfono nuevo?', `Instale ${a.name} con la sesión iniciada en ${ap.misma} o la misma cuenta de Google con la que compró, y luego use <i><span class="ui-en">Restore purchases</span></i> en la configuración o el menú de la aplicación. ${a.purchases.moves ?? 'Las compras no se trasladan entre Apple y Google.'}`]);
+  if (paid(a) && !a.purchases.planned) q.push(['¿Cómo restauro una compra en un teléfono nuevo?', `Instale ${a.name} con la sesión iniciada en ${ap.misma} o la misma cuenta de Google con la que compró, y luego use <i>Restaurar compras</i> en la configuración o el menú de la aplicación. ${a.purchases.moves ?? 'Las compras no se trasladan entre Apple y Google.'}`]);
   if (subscription(a)) q.push(['¿Cómo cancelo mi suscripción?', `En iPhone o iPad: Configuración &rsaquo; su nombre &rsaquo; Suscripciones. En Android: Google Play &rsaquo; su foto de perfil &rsaquo; Pagos y suscripciones &rsaquo; Suscripciones. Eliminar la aplicación no cancela una suscripción. Usted conserva el acceso hasta el final del período que ya pagó.`]);
   if (paid(a) && !a.purchases.planned) q.push(['¿Cómo obtengo un reembolso?', `Apple y Google manejan todos los pagos, así que los reembolsos se piden a la tienda donde usted compró: a Apple en <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>, a Google en Google Play, en Pagos y suscripciones (o en la <a href="https://support.google.com/googleplay/answer/2479637">Ayuda de Google Play</a>). Nosotros no podemos emitir reembolsos de las tiendas, pero con gusto le ayudamos si algo no funciona.`]);
   if (!a.account) q.push(['¿Necesito una cuenta?', `No. ${a.name} no tiene registro ni cuenta. Su información se guarda en su propio dispositivo.`]);
