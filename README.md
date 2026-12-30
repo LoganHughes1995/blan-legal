@@ -82,7 +82,8 @@ live site never points at a domain that does not work yet:
 - `build.mjs` - the shared templates. `node build.mjs` writes `docs/` (the public site).
 - `node build.mjs --copy <slug> <app-folder>` writes that app's `terms.html`, `privacy.html` and `legal-viewer.js`
   into an app, so the app ships an offline copy with the same text as the public one (the public pages also carry
-  the share-picture tags below).
+  the share-picture tags below). An app with Spanish pages also gets `terms-es.html` and `privacy-es.html`, and a
+  viewer that opens them when the app is in Spanish (see "Spanish (Español)" below).
 - Share picture: `assets/share/blan-share.png` (the BLAN logo, 1200x630) is what Facebook, texts and the like show
   when any page of the site is shared. The build adds its tags to every `.html` page in `docs/`, copied games and web
   versions included, replacing any share picture a page had of its own.
@@ -163,9 +164,38 @@ The words, colors and picture descriptions are in `slides.mjs`, one entry per ap
 order, games last, and an app without an entry has no slide. Edit, then run `node build.mjs`. When an app's numbers
 change (guides, recipes, catalog items), change them in `slides.mjs` too.
 
+## Spanish (Español)
+
+QuoteLedger has its page, Terms of Use and Privacy Policy in Spanish at `https://blanservicesllc.com/quoteledger/es/`
+(`docs/quoteledger/es/index.html`, `terms.html`, `privacy.html`). Another app gets the same by adding a Spanish block
+to its file.
+
+- **The English version governs.** Every Spanish page has a notice near the top that says so and links to the English
+  page. The English Terms and Privacy Policy of an app with a translation say it too (a "Language" paragraph in
+  Terms section 14 and Privacy section 8), and so do their Spanish twins. Apps without a Spanish block are not changed.
+- **Where the Spanish is.** `es: { ... }` at the end of `apps/<slug>.mjs` holds the Spanish of every text field of
+  that file, under the same names. The shared wording is in `build.mjs` under "Spanish" (`termsEs`, `privacyEs`,
+  `purchasesEs`, `appIndexEs`, `faqEs`). The company facts that read differently in Spanish are in `company.json`
+  under `es`.
+- **Keeping the two in step.** When an English sentence changes, change its Spanish twin, in the app file or in
+  `build.mjs`. The build stops if the Spanish block is missing a field, or if a Spanish Terms or Privacy page does not
+  have the same number of sections, paragraphs, list items and bold phrases as the English one.
+- **Button and menu names.** The app's own button and menu names are left in English inside
+  `<span class="ui-en">...</span>` until the app's Spanish screens are final. Search for `ui-en` in the app file and
+  in `build.mjs` to find them. The store description is plain text with no tags, so there they are described in
+  Spanish instead.
+- **"The app is in English for now."** `es.appLanguageNote` in the app file is one sentence shown on the Spanish app
+  page only. Delete that one line when the app's Spanish version is out.
+- **In the app.** `node build.mjs --copy quoteledger <folder>` also writes `terms-es.html` and `privacy-es.html`. In
+  those copies the links between Terms and Privacy point to the `-es` files, and the "English" link to `terms.html`
+  or `privacy.html`. The `legal-viewer.js` written for an app with Spanish pages is `embed/legal-viewer-es.js`: it
+  opens the Spanish copy when the app's page has `<html lang="es">` at that moment, and the English one otherwise.
+  Every other app still gets `embed/legal-viewer.js`, unchanged. Keep the two viewer files in step.
+- The rest of the website is in English. The Spanish pages say so where they link to it.
+
 ## Changing the terms
 
-Edit the template or app file, bump `effectiveDate` (in the app file if it has its own, otherwise in `company.json`), rebuild, recopy into each app, and bump each
+Edit the template or app file (and, for an app with Spanish pages, the Spanish twin of what you changed), bump `effectiveDate` (in the app file if it has its own, otherwise in `company.json`), rebuild, recopy into each app, and bump each
 app's terms version so people are asked to accept again.
 
 When only an app's privacy policy changes, set `privacyDate` in its app file instead; the privacy page uses it and the terms keep
