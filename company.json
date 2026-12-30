@@ -11,5 +11,12 @@
   "supportResponse": "within 2 business days",
   "admobPublisherId": "",
   "effectiveDate": "December 13, 2026",
-  "copyrightYear": "2026"
+  "copyrightYear": "2026",
+  "es": {
+    "cityState": "Canton, Carolina del Norte",
+    "state": "Carolina del Norte",
+    "county": "condado de Haywood",
+    "federalDistrict": "Distrito Oeste de Carolina del Norte",
+    "supportResponse": "en un plazo de 2 días hábiles"
+  }
 }

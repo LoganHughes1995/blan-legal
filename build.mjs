@@ -6,7 +6,12 @@
 //   node build.mjs                       build the whole site into docs/
 //   node build.mjs --check               build, then fail if docs/ changed (CI uses this)
 //   node build.mjs --copy <slug> <dir>   also write terms.html, privacy.html and legal-viewer.js for one app into <dir>
-//                                        (the copy each app bundles so the pages open offline)
+//                                        (the copy each app bundles so the pages open offline). An app with a Spanish
+//                                        block (es) also gets terms-es.html and privacy-es.html there, and the
+//                                        viewer that opens them when the app is in Spanish (embed/legal-viewer-es.js).
+//
+// Spanish (Español): an app with an es: { ... } block in its file also gets docs/<slug>/es/ (its page, Terms and
+// Privacy in Spanish). The English version governs, and every Spanish page says so. See "Spanish" below.
 //
 // The pages are self-contained (inline CSS, no scripts, no external requests) so the same file
 // works on the public site and inside an app with no connection.
@@ -123,18 +128,24 @@ details{border:1px solid var(--rule);border-radius:10px;padding:8px 14px;margin:
 .cols{grid-template-columns:1fr;gap:10px}.apphead{gap:16px}.apphead .appicon{width:76px;height:76px}.feature{flex-direction:column}
 .store{min-width:0;flex:1 1 150px}.afbody{grid-template-columns:1fr}.appfeat{padding:18px}.afhead{flex-wrap:wrap;gap:12px}.afhead .appicon{width:60px;height:60px}.applist{grid-template-columns:1fr}.appcard-link{padding:13px 14px}.appcard-try{padding-left:84px}.band{padding:28px 0}}`;
 
-function page(title, body, { nav = '', description = '', path = '', site = false } = {}) {
+// lang, alt and css are for the Spanish pages (see "Spanish" below): alt is the <link rel="alternate"> tags that tie
+// a page to its other language, css is extra style. A page that passes none of them comes out exactly as before.
+const FOOTER = {
+  en: `&copy; ${C.copyrightYear} ${C.name}. All rights reserved. App Store and iPhone are trademarks of Apple Inc. Google Play and Android are trademarks of Google LLC.`,
+  es: `&copy; ${C.copyrightYear} ${C.name}. Todos los derechos reservados. App Store y iPhone son marcas comerciales de Apple Inc. Google Play y Android son marcas comerciales de Google LLC.`,
+};
+function page(title, body, { nav = '', description = '', path = '', site = false, lang = 'en', alt = '', css = '' } = {}) {
   const head = site ? `
 <meta name="description" content="${description}"><link rel="canonical" href="${C.publicBaseUrl}/${path}">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="/icon-192.png?v=2" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2"><meta name="theme-color" content="#2f6b3f">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${description}">
 <meta property="og:type" content="website"><meta property="og:url" content="${C.publicBaseUrl}/${path}">` : '';
   return `<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="${lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>${title}</title><meta name="robots" content="index,follow">${head}<style>${CSS}${site ? SITE_CSS : ''}</style></head>
+<title>${title}</title><meta name="robots" content="index,follow">${alt}${head}<style>${CSS}${site ? SITE_CSS : ''}${css}</style></head>
 <body${site ? ' class="site"' : ''}><main>${nav}${body}
-<footer>&copy; ${C.copyrightYear} ${C.name}. All rights reserved. App Store and iPhone are trademarks of Apple Inc. Google Play and Android are trademarks of Google LLC.</footer>
+<footer>${FOOTER[lang]}</footer>
 </main></body></html>
 `;
 }
@@ -165,7 +176,8 @@ function purchases(a) {
 // appleAccount: true in its file; the others keep the old name until their copy is made again.
 const appleName = (a, html) => (a.appleAccount ? html.replaceAll('Apple ID', 'Apple Account') : html);
 
-function terms(a) {
+// copy: true for the file an app bundles (--copy), where the Spanish page sits beside this one as terms-es.html.
+function terms(a, copy = false) {
   const kids = a.audience === 'kids';
   const s = [];
   s.push(`<h1>${a.name} Terms of Use</h1>
@@ -216,15 +228,16 @@ ${a.terms.thirdParty || ''}
 <p>If you got the App from Google Play, Google's terms for Google Play also apply, and Google is not responsible for the App.</p>`);
 
   s.push(`<h2>14. General</h2>
-<p>These Terms (with the Privacy Policy and any in-app safety notices) are the entire agreement between you and us about the App. If any part is found unenforceable, that part will be enforced to the maximum extent allowed and the rest stays in effect. Our failure to enforce a provision is not a waiver. You may not transfer these Terms; we may transfer them in connection with a merger, sale or reorganization. Headings are for convenience only.</p>`);
+<p>These Terms (with the Privacy Policy and any in-app safety notices) are the entire agreement between you and us about the App. If any part is found unenforceable, that part will be enforced to the maximum extent allowed and the rest stays in effect. Our failure to enforce a provision is not a waiver. You may not transfer these Terms; we may transfer them in connection with a merger, sale or reorganization. Headings are for convenience only.</p>${a.es ? `
+<p><b>Language.</b> These Terms are written in English. We may provide a translation for your convenience. If a translation and the English version differ in any way, the English version governs.</p>` : ''}`);
 
   s.push(`<h2>15. Contact</h2>${contact}`);
   return appleName(a, page(`${a.name} Terms of Use - ${C.name}`, s.join('\n'),
-    { nav: `<nav><a href="privacy.html">Privacy Policy</a> &middot; <a href="${C.publicBaseUrl}/">All BLAN Services apps</a></nav>` }));
+    { nav: `<nav><a href="privacy.html">Privacy Policy</a> &middot; <a href="${C.publicBaseUrl}/">All BLAN Services apps</a>${a.es ? ` &middot; ${langLink('es', copy ? 'terms-es.html' : 'es/terms.html')}` : ''}</nav>`, alt: a.es ? hreflang(a, 'terms.html') : '' }));
 }
 
 // ---------------------------------------------------------------- privacy
-function privacy(a) {
+function privacy(a, copy = false) {
   const P = a.privacy;
   const s = [];
   s.push(`<h1>${a.name} Privacy Policy</h1>
@@ -242,10 +255,11 @@ ${P.ads || P.counting || '<p>The App contains <b>no advertising, analytics, trac
   s.push(`<h2>6. Your choices and rights</h2>
 <p>${P.rights ?? 'Because we do not keep personal information about you, you control your data directly on your device as described above. Depending on where you live (for example California, other U.S. states, or the EU/UK), you may have rights to know, access, correct or delete personal information and to opt out of its sale or sharing; we honor those requests, and since we hold none, the answer will normally be that there is nothing to provide. Email us to make a request.'} ${P.ads ? 'You can stop personalized ads at any time as described in section 4.' : P.counting ? 'You can turn off the anonymous counting as described in section 1; the App also honors Global Privacy Control.' : 'The App does not respond to "Do Not Track" signals because it does not track you.'}</p>`);
   s.push(`<h2>7. Security</h2><p>Information on your device is protected by your device's own security, such as its screen lock and encryption. Connections the App makes are encrypted (HTTPS). No method of storage or transmission is perfectly secure.</p>`);
-  s.push(`<h2>8. Changes</h2><p>If this policy changes, the new version will be posted in the App and at the public address above with a new effective date. If a change would let us collect information we do not collect today, we will update this policy and ask for your consent first where the law requires it.</p>`);
+  s.push(`<h2>8. Changes</h2><p>If this policy changes, the new version will be posted in the App and at the public address above with a new effective date. If a change would let us collect information we do not collect today, we will update this policy and ask for your consent first where the law requires it.</p>${a.es ? `
+<p><b>Language.</b> This policy is written in English. We may provide a translation for your convenience. If a translation and the English version differ in any way, the English version governs.</p>` : ''}`);
   s.push(`<h2>9. Contact</h2>${contact}`);
   return appleName(a, page(`${a.name} Privacy Policy - ${C.name}`, s.join('\n'),
-    { nav: `<nav><a href="terms.html">Terms of Use</a> &middot; <a href="${C.publicBaseUrl}/">All BLAN Services apps</a></nav>` }));
+    { nav: `<nav><a href="terms.html">Terms of Use</a> &middot; <a href="${C.publicBaseUrl}/">All BLAN Services apps</a>${a.es ? ` &middot; ${langLink('es', copy ? 'privacy-es.html' : 'es/privacy.html')}` : ''}</nav>`, alt: a.es ? hreflang(a, 'privacy.html') : '' }));
 }
 
 // ---------------------------------------------------------------- website
@@ -261,7 +275,7 @@ const header = `<header class="top"><a class="brand" href="/">${LOGO}</a>
 <nav class="menu" aria-label="Main"><a class="nav" href="/#apps">Apps</a><a class="nav" href="/games/">Games</a><a class="nav" href="/custom-tools/">Custom tools</a><a class="nav" href="/reviews/">Reviews</a><a class="nav" href="/support/">Support</a></nav></header>`;
 const siteFooterLinks = `<p class="muted sitelinks"><a href="/">Home</a> &middot; <a href="/#apps">Apps</a> &middot; <a href="/games/">Games</a> &middot; <a href="/custom-tools/">Custom tools</a> &middot; <a href="/ideas/">Share an app idea</a> &middot; <a href="/reviews/">Leave a review</a> &middot; <a href="/support/">Support</a> &middot; <a href="/privacy/">Website privacy</a> &middot; <a href="/client-privacy/">Client privacy</a> &middot; <a href="/delete-data/">Delete your data</a> &middot; ${mail('')}</p>
 <p class="muted">${C.name} &middot; ${C.cityState}</p>`;
-const sitePage = (title, body, description, path) => page(title, header + body + siteFooterLinks, { site: true, description, path });
+const sitePage = (title, body, description, path, alt = '') => page(title, header + body + siteFooterLinks, { site: true, description, path, alt });
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const and = xs => xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' and ' + xs.at(-1);
@@ -304,7 +318,7 @@ const shortPrice = a => a.preview && !a.priceSet ? '' : ({ free: 'Free', 'free+i
 function listingHtml(text) {
   const out = [];
   for (const block of text.replace(/\r/g, '').trim().split(/\n\s*\n/)) {
-    let lines = block.split('\n').map(l => l.trim()).filter(l => l && !/^(Terms of Use|Privacy Policy):\s*https?:/.test(l));
+    let lines = block.split('\n').map(l => l.trim()).filter(l => l && !/^(Terms of Use|Privacy Policy|Términos de uso|Política de privacidad):\s*https?:/.test(l));
     if (!lines.length) continue;
     const head = lines[0].split('(')[0];
     if (lines.length > 1 && /[A-Z]/.test(head) && head === head.toUpperCase()) { out.push(`<h3 class="kicker">${esc(lines[0])}</h3>`); lines = lines.slice(1); }
@@ -319,9 +333,9 @@ function listingHtml(text) {
 
 // Store and review buttons. Until a store link is pasted into the app file they show as "Coming soon".
 const withParam = (u, p) => u + (u.includes('?') ? '&' : '?') + p;
-const storeBtn = (href, label, small) => href
+const storeBtn = (href, label, small, soon = 'Coming soon') => href
   ? `<a class="store" href="${esc(href)}" rel="noopener"><small>${small}</small>${label}</a>`
-  : `<span class="store off" aria-disabled="true"><small>Coming soon</small>${label}</span>`;
+  : `<span class="store off" aria-disabled="true"><small>${soon}</small>${label}</span>`;
 const isLive = a => !!(a.stores?.appStore || a.stores?.googlePlay);
 function storeButtons(a) {
   const st = a.stores || {};
@@ -364,7 +378,7 @@ function appIndex(a) {
   const facts = `<aside class="facts"><dl><dt>${isLive(a) ? 'Works on' : 'Made for'}</dt><dd>${platforms(a)}</dd><dt>Price</dt><dd>${a.preview && !a.priceSet ? 'Set at launch' : priceLabel(a)}</dd>
 <dt>Privacy at a glance</dt><dd>${a.privacy.summary}</dd>${kids ? `<dt>For parents</dt><dd>${a.name} is made for children. Anything that leaves the app (links, email, purchases) is behind a parent gate. Please read the <a href="privacy.html">Privacy Policy</a> and supervise any real-world activity the app suggests.</dd>` : ''}
 ${a.preview ? `<dt>Legal</dt><dd>The Terms of Use and Privacy Policy go up on this page before ${a.name} comes out.</dd>` : `<dt>Legal</dt><dd><a href="terms.html">Terms of Use</a> (includes safety notices and a release of liability)<br><a href="privacy.html">Privacy Policy</a><br><a href="/delete-data/">Delete your data</a></dd>`}</dl></aside>`;
-  const body = `<p class="crumb">${backLink(a)}</p>
+  const body = `<p class="crumb">${backLink(a)}${a.es ? ` &middot; ${langLink('es', 'es/')}` : ''}</p>
 <section class="apphead">${appIcon(a, 104, false)}<div><h1>${a.name}</h1>${L ? `<p class="sub">${esc(L.subtitle)}</p>` : ''}<p class="lead">${a.tagline}</p>
 ${a.unlisted ? '' : webButton(a) + storeButtons(a)}</div></section>
 <div class="${L ? 'cols' : ''}">${L ? `<article class="desc">${listingHtml(L.description)}</article>` : ''}${facts}</div>
@@ -375,7 +389,243 @@ ${storeButtons(a)}${reviewButtons(a)}</section>`}
 <p>Email ${mail(a.name + ' support')}. We usually reply ${C.supportResponse}.</p>
 ${faqHtml(faq(a))}</section>
 <p class="crumb backfoot">${backLink(a)}</p>${a.game ? '' : BACK_JS}`;
-  return sitePage(`${a.name} - ${C.shortName}`, body, esc(L ? L.short : a.tagline), `${a.slug}/`);
+  return sitePage(`${a.name} - ${C.shortName}`, body, esc(L ? L.short : a.tagline), `${a.slug}/`, a.es ? hreflang(a, '') : '');
+}
+
+// ---------------------------------------------------------------- Spanish (Español)
+// An app gets Spanish pages by adding an es: { ... } block to its file (apps/quoteledger.mjs is the model). The block
+// holds the Spanish of every text field the pages print, under the same names as the English ones. The shared
+// wording of the Terms, the Privacy Policy and the app page is below, sentence for sentence with the English
+// templates above: when one changes, change the other. The build stops if an app's Spanish block is missing a
+// field, or if a Spanish page does not have the same sections, paragraphs and list items as its English page.
+//
+// The English version governs. Every Spanish page carries a notice that says so, the English Terms and Privacy
+// Policy of an app with a translation say so too ("Language"), and each page links to its other language.
+//
+// Button and menu names are each app's own Spanish labels. Words that stay in English (such as a line printed on a
+// customer's paper) are inside <span class="ui-en">...</span>.
+const ES = C.es;   // the company facts that read differently in Spanish (company.json)
+const ES_MONTHS = { January: 'enero', February: 'febrero', March: 'marzo', April: 'abril', May: 'mayo', June: 'junio', July: 'julio', August: 'agosto', September: 'septiembre', October: 'octubre', November: 'noviembre', December: 'diciembre' };
+// "December 30, 2026" -> "30 de diciembre de 2026"
+function dateEs(d) {
+  const m = /^([A-Z][a-z]+) (\d{1,2}), (\d{4})$/.exec(d);
+  if (!m || !ES_MONTHS[m[1]]) throw new Error(`"${d}" is not a date like "December 30, 2026"`);
+  return `${Number(m[2])} de ${ES_MONTHS[m[1]]} de ${m[3]}`;
+}
+const esUrl = (slug, page) => `${C.publicBaseUrl}/${slug}/es/${page}`;
+// The tags that tell search engines a page has another language. page: '' (the app's page), 'terms.html' or 'privacy.html'.
+const hreflang = (a, page) => `<link rel="alternate" hreflang="en" href="${C.publicBaseUrl}/${a.slug}/${page}"><link rel="alternate" hreflang="es" href="${esUrl(a.slug, page)}"><link rel="alternate" hreflang="x-default" href="${C.publicBaseUrl}/${a.slug}/${page}">`;
+const langLink = (lang, href) => `<a href="${href}" lang="${lang}" hreflang="${lang}">${lang === 'es' ? 'Español' : 'English'}</a>`;
+const ES_CSS = `
+.notice{border:2px solid var(--accent);background:rgba(47,107,63,.08)}.applang{margin:10px 0 0}`;
+const contactEs = `<p>${C.name}<br>${ES.cityState}<br>Correo electrónico: <a href="mailto:${C.email}">${C.email}</a></p>`;
+
+// The text fields an app's Spanish block must hold, wherever the English file has them.
+const ES_FIELDS = { top: ['tagline', 'minorsNote', 'listing', 'about', 'faq', 'account', 'terms', 'privacy'], web: ['note', 'button'], purchases: ['label', 'price', 'iap', 'subscription', 'testing', 'moves'] };
+function missingEs(en, es, path) {
+  if (typeof en === 'string') return typeof es === 'string' && es.trim() ? [] : [path];
+  if (Array.isArray(en)) return Array.isArray(es) && es.length === en.length ? en.flatMap((x, i) => missingEs(x, es[i], `${path}[${i}]`)) : [`${path} (a list of ${en.length})`];
+  if (en && typeof en === 'object') return Object.keys(en).flatMap(k => missingEs(en[k], es?.[k], `${path}.${k}`));
+  return [];
+}
+// The app as the Spanish templates read it: the same file with the Spanish text in place of the English.
+function esApp(a) {
+  const e = a.es;
+  const missing = [...ES_FIELDS.top.flatMap(k => missingEs(a[k], e[k], `es.${k}`)),
+    ...ES_FIELDS.web.flatMap(k => missingEs(a.web?.[k], e.web?.[k], `es.web.${k}`)),
+    ...ES_FIELDS.purchases.flatMap(k => missingEs(a.purchases?.[k], e.purchases?.[k], `es.purchases.${k}`))];
+  if (missing.length) throw new Error(`apps/${a.slug}.mjs: the Spanish block is missing ${missing.join(', ')}`);
+  return { ...a, ...e, web: a.web && { ...a.web, ...e.web }, purchases: a.purchases && { ...a.purchases, ...e.purchases } };
+}
+// Apple renamed the Apple ID to Apple Account ("cuenta de Apple" in Spanish); see appleName above.
+const appleEs = a => (a.appleAccount
+  ? { su: 'su cuenta de Apple', a: 'a la cuenta de Apple', misma: 'la misma cuenta de Apple' }
+  : { su: 'su Apple ID', a: 'al Apple ID', misma: 'el mismo Apple ID' });
+
+// A Spanish page: lang="es", and the app's English button names marked as English for screen readers.
+const esPage = (title, body, opts) => page(title, body, { ...opts, lang: 'es', css: ES_CSS }).replaceAll('<span class="ui-en">', '<span class="ui-en" lang="en">');
+// The notice at the top of the Spanish Terms and Privacy Policy. english: where the English page is.
+const noticeEs = (english, name) => `<div class="box notice"><b>Traducción de cortesía.</b> Este documento es una traducción al español que ofrecemos para su comodidad. La versión en inglés es la que rige: si hay alguna diferencia entre esta traducción y la versión en inglés, prevalece la versión en inglés. <a href="${english}" lang="en" hreflang="en">Versión en inglés (English): ${name}</a></div>`;
+// The build stops if a Spanish page lost or gained a section, paragraph, list item or emphasis against its English
+// page, or lost its notice. The notice itself is left out of the count: it is the one thing only the Spanish page has.
+function sameShape(a, what, en, html, notice) {
+  if (!html.includes(notice)) throw new Error(`${a.slug}: the Spanish ${what} has no "English governs" notice`);
+  const es = html.replace(notice, '');
+  const marks = ['<h2>', '<p>', '<p class="caps">', '<ul>', '<li>', '<b>', '<i>'];
+  const off = marks.filter(m => en.split(m).length !== es.split(m).length).map(m => `${m} ${en.split(m).length - 1} in English, ${es.split(m).length - 1} in Spanish`);
+  if (off.length) throw new Error(`${a.slug}: the Spanish ${what} does not match the English one: ${off.join('; ')}`);
+  return html;
+}
+
+function purchasesEs(a) {
+  const p = a.purchases || { model: 'free' };
+  const ap = appleEs(a);
+  const stores = `Apple (App Store) o Google (Google Play) procesa cada pago según sus propios términos. Nosotros nunca vemos los datos de su tarjeta ni de facturación. Las solicitudes de reembolso se hacen a la tienda donde usted compró: a Apple en reportaproblem.apple.com, a Google en Google Play, en Pagos y suscripciones. Nosotros no podemos emitir reembolsos de las tiendas.`;
+  const parts = [];
+  if (p.model === 'free+iap') parts.push(p.planned
+    ? `<p>${a.name} se descarga gratis. Está prevista una compra única dentro de la aplicación, pero todavía no está a la venta y, hasta que lo esté, todas las funciones son gratuitas. Antes de que salga a la venta, estos términos se actualizarán con los detalles definitivos, y la tienda mostrará el precio en su moneda antes de que usted compre.</p>`
+    : `<p>${a.name} se descarga gratis. Algunas funciones requieren una compra opcional dentro de la aplicación; la tienda muestra el precio en su moneda antes de que usted compre.</p>`);
+  if (p.model === 'included') parts.push(`<p>${p.iap}</p>`);
+  if (p.model === 'free') parts.push(`<p>${a.name} es gratuita por ahora. Si más adelante agregamos funciones de pago, el precio se mostrará antes de que usted compre y estos términos se actualizarán primero.</p>`);
+  if (p.model === 'paid' || p.model === 'paid+iap') parts.push(`<p>${a.name} es una descarga de pago${p.price ? ` (${p.price} en EE. UU. al momento de redactar este texto; la tienda muestra el precio actual en su moneda antes de que usted compre)` : ''}.</p>`);
+  if (p.model === 'paid+iap' || p.model === 'free+iap') parts.push(`<p>${p.iap}</p>`);
+  if (p.model === 'subscription') parts.push(`<p>${p.subscription}</p>
+<p><b>Renovación automática.</b> Una suscripción se renueva automáticamente por el mismo período al precio vigente en ese momento, a menos que usted la cancele al menos 24 horas antes del final del período en curso. El cargo por la renovación se hace a ${ap.su} o a su cuenta de Google dentro de las 24 horas anteriores al final del período. Puede cancelar en cualquier momento en la configuración de ${ap.su} (Configuración &rsaquo; su nombre &rsaquo; Suscripciones) o en Google Play (Pagos y suscripciones &rsaquo; Suscripciones). Eliminar la aplicación no cancela una suscripción. Después de cancelar, usted conserva el acceso hasta el final del período que ya pagó. Si cambiamos el precio, la tienda se lo notificará como lo exigen sus reglas.</p>`);
+  if (p.testing) parts.push(`<p>${p.testing}</p>`);
+  if (p.model !== 'free') parts.push(`<p>${stores}</p><p>Una compra pertenece ${ap.a} o a la cuenta de Google con la que se hizo y puede restaurarse en sus otros dispositivos que tengan la sesión iniciada en esa cuenta. ${p.moves ?? 'Las compras no se trasladan entre Apple y Google.'}</p>`);
+  return parts.join('\n');
+}
+
+// copy: true for the file an app bundles (--copy): terms-es.html and privacy-es.html, beside the English terms.html
+// and privacy.html. On the website the Spanish pages are in <slug>/es/, one folder below the English ones.
+function termsEs(app, copy = false) {
+  const a = esApp(app);
+  const kids = a.audience === 'kids';
+  const privacyHref = copy ? 'privacy-es.html' : 'privacy.html', english = copy ? 'terms.html' : '../terms.html';
+  const notice = noticeEs(english, `${a.name} Terms of Use`);
+  const s = [];
+  s.push(`<h1>Términos de uso de ${a.name}</h1>
+<p class="muted">Vigentes desde el ${dateEs(a.effectiveDate ?? C.effectiveDate)}. Publicados por ${C.name}. Copia pública: <a href="${esUrl(a.slug, 'terms.html')}">${esUrl(a.slug, 'terms.html')}</a></p>
+${notice}
+<div class="box"><b>Lea estos términos con atención.</b> Incluyen una <b>asunción de riesgos y exención de responsabilidad</b> (sección 4), una <b>exclusión de garantías</b> (sección 5), un <b>límite a nuestra responsabilidad</b> (sección 6) y reglas sobre <b>dónde se resuelven las disputas</b> (sección 12). ${kids ? 'Están escritos para el padre, la madre o el tutor que descarga la Aplicación para un niño.' : 'Al tocar "Acepto" ("I agree") o al descargar, abrir o usar la Aplicación, usted los acepta. Si no está de acuerdo, no use la Aplicación.'}</div>`);
+
+  s.push(`<h2>1. Quiénes somos y qué cubren estos términos</h2>
+<p>Estos Términos de uso (los "Términos") son un acuerdo entre usted y ${C.name}, una compañía de responsabilidad limitada de ${ES.state} ("BLAN Services", "nosotros", "nos"), sobre ${a.name} en iPhone, iPad, Android, la web${a.desktop ? ', Windows y Mac' : ''} y cualquier actualización (la "Aplicación"). Nuestra <a href="${privacyHref}">Política de privacidad</a> forma parte de estos Términos.</p>
+${kids ? `<p>Si usted es padre, madre o tutor, acepta estos Términos en nombre propio y en nombre de su hijo o hija, y es responsable del uso que su hijo o hija haga de la Aplicación y de supervisar cualquier actividad en el mundo real que la Aplicación sugiera.</p>`
+       : `<p>Usted debe tener al menos 18 años, o la mayoría de edad del lugar donde vive, para aceptar estos Términos. ${a.minorsNote || 'Cualquier persona más joven puede usar la Aplicación solo con la participación de un padre, una madre o un tutor que acepte estos Términos.'}</p>`}`);
+
+  s.push(`<h2>2. Qué es la Aplicación y qué no es</h2>\n${a.terms.whatItIs}`);
+
+  s.push(`<h2>3. Seguridad${a.terms.safetyTitle ? ': ' + a.terms.safetyTitle : ''}</h2>\n${a.terms.safety}`);
+
+  s.push(`<h2>4. Asunción de riesgos y exención de responsabilidad</h2>
+${a.terms.risks}
+<p><b>Usted asume voluntariamente todos estos riesgos, conocidos y desconocidos.</b> Usted es el único responsable de sus propias decisiones y acciones, de su seguridad y la de los demás, y de comprobar cualquier información antes de confiar en ella. En la máxima medida que permita la ley, usted <b>renuncia a reclamar, y exime y libera</b> a ${C.name} y a sus miembros, gerentes, propietarios, empleados, contratistas y agentes (las "Partes de BLAN") de todos y cada uno de los reclamos, demandas y responsabilidades por lesiones, enfermedades, muerte, daños materiales u otras pérdidas que surjan de su uso de la Aplicación o de cualquier actividad que usted realice después de usarla, o que se relacionen con ese uso o esa actividad, <b>incluidos los reclamos basados en la negligencia ordinaria de una Parte de BLAN</b>. Esta exención no se aplica a la negligencia grave, a la conducta dolosa o intencional, ni a nada más que no pueda eximirse según la ley aplicable.</p>`);
+
+  s.push(`<h2>5. Exclusión de garantías</h2>
+<p class="caps">LA APLICACIÓN Y TODO SU CONTENIDO SE OFRECEN "TAL CUAL" Y "SEGÚN DISPONIBILIDAD", CON TODOS SUS DEFECTOS Y SIN GARANTÍAS DE NINGÚN TIPO, YA SEAN EXPRESAS, IMPLÍCITAS O LEGALES, INCLUIDA CUALQUIER GARANTÍA IMPLÍCITA DE COMERCIABILIDAD, IDONEIDAD PARA UN FIN DETERMINADO, TITULARIDAD, EXACTITUD, DISFRUTE PACÍFICO Y NO INFRACCIÓN. NO GARANTIZAMOS QUE LA APLICACIÓN O SU CONTENIDO SEAN EXACTOS, COMPLETOS, ACTUALES O LIBRES DE ERRORES, QUE SATISFAGAN SUS NECESIDADES, NI QUE FUNCIONEN SIN INTERRUPCIONES O DE FORMA SEGURA.</p>`);
+
+  // extraLosses follows ", NI DE " here, so the Spanish field is a list of nouns in capitals.
+  s.push(`<h2>6. Limitación de responsabilidad</h2>
+<p class="caps">EN LA MÁXIMA MEDIDA QUE PERMITA LA LEY, LAS PARTES DE BLAN NO SERÁN RESPONSABLES DE NINGÚN DAÑO INDIRECTO, INCIDENTAL, ESPECIAL, CONSECUENTE, EJEMPLAR O PUNITIVO, NI DE NINGUNA PÉRDIDA DE GANANCIAS, INGRESOS, NEGOCIOS, DATOS O PRESTIGIO COMERCIAL${a.terms.extraLosses ? ', NI DE ' + a.terms.extraLosses : ''}, QUE SURJAN DE LA APLICACIÓN O DE ESTOS TÉRMINOS O SE RELACIONEN CON ELLOS, AUNQUE SE NOS HAYA INFORMADO DE QUE ERAN POSIBLES. NUESTRA RESPONSABILIDAD TOTAL POR TODOS LOS RECLAMOS RELACIONADOS CON LA APLICACIÓN SE LIMITA A LA MAYOR DE ESTAS DOS CANTIDADES: (A) LA CANTIDAD QUE USTED PAGÓ POR LA APLICACIÓN Y POR CUALQUIER COMPRA DENTRO DE LA APLICACIÓN EN LOS 12 MESES ANTERIORES A QUE SURGIERA EL RECLAMO, O (B) CINCUENTA DÓLARES ESTADOUNIDENSES (US $50).</p>
+<p>Algunos lugares no permiten la exclusión de ciertas garantías ni la limitación de ciertos daños, por lo que una parte de las secciones 4 a 6 puede no aplicarse a usted. En ese caso, nuestra responsabilidad se limita a la cantidad más pequeña que la ley permita. Nada de lo dispuesto en estos Términos limita la responsabilidad que no puede limitarse por ley.</p>`);
+
+  // indemnityFocus follows "que surja de su uso o mal uso de la Aplicación, " here, so the Spanish field starts with "de".
+  s.push(`<h2>7. Indemnización</h2>
+<p>En la medida que permita la ley, usted acepta defender, indemnizar y mantener indemnes a las Partes de BLAN frente a todo reclamo, daño, pérdida, responsabilidad, costo y gasto (incluidos los honorarios razonables de abogados) que presente un tercero y que surja de su uso o mal uso de la Aplicación, ${a.terms.indemnityFocus ? a.terms.indemnityFocus + ', ' : ''}de su incumplimiento de estos Términos, o de su infracción de cualquier ley o de los derechos de otra persona.</p>`);
+
+  s.push(`<h2>8. Compras y reembolsos</h2>\n${purchasesEs(a)}`);
+
+  s.push(`<h2>9. Licencia, propiedad y uso aceptable</h2>
+<p>La Aplicación, incluidos su software, textos, datos, ilustraciones, animaciones, sonidos, nombre e ícono, es propiedad de ${C.name} y está protegida por derechos de autor y otras leyes. Le otorgamos una licencia personal, limitada, no exclusiva, intransferible y revocable para usar la Aplicación en dispositivos que usted posea o controle${a.terms.licenseUse ? ', ' + a.terms.licenseUse : ' para su uso personal y no comercial'}, sujeta a estos Términos y a las reglas de uso de la tienda donde la obtuvo.</p>
+<p>Usted no puede copiar, modificar, traducir, aplicar ingeniería inversa, descompilar, revender, alquilar, redistribuir ni publicar la Aplicación ni ninguna parte de ella, quitar sus avisos, eludir ninguna protección técnica ni verificación de compra, ni usarla para nada ilegal.</p>`);
+
+  s.push(`<h2>10. Contenido y servicios de terceros</h2>
+${a.terms.thirdParty || ''}
+<p>Los nombres de productos, lugares, organizaciones y marcas que aparecen en la Aplicación pertenecen a sus dueños y se usan solo para identificarlos. Que aparezcan no significa que patrocinen o respalden la Aplicación o a ${C.name}, ni que estén afiliados con ninguna de las dos, y no somos responsables de los productos, servicios, sitios web o información de terceros.</p>`);
+
+  s.push(`<h2>11. Cambios, actualizaciones y fin de estos términos</h2>
+<p>Podemos actualizar, cambiar o dejar de ofrecer la Aplicación o cualquier función en cualquier momento. Podemos actualizar estos Términos; la nueva versión se publicará en la dirección pública indicada arriba y en la Aplicación con una nueva fecha de vigencia, y cuando un cambio sea importante, la Aplicación le pedirá que lo acepte de nuevo. Seguir usando la Aplicación después de un cambio significa que usted lo acepta. Estos Términos duran hasta que se les ponga fin. Usted puede ponerles fin en cualquier momento eliminando la Aplicación. Su licencia termina automáticamente si usted incumple estos Términos. Las secciones 4 a 7, 9, 12 y 14 siguen vigentes después del fin de estos Términos.</p>`);
+
+  s.push(`<h2>12. Ley aplicable y disputas</h2>
+<p>Estos Términos y cualquier disputa sobre la Aplicación se rigen por las leyes del estado de ${ES.state}, EE. UU., sin tener en cuenta sus normas sobre conflicto de leyes. Antes de presentar un reclamo, usted acepta comunicarse con nosotros en <a href="mailto:${C.email}">${C.email}</a> y tratar de buena fe de resolverlo de manera informal durante al menos 30 días. Toda demanda judicial debe presentarse únicamente en los tribunales estatales ubicados en el ${ES.county}, ${ES.state}, o en el tribunal federal del ${ES.federalDistrict}, y usted y nosotros aceptamos la jurisdicción personal de esos tribunales; cualquiera de los dos puede, en cambio, presentar un reclamo individual ante un tribunal de reclamos menores cuando el reclamo reúna los requisitos. En la medida que permita la ley, los reclamos deben presentarse de forma individual y no como demandante o miembro de un grupo en ninguna acción colectiva o representativa, y todo reclamo debe presentarse dentro del plazo de un año después de que haya surgido. Si usted es un consumidor en un lugar cuya ley le da el derecho de demandar donde vive, nada de lo dispuesto aquí le quita ese derecho.</p>`);
+
+  s.push(`<h2>13. Apple y Google</h2>
+<p>Si obtuvo la Aplicación en el App Store de Apple: estos Términos son solo entre usted y ${C.name}, no con Apple, y Apple no es responsable de la Aplicación ni de su contenido. Apple no tiene ninguna obligación de dar mantenimiento ni soporte para la Aplicación. Si la Aplicación no cumple con alguna garantía aplicable, usted puede notificarlo a Apple, y Apple le reembolsará el precio de compra (si lo hubo); en la máxima medida que permita la ley, Apple no tiene ninguna otra obligación de garantía respecto de la Aplicación. ${C.name}, y no Apple, es responsable de atender cualquier reclamo relacionado con la Aplicación, incluidos los reclamos de responsabilidad por productos, los reclamos de que la Aplicación no cumple con algún requisito legal o reglamentario, los reclamos de protección al consumidor o de privacidad, y los reclamos de que la Aplicación o el uso que usted hace de ella infringe la propiedad intelectual de otra persona. Usted declara que no se encuentra en un país sujeto a un embargo del Gobierno de los EE. UU. ni designado como país que "apoya al terrorismo", y que no figura en ninguna lista del Gobierno de los EE. UU. de partes prohibidas o restringidas. Usted debe cumplir con los términos de terceros que correspondan al usar la Aplicación. Apple y sus subsidiarias son terceros beneficiarios de estos Términos y pueden hacerlos cumplir frente a usted.</p>
+<p>Si obtuvo la Aplicación en Google Play, también se aplican los términos de Google para Google Play, y Google no es responsable de la Aplicación.</p>`);
+
+  s.push(`<h2>14. Disposiciones generales</h2>
+<p>Estos Términos (junto con la Política de privacidad y cualquier aviso de seguridad dentro de la Aplicación) son el acuerdo completo entre usted y nosotros sobre la Aplicación. Si se determina que alguna parte no puede hacerse cumplir, esa parte se hará cumplir en la máxima medida permitida y el resto seguirá vigente. Que no hagamos cumplir una disposición no es una renuncia a ella. Usted no puede ceder estos Términos; nosotros podemos cederlos en relación con una fusión, venta o reorganización. Los encabezados son solo para facilitar la lectura.</p>
+<p><b>Idioma.</b> Estos Términos están escritos en inglés. Podemos ofrecer una traducción para su comodidad. Si una traducción y la versión en inglés difieren en algo, rige la versión en inglés.</p>`);
+
+  s.push(`<h2>15. Contacto</h2>${contactEs}`);
+  const html = esPage(`Términos de uso de ${a.name} - ${C.name}`, s.join('\n'),
+    { nav: `<nav><a href="${privacyHref}">Política de privacidad</a> &middot; <a href="${C.publicBaseUrl}/">Todas las aplicaciones de BLAN Services (en inglés)</a> &middot; ${langLink('en', english)}</nav>`, alt: hreflang(a, 'terms.html') });
+  return sameShape(a, 'Terms', terms(app, copy), html, notice);
+}
+
+function privacyEs(app, copy = false) {
+  const a = esApp(app);
+  const P = a.privacy;
+  const termsHref = copy ? 'terms-es.html' : 'terms.html', english = copy ? 'privacy.html' : '../privacy.html';
+  const notice = noticeEs(english, `${a.name} Privacy Policy`);
+  const s = [];
+  s.push(`<h1>Política de privacidad de ${a.name}</h1>
+<p class="muted">Vigente desde el ${dateEs(a.privacyDate ?? a.effectiveDate ?? C.effectiveDate)}. Publicada por ${C.name}. Copia pública: <a href="${esUrl(a.slug, 'privacy.html')}">${esUrl(a.slug, 'privacy.html')}</a></p>
+${notice}
+<div class="box"><b>En resumen:</b> ${P.summary}</div>`);
+  s.push(`<h2>1. Información que recopilamos</h2>${P.collect}`);
+  s.push(`<h2>2. Información guardada en su dispositivo</h2>${P.device}
+<p>Esa información permanece en el almacenamiento de la Aplicación en su dispositivo. Nosotros no podemos verla, hacerle una copia de seguridad ni recuperarla. Eliminar la Aplicación (o borrar los datos del sitio web en su navegador) la elimina.</p>`);
+  s.push(`<h2>3. Permisos del dispositivo</h2>${P.permissions?.length ? list(P.permissions) + '<p>Usted puede rechazar cualquier permiso, o desactivarlo más adelante, en la configuración de su dispositivo; el resto de la Aplicación sigue funcionando.</p>' : '<p>La Aplicación no pide acceso a su ubicación, sus contactos, su cámara, su micrófono ni sus fotos.</p>'}`);
+  s.push(`<h2>4. Servicios que reciben información</h2>
+${P.thirdParties?.length ? list(P.thirdParties) : ''}
+<p>Apple, Google y nuestro proveedor de alojamiento web (GitHub Pages) entregan la Aplicación y, como cualquier servicio en línea, pueden registrar información técnica, como su dirección IP, conforme a sus propias políticas de privacidad. Nosotros no la recibimos.</p>
+${P.ads || P.counting || '<p>La Aplicación <b>no contiene software de publicidad, de análisis, de rastreo ni de corredores de datos</b>, y no vendemos ni compartimos su información personal, ni la usamos para publicidad dirigida.</p>'}`);
+  s.push(`<h2>5. Niños</h2>${P.children || `<p>${a.name} no está dirigida a niños menores de 13 años, y no recopilamos a sabiendas información personal de nadie, incluidos los niños. Si usted cree que un niño nos ha enviado información personal, comuníquese con nosotros y la eliminaremos.</p>`}`);
+  s.push(`<h2>6. Sus opciones y derechos</h2>
+<p>${P.rights ?? 'Como no conservamos información personal sobre usted, usted controla sus datos directamente en su dispositivo, como se describe arriba. Según el lugar donde viva (por ejemplo, California, otros estados de EE. UU., o la UE o el Reino Unido), usted puede tener derecho a conocer, consultar, corregir o eliminar información personal y a oponerse a su venta o a que se comparta; atendemos esas solicitudes y, como no tenemos ninguna, la respuesta normalmente será que no hay nada que entregar. Escríbanos por correo electrónico para hacer una solicitud.'} ${P.ads ? 'Usted puede dejar de recibir anuncios personalizados en cualquier momento, como se describe en la sección 4.' : P.counting ? 'Usted puede desactivar el conteo anónimo como se describe en la sección 1; la Aplicación también respeta Global Privacy Control.' : 'La Aplicación no responde a las señales de "Do Not Track" (no rastrear) porque no lo rastrea a usted.'}</p>`);
+  s.push(`<h2>7. Seguridad</h2><p>La información en su dispositivo está protegida por la seguridad propia del dispositivo, como el bloqueo de pantalla y el cifrado. Las conexiones que hace la Aplicación están cifradas (HTTPS). Ningún método de almacenamiento o de transmisión es perfectamente seguro.</p>`);
+  s.push(`<h2>8. Cambios</h2><p>Si esta política cambia, la nueva versión se publicará en la Aplicación y en la dirección pública indicada arriba con una nueva fecha de vigencia. Si un cambio nos permitiera recopilar información que hoy no recopilamos, actualizaremos esta política y primero le pediremos su consentimiento cuando la ley lo exija.</p>
+<p><b>Idioma.</b> Esta política está escrita en inglés. Podemos ofrecer una traducción para su comodidad. Si una traducción y la versión en inglés difieren en algo, rige la versión en inglés.</p>`);
+  s.push(`<h2>9. Contacto</h2>${contactEs}`);
+  const html = esPage(`Política de privacidad de ${a.name} - ${C.name}`, s.join('\n'),
+    { nav: `<nav><a href="${termsHref}">Términos de uso</a> &middot; <a href="${C.publicBaseUrl}/">Todas las aplicaciones de BLAN Services (en inglés)</a> &middot; ${langLink('en', english)}</nav>`, alt: hreflang(a, 'privacy.html') });
+  return sameShape(a, 'Privacy Policy', privacy(app, copy), html, notice);
+}
+
+// The app's own page in Spanish (docs/<slug>/es/index.html): the same parts as appIndex above. The rest of the
+// website is in English, and the page says so where it links there.
+const headerEs = `<header class="top"><a class="brand" href="/">${LOGO}</a>
+<nav class="menu" aria-label="Principal"><a class="nav" href="/#apps">Aplicaciones</a><a class="nav" href="/games/">Juegos</a><a class="nav" href="/custom-tools/">Herramientas a medida</a><a class="nav" href="/reviews/">Reseñas</a><a class="nav" href="/support/">Soporte</a></nav></header>`;
+const siteFooterLinksEs = `<p class="muted sitelinks"><a href="/">Inicio</a> &middot; <a href="/#apps">Aplicaciones</a> &middot; <a href="/games/">Juegos</a> &middot; <a href="/custom-tools/">Herramientas a medida</a> &middot; <a href="/ideas/">Comparta una idea de aplicación</a> &middot; <a href="/reviews/">Deje una reseña</a> &middot; <a href="/support/">Soporte</a> &middot; <a href="/privacy/">Privacidad del sitio web</a> &middot; <a href="/client-privacy/">Privacidad de clientes</a> &middot; <a href="/delete-data/">Eliminar sus datos</a> &middot; ${mail('')}</p>
+<p class="muted">Las demás páginas de este sitio web están en inglés.</p>
+<p class="muted">${C.name} &middot; ${ES.cityState}</p>`;
+const priceLabelEs = a => a.purchases?.label || (a.purchases?.planned ? 'Se descarga gratis. Está previsto un desbloqueo único, y todavía no se vende nada' : null) || ({ free: 'Gratis', 'free+iap': 'Gratis, con una compra opcional dentro de la aplicación', subscription: 'Gratis para probar, luego suscripción', paid: 'De pago', 'paid+iap': 'De pago, con compras dentro de la aplicación' })[a.purchases?.model || 'free'];
+const SOON_ES = 'Próximamente';
+function storeButtonsEs(a) {
+  const st = a.stores || {};
+  return `<div class="storerow">${storeBtn(st.appStore, 'App Store', 'Descárguela en el', SOON_ES)}${storeBtn(st.googlePlay, 'Google Play', 'Disponible en', SOON_ES)}${st.web ? `<a class="store ghost" href="${esc(st.web)}"><small>Pruébela en</small>su navegador</a>` : ''}</div>`;
+}
+function reviewButtonsEs(a) {
+  const st = a.stores || {};
+  return `<div class="storerow">${storeBtn(st.appStore && withParam(st.appStore, 'action=write-review'), 'Reseña en el App Store', '¿Le gusta?', SOON_ES)}${storeBtn(st.googlePlay, 'Reseña en Google Play', '¿Le gusta?', SOON_ES)}</div>`;
+}
+// The shared questions of faq(a) above, in Spanish. a is the app as esApp gives it.
+function faqEs(a) {
+  const q = [...(a.faq || [])];
+  const ap = appleEs(a);
+  if (paid(a) && !a.purchases.planned) q.push(['¿Cómo restauro una compra en un teléfono nuevo?', `Instale ${a.name} con la sesión iniciada en ${ap.misma} o la misma cuenta de Google con la que compró, y luego use <i>Restaurar compras</i> en la configuración o el menú de la aplicación. ${a.purchases.moves ?? 'Las compras no se trasladan entre Apple y Google.'}`]);
+  if (subscription(a)) q.push(['¿Cómo cancelo mi suscripción?', `En iPhone o iPad: Configuración &rsaquo; su nombre &rsaquo; Suscripciones. En Android: Google Play &rsaquo; su foto de perfil &rsaquo; Pagos y suscripciones &rsaquo; Suscripciones. Eliminar la aplicación no cancela una suscripción. Usted conserva el acceso hasta el final del período que ya pagó.`]);
+  if (paid(a) && !a.purchases.planned) q.push(['¿Cómo obtengo un reembolso?', `Apple y Google manejan todos los pagos, así que los reembolsos se piden a la tienda donde usted compró: a Apple en <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>, a Google en Google Play, en Pagos y suscripciones (o en la <a href="https://support.google.com/googleplay/answer/2479637">Ayuda de Google Play</a>). Nosotros no podemos emitir reembolsos de las tiendas, pero con gusto le ayudamos si algo no funciona.`]);
+  if (!a.account) q.push(['¿Necesito una cuenta?', `No. ${a.name} no tiene registro ni cuenta. Su información se guarda en su propio dispositivo.`]);
+  q.push(['¿Cómo elimino mis datos?', `Elimine la aplicación de su dispositivo, lo cual borra todo lo que guardó. ${a.account ? `Si inició sesión, primero elimine su cuenta en la aplicación, en ${a.account.where}. ` : ''}Consulte <a href="/delete-data/">Eliminar sus datos</a> (página en inglés) para ver instrucciones paso a paso${usesRevenueCat(a) ? ' y cómo pedirnos que borremos el registro de compra' : ''}.`]);
+  q.push(['Encontré un error o información incorrecta.', `Por favor ${mail('Problema con ' + a.name, 'escríbanos por correo electrónico')} con el nombre de la aplicación, su dispositivo y la versión de su sistema, la versión de la aplicación (aparece en la configuración o el menú de la aplicación) y lo que pasó. Una captura de pantalla ayuda.`]);
+  return q;
+}
+function appIndexEs(app) {
+  const a = esApp(app);
+  const kids = a.audience === 'kids';
+  const L = a.listing;
+  const back = a.game ? `<a class="backlink" href="/games/#game-${a.slug}">&lsaquo; Volver a los juegos</a>` : '<a class="backlink" href="/#apps" data-back>&lsaquo; Volver a las aplicaciones</a>';
+  const facts = `<aside class="facts"><dl><dt>${isLive(a) ? 'Funciona en' : 'Hecha para'}</dt><dd>${platforms(a)}</dd><dt>Precio</dt><dd>${priceLabelEs(a)}</dd>
+<dt>La privacidad de un vistazo</dt><dd>${a.privacy.summary}</dd>${kids ? `<dt>Para padres y madres</dt><dd>${a.name} está hecha para niños. Todo lo que sale de la aplicación (enlaces, correo electrónico, compras) está detrás de un control para adultos. Por favor lea la <a href="privacy.html">Política de privacidad</a> y supervise cualquier actividad en el mundo real que la aplicación sugiera.</dd>` : ''}
+<dt>Legal</dt><dd><a href="terms.html">Términos de uso</a> (incluyen avisos de seguridad y una exención de responsabilidad)<br><a href="privacy.html">Política de privacidad</a><br><a href="/delete-data/">Eliminar sus datos</a> (página en inglés)</dd></dl></aside>`;
+  const web = a.web ? `<p class="actions"><a class="btn" href="/${a.slug}/${a.web.path}">${a.web.button || 'Pruébela gratis en su navegador'}</a></p>\n<p class="muted">${a.web.note}</p>` : '';
+  const body = `<p class="crumb">${back} &middot; ${langLink('en', '../')}</p>
+<p class="box notice">Esta página es una traducción de cortesía. Si hay alguna diferencia con la <a href="../" lang="en" hreflang="en">versión en inglés</a>, prevalece la versión en inglés.</p>
+<section class="apphead">${appIcon(a, 104, false)}<div><h1>${a.name}</h1>${L ? `<p class="sub">${esc(L.subtitle)}</p>` : ''}<p class="lead">${a.tagline}</p>
+${a.appLanguageNote ? `<p class="muted applang">${a.appLanguageNote}</p>\n` : ''}${a.unlisted ? '' : web + storeButtonsEs(a)}</div></section>
+<div class="${L ? 'cols' : ''}">${L ? `<article class="desc">${listingHtml(L.description)}</article>` : ''}${facts}</div>
+${a.unlisted ? `<section class="band"><p>${a.unlisted}</p></section>` : `<section class="band getit" id="get"><h2>Obtenga ${a.name}</h2>
+<p>${isLive(a) ? `Descargue ${a.name} desde la tienda de aplicaciones de su teléfono. Si se gana un lugar en su pantalla de inicio, una reseña breve ayuda a que otras personas la encuentren.` : `${a.name} está en camino al App Store y a Google Play. Los botones de descarga y de reseña se activarán aquí el día del lanzamiento.`}</p>
+${storeButtonsEs(a)}${reviewButtonsEs(a)}</section>`}
+<section class="band" id="support"><h2>Soporte</h2>
+<p>Escriba a ${mail('Soporte de ' + a.name)}. Normalmente respondemos ${ES.supportResponse}.</p>
+${faqHtml(faqEs(a))}</section>
+<p class="crumb backfoot">${back}</p>${a.game ? '' : BACK_JS}`;
+  return esPage(`${a.name} en español - ${C.shortName}`, headerEs + body + siteFooterLinksEs,
+    { site: true, description: esc(L ? L.short : a.tagline), path: `${a.slug}/es/`, alt: hreflang(a, '') });
 }
 
 // Examples of custom work, shared by the home page (first six) and the custom-tools page (all, with an example each).
@@ -785,7 +1035,7 @@ write(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${C.publicBase
 write(join(out, 'app-ads.txt'), C.admobPublisherId
   ? `google.com, ${C.admobPublisherId}, DIRECT, f08c47fec0942fa0\n`
   : `# ${C.name} - authorized ad sellers for our apps (IAB app-ads.txt).\n# Add the AdMob publisher ID (pub-...) to company.json as admobPublisherId and rebuild.\n`);
-const sitemapPaths = ['', 'games/', ...HOSTED.map(g => `${g.slug}/`), ...previews.map(a => `${a.slug}/`), 'custom-tools/', 'reviews/', 'client-privacy/', 'ideas/', 'support/', 'privacy/', 'delete-data/', ...apps.filter(a => !a.unlisted).flatMap(a => [...(a.hosted ? [] : [`${a.slug}/`]), ...(a.web ? [`${a.slug}/${a.web.path}`] : []), `${a.slug}/terms.html`, `${a.slug}/privacy.html`])];
+const sitemapPaths = ['', 'games/', ...HOSTED.map(g => `${g.slug}/`), ...previews.map(a => `${a.slug}/`), 'custom-tools/', 'reviews/', 'client-privacy/', 'ideas/', 'support/', 'privacy/', 'delete-data/', ...apps.filter(a => !a.unlisted).flatMap(a => [...(a.hosted ? [] : [`${a.slug}/`]), ...(a.web ? [`${a.slug}/${a.web.path}`] : []), `${a.slug}/terms.html`, `${a.slug}/privacy.html`, ...(a.es ? [...(a.hosted ? [] : [`${a.slug}/es/`]), `${a.slug}/es/terms.html`, `${a.slug}/es/privacy.html`] : [])])];
 write(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapPaths.map(p => `<url><loc>${C.publicBaseUrl}/${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 for (const a of previews) {
   if (hasIcon(a)) { mkdirSync(join(out, 'icons'), { recursive: true }); copyFileSync(join(root, 'assets', 'icons', `${a.slug}.png`), join(out, 'icons', `${a.slug}.png`)); }
@@ -796,11 +1046,16 @@ for (const a of apps) {
   if (!a.hosted) write(join(out, a.slug, 'index.html'), appleName(a, appIndex(a)));   // hosted: that address is the game itself
   write(join(out, a.slug, 'terms.html'), terms(a));
   write(join(out, a.slug, 'privacy.html'), privacy(a));
+  if (a.es) {   // the Spanish pages (see "Spanish" above)
+    if (!a.hosted) write(join(out, a.slug, 'es', 'index.html'), appIndexEs(a));
+    write(join(out, a.slug, 'es', 'terms.html'), termsEs(a));
+    write(join(out, a.slug, 'es', 'privacy.html'), privacyEs(a));
+  }
   // Files an app downloads from the website (QuoteLedger's catalog price list): assets/files/<slug>/<name> is
   // published as docs/<slug>/<name>, byte for byte. --check fails if the published copy differs from the source.
   const files = join(root, 'assets', 'files', a.slug);
   if (existsSync(files)) for (const f of readdirSync(files).sort()) {
-    if (['index.html', 'terms.html', 'privacy.html'].includes(f)) throw new Error(`assets/files/${a.slug}/${f} would replace a generated page`);
+    if (['index.html', 'terms.html', 'privacy.html', 'es'].includes(f)) throw new Error(`assets/files/${a.slug}/${f} would replace a generated page`);
     if (f.endsWith('.json')) JSON.parse(readFileSync(join(files, f), 'utf8'));   // a damaged file must not be published
     copyFileSync(join(files, f), join(out, a.slug, f));
   }
@@ -860,10 +1115,16 @@ if (ci > 0) {
   const a = apps.find(x => x.slug === slug);
   if (!a || !dir) throw new Error('usage: node build.mjs --copy <slug> <dir>');
   mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, 'terms.html'), terms(a));
-  writeFileSync(join(dir, 'privacy.html'), privacy(a));
-  writeFileSync(join(dir, 'legal-viewer.js'), readFileSync(join(root, 'embed', 'legal-viewer.js'), 'utf8'));
-  console.log(`copied ${slug} terms.html + privacy.html + legal-viewer.js -> ${dir}`);
+  writeFileSync(join(dir, 'terms.html'), terms(a, true));
+  writeFileSync(join(dir, 'privacy.html'), privacy(a, true));
+  if (a.es) {
+    writeFileSync(join(dir, 'terms-es.html'), termsEs(a, true));
+    writeFileSync(join(dir, 'privacy-es.html'), privacyEs(a, true));
+  }
+  // An app with Spanish pages gets the viewer that knows about the -es files; every other app gets the plain one,
+  // which never looks for a file that is not there.
+  writeFileSync(join(dir, 'legal-viewer.js'), readFileSync(join(root, 'embed', a.es ? 'legal-viewer-es.js' : 'legal-viewer.js'), 'utf8'));
+  console.log(`copied ${slug} terms.html + privacy.html${a.es ? ' + terms-es.html + privacy-es.html' : ''} + legal-viewer.js -> ${dir}`);
 }
 
 if (process.argv.includes('--check')) {
