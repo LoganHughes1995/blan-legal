@@ -49,13 +49,13 @@
 
   function Circuit(spec, faults) { this.spec = spec; this.net = spec._net || (spec._net = build(spec)); this.faults0 = faults || {}; this.reset(); }
   Circuit.prototype = {
-    reset: function () { this.faults = {}; var k; for (k in this.faults0) this.faults[k] = Object.assign({}, this.faults0[k]); this.act = Object.assign({}, this.spec.act); this.power = true; this.coil = {}; this.sense = {}; this.blown = {}; for (k in this.faults) if (this.faults[k].blown) this.blown[k] = 1; this.v = null; this.key = ''; this.blew = []; },
+    reset: function () { this.faults = {}; var k; for (k in this.faults0) this.faults[k] = Object.assign({}, this.faults0[k]); this.act = Object.assign({}, this.spec.act); this.power = true; this.coil = {}; this.sense = {}; this.loose = {}; this.blown = {}; for (k in this.faults) if (this.faults[k].blown) this.blown[k] = 1; this.v = null; this.key = ''; this.blew = []; },
     part: function (id) { return this.net.parts[id]; },
     contact: function (p) { var on = p.by in this.coil ? this.coil[p.by].on : this.act[p.by]; return p.no ? !!on : !on; },
     /* Resistance of a part right now, or 0 for an open. */
     ohmsOf: function (p) {
       var f = this.faults[p.id] || {}, closed;
-      if (f.open) return 0;
+      if (f.open || (this.loose[p.id] || {}).open) return 0;
       switch (p.k) {
         case 'wire': return f.r || 0.01;
         case 'fuse': return this.blown[p.id] ? 0 : 0.03;
@@ -63,15 +63,17 @@
         case 'load': case 'pin': return f.short ? 0.15 : p.r;
         case 'sw': closed = f.stuck === 'closed' || (f.stuck !== 'open' && this.contact(p)); return closed ? f.r || CLOSED : 0;
         case 'pout': closed = this.power && (f.stuck === 'closed' || (f.stuck !== 'open' && !!this.act[p.by])); return closed ? CLOSED : 0;
-        case 's3': closed = f.stuck === 'closed' ? this.sense[p.id] : f.stuck !== 'open' && this.sense[p.id] && !!this.act[p.by]; return closed ? 5 : 0;
+        case 's3': return !f.npn && this.sees(p) ? 5 : 0;
       }
       return 0;
     },
+    /* A three-wire sensor has power and sees something. The good ones here put brown on black. One of the other kind (npn) puts blue on it. */
+    sees: function (p) { var f = this.faults[p.id] || {}; return !!this.sense[p.id] && (f.stuck === 'closed' || (f.stuck !== 'open' && !!this.act[p.by])); },
     solve: function (extra, live) {
       var net = this.net, n = net.names.length, adj = [], g0 = new Float64Array(n), cur = new Float64Array(n), i, id, me = this;
       for (i = 0; i < n; i++) { adj.push(new Map()); g0[i] = LEAK; }
       function link(a, b, g) { if (a === b) return; adj[a].set(b, (adj[a].get(b) || 0) + g); adj[b].set(a, (adj[b].get(a) || 0) + g); }
-      for (i = 0; i < net.order.length; i++) { id = net.order[i]; var p = net.parts[id], r = this.ohmsOf(p); if (r) link(net.nodes[p.a], net.nodes[p.b], 1 / r); if (p.c && !(this.faults[id] || {}).stuck2) link(net.nodes[p.a], net.nodes[p.c], 1 / 10000); }
+      for (i = 0; i < net.order.length; i++) { id = net.order[i]; var p = net.parts[id], r = this.ohmsOf(p); if (r) link(net.nodes[p.a], net.nodes[p.b], 1 / r); if (p.c && !(this.faults[id] || {}).stuck2) link(net.nodes[p.a], net.nodes[p.c], 1 / 10000); if (p.c && (this.faults[id] || {}).npn && this.sees(p)) link(net.nodes[p.b], net.nodes[p.c], 1 / 5); }
       this.spec.sources.forEach(function (s) {
         var neg = net.nodes[s.n], pos = net.nodes[s.p]; g0[neg] += 1000;      /* the return side of every supply is bonded to ground */
         if (live) { g0[pos] += 20; cur[pos] += s.v * 20; }
@@ -107,9 +109,17 @@
       }
       this.stamp();
     },
-    stamp: function () { var k = this.power ? 'P' : 'p', id; for (id in this.net.parts) { var p = this.net.parts[id]; if (p.k !== 'wire' && p.k !== 'load') k += '|' + this.ohmsOf(p); } this.key = k + JSON.stringify(this.faults); return this.key; },
+    stamp: function () { var k = this.power ? 'P' : 'p', id; for (id in this.net.parts) { var p = this.net.parts[id]; if (p.k !== 'wire' && p.k !== 'load') k += '|' + this.ohmsOf(p); if (p.k === 's3') k += this.sees(p) ? 's' : ''; } for (id in this.loose) if (this.loose[id].open) k += '|' + id; this.key = k + JSON.stringify(this.faults); return this.key; },
     touch: function () { this.v = null; },
+    /* A loose one: it lets go once the thing that shakes it (when) has run for a moment (after), and stays open for a while after it stops (hold). */
+    shake: function (dt) {
+      for (var id in this.faults) {
+        var f = this.faults[id], l; if (!f.when) continue; l = this.loose[id] || (this.loose[id] = { t: 0, open: 0 });
+        if (this.act[f.when]) { l.t += dt; if (l.t >= f.after) l.open = f.hold; } else { l.t = 0; l.open = Math.max(0, l.open - dt); }
+      }
+    },
     step: function (dt) {
+      this.shake(dt);
       var old = this.key; if (!this.v || this.stamp() !== old) this.settle();
       for (var id in this.net.parts) {
         var p = this.net.parts[id]; if (!p.relay) continue;
@@ -125,7 +135,10 @@
       if (a === b) return 0; var i = 1e-4, v = this.solve({ a: this.net.nodes[a], b: this.net.nodes[b], g: 1e-9, i: i }, false), r = (v[this.net.nodes[a]] - v[this.net.nodes[b]]) / i;
       return r > 2e7 ? Infinity : r;
     },
-    replace: function (id) { var was = this.faults[id]; delete this.faults[id]; delete this.blown[id]; this.v = null; return was; }
+    /* Parts with the same unit come as one piece: change the contactor and you change its coil and every contact on it. */
+    unit: function (id) { var u = this.net.parts[id].unit, out = [id], k; if (u) for (k in this.net.parts) if (k !== id && this.net.parts[k].unit === u) out.push(k); return out; },
+    bad: function (id) { var me = this; return this.unit(id).some(function (k) { return !!me.blown[k] || !!me.faults[k]; }); },
+    replace: function (id) { var me = this, was = this.faults[id]; this.unit(id).forEach(function (k) { delete me.faults[k]; delete me.blown[k]; delete me.loose[k]; }); this.v = null; return was; }
   };
   /* Row nodes first and rails last keeps the solve quick. */
   function order(net) {

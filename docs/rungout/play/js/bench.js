@@ -153,9 +153,9 @@
     },
     part: function (id) {
       var me = this, c = this.c(), p = c.part(id), msg = h('p', { class: 'err', role: 'alert' }), verb = p.k === 'wire' ? 'Replace this wire' : p.k === 'pin' || p.k === 'pout' ? 'Move it to a spare point' : 'Replace it';
-      UI.sheet(p.name, [h('p', null, RO.goodPart(p)), p.k === 'fuse' ? h('p', { class: 'muted' }, 'If a new one blows too, something past it is shorted.') : null, msg, h('div', { class: 'row' }, UI.btn(verb, function () {
+      UI.sheet(p.name, [p.k === 's3' ? h('p', null, h('b', null, 'Label: '), (c.faults[id] || {}).npn ? 'NPN, 10 to 30 volts DC' : 'PNP, 10 to 30 volts DC') : null, h('p', null, RO.goodPart(p)), p.unit ? h('p', { class: 'muted' }, 'This is one part of ' + p.unit + '. Changing it changes all of ' + p.unit + ', every contact with it.') : null, p.k === 'fuse' ? h('p', { class: 'muted' }, 'If a new one blows too, something past it is shorted.') : null, msg, h('div', { class: 'row' }, UI.btn(verb, function () {
         if (c.power) { msg.textContent = 'The power is still on. Turn it off first. On a real one, lock it out and test it dead before you put your hands in there.'; if (me.job && !me.job.done) me.job.safety++; return; }
-        var bad = !!c.blown[id] || !!c.faults[id]; c.replace(id); c.touch(); if (me.hw) c.run(60); UI.closeSheet(true); if (me.job && !me.job.done && !bad) { me.job.swaps++; me.wrongParts.push(p.name); } me.stow(); UI.toast(bad ? 'Changed. The old one was bad. Power up and try it.' : 'Changed, but the old one tested good.', !bad); me.paint(true);
+        var bad = c.bad(id); c.replace(id); c.touch(); if (me.hw) c.run(60); UI.closeSheet(true); if (me.job && !me.job.done && !bad) { me.job.swaps++; me.wrongParts.push(p.name); } me.stow(); UI.toast(bad ? 'Changed. The old one was bad. Power up and try it.' : 'Changed, but the old one tested good.', !bad); me.paint(true);
       }, 'go', { 'data-do': 'replace' }))]);
     },
 
