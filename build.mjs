@@ -11,7 +11,7 @@
 // The pages are self-contained (inline CSS, no scripts, no external requests) so the same file
 // works on the public site and inside an app with no connection.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, copyFileSync, cpSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { join, dirname, relative, sep } from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import SLIDES from './slides.mjs';
@@ -715,20 +715,21 @@ ${ads.length ? `<h2>3. Advertising data</h2><p>${and(ads.map(a => a.name))} show
 
 function sitePrivacyPage() {
   const body = `<h1>Privacy</h1>
-<p class="muted">Effective ${C.effectiveDate}.</p>
+<p class="muted">Effective December 30, 2026.</p>
 <h2>Our apps</h2>
 <p>Each app has its own Privacy Policy that says exactly what it does with information:</p>
 <ul>${apps.filter(a => !a.unlisted).map(a => `<li><a href="/${a.slug}/privacy.html">${a.name} Privacy Policy</a></li>`).join('')}</ul>
 <h2>Our games</h2>
 <p>${HOSTED.map(g => esc([g.privacy, g.counting].filter(Boolean).join(' '))).join(' ')} ${and(HOSTED.map(g => g.name))} ${HOSTED.length > 1 ? 'are' : 'is'} hosted by GitHub Pages, like this website (see below).</p>
 <h2>QuoteLedger in your browser</h2>
-<p>The free web version of QuoteLedger keeps the quotes, customer details and business details you type only in your own browser, on your device. They are not sent to us, and we cannot see or recover them. It also remembers there how many quotes you made this month. Clearing your browsing data deletes your quotes. The <a href="/quoteledger/privacy.html">QuoteLedger Privacy Policy</a> applies to it too.</p>
+<p>The free web version of QuoteLedger keeps the quotes, customer details and business details you type only in your own browser, on your device. They are not sent to us, and we cannot see or recover them. It also remembers there how many quotes you made this month. Clearing your browsing data deletes your quotes. Like every page here, it is counted anonymously (see <i>This website</i> below), and it also counts that a quote was started, never what is in it. The <a href="/quoteledger/privacy.html">QuoteLedger Privacy Policy</a> applies to it too.</p>
 <h2>Mash Heads in your browser</h2>
 <p>The free web version of Mash Heads keeps the game in progress and its score only in your own browser, on your device. Nothing is sent to us. Clearing your browsing data deletes it. The <a href="/mashheads/privacy.html">Mash Heads Privacy Policy</a> applies to it too.</p>
 <h2>RungOut in your browser</h2>
 <p>The free web version of RungOut keeps your scores, settings and the ladder you are working on only in your own browser, on your device. Nothing is sent to us. A code or file from a friend is read on your device. Clearing your browsing data deletes all of it. The <a href="/rungout/privacy.html">RungOut Privacy Policy</a> applies to it too.</p>
 <h2>This website</h2>
-<p>Apart from the anonymous counting in our games and the web versions of QuoteLedger, Mash Heads and RungOut described above, this website (${C.domain}) has no accounts, forms, cookies, ads, analytics or tracking. It is hosted by GitHub Pages, which, like any web host, may log technical information such as your IP address to deliver and secure the site; see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>. We do not receive those logs.</p>
+<p>We count visits to this website anonymously, so we can see which pages people read. Once a day for each page you open, your browser sends us the date and which page it is. Nothing else goes with it: no name, account, cookie, device ID or anything you type. In the free web version of QuoteLedger it also sends a note when a quote is started, never what is in the quote. The free Mash Heads and RungOut games are not counted. The totals are kept by Supabase, our database host, which, like any web host, may log technical information such as your IP address. To opt out, open any page once with ?nocount at the end of its address (for example ${C.domain}/?nocount), or turn on Global Privacy Control in your browser.</p>
+<p>Apart from that counting and the games and web versions described above, this website has no accounts, forms, cookies, ads or tracking. It is hosted by GitHub Pages, which, like any web host, may log technical information such as your IP address to deliver and secure the site; see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>. We do not receive those logs.</p>
 <p>If you email us, we receive your email address and whatever you write, and use it only to answer you, to keep records the law requires, and to fix problems you report. We do not sell or share it, or add you to a mailing list. Our email is hosted by Google Workspace. To have your emails deleted, see <a href="/delete-data/">Delete your data</a>.</p>
 <h2>Custom work</h2>
 <p>If your business shares information with us for a custom software project, see <a href="/client-privacy/">Client privacy</a> for how we use, protect and delete it.</p>
@@ -830,7 +831,24 @@ for (const e of readdirSync(out, { withFileTypes: true, recursive: true })) {
   if (!html.includes('</head>')) throw new Error(`${p} has no </head> for the share picture`);
   writeFileSync(p, html.replace('</head>', SHARE_TAGS + '</head>'));
 }
-console.log(`docs/: ${apps.length} apps (${apps.map(a => a.slug).join(', ')})`);
+
+// Anonymous page counting (stats/README.md): every page loads /count.js with its own path,
+// except redirect pages, CratePit (it counts for itself) and the free Mash Heads and RungOut
+// games, whose privacy policies promise that nothing is sent.
+copyFileSync(join(root, 'assets', 'count', 'count.js'), join(out, 'count.js'));
+const NOT_COUNTED = ['cratepit/', 'mashheads/play/', 'rungout/play/'];
+for (const e of readdirSync(out, { withFileTypes: true, recursive: true })) {
+  if (!e.isFile() || !e.name.endsWith('.html')) continue;
+  const p = join(e.parentPath ?? e.path, e.name);
+  const rel = relative(out, p).split(sep).join('/');
+  if (NOT_COUNTED.some(x => rel.startsWith(x))) continue;
+  const html = readFileSync(p, 'utf8');
+  if (/http-equiv=["']refresh["']/i.test(html)) continue;
+  const path = rel === '404.html' ? '/404' : '/' + rel.replace(/(^|\/)index\.html$/, '$1');
+  if (!/^\/[a-z0-9/._-]{0,100}$/.test(path)) throw new Error(`${rel}: page name ${path} would not be counted`);
+  writeFileSync(p, html.replace('</head>', `<script src="/count.js" data-page="${path}" defer></script></head>`));
+}
+console.log(`docs/:${apps.length} apps (${apps.map(a => a.slug).join(', ')})`);
 
 const ci = process.argv.indexOf('--copy');
 if (ci > 0) {
