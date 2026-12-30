@@ -70,7 +70,7 @@ blockquote { margin: 0; padding: 10px 14px; border-left: 4px solid var(--ask); b
 .lock { border: 1.5px solid currentColor; border-radius: 99px; padding: 1px 9px; font-weight: 700; } .finder .lock { margin-left: 8px; color: inherit; } .plan { padding-left: 20px; } .plan li { margin: 5px 0; }
 .card.lib { padding: 6px 12px 6px 8px; } .sym { width: 92px; height: 30px; flex: none; }
 .libhead { display: flex; align-items: center; gap: 14px; } .libhead .sym { width: 130px; height: 43px; }
-.tip { background: var(--panel); border-radius: 10px; padding: 10px 13px; }
+.tip { background: var(--panel); border-radius: 10px; padding: 10px 13px; } .typed { border: 1.5px solid var(--accent); } .typed p { margin: 0 0 8px; font-weight: 600; }
 .trybox { background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 8px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .tog { font-weight: 600; } .tog[aria-pressed="true"] { background: var(--flow); border-color: var(--flow); color: #08150c; }
 .vals { display: flex; flex-wrap: wrap; gap: 4px 16px; font: 14px var(--mono); padding: 0 6px; }
