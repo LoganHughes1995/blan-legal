@@ -134,8 +134,8 @@ saves, counts or shows (such as ads) changes, update its entry in `GAMES` in `bu
 
 https://blanservicesllc.com/quoteledger/try/ is a small free version of QuoteLedger: decks, concrete, fencing and roofing,
 with its own short price list and 3 new quotes a month (counted in the browser). `web` in `apps/quoteledger.mjs`
-puts its link on the QuoteLedger page and the home page and its address in the sitemap; remove that entry to unlink it. It sends
-nothing anywhere: quotes stay in the visitor's browser. Do not edit `assets/web/quoteledger-try/` by hand: in the QuoteLedger repository run
+puts its link on the QuoteLedger page and the home page and its address in the sitemap; remove that entry to unlink it. Its own
+script sends nothing anywhere: quotes stay in the visitor's browser. Like every page here it is counted anonymously (`stats/README.md`). Do not edit `assets/web/quoteledger-try/` by hand: in the QuoteLedger repository run
 `npm run build:web -- <this repository>/assets/web/quoteledger-try`, then `node build.mjs` here. Its prices are the ones
 in QuoteLedger's catalog on the day it was built.
 

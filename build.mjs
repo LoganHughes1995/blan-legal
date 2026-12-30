@@ -161,6 +161,10 @@ function purchases(a) {
 }
 
 // ---------------------------------------------------------------- terms
+// Apple renamed the Apple ID to Apple Account. An app whose own copy of these pages has been refreshed sets
+// appleAccount: true in its file; the others keep the old name until their copy is made again.
+const appleName = (a, html) => (a.appleAccount ? html.replaceAll('Apple ID', 'Apple Account') : html);
+
 function terms(a) {
   const kids = a.audience === 'kids';
   const s = [];
@@ -215,8 +219,8 @@ ${a.terms.thirdParty || ''}
 <p>These Terms (with the Privacy Policy and any in-app safety notices) are the entire agreement between you and us about the App. If any part is found unenforceable, that part will be enforced to the maximum extent allowed and the rest stays in effect. Our failure to enforce a provision is not a waiver. You may not transfer these Terms; we may transfer them in connection with a merger, sale or reorganization. Headings are for convenience only.</p>`);
 
   s.push(`<h2>15. Contact</h2>${contact}`);
-  return page(`${a.name} Terms of Use - ${C.name}`, s.join('\n'),
-    { nav: `<nav><a href="privacy.html">Privacy Policy</a> &middot; <a href="${C.publicBaseUrl}/">All BLAN Services apps</a></nav>` });
+  return appleName(a, page(`${a.name} Terms of Use - ${C.name}`, s.join('\n'),
+    { nav: `<nav><a href="privacy.html">Privacy Policy</a> &middot; <a href="${C.publicBaseUrl}/">All BLAN Services apps</a></nav>` }));
 }
 
 // ---------------------------------------------------------------- privacy
@@ -240,8 +244,8 @@ ${P.ads || P.counting || '<p>The App contains <b>no advertising, analytics, trac
   s.push(`<h2>7. Security</h2><p>Information on your device is protected by your device's own security, such as its screen lock and encryption. Connections the App makes are encrypted (HTTPS). No method of storage or transmission is perfectly secure.</p>`);
   s.push(`<h2>8. Changes</h2><p>If this policy changes, the new version will be posted in the App and at the public address above with a new effective date. If a change would let us collect information we do not collect today, we will update this policy and ask for your consent first where the law requires it.</p>`);
   s.push(`<h2>9. Contact</h2>${contact}`);
-  return page(`${a.name} Privacy Policy - ${C.name}`, s.join('\n'),
-    { nav: `<nav><a href="terms.html">Terms of Use</a> &middot; <a href="${C.publicBaseUrl}/">All BLAN Services apps</a></nav>` });
+  return appleName(a, page(`${a.name} Privacy Policy - ${C.name}`, s.join('\n'),
+    { nav: `<nav><a href="terms.html">Terms of Use</a> &middot; <a href="${C.publicBaseUrl}/">All BLAN Services apps</a></nav>` }));
 }
 
 // ---------------------------------------------------------------- website
@@ -357,7 +361,7 @@ a.addEventListener('click',function(e){try{var r=new URL(document.referrer);if(r
 function appIndex(a) {
   const kids = a.audience === 'kids';
   const L = a.listing;
-  const facts = `<aside class="facts"><dl><dt>Works on</dt><dd>${platforms(a)}</dd><dt>Price</dt><dd>${a.preview && !a.priceSet ? 'Set at launch' : priceLabel(a)}</dd>
+  const facts = `<aside class="facts"><dl><dt>${isLive(a) ? 'Works on' : 'Made for'}</dt><dd>${platforms(a)}</dd><dt>Price</dt><dd>${a.preview && !a.priceSet ? 'Set at launch' : priceLabel(a)}</dd>
 <dt>Privacy at a glance</dt><dd>${a.privacy.summary}</dd>${kids ? `<dt>For parents</dt><dd>${a.name} is made for children. Anything that leaves the app (links, email, purchases) is behind a parent gate. Please read the <a href="privacy.html">Privacy Policy</a> and supervise any real-world activity the app suggests.</dd>` : ''}
 ${a.preview ? `<dt>Legal</dt><dd>The Terms of Use and Privacy Policy go up on this page before ${a.name} comes out.</dd>` : `<dt>Legal</dt><dd><a href="terms.html">Terms of Use</a> (includes safety notices and a release of liability)<br><a href="privacy.html">Privacy Policy</a><br><a href="/delete-data/">Delete your data</a></dd>`}</dl></aside>`;
   const body = `<p class="crumb">${backLink(a)}</p>
@@ -785,11 +789,11 @@ const sitemapPaths = ['', 'games/', ...HOSTED.map(g => `${g.slug}/`), ...preview
 write(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapPaths.map(p => `<url><loc>${C.publicBaseUrl}/${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 for (const a of previews) {
   if (hasIcon(a)) { mkdirSync(join(out, 'icons'), { recursive: true }); copyFileSync(join(root, 'assets', 'icons', `${a.slug}.png`), join(out, 'icons', `${a.slug}.png`)); }
-  write(join(out, a.slug, 'index.html'), appIndex(a));
+  write(join(out, a.slug, 'index.html'), appleName(a, appIndex(a)));
 }
 for (const a of apps) {
   if (hasIcon(a)) { mkdirSync(join(out, 'icons'), { recursive: true }); copyFileSync(join(root, 'assets', 'icons', `${a.slug}.png`), join(out, 'icons', `${a.slug}.png`)); }
-  if (!a.hosted) write(join(out, a.slug, 'index.html'), appIndex(a));   // hosted: that address is the game itself
+  if (!a.hosted) write(join(out, a.slug, 'index.html'), appleName(a, appIndex(a)));   // hosted: that address is the game itself
   write(join(out, a.slug, 'terms.html'), terms(a));
   write(join(out, a.slug, 'privacy.html'), privacy(a));
   // Files an app downloads from the website (QuoteLedger's catalog price list): assets/files/<slug>/<name> is
