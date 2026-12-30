@@ -86,6 +86,8 @@ live site never points at a domain that does not work yet:
 - Share picture: `assets/share/blan-share.png` (the BLAN logo, 1200x630) is what Facebook, texts and the like show
   when any page of the site is shared. The build adds its tags to every `.html` page in `docs/`, copied games and web
   versions included, replacing any share picture a page had of its own.
+- Visit counter: anonymous counts per page per day, plus QuoteLedger try-it opens and quotes started.
+  See `stats/README.md` (setup SQL, what is and is not counted, where to read the numbers).
 
 Never edit `docs/` by hand: the check workflow fails if it does not match `build.mjs`.
 
