@@ -16,7 +16,7 @@
       case 'load': return 'A good one reads about ' + ohm + ' with the power off, and needs ' + p.v + ' volts across it to work.' + (p.sym === 'coil' || p.sym === 'motor' || p.sym === 'lamp' ? ' That is this trainer. A real AC coil, motor or filament lamp reads a lot lower on ohms than you would figure from its volts and amps, so compare it with a good one.' : '');
       case 'pin': return 'The controller turns its bit on when this terminal sees 24 volts. A good one reads about ' + ohm + '.';
       case 'pout': return 'When the program turns this bit on, 24 volts should come out of the right side.';
-      case 's3': return 'Brown is 24 volts, blue is 0 volts. The black wire goes to 24 volts when it sees something.';
+      case 's3': return 'Brown is 24 volts, blue is 0 volts. The black wire goes to 24 volts when it sees something. The label on a good one here says PNP.';
       default: return p.no ? 'Normally open. When the rest of its path is complete it reads the full voltage across it, then close to zero once it is worked.' : 'Normally closed. It reads close to zero across it. Once it is worked it reads the full voltage, as long as the rest of its path is complete.';
     }
   };
@@ -77,7 +77,7 @@
       else if (p.sym === 'heater') P('M' + a + ' ' + y + 'h6q0 -11 9 -11t7 9q0 7 -5 7t-4 -7q2 -9 9 -9t10 11h6');
       else if (p.sym === 'pin' || p.sym === 'pout') { k.appendChild(s('rect', { class: 'mod', x: a, y: y - 11, width: 38, height: 22, rx: 3 })); T(p.sym === 'pin' ? 'IN' : 'OUT', cx + (p.sym === 'pin' ? -6 : -6), y + 4, 'cs'); q = s('circle', { cx: cx + 12, cy: y, r: 3.5, class: 'led' }); k.appendChild(q); this.items.push({ id: p.id, n: q, c: 'on', f: function (c) { return p.sym === 'pin' ? me.o.bit && me.o.bit(p.tag) : c.act[p.tag]; } }); }
       else if (p.sym === 's3') {
-        k.appendChild(s('rect', { class: 'mod', x: a, y: y - 11, width: 38, height: 24, rx: 4 })); T('eye', cx - 6, y + 4, 'cs'); if (/^PX/.test(p.id)) k.lastChild.textContent = 'prox'; q = s('circle', { cx: cx + 13, cy: y - 5, r: 2.8, class: 'led' }); k.appendChild(q); this.items.push({ id: p.id, n: q, c: 'on', f: function (c) { return c.ohmsOf(p); } });
+        k.appendChild(s('rect', { class: 'mod', x: a, y: y - 11, width: 38, height: 24, rx: 4 })); T('eye', cx - 6, y + 4, 'cs'); if (/^PX/.test(p.id)) k.lastChild.textContent = 'prox'; q = s('circle', { cx: cx + 13, cy: y - 5, r: 2.8, class: 'led' }); k.appendChild(q); this.items.push({ id: p.id, n: q, c: 'on', f: function (c) { return c.sees(p); } });
         P('M' + cx + ' ' + (y + 13) + 'V' + (y + 40), 'wire'); T('blue', cx - 16, y + 27, 'cs'); T('brown', x + 14, y + 13, 'cs'); T('black', x + PW - 14, y + 13, 'cs');
       } else { /* loads */
         var gl = s('circle', { cx: cx, cy: y, r: 20, class: 'halo', fill: col }); k.appendChild(gl); k.appendChild(s('circle', { cx: cx, cy: y, r: 13, class: 'load' })); P('M' + a + ' ' + y + 'H' + (cx - 13) + 'M' + (cx + 13) + ' ' + y + 'H' + b, 'wire');

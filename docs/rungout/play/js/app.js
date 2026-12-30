@@ -1,7 +1,7 @@
 /* RungOut: the screens around the workbench. Copyright (c) 2026 BLAN Services, LLC. All rights reserved. */
 (function (root) {
   'use strict';
-  var RO = root.RO, UI = RO.UI, h = UI.h, S = RO.Store, VERSION = '1.1.2', TERMS_VERSION = 3, bench = null, main = document.getElementById('main'), PUBL = 'BLAN Services, LLC · Canton, North Carolina · blanservicesllc@blanservicesllc.com';
+  var RO = root.RO, UI = RO.UI, h = UI.h, S = RO.Store, VERSION = '1.2.0', TERMS_VERSION = 3, bench = null, main = document.getElementById('main'), PUBL = 'BLAN Services, LLC · Canton, North Carolina · blanservicesllc@blanservicesllc.com';
   RO.VERSION = VERSION;
   function $(i) { return document.getElementById(i); }
   function go(r) { mine = 1; if (root.location.hash === '#' + r) { mine = 0; route(); } else root.location.hash = r; }
@@ -25,7 +25,7 @@
       moreInApp(), foot()]);
   }
   function left() { var J = S.d.job, c = J && find(J.id); return c ? goOn(c.title, 'do/' + c.id) : keptMystery() ? goOn('mystery fault', 'mystery') : null; }
-  function moreInApp() { return h('p', { class: 'tip' }, 'This is the free part of RungOut. The app has 16 logic and 19 wiring work orders, dozens of mystery faults, a bench to build your own programs, and faults you can plant for a buddy. It’s coming to the App Store and Google Play.'); }
+  function moreInApp() { return h('p', { class: 'tip' }, 'This is the free part of RungOut. The app has 16 logic and 19 wiring work orders, 12 service calls for people who already work on machines, dozens of mystery faults, a bench to build your own programs, and faults you can plant for a buddy. It’s coming to the App Store and Google Play.'); }
   function foot() { var l = h('span', null); ['terms', 'privacy', 'contact'].forEach(function (k, i) { if (i) l.appendChild(document.createTextNode(' · ')); l.appendChild(h('button', { type: 'button', 'data-blan-legal': k }, ['Terms of Use', 'Privacy Policy', 'Contact'][i])); }); return h('footer', { class: 'legal' }, l, h('span', null, PUBL)); }
 
   /* ---------- lists of work orders ---------- */

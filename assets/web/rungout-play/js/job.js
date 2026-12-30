@@ -18,6 +18,6 @@
     result: function () { var s = this.score(); return { score: s, stars: s >= 90 ? 3 : s >= 70 ? 2 : 1, time: this.time }; }
   };
   RO.Job = Job;
-  RO.PAR = { logic: [0, 240, 360, 480], hw: [0, 180, 300, 420], cell: 600 };
+  RO.PAR = { logic: [0, 240, 360, 480], hw: [0, 180, 300, 420], cell: 600, call: [0, 420, 600, 900] };
   if (typeof module !== 'undefined') module.exports = RO;
 })(typeof window !== 'undefined' ? window : globalThis);
