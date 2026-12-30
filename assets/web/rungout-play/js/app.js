@@ -1,7 +1,7 @@
 /* RungOut: the screens around the workbench. Copyright (c) 2026 BLAN Services, LLC. All rights reserved. */
 (function (root) {
   'use strict';
-  var RO = root.RO, UI = RO.UI, h = UI.h, S = RO.Store, VERSION = '1.1.1', TERMS_VERSION = 3, bench = null, main = document.getElementById('main'), PUBL = 'BLAN Services, LLC · Canton, North Carolina · blanservicesllc@blanservicesllc.com';
+  var RO = root.RO, UI = RO.UI, h = UI.h, S = RO.Store, VERSION = '1.2.0', TERMS_VERSION = 3, bench = null, main = document.getElementById('main'), PUBL = 'BLAN Services, LLC · Canton, North Carolina · blanservicesllc@blanservicesllc.com';
   RO.VERSION = VERSION;
   function $(i) { return document.getElementById(i); }
   function go(r) { mine = 1; if (root.location.hash === '#' + r) { mine = 0; route(); } else root.location.hash = r; }
@@ -10,7 +10,7 @@
   function btn() { return UI.btn.apply(null, arguments); }
   function view(tab, kids) { UI.closeSheet(true); if (bench) { bench.close(); bench = null; } document.body.classList.remove('benchview'); UI.put(main, h('div', { class: 'view' }, kids)); tabs(tab); root.scrollTo && root.scrollTo(0, 0); }
   function tabs(t) { Array.prototype.forEach.call(document.querySelectorAll('nav.tabs button'), function (b) { if (b.getAttribute('data-go') === t) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }); }
-  function openBench(o) { o.home = function () { swap('home'); }; UI.closeSheet(true); if (bench) bench.close(); UI.clear(main); document.body.classList.add('benchview'); bench = RO.bench = new RO.Bench(o); main.appendChild(bench.el); bench.tab(bench.cur); return bench; }
+  function openBench(o) { o.home = function () { swap('home'); }; UI.closeSheet(true); if (bench) bench.close(); UI.clear(main); document.body.classList.add('benchview'); bench = RO.bench = new RO.Bench(o); main.appendChild(bench.el); bench.tab(bench.cur); if (o.from) bench.goOn(); bench.stow(); return bench; }
   function head(t, sub) { return [btn('‹ Home', function () { go('home'); }, 'link'), h('div', null, h('h2', null, t), sub ? h('p', { class: 'muted' }, sub) : null)]; }
   function theme() { var t = S.d.set.theme; if (t === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', t); }
 
@@ -18,13 +18,14 @@
   function done(list) { return list.filter(function (c) { return S.d.best[c.id]; }).length; }
   function home() {
     function card(id, t, d, n) { return h('button', { type: 'button', class: 'card big', 'data-go': id, onclick: function () { go(id); } }, h('span', { class: 't' }, h('span', { class: 'n' }, t), h('span', { class: 'b' }, d)), n ? h('span', { class: 'cnt' }, n) : null); }
-    view('home', [h('a', { class: 'site', href: '/rungout/' }, '‹ BLAN Services'), h('div', { class: 'top' }, h('h1', null, 'Rung', h('b', null, 'Out')), btn('New to ladder logic?', function () { go('learn'); }, 'link')),
+    view('home', [h('a', { class: 'site', href: '/rungout/' }, '‹ BLAN Services'), h('div', { class: 'top' }, h('h1', null, 'Rung', h('b', null, 'Out')), btn('New to ladder logic?', function () { go('learn'); }, 'link')), left(),
       h('button', { type: 'button', class: 'finder', 'data-go': 'mystery', onclick: function () { go('mystery'); } }, h('strong', null, 'Mystery fault'), h('span', null, 'The cell is down. It could be the logic. It could be a wire.'), S.d.myst.n ? h('span', null, 'You fixed it. Best score ' + S.d.myst.best + '.') : null),
       h('div', { class: 'sect' }, h('h3', null, 'Work orders'), card('logic', 'Fix the logic', 'The machine is fine. Something in the ladder is not.', done(RO.LOGIC) + '/' + RO.LOGIC.length), card('hw', 'Fix the wiring', 'The logic is fine. Find the bad part with a meter, 12 to 120 volts.', done(RO.HW) + '/' + RO.HW.length)),
       h('div', { class: 'sect' }, h('h3', null, 'Your bench'), card('library', 'Element library', 'All ' + Object.keys(RO.INS).length + ' instructions, each one explained with a live rung.'), card('buddy', 'Fix one from a buddy', 'Somebody broke a program and sent it to you? Open it here.')),
       moreInApp(), foot()]);
   }
-  function moreInApp() { return h('p', { class: 'tip' }, 'This is the free part of RungOut. The app has 16 logic and 19 wiring work orders, dozens of mystery faults, a bench to build your own programs, and faults you can plant for a buddy. It’s coming to the App Store and Google Play.'); }
+  function left() { var J = S.d.job, c = J && find(J.id); return c ? goOn(c.title, 'do/' + c.id) : keptMystery() ? goOn('mystery fault', 'mystery') : null; }
+  function moreInApp() { return h('p', { class: 'tip' }, 'This is the free part of RungOut. The app has 16 logic and 19 wiring work orders, 12 service calls for people who already work on machines, dozens of mystery faults, a bench to build your own programs, and faults you can plant for a buddy. It’s coming to the App Store and Google Play.'); }
   function foot() { var l = h('span', null); ['terms', 'privacy', 'contact'].forEach(function (k, i) { if (i) l.appendChild(document.createTextNode(' · ')); l.appendChild(h('button', { type: 'button', 'data-blan-legal': k }, ['Terms of Use', 'Privacy Policy', 'Contact'][i])); }); return h('footer', { class: 'legal' }, l, h('span', null, PUBL)); }
 
   /* ---------- lists of work orders ---------- */
@@ -40,8 +41,12 @@
       : { mode: 'job', title: c.title, sub: 'Every wire and device is good.', op: c.op, should: c.should, hints: c.hints, found: c.found, id: c.id, prog: RO.logicProgram(c), par: RO.PAR.logic[c.level], check: function (b) { return c.test(new RO.Rig(b.prog)); } };
     return Object.assign(o, more);
   }
+  /* One unfinished job is kept, so a reload or a phone that shut the app down does not lose it. Quitting or finishing drops it. */
+  function kept(id, o) { var J = S.d.job; o.from = J && J.id === id && J.s && typeof J.s === 'object' ? J.s : null; o.keep = function (s) { if (s) S.d.job = { id: id, s: s }; else if (!S.d.job || S.d.job.id !== id) return; else S.d.job = null; S.save(); }; return o; }
+  function keptMystery() { var J = S.d.job, m = J && /^m:([lw])(\d+)$/.exec(J.id); return m && (m[1] === 'w' ? RO.CELL.WIRE : RO.CELL.LOGIC)[+m[2]] ? m[1] + m[2] : ''; }
+  function goOn(name, r) { var t = Math.floor(Number(S.d.job.s && S.d.job.s.j && S.d.job.s.j[0]) || 0); return h('button', { type: 'button', class: 'card big', 'data-do': 'goon', onclick: function () { go(r); } }, h('span', { class: 't' }, h('span', { class: 'n' }, 'Keep going: ' + name), h('span', { class: 'b' }, 'You were in the middle of this one. ' + UI.clock(t) + ' on the clock.'))); }
   function startCase(c) {
-    var L = c.kind === 'hw' ? RO.HW : RO.LOGIC, nx = L[L.indexOf(c) + 1]; openBench(jobFor(c, { exit: function () { swap(c.kind === 'hw' ? 'hw' : 'logic'); }, again: function () { startCase(c); }, next: nx ? function () { swap('do/' + nx.id); } : null }));
+    var L = c.kind === 'hw' ? RO.HW : RO.LOGIC, nx = L[L.indexOf(c) + 1]; openBench(kept(c.id, jobFor(c, { exit: function () { swap(c.kind === 'hw' ? 'hw' : 'logic'); }, again: function () { startCase(c); }, next: nx ? function () { swap('do/' + nx.id); } : null })));
   }
   function where(faults) { for (var k in faults) { var R = RO.CELL.CIRCUIT.rows, id = k, i; if (k.slice(0, 2) === 'W:') id = k.slice(2).split('>').filter(function (n) { return /\.\d$/.test(n); })[0].split('.')[0]; for (i = 0; i < R.length; i++) if (JSON.stringify(R[i].e).indexOf('"' + id + '"') >= 0 && !(id === 'FU2' && faults.M1)) return R[i].page; } return 'Power'; }
   function cellJob(kind, f, more) {
@@ -49,7 +54,7 @@
     return Object.assign({ mode: 'job', sub: 'Whole cell. Nobody knows if it is the logic or the wiring.', op: op, should: RO.CELL.should, found: f.found, prog: prog, faults: faults, par: RO.PAR.cell, check: cellCheck, hints: ['Compare the two sides. If the program has an output on and nothing happens, go to the wiring. If the device is made and the program does not see it, go to the wiring. If the inputs are right and the output never comes on, it is the logic.', wire ? 'The logic is good. It is in the wiring.' : 'The wiring is good. It is in the logic.', wire ? 'Look at the ' + where(faults) + ' page of the wiring.' + (f.how ? ' ' + f.how : '') : rung] }, more);
   }
   function mystery() {
-    openBench(cellJob('wire', RO.CELL.WIRE[0], { title: 'Mystery fault', what: 'mystery fault', exitLabel: 'Home', exit: function () { swap('home'); }, next: null, again: mystery, won: function (r) { var M = S.d.myst; M.n++; if (r.score > M.best) M.best = r.score; S.save(); } }));
+    openBench(kept('m:w0', cellJob('wire', RO.CELL.WIRE[0], { title: 'Mystery fault', what: 'mystery fault', exitLabel: 'Home', exit: function () { swap('home'); }, next: null, again: mystery, won: function (r) { var M = S.d.myst; M.n++; if (r.score > M.best) M.best = r.score; S.save(); } })));
   }
   RO.copyFaults = function (f) { return JSON.parse(JSON.stringify(f)); };
   /* First place two programs differ, as a hint. */
@@ -141,10 +146,11 @@
     var ok = mine; mine = 0; var back = false, to = (root.location.hash || '#home').slice(1), sheet = UI.sheetOpen(); try { back = !!root.history.state; } catch (e) { /* a page inside a page may not allow it */ }
     if (!ok && ((back && sheet) || (bench && (bench.guard() || (back && bench.o.over))))) {
       try { root.history.pushState({ seen: 1 }, '', at); } catch (e) { /* a page inside a page may not allow it */ }
-      if (back && sheet) UI.closeSheet(); else bench.leave(back && bench.o.over ? null : function () { swap(to); }); return;
+      if (back && sheet) UI.leaveSheet(); else bench.leave(back && bench.o.over ? null : function () { swap(to); }); return;
     }
     route();
-  }); document.addEventListener('visibilitychange', function () { if (bench) bench.lastT = null; last = null; });
+  }); document.addEventListener('visibilitychange', function () { if (bench) { bench.lastT = null; if (document.visibilityState === 'hidden') bench.stow(); } last = null; });
+  root.addEventListener('pagehide', function () { if (bench) bench.stow(); });
   var rw = root.innerWidth; root.addEventListener('resize', function () { if (Math.abs(root.innerWidth - rw) < 24) return; rw = root.innerWidth; if (bench && (bench.cur === 'ladder' || bench.cur === 'circuit')) { var b = bench, redo = function () { if (b.dead) return; b.keep(function () { b.tab(b.cur); }); }; if (UI.sheetOpen()) UI.afterSheet(redo); else redo(); } });
   RO.app = { route: route, go: go, receive: receive, demo: function () { return demo; }, bench: function () { return bench; } };
   theme(); gate(); route(); if (root.requestAnimationFrame) root.requestAnimationFrame(frame);

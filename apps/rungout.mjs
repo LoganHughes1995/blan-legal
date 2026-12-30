@@ -21,6 +21,10 @@ FIX THE WIRING
 • 19 work orders on 12, 24, 48 and 120 volt control circuits
 • Put a meter on any two points, kill the power, ohm it out and swap the bad part
 
+SERVICE CALLS
+• 12 jobs for people who already work on machines, no lessons first
+• A guard door panel that will not reset, a loose wire, a wrong part, a bad connection under load and other people's workarounds
+
 MYSTERY FAULT
 • The whole machine is down and nobody tells you whether it is the logic or the wiring
 
@@ -46,6 +50,7 @@ Privacy Policy: https://blanservicesllc.com/rungout/privacy.html`,
     who: 'Maintenance techs, electricians, controls people and students who want to get faster at finding what is wrong.',
     highlights: [
       '16 logic work orders and 19 wiring work orders, each opening with what the operator says',
+      '12 service calls for people who already work on machines: a guard door panel, a loose wire, a wrong part, somebody else\'s workaround',
       'A virtual meter on simulated 12, 24, 48 and 120 volt control circuits',
       'Mystery faults on a whole machine: logic or wiring, you find out',
       'Build your own ladder and run lights, motors, a cylinder and a linear servo',
@@ -60,12 +65,12 @@ Privacy Policy: https://blanservicesllc.com/rungout/privacy.html`,
   purchases: {
     model: 'free+iap',
     planned: true,
-    iap: 'The planned unlock, <b>RungOut Full</b>, is a one-time, non-consumable in-app purchase (US $6.99 at the time of writing). As planned, two logic work orders, two wiring work orders, one mystery fault, the element library, the beginner lessons and solving a fault a friend sends you stay free; the unlock opens every work order, unlimited mystery faults, making and sending faults, and Build your own. It will not be a subscription.',
+    iap: 'The planned unlock, <b>RungOut Full</b>, is a one-time, non-consumable in-app purchase (US $6.99 at the time of writing). As planned, two logic work orders, two wiring work orders, one mystery fault, the element library, the beginner lessons and solving a fault a friend sends you stay free; the unlock opens every work order, the service calls, unlimited mystery faults, making and sending faults, and Build your own. It will not be a subscription.',
   },
   terms: {
     whatItIs: `<p>RungOut is an educational simulation of ladder logic and low-voltage and 120 volt control circuits. The controller, the machine, the wiring, the meter and every fault in the App are simulated. <b>Finding a fault in the App is practice. It is not a work procedure, and it does not qualify, certify or authorize anyone to work on real equipment.</b></p>
 <p>The simulation is simplified. Real controllers, drives, motors, sensors, power supplies and meters behave differently from the ones in the App and from each other, and instructions with the same name can work differently from one make, model or version to the next. The explanations, hints, scores and automated checks <b>can contain mistakes</b> and have not been reviewed by a licensed engineer or a certified instructor. Always check the manual for the actual equipment.</p>
-<p><b>Do not load, copy or adapt a program from the App into a real controller, and do not use the App to design, commission, test or approve a real machine or safety circuit.</b> The emergency stop and interlocks in the App are teaching examples and are not a safety system.</p>
+<p><b>Do not load, copy or adapt a program from the App into a real controller, and do not use the App to design, commission, test or approve a real machine or safety circuit.</b> The emergency stop, the guard door panel and the interlocks in the App are teaching examples and are not a safety system.</p>
 <p>The App is independent. It is not made by, affiliated with, sponsored by or approved by any maker of controllers, software or test equipment.</p>
 <p><b>Codes and files from other people.</b> The App can open a program or fault that someone else sends you as text, a QR code or a file. We do not see, review or control what other people send. The titles and notes in them are the sender's words, not ours.</p>`,
     safetyTitle: 'electricity and machines',
@@ -84,7 +89,7 @@ Privacy Policy: https://blanservicesllc.com/rungout/privacy.html`,
   privacy: {
     summary: 'RungOut collects nothing about you. It has no accounts, ads, analytics or tracking. Your programs, scores and settings stay on your device unless you choose to send one to someone.',
     collect: '<p>Nothing. We do not receive, store, sell or share any information about you or how you use the App.</p>',
-    device: '<p>Your best scores, the programs you save, the program you are working on, which mystery faults you have had lately, your settings (instruction names, green power flow, colors) the version of the Terms you accepted, whether you have the unlock and which free mystery fault you were given are saved on your device. They are never sent to us. Erase your scores, programs and settings any time with "Erase my progress" in the App. Clearing the site data or deleting the App removes everything.</p>',
+    device: '<p>Your best scores, the programs you save, the program you are working on, a work order you left unfinished, which mystery faults you have had lately, your settings (instruction names, green power flow, colors), the version of the Terms you accepted, whether you have the unlock and which free mystery fault you were given are saved on your device. They are never sent to us. Erase your scores, programs and settings any time with "Erase my progress" in the App. Clearing the site data or deleting the App removes everything.</p>',
     permissions: [
       '<b>Camera (optional):</b> used only while you are scanning a QR code that a friend made. The picture is read on your device to find the code. It is not saved and not sent anywhere. You can type or paste the code or choose a picture instead.',
     ],

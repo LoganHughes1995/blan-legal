@@ -7,20 +7,30 @@
   /* o: { mode: 'job'|'hw'|'make'|'break', title, op, should[], hints[], found, par, id, prog, faults, spec, check(bench), exit(), next(), again(), tools(bench), kind,
      draft(p) keeps changes that are not loaded, pending is some of those from last time, scratch() empties the bench } */
   function Bench(o) {
-    var me = this; this.o = o; this.hw = o.mode === 'hw'; this.job = o.mode === 'job' || o.mode === 'hw' ? new RO.Job({ par: o.par }) : null; this.slow = null; this.ed = null; this.acc = 0; this.paintAt = 0; this.dead = false; this.wrongParts = []; this.pending = o.pending || null;
-    if (this.hw) { this.circ = new RO.Circuit(o.spec, o.faults); this.circ.run(300); }
-    else { this.wiring = o.faults ? new RO.Wiring(o.faults) : null; this.prog = RO.cloneProgram(o.prog); this.first = RO.compact(this.prog); this.rig = new RO.Rig(this.prog, this.wiring); this.rig.run(200); }
+    var me = this; this.o = o; this.hw = o.mode === 'hw'; this.job = o.mode === 'job' || o.mode === 'hw' ? new RO.Job({ par: o.par }) : null; this.slow = null; this.ed = null; this.acc = 0; this.paintAt = 0; this.dead = false; this.wrongParts = []; this.pending = o.pending || null; var s = o.from || null, kept = null, bad = s && o.faults ? some(o.faults, s.f) : o.faults;
+    if (this.hw) { this.circ = new RO.Circuit(o.spec, bad); this.circ.run(300); }
+    else { this.wiring = o.faults ? new RO.Wiring(bad) : null; this.prog = RO.cloneProgram(o.prog); this.first = RO.compact(this.prog); if (s) try { kept = RO.unpack(s.p); if (!RO.verify(kept).errors.length) this.prog = kept; } catch (e) { /* it was damaged, so start from the one that came with the job */ } this.rig = new RO.Rig(this.prog, this.wiring); this.rig.run(200); }
+    if (s) this.pickUp(s);
     this.build(); this.tab(this.hw ? 'circuit' : 'ladder');
     this.loop = function (t) { if (me.dead) return; me.raf = root.requestAnimationFrame(me.loop); me.frame(t); }; if (root.requestAnimationFrame) this.raf = root.requestAnimationFrame(this.loop);
   }
   RO.compact = function (p) { return JSON.stringify(RO.pack(p)); };
   Bench.prototype = {
+    /* ---------- an unfinished job is kept on the device, so a phone that shuts the app down does not lose it ---------- */
+    snap: function () { var c = this.c(), j = this.job, s = {}; if (j) s.j = [j.time, j.hints, j.swaps, j.safety, j.fails]; if (this.wrongParts.length) s.w = this.wrongParts.slice(0, 40); if (c) { s.f = Object.keys(c.faults); s.b = Object.keys(c.blown); s.on = c.power ? 1 : 0; } if (!this.hw) { s.p = RO.pack(this.prog); if (this.ed && this.ed.dirty) s.d = RO.pack(this.ed.p); } return s; },
+    stow: function () { if (this.o.keep && !this.dead) this.o.keep(this.job && !this.job.done ? this.snap() : null); },
+    pickUp: function (s) {
+      var j = this.job, c = this.c(), n = function (x, most) { x = Number(x); return x > 0 ? Math.min(x, most) : 0; }; if (j && Array.isArray(s.j)) { j.time = n(s.j[0], 1e6); ['hints', 'swaps', 'safety', 'fails'].forEach(function (k, i) { j[k] = Math.floor(n(s.j[i + 1], 99)); }); j.hints = Math.min(j.hints, (this.o.hints || []).length); }
+      if (Array.isArray(s.w)) this.wrongParts = s.w.filter(function (x) { return typeof x === 'string'; }); if (!c) return; c.power = s.on !== 0; c.blown = {}; (Array.isArray(s.b) ? s.b : []).forEach(function (id) { var p = c.net.parts[id]; if (p && p.k === 'fuse') c.blown[id] = 1; }); c.touch(); if (this.hw) c.run(60);
+    },
+    /* Once it is on the screen: changes that were not loaded go back in the editor. */
+    goOn: function () { var d = null, me = this; if (this.job.time < 1) return; if (this.o.from.d) try { d = RO.unpack(this.o.from.d); } catch (e) { d = null; } if (d) { this.open(); this.ed.edit(function () { me.ed.p = d; }); } UI.toast('Right where you left it.'); },
     c: function () { return this.hw ? this.circ : this.wiring && this.wiring.x; },
-    close: function () { this.dead = true; if (root.cancelAnimationFrame) root.cancelAnimationFrame(this.raf); UI.closeSheet(true); this.el.remove(); },
+    close: function () { if (this.o.keep) this.o.keep(null); this.dead = true; if (root.cancelAnimationFrame) root.cancelAnimationFrame(this.raf); UI.closeSheet(true); this.el.remove(); },
 
     /* ---------- layout ---------- */
     build: function () {
-      var me = this, o = this.o; this.clock = h('span', { class: 'clock' }, this.job ? '0:00' : '');
+      var me = this, o = this.o; this.clock = h('span', { class: 'clock' }, this.job ? UI.clock(this.job.time) : '');
       var head = h('header', { class: 'bhead' }, UI.btn('‹', function () { me.leave(); }, 'link bk', { 'aria-label': 'Back' }), h('h1', null, o.title), this.clock, o.home ? UI.btn('Home', function () { me.leave(true); }, 'link hm', { 'data-do': 'home' }) : null);
       this.holdBtn = UI.btn('Hold buttons', function () { me.setHold(!me.held); }, 'chip', { 'aria-pressed': 'false', title: 'A helper keeps the button pushed while you look around' });
       if (this.hw) this.stage = h('div', { class: 'stage hw' }, this.ops());
@@ -33,7 +43,7 @@
       this.tabs = {}; this.tabbar = h('div', { class: 'btabs', role: 'tablist' }, tabs.map(function (t) { return me.tabs[t[0]] = UI.btn(t[1], function () { me.tab(t[0]); }, '', { role: 'tab', 'data-tab': t[0], 'aria-selected': 'false' }); }));
       this.bar = h('div', { class: 'bbar' }); this.body = h('div', { class: 'bbody', role: 'tabpanel' }); this.dock = h('div', { class: 'dock' });
       this.el = h('section', { class: 'bench' + (this.hw ? ' ishw' : '') }, head, h('div', { class: 'bsplit' }, h('div', { class: 'bleft' }, this.stage), h('div', { class: 'bright' }, this.tabbar, this.bar, this.body, this.dock)));
-      if (this.job) this.orderCard();
+      if (this.job && this.job.time < 1) this.orderCard();
     },
     ops: function () {
       var me = this, c = this.circ; this.opb = {}; return h('div', { class: 'ophw' }, h('div', { class: 'panel' }, this.o.spec.ops.map(function (p) {
@@ -66,7 +76,7 @@
     ladder: function () {
       var me = this, ed = this.ed, set = S.d.set; UI.clear(this.body); UI.clear(this.bar); UI.clear(this.dock); this.view = null;
       if (ed) {
-        ed.o.changed = function () { if (me.o.draft) me.o.draft(ed.dirty ? ed.p : null); me.keep(function () { if (me.cur === 'ladder') me.ladder(); else me.tab(me.cur); }); };
+        ed.o.changed = function () { if (me.o.draft) me.o.draft(ed.dirty ? ed.p : null); me.stow(); me.keep(function () { if (me.cur === 'ladder') me.ladder(); else me.tab(me.cur); }); };
         this.bar.appendChild(h('div', { class: 'row tight' }, UI.btn('↶', function () { ed.undo(); }, 'chip', { 'aria-label': 'Undo', disabled: !ed.hist.length }), UI.btn('↷', function () { ed.redo(); }, 'chip', { 'aria-label': 'Redo', disabled: !ed.fut.length }), UI.btn('Check it', function () { me.verify(); }, 'chip', { 'data-do': 'verify' }), UI.btn('Load it', function () { me.load(); }, 'chip go', { 'data-do': 'load' }), UI.btn('Cancel', function () { if (ed.dirty) UI.ask('Throw away these changes?', 'The trainer keeps running the program it has now.', 'Throw away', function () { me.stopEdit(); }, 'Keep editing'); else me.stopEdit(); }, 'chip', { 'data-do': 'cancel' })));
         this.view = new RO.LadderView({ ctl: null, edit: 1, preset: function (n) { var t = ed.tag(n); return UI.num(t && t.v || 0); }, names: set.names, errors: ed.errors, width: this.w(), pick: ed.held && ed.held.it, tap: function (x, l, i, r) { ed.element(x, l, i, r); }, gap: function (l, i, r) { ed.gap(l, i, r); }, rung: function (i) { ed.rung(i); }, branch: function (b, r) { ed.branch(b, r); }, moveEnd: function (b, side, n) { ed.moveEnd(b, side, n); }, addRung: function (at) { ed.addRung(at); } });
         this.nameRow('Editing '); this.body.appendChild(h('p', { class: 'say' }, ed.held ? (ed.held.move ? 'Tap a + to move ' : 'Tap a + to put a copy of ') + (ed.held.it.op || 'the branch') + ' there.' : 'Editing a copy. The trainer keeps running the old program until you load this one. Tap a + to add, tap an element to change it, tap a rung number for the rung. Drag either end of a branch to move it.', ed.held ? UI.btn('Cancel', function () { ed.held = null; me.ladder(); }, 'link') : null));
@@ -96,11 +106,11 @@
     },
     startEdit: function () { if (this.pending) this.askPending(true); else this.open(); },
     open: function () { if (this.slow) this.setSlow(false); this.ed = new RO.Editor({ prog: this.prog, changed: function () { } }); this.squeeze(); this.stay(this.ladder.bind(this)); },
-    stopEdit: function () { this.ed = null; if (this.o.draft) this.o.draft(null); this.squeeze(); if (this.cur === 'tags') this.tab('tags'); else this.stay(this.ladder.bind(this)); },
+    stopEdit: function () { this.ed = null; if (this.o.draft) this.o.draft(null); this.stow(); this.squeeze(); if (this.cur === 'tags') this.tab('tags'); else this.stay(this.ladder.bind(this)); },
     verify: function () { var v = this.ed.check(), me = this; this.keep(function () { me.ladder(); }); var all = v.errors.concat(v.warnings); if (!all.length) { UI.toast('No problems found.'); return true; } UI.sheet(v.errors.length ? 'Fix these before it will load' : 'It will load, but look at this', [list('err', v.errors), list('warn', v.warnings)]); function list(c, a) { return a.length ? h('ul', { class: 'vlist ' + c }, a.map(function (e) { return h('li', null, UI.btn(e.m, function () { UI.closeSheet(true); me.view.flash(e.r); if (e.x && me.ed) me.ed.askNext(e.x, e.r); }, 'link')); })) : null; } return !v.errors.length; },
     /* Put the edited program in the controller without stopping it. Tags keep their values. */
     load: function () {
-      var v = this.ed.check(); if (v.errors.length) { this.verify(); return; } var was = JSON.stringify(RO.pack(this.prog)); this.prog = this.ed.p; this.ed = null; if (this.o.draft) this.o.draft(null); var f = this.rig.c.mode === 'faulted'; this.rig.prog = this.prog; this.rig.c.load(this.prog, true); if (f) this.restart();
+      var v = this.ed.check(); if (v.errors.length) { this.verify(); return; } var was = JSON.stringify(RO.pack(this.prog)); this.prog = this.ed.p; this.ed = null; if (this.o.draft) this.o.draft(null); var f = this.rig.c.mode === 'faulted'; this.rig.prog = this.prog; this.rig.c.load(this.prog, true); if (f) this.restart(); this.stow();
       if (JSON.stringify(RO.pack(this.prog)) !== was && this.o.loaded) this.o.loaded(this.prog); this.squeeze(); if (this.cur === 'tags') this.tab('tags'); else this.stay(this.ladder.bind(this)); UI.toast(v.warnings.length ? 'Loaded and running. ' + v.warnings[0].m : 'Loaded and running.');
     },
     restart: function () { this.rig.restart(); this.scene.release(); if (this.slow) this.slow.i = this.slow.at = -1; this.paint(true); },
@@ -112,7 +122,7 @@
     /* ---------- tags ---------- */
     tags: function () {
       var me = this, ed = this.ed, prog = ed ? ed.p : this.prog, c = this.rig.c, find = h('input', { type: 'search', placeholder: 'Search the tags', 'aria-label': 'Search the tags', autocomplete: 'off', autocapitalize: 'off' }), box = h('div', { class: 'tlist' });
-      if (ed) ed.o.changed = function () { if (me.o.draft) me.o.draft(ed.dirty ? ed.p : null); me.tab('tags'); };
+      if (ed) ed.o.changed = function () { if (me.o.draft) me.o.draft(ed.dirty ? ed.p : null); me.stow(); me.tab('tags'); };
       function paint() {
         UI.clear(box); me.tagRows = []; var q = find.value.trim().toLowerCase();
         [['Program', function (t) { return !RO.IO.in[t.n] && !RO.IO.out[t.n]; }], ['Inputs', function (t) { return RO.IO.in[t.n]; }], ['Outputs', function (t) { return RO.IO.out[t.n]; }]].forEach(function (g) {
@@ -128,9 +138,9 @@
       if (t.t === 'BOOL' && !io) body.push(h('div', { class: 'row' }, UI.btn('Turn on', function () { c.put(n, 1); paint(); }), UI.btn('Turn off', function () { c.put(n, 0); paint(); })));
       if (io) body.push(h('p', { class: 'muted' }, (io === 'in' ? 'A force makes the program see this no matter what the field does.' : 'A force turns the output on or off no matter what the program says.') + ' On a real machine a force can move things and skip right past an interlock.'), h('div', { class: 'row' }, UI.btn('Force on', function () { c.force[n] = 1; paint(); me.paint(true); }), UI.btn('Force off', function () { c.force[n] = 0; paint(); me.paint(true); }), UI.btn('Remove force', function () { delete c.force[n]; paint(); me.paint(true); })));
       var num = t.t === 'DINT' || t.t === 'REAL' ? n : t.t === 'TIMER' || t.t === 'COUNTER' ? n + '.PRE' : null;
-      if (num) { var i = h('input', { inputmode: num === n ? 'text' : 'numeric', value: t.t === 'REAL' ? String(Number(c.val(num).toPrecision(7))) : String(c.val(num)) }); body.push(UI.field(num === n ? 'Set the value' : t.t === 'TIMER' ? 'Preset, in milliseconds' : 'Preset', i)); body.push(h('div', { class: 'row' }, UI.btn('Set it', function () { var v = Number(i.value); if (i.value.trim() === '' || !isFinite(v) || (num !== n && v < 0)) { UI.toast('That has to be a number' + (num !== n ? ', zero or more.' : '.'), true); return; } if (t.t !== 'REAL' && RO.tooBig(v)) { UI.toast(RO.tooBig(v), true); return; } c.put(num, v); if (num !== n) { t.v = c.val(num); if (me.o.loaded) me.o.loaded(me.prog); } paint(); UI.toast(n + ' set to ' + UI.num(c.val(num)) + '.' + (num !== n && !c.val(num) ? ' ' + RO.zeroPreset(t.t) : '')); }, 'go', { 'data-do': 'set' }), num !== n ? UI.btn('Reset the count', function () { c.put(n + '.ACC', 0); c.put(n + '.DN', 0); paint(); }) : null)); }
+      if (num) { var i = h('input', { inputmode: num === n ? 'text' : 'numeric', value: t.t === 'REAL' ? String(Number(c.val(num).toPrecision(7))) : String(c.val(num)) }); body.push(UI.field(num === n ? 'Set the value' : t.t === 'TIMER' ? 'Preset, in milliseconds' : 'Preset', i)); body.push(h('div', { class: 'row' }, UI.btn('Set it', function () { var v = RO.readNum(i.value); if (!isFinite(v) || (num !== n && v < 0)) { UI.toast('That has to be a number' + (num !== n ? ', zero or more.' : '.'), true); return; } if (t.t !== 'REAL' && RO.tooBig(v)) { UI.toast(RO.tooBig(v), true); return; } c.put(num, v); if (num !== n) { t.v = c.val(num); if (me.o.loaded) me.o.loaded(me.prog); } i.value = String(c.val(num)); UI.kept(); me.stow(); paint(); UI.toast(n + ' set to ' + UI.num(c.val(num)) + '.' + (num !== n && !c.val(num) ? ' ' + RO.zeroPreset(t.t) : '')); }, 'go', { 'data-do': 'set' }), num !== n ? UI.btn('Reset the count', function () { c.put(n + '.ACC', 0); c.put(n + '.DN', 0); paint(); }) : null)); }
       body.push(h('h3', null, 'Where it is used')); body.push(uses.length ? h('div', { class: 'tlist' }, uses.map(function (u) { return h('button', { type: 'button', class: 'trow', 'data-use': u.r, onclick: function () { UI.closeSheet(true); if (me.cur !== 'ladder') me.tab('ladder'); me.view.flash(u.r); } }, h('b', null, 'Rung ' + u.r), h('span', null, u.op + ' ' + u.ref + (u.w ? ', writes it' : ', reads it'))); })) : h('p', { class: 'muted' }, 'No rung uses it.'));
-      UI.sheet(n, body, { onclose: function () { me.live = null; } });
+      UI.sheet(n, body, { typed: 'input', onclose: function () { me.live = null; } });
     },
 
     /* ---------- wiring and meter ---------- */
@@ -143,20 +153,20 @@
     },
     part: function (id) {
       var me = this, c = this.c(), p = c.part(id), msg = h('p', { class: 'err', role: 'alert' }), verb = p.k === 'wire' ? 'Replace this wire' : p.k === 'pin' || p.k === 'pout' ? 'Move it to a spare point' : 'Replace it';
-      UI.sheet(p.name, [h('p', null, RO.goodPart(p)), p.k === 'fuse' ? h('p', { class: 'muted' }, 'If a new one blows too, something past it is shorted.') : null, msg, h('div', { class: 'row' }, UI.btn(verb, function () {
+      UI.sheet(p.name, [p.k === 's3' ? h('p', null, h('b', null, 'Label: '), (c.faults[id] || {}).npn ? 'NPN, 10 to 30 volts DC' : 'PNP, 10 to 30 volts DC') : null, h('p', null, RO.goodPart(p)), p.unit ? h('p', { class: 'muted' }, 'This is one part of ' + p.unit + '. Changing it changes all of ' + p.unit + ', every contact with it.') : null, p.k === 'fuse' ? h('p', { class: 'muted' }, 'If a new one blows too, something past it is shorted.') : null, msg, h('div', { class: 'row' }, UI.btn(verb, function () {
         if (c.power) { msg.textContent = 'The power is still on. Turn it off first. On a real one, lock it out and test it dead before you put your hands in there.'; if (me.job && !me.job.done) me.job.safety++; return; }
-        var bad = !!c.blown[id] || !!c.faults[id]; c.replace(id); c.touch(); if (me.hw) c.run(60); UI.closeSheet(true); if (me.job && !me.job.done && !bad) { me.job.swaps++; me.wrongParts.push(p.name); } UI.toast(bad ? 'Changed. The old one was bad. Power up and try it.' : 'Changed, but the old one tested good.', !bad); me.paint(true);
+        var bad = c.bad(id); c.replace(id); c.touch(); if (me.hw) c.run(60); UI.closeSheet(true); if (me.job && !me.job.done && !bad) { me.job.swaps++; me.wrongParts.push(p.name); } me.stow(); UI.toast(bad ? 'Changed. The old one was bad. Power up and try it.' : 'Changed, but the old one tested good.', !bad); me.paint(true);
       }, 'go', { 'data-do': 'replace' }))]);
     },
 
     /* ---------- the work order ---------- */
     orderCard: function () {
       var o = this.o, me = this; if (!o.op) return;
-      setTimeout(function () { if (me.dead || UI.sheetOpen()) return; me.reading = true; UI.sheet('Work order', [h('p', { class: 'muted' }, o.sub || o.title), h('h3', null, 'What is wrong'), h('blockquote', null, o.op), h('h3', null, 'What it should do'), h('ul', { class: 'goal' }, o.should.map(function (t) { return h('li', null, t); })), h('p', { class: 'muted' }, 'Find it, fix it, then run the checkout. The clock starts when you tap Go to it. All of this stays on the Work order tab.'), !S.d.seen.safe ? h('p', { class: 'safe' }, SAFE) : null, h('div', { class: 'row stick' }, UI.btn('Go to it', function () { UI.closeSheet(); }, 'go', { 'data-do': 'start' }))], { onclose: function () { me.reading = false; S.d.seen.safe = 1; S.save(); } }); }, 0);
+      setTimeout(function () { if (me.dead || UI.sheetOpen()) return; me.reading = true; UI.sheet('Work order', [h('p', { class: 'muted' }, o.sub || o.title), h('h3', null, 'What is wrong'), h('blockquote', null, o.op), h('h3', null, 'What it should do'), h('ul', { class: 'goal' }, o.should.map(function (t) { return h('li', null, t); })), h('p', { class: 'muted' }, 'Find it, fix it, then run the checkout. The clock starts when you tap Go to it. All of this stays on the Work order tab.'), !S.d.seen.safe ? h('p', { class: 'safe' }, SAFE) : null, h('div', { class: 'row stick' }, UI.btn('Go to it', function () { UI.closeSheet(); }, 'go', { 'data-do': 'start' }))], { onclose: function () { me.reading = false; S.d.seen.safe = 1; S.save(); me.stow(); } }); }, 0);
     },
     order: function () {
       var me = this, o = this.o, j = this.job, hl = h('div', { class: 'hints' });
-      function hints() { UI.clear(hl); (o.hints || []).slice(0, j.hints).forEach(function (t, i) { hl.appendChild(h('p', { class: 'hint' }, h('b', null, 'Hint ' + (i + 1) + ' '), t)); }); if (!j.done && j.hints < (o.hints || []).length) hl.appendChild(UI.btn('Give me a hint (' + RO.COST.hint + ' points)', function () { j.hints++; hints(); }, '', { 'data-do': 'hint' })); } hints();
+      function hints() { UI.clear(hl); (o.hints || []).slice(0, j.hints).forEach(function (t, i) { hl.appendChild(h('p', { class: 'hint' }, h('b', null, 'Hint ' + (i + 1) + ' '), t)); }); if (!j.done && j.hints < (o.hints || []).length) hl.appendChild(UI.btn('Give me a hint (' + RO.COST.hint + ' points)', function () { j.hints++; hints(); me.stow(); }, '', { 'data-do': 'hint' })); } hints();
       this.body.appendChild(h('div', { class: 'order' }, h('blockquote', null, o.op), h('h3', null, 'What it should do'), h('ul', null, o.should.map(function (t) { return h('li', null, t); })), h('h3', null, 'Hints'), hl, h('h3', null, 'Scoring'), h('p', { class: 'muted' }, 'You start with 100. A good part swapped costs ' + RO.COST.swap + ', a hint ' + RO.COST.hint + ', a safety mistake or a failed checkout ' + RO.COST.safety + '. After ' + Math.round(j.par / 60) + ' minutes it is a point every 15 seconds.'), h('p', { class: 'safe' }, SAFE)));
       this.dock.appendChild(h('div', { class: 'row' }, UI.btn('Run the checkout', function () { me.checkout(); }, 'go big', { 'data-do': 'checkout' })));
     },
@@ -166,8 +176,8 @@
       this.testing = 1; if (b) { b.disabled = true; b.textContent = 'Running it…'; }
       setTimeout(function () {
         if (me.dead) return; var r = me.o.check(me); me.testing = 0; if (b) { b.disabled = false; b.textContent = 'Run the checkout'; }
-        if (r) { j.fails++; UI.sheet('Not fixed yet', [h('p', null, 'The operator tried it.'), h('blockquote', null, r)]); return; }
-        j.done = true; me.win();
+        if (r) { j.fails++; me.stow(); UI.sheet('Not fixed yet', [h('p', null, 'The operator tried it.'), h('blockquote', null, r)]); return; }
+        j.done = true; me.stow(); me.win();
       }, 30);
     },
     win: function () { var o = this.o; this.res = this.job.result(); this.best = o.id ? S.score(o.id, this.res) : false; if (o.won) o.won(this.res); this.won(); },
@@ -200,6 +210,7 @@
     frame: function (t) {
       var dt = this.lastT == null ? 0 : Math.min(100, Math.max(0, t - this.lastT)); this.lastT = t; if (!dt) return;
       if (this.job && !this.job.done && !this.reading) { this.job.time += dt / 1000; var k = UI.clock(this.job.time); if (this.clock.textContent !== k) this.clock.textContent = k; }
+      if (t - (this.stowAt || (this.stowAt = t)) > 10000) { this.stowAt = t; this.stow(); }
       this.advance(dt); if (t - this.paintAt > 60 || t < this.paintAt) { this.paintAt = t; this.paint(); } else if (this.scene) this.scene.paint();
     },
     advance: function (ms) {
@@ -220,6 +231,8 @@
   };
   var SAFE = 'RungOut is a trainer, not a work procedure. On real equipment follow your lockout, your test gear rules and your site rules, and only work on it if you are qualified to.';
   RO.SAFE = SAFE;
+  /* The faults that were still there. */
+  function some(all, ids) { var o = {}; if (!Array.isArray(ids)) return all; ids.forEach(function (k) { if (Object.prototype.hasOwnProperty.call(all, k)) o[k] = all[k]; }); return o; }
   function tagOf(p, n) { return p.tags.filter(function (t) { return t.n === n; })[0] || { n: n, t: 'BOOL', d: '' }; }
   function val(c, s) { var r = c.ref(s); if (!r) return ''; if (r.get) return UI.num(r.get()); var o = r.obj; return 'ACC' in o ? o.ACC + ' of ' + o.PRE : 'Position' in o ? UI.num(o.Position) + ' mm' : o.ER ? 'failed' : o.IP ? 'busy' : o.DN || o.PC ? 'done' : 'idle'; }
   function outs(c, r) { var o = {}; RO.eachIns(r.e, function (x) { if (!x.br && /^(OTE|OTL|OTU)$/.test(x.op)) o[x.a[0]] = c.val(x.a[0]); else if (!x.br && /^(TON|TOF|RTO|CTU|CTD)$/.test(x.op)) o[x.a[0] + '.DN'] = c.val(x.a[0] + '.DN'); }); return o; }

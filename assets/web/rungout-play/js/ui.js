@@ -30,15 +30,24 @@
   UI.sheet = function (title, body, o) {
     var back = open && open.back && open.back.isConnected ? open.back : document.activeElement; UI.closeSheet(true); o = o || {};
     var panel = h('div', { class: 'sheet' + (o.tall ? ' tall' : ''), role: 'dialog', 'aria-modal': 'true', 'aria-label': title },
-      h('div', { class: 'sheethead' }, h('h2', { tabindex: '-1' }, title), UI.btn('Done', function () { UI.closeSheet(); }, 'link', { 'data-close': '1' })), h('div', { class: 'sheetbody' }, body));
-    var from = null, old = document.getElementById('toast'), veil = h('div', { class: 'veil', onpointerdown: function (e) { from = e.target; }, onclick: function (e) { if (e.target === veil && (from === veil || !from)) UI.closeSheet(); } }, panel);
+      h('div', { class: 'sheethead' }, h('h2', { tabindex: '-1' }, title), UI.btn('Done', function () { UI.leaveSheet(); }, 'link', { 'data-close': '1' })), h('div', { class: 'sheetbody' }, body));
+    var from = null, old = document.getElementById('toast'), veil = h('div', { class: 'veil', onpointerdown: function (e) { from = e.target; }, onclick: function (e) { if (e.target === veil && (from === veil || !from)) UI.leaveSheet(); } }, panel);
     veil.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') { e.stopPropagation(); UI.closeSheet(); return; }
+      if (e.key === 'Escape') { e.stopPropagation(); UI.leaveSheet(); return; }
       if (e.key !== 'Tab') return; var f = Array.prototype.filter.call(panel.querySelectorAll('button,input,select,textarea,a[href],[tabindex="0"]'), function (x) { return !x.disabled; }); if (!f.length) return;
       if (e.shiftKey && (document.activeElement === f[0] || document.activeElement === panel.querySelector('h2'))) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
     });
-    if (old) old.className = ''; document.body.appendChild(veil); document.body.classList.add('sheeton'); open = { veil: veil, back: back, done: o.onclose }; var hd = panel.querySelector('h2'); if (hd.focus) hd.focus({ preventScroll: true }); return panel;
+    if (old) old.className = ''; document.body.appendChild(veil); document.body.classList.add('sheeton'); open = { veil: veil, back: back, done: o.onclose, boxes: o.typed ? Array.prototype.map.call(panel.querySelectorAll(o.typed), function (x) { return [x, x.value]; }) : [] }; var hd = panel.querySelector('h2'); if (hd.focus) hd.focus({ preventScroll: true }); return panel;
   };
+  /* True, and it says so, when something was typed on this sheet and never saved. Once is enough: the warning has a button that throws it away. */
+  UI.typed = function () {
+    if (!open || !open.boxes.some(function (b) { return b[0].isConnected && b[0].value.trim() !== b[1].trim(); })) return false; var o = open, bd = o.veil.querySelector('.sheetbody'), w = o.veil.querySelector('.typed');
+    if (!w) { w = h('div', { class: 'typed tip', role: 'alert' }, h('p', null, 'What you typed is not saved yet.'), h('div', { class: 'row' }, UI.btn('Keep typing', function () { w.remove(); }, 'go', { 'data-do': 'keeptyping' }), UI.btn('Throw it away', function () { UI.closeSheet(); }, '', { 'data-do': 'droptyping' }))); bd.insertBefore(w, bd.firstChild); }
+    if (w.scrollIntoView) w.scrollIntoView({ block: 'nearest' }); w.querySelector('button').focus({ preventScroll: true }); return true;
+  };
+  /* Done, a tap outside, Escape and the phone's Back: the ways out that save nothing. */
+  UI.leaveSheet = function () { var a = document.activeElement; if (open && a && a.blur && open.veil.contains(a)) a.blur(); /* a box that saves when you leave it */ if (!UI.typed()) UI.closeSheet(); };
+  UI.kept = function () { if (open) open.boxes.forEach(function (b) { b[1] = b[0].value; }); };
   UI.closeSheet = function (quiet) {
     if (!open) return; var o = open; open = null; o.veil.remove(); document.body.classList.remove('sheeton'); if (!quiet && o.back && o.back.isConnected && o.back.focus) o.back.focus({ preventScroll: true }); if (o.done) o.done(); var L = later; later = []; L.forEach(function (f) { f(); });
   };
