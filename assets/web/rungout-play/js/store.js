@@ -3,10 +3,10 @@
 (function (root) {
   'use strict';
   var RO = root.RO = root.RO || {}, KEY = 'rungout.v1', S = RO.Store = {}, D;
-  function blank() { return { terms: 0, set: { names: 'code', flow: 1, theme: 'auto' }, best: {}, saves: [], cur: null, myst: { n: 0, best: 0, last: [] }, seen: {} }; }
+  function blank() { return { terms: 0, set: { names: 'code', flow: 1, theme: 'auto' }, best: {}, saves: [], cur: null, job: null, myst: { n: 0, best: 0, last: [] }, seen: {} }; }
   S.load = function () {
     D = blank(); var o = null; try { o = JSON.parse(root.localStorage.getItem(KEY)); } catch (e) { o = null; }
-    if (o && typeof o === 'object') { for (var k in D) if (o[k] != null && typeof o[k] === typeof D[k]) D[k] = k === 'set' || k === 'myst' ? Object.assign(D[k], o[k]) : o[k]; if (o.cur && typeof o.cur === 'object') D.cur = o.cur; if (!Array.isArray(D.saves)) D.saves = []; if (!Array.isArray(D.myst.last)) D.myst.last = []; }
+    if (o && typeof o === 'object') { for (var k in D) if (o[k] != null && typeof o[k] === typeof D[k]) D[k] = k === 'set' || k === 'myst' ? Object.assign(D[k], o[k]) : o[k]; if (o.cur && typeof o.cur === 'object') D.cur = o.cur; if (!Array.isArray(D.saves)) D.saves = []; D.saves = D.saves.filter(function (s) { return s && typeof s === 'object' && typeof s.n === 'string' && s.n && s.p; }); if (D.cur && typeof D.cur.n !== 'string') D.cur.n = 'My program'; if (D.job && typeof D.job.id !== 'string') D.job = null; if (!Array.isArray(D.myst.last)) D.myst.last = []; }
     return S.d = D;
   };
   S.save = function () { try { root.localStorage.setItem(KEY, JSON.stringify(D)); return true; } catch (e) { return false; } };
