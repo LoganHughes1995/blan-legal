@@ -13,6 +13,8 @@ export default {
 
 Built for contractors, handymen and side-job crews who'd rather be working than doing paperwork. It works with no signal, and your jobs stay on your phone.
 
+Working alone, or picking up side jobs on nights and weekends? QuoteLedger is the office you don't have. It prices the job, writes the quote and sends the invoice from your phone, so a one-person business hands over paperwork as sharp as a big company's.
+
 ESTIMATE ANY COMMON JOB
 • Decks, patios, concrete slabs, holes and footings
 • Fencing, roofing, drywall and paint, flooring
@@ -59,6 +61,7 @@ YOUR DATA, YOUR PHONE
 ENGLISH AND SPANISH
 • QuoteLedger will launch in English and Spanish (español)
 • Work in one language and hand your customer a quote or invoice in the other: each quote and invoice has its own language switch
+• Switch the app's screens any time in Settings. The free web version has both languages too
 
 FREE AND PRO
 • Free: 3 new quotes every month with the estimating and sketch tools, the catalog and your customers list. Quotes are a basic PDF with a small "Made with QuoteLedger" line
@@ -74,7 +77,7 @@ Privacy Policy: https://blanservicesllc.com/quoteledger/privacy.html`,
   },
   // A short "who it's for" line and highlights for the home page, taken from the store text above.
   about: {
-    who: "Contractors, handymen and side-job crews who'd rather be working than doing paperwork.",
+    who: "Contractors, handymen and side-job crews who'd rather be working than doing paperwork. A natural fit if you work alone or take side jobs on nights and weekends: it is the office you don't have.",
     highlights: [
       "Sketch a deck, slab, roof or fence on a grid and watch the estimate update as you draw",
       "Checked with more than 300,000 simulated test jobs, with deck sizes from the national code tables and a pick-your-state setting",
@@ -82,13 +85,14 @@ Privacy Policy: https://blanservicesllc.com/quoteledger/privacy.html`,
       "Customers sign on your screen or send back a signed PDF, then you send deposit, progress and final invoices",
       "A catalog of 1,900+ standard items with ballpark prices that can keep themselves up to date, or load your own",
       "Win rate, profit and profit per labor hour, so you know which jobs paid",
+      "English or Spanish: work in your language and hand each customer a quote or invoice in theirs",
       "Works with no signal. Free for 3 new quotes a month; Pro is $12.99 a month or $129.99 a year",
     ],
   },
   // Paste the live store links here once each app is approved; the web page then shows download and review buttons.
   stores: { appStore: '', googlePlay: '' },
   // The free version that runs on this website (assets/web/quoteledger-try; see README).
-  web: { path: 'try/', note: 'A small sample, only part of the free app: decks, concrete, fencing and roofing, with the sketch tool and a PDF quote. 3 new quotes a month, no sign-up. The free app has every trade and the full catalog.' },
+  web: { path: 'try/', note: 'A small sample, only part of the free app: decks, concrete, fencing and roofing, with the sketch tool and a PDF quote. 3 new quotes a month, no sign-up. In English or Spanish. The free app has every trade and the full catalog.' },
   audience: 'adult',
   appleAccount: true,       // these pages say "Apple Account", Apple's current name for the Apple ID (build.mjs)
   desktop: true,
@@ -110,6 +114,7 @@ Privacy Policy: https://blanservicesllc.com/quoteledger/privacy.html`,
   faq: [
     ['What is free, and what does Pro add?', 'Free gives you 3 new quotes every calendar month, with the estimating and sketch tools, the catalog and your customers list. Free quotes are a basic PDF with a small "Made with QuoteLedger" line. QuoteLedger Pro (US $12.99 a month or US $129.99 a year, bought in the iPhone, iPad and Android apps) adds unlimited quotes, your logo, customer signatures, invoices and your own payment link on invoices.'],
     ['What is the free web version?', '<a href="/quoteledger/try/">QuoteLedger in your browser</a> is a small sample for trying it out, and only part of what the free app does: decks, concrete, fencing and roofing, typed in or drawn, about 350 materials and 3 new quotes a month. Your quotes stay in that browser, so save a PDF of each one you need. The free app adds every other trade, the full catalog and your own saved items and prices. Pro adds unlimited quotes, your logo, signatures and invoices. Quotes do not move from the web version to the app.'],
+    ['Is QuoteLedger in Spanish?', 'Yes. The app\'s screens are in English or Spanish (español): choose on the first screen, or later under Settings &rsaquo; Language / Idioma. Each quote and invoice also has its own language switch, so you can work in one language and hand a customer their copy in the other. The app\'s own words and its catalog names are printed in that language; what you type yourself is printed as you typed it. The free web version has both languages too. The <a href="/quoteledger/es/terms.html">Terms of Use</a> and <a href="/quoteledger/es/privacy.html">Privacy Policy</a> have a Spanish translation for your convenience; the English version governs.'],
     ['What happens to my quotes if I stop paying for Pro?', 'Nothing is deleted. Everything you already made stays on your device, and you can still open, print, export and back it up, and edit quotes that are not signed. Making new invoices and other Pro-only items pauses, and new quotes go back to 3 a month, until you subscribe again.'],
     ['Where is my data, and how do I back it up?', 'Everything is saved only on your own phone, tablet or computer. We have no copy and cannot get it back for you. Go to Settings &rsaquo; Backups &rsaquo; <i>Back up my data now</i> and save the file somewhere off the device, such as a cloud drive or an email to yourself. Do it regularly: a lost or broken phone with no saved backup file means the data is gone.'],
     ['Do I have to sign in?', 'No. There is no account to make: open the app and start quoting. There is an optional sign-in with your email and a code we send to it, still being tested. It is meant for using one Pro subscription on both your phone and your computer, which is not switched on yet. You sign in once on each device. It never copies your quotes, which stay on the device you made them on, and quoting works with no internet whether you are signed in or not.'],
@@ -200,6 +205,8 @@ Privacy Policy: https://blanservicesllc.com/quoteledger/privacy.html`,
 
 Hecha para contratistas, trabajadores de reparaciones y cuadrillas que hacen trabajos extra, que prefieren estar trabajando y no haciendo papeleo. Funciona sin señal, y sus trabajos se quedan en su teléfono.
 
+¿Trabaja por su cuenta, o hace trabajos extra por las tardes y los fines de semana? QuoteLedger es la oficina que usted no tiene. Calcula el precio del trabajo, escribe la cotización y envía la factura desde su teléfono, para que un negocio de una sola persona entregue papeles tan profesionales como los de una empresa grande.
+
 ESTIME CUALQUIER TRABAJO COMÚN
 • Terrazas (decks), patios, losas de concreto, hoyos y zapatas
 • Cercas, techos, paneles de yeso y pintura, pisos
@@ -246,6 +253,7 @@ SUS DATOS, SU TELÉFONO
 INGLÉS Y ESPAÑOL
 • QuoteLedger saldrá en inglés y en español
 • Trabaje en un idioma y entregue a su cliente una cotización o una factura en el otro: cada cotización y cada factura tiene su propio selector de idioma
+• Cambie el idioma de las pantallas cuando quiera en Ajustes. La versión web gratuita también tiene los dos idiomas
 
 PLAN FREE Y PLAN PRO
 • Plan Free: 3 cotizaciones nuevas cada mes con las herramientas de estimación y de croquis, el catálogo y su lista de clientes. Las cotizaciones son un PDF básico con una pequeña línea "Made with QuoteLedger"
@@ -260,7 +268,7 @@ Términos de uso: https://blanservicesllc.com/quoteledger/es/terms.html
 Política de privacidad: https://blanservicesllc.com/quoteledger/es/privacy.html`,
     },
     about: {
-      who: 'Contratistas, trabajadores de reparaciones y cuadrillas que hacen trabajos extra, que prefieren estar trabajando y no haciendo papeleo.',
+      who: 'Contratistas, trabajadores de reparaciones y cuadrillas que hacen trabajos extra, que prefieren estar trabajando y no haciendo papeleo. Ideal si usted trabaja por su cuenta o hace trabajos extra por las tardes y los fines de semana: es la oficina que usted no tiene.',
       highlights: [
         'Haga el croquis de una terraza (deck), una losa, un techo o una cerca sobre una cuadrícula y vea cómo la estimación se actualiza mientras dibuja',
         'Comprobada con más de 300,000 trabajos de prueba simulados, con medidas de terrazas tomadas de las tablas del código nacional y un ajuste para elegir su estado',
@@ -268,10 +276,11 @@ Política de privacidad: https://blanservicesllc.com/quoteledger/es/privacy.html
         'Los clientes firman en su pantalla o devuelven un PDF firmado; después usted envía facturas de anticipo, de avance y final',
         'Un catálogo de más de 1,900 artículos estándar con precios aproximados que pueden mantenerse al día por sí solos, o cargue los suyos',
         'Porcentaje de cotizaciones ganadas, ganancia y ganancia por hora de mano de obra, para que usted sepa qué trabajos dejaron dinero',
+        'Inglés o español: trabaje en su idioma y entregue a cada cliente su cotización o su factura en el suyo',
         'Funciona sin señal. Gratis hasta 3 cotizaciones nuevas al mes; el plan Pro cuesta $12.99 al mes o $129.99 al año',
       ],
     },
-    web: { note: 'Una muestra pequeña, solo una parte de la aplicación gratuita: terrazas (decks), concreto, cercas y techos, con la herramienta de croquis y una cotización en PDF. 3 cotizaciones nuevas al mes, sin registrarse. La aplicación gratuita tiene todos los oficios y el catálogo completo.' },
+    web: { note: 'Una muestra pequeña, solo una parte de la aplicación gratuita: terrazas (decks), concreto, cercas y techos, con la herramienta de croquis y una cotización en PDF. 3 cotizaciones nuevas al mes, sin registrarse. En inglés o en español. La aplicación gratuita tiene todos los oficios y el catálogo completo.' },
     minorsNote: 'QuoteLedger es una herramienta de negocios para adultos.',
     purchases: {
       label: 'Gratis hasta 3 cotizaciones nuevas al mes. Suscripción opcional a QuoteLedger Pro: US $12.99 al mes o US $129.99 al año, que se compra en las aplicaciones para iPhone, iPad y Android',
@@ -287,6 +296,7 @@ Política de privacidad: https://blanservicesllc.com/quoteledger/es/privacy.html
     faq: [
       ['¿Qué es gratis y qué agrega Pro?', 'El plan Free le da 3 cotizaciones nuevas cada mes calendario, con las herramientas de estimación y de croquis, el catálogo y su lista de clientes. Las cotizaciones del plan Free son un PDF básico con una pequeña línea "<span class="ui-en">Made with QuoteLedger</span>". QuoteLedger Pro (US $12.99 al mes o US $129.99 al año, que se compra en las aplicaciones para iPhone, iPad y Android) agrega cotizaciones ilimitadas, su logotipo, firmas de clientes, facturas y su propio enlace de pago en las facturas.'],
       ['¿Qué es la versión web gratuita?', '<a href="/quoteledger/try/">QuoteLedger en su navegador</a> es una muestra pequeña para probarla, y solo una parte de lo que hace la aplicación gratuita: terrazas (decks), concreto, cercas y techos, escritos o dibujados, unos 350 materiales y 3 cotizaciones nuevas al mes. Sus cotizaciones se quedan en ese navegador, así que guarde un PDF de cada una que necesite. La aplicación gratuita agrega todos los demás oficios, el catálogo completo y sus propios artículos y precios guardados. Pro agrega cotizaciones ilimitadas, su logotipo, firmas y facturas. Las cotizaciones no pasan de la versión web a la aplicación.'],
+      ['¿QuoteLedger está en español?', 'Sí. Las pantallas de la aplicación están en inglés o en español: elija en la primera pantalla, o después en Ajustes &rsaquo; Language / Idioma. Cada cotización y cada factura tiene además su propio selector de idioma, así que usted puede trabajar en un idioma y entregarle al cliente su copia en el otro. Las palabras de la aplicación y los nombres de su catálogo se imprimen en ese idioma; lo que usted escribe se imprime tal como lo escribió. La versión web gratuita también tiene los dos idiomas. Los <a href="terms.html">Términos de uso</a> y la <a href="privacy.html">Política de privacidad</a> en español son una traducción de cortesía; rige la versión en inglés.'],
       ['¿Qué pasa con mis cotizaciones si dejo de pagar Pro?', 'No se elimina nada. Todo lo que usted ya hizo se queda en su dispositivo, y usted todavía puede abrirlo, imprimirlo, exportarlo y hacerle copias de seguridad, y editar las cotizaciones que no están firmadas. La creación de facturas nuevas y de otros elementos exclusivos de Pro se pausa, y las cotizaciones nuevas vuelven a 3 al mes, hasta que usted se suscriba de nuevo.'],
       ['¿Dónde están mis datos y cómo hago una copia de seguridad?', 'Todo se guarda solo en su propio teléfono, tableta o computadora. Nosotros no tenemos ninguna copia y no podemos recuperarlo por usted. Vaya a Ajustes &rsaquo; Copias de seguridad &rsaquo; <i>Hacer copia de seguridad ahora</i> y guarde el archivo en algún lugar fuera del dispositivo, como una unidad en la nube o un correo electrónico enviado a usted mismo. Hágalo con regularidad: un teléfono perdido o roto sin un archivo de copia de seguridad guardado significa que los datos se perdieron.'],
       ['¿Tengo que iniciar sesión?', 'No. No hay que crear ninguna cuenta: abra la aplicación y empiece a cotizar. Hay un inicio de sesión opcional con su correo electrónico y un código que le enviamos a ese correo, que todavía está en pruebas. Está pensado para usar una sola suscripción Pro tanto en su teléfono como en su computadora, lo cual todavía no está activado. Usted inicia sesión una vez en cada dispositivo. Nunca copia sus cotizaciones, que se quedan en el dispositivo donde usted las hizo, y cotizar funciona sin internet tanto si tiene la sesión iniciada como si no.'],
