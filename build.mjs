@@ -611,7 +611,8 @@ function appIndexEs(app) {
   const facts = `<aside class="facts"><dl><dt>${isLive(a) ? 'Funciona en' : 'Hecha para'}</dt><dd>${platforms(a)}</dd><dt>Precio</dt><dd>${priceLabelEs(a)}</dd>
 <dt>La privacidad de un vistazo</dt><dd>${a.privacy.summary}</dd>${kids ? `<dt>Para padres y madres</dt><dd>${a.name} está hecha para niños. Todo lo que sale de la aplicación (enlaces, correo electrónico, compras) está detrás de un control para adultos. Por favor lea la <a href="privacy.html">Política de privacidad</a> y supervise cualquier actividad en el mundo real que la aplicación sugiera.</dd>` : ''}
 <dt>Legal</dt><dd><a href="terms.html">Términos de uso</a> (incluyen avisos de seguridad y una exención de responsabilidad)<br><a href="privacy.html">Política de privacidad</a><br><a href="/delete-data/">Eliminar sus datos</a> (página en inglés)</dd></dl></aside>`;
-  const web = a.web ? `<p class="actions"><a class="btn" href="/${a.slug}/${a.web.path}">${a.web.button || 'Pruébela gratis en su navegador'}</a></p>\n<p class="muted">${a.web.note}</p>` : '';
+  // ?lang=es: the web version opens in Spanish for someone who has not chosen a language there yet
+  const web = a.web ? `<p class="actions"><a class="btn" href="/${a.slug}/${a.web.path}?lang=es">${a.web.button || 'Pruébela gratis en su navegador'}</a></p>\n<p class="muted">${a.web.note}</p>` : '';
   const body = `<p class="crumb">${back} &middot; ${langLink('en', '../')}</p>
 <p class="box notice">Esta página es una traducción de cortesía. Si hay alguna diferencia con la <a href="../" lang="en" hreflang="en">versión en inglés</a>, prevalece la versión en inglés.</p>
 <section class="apphead">${appIcon(a, 104, false)}<div><h1>${a.name}</h1>${L ? `<p class="sub">${esc(L.subtitle)}</p>` : ''}<p class="lead">${a.tagline}</p>

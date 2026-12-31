@@ -58,7 +58,7 @@ YOUR DATA, YOUR PHONE
 
 ENGLISH AND SPANISH
 • QuoteLedger will launch in English and Spanish (español)
-• The plan: work in one language and hand your customer a quote or invoice in the other
+• Work in one language and hand your customer a quote or invoice in the other: each quote and invoice has its own language switch
 
 FREE AND PRO
 • Free: 3 new quotes every month with the estimating and sketch tools, the catalog and your customers list. Quotes are a basic PDF with a small "Made with QuoteLedger" line
@@ -187,11 +187,11 @@ Privacy Policy: https://blanservicesllc.com/quoteledger/privacy.html`,
   // field above changes, change its twin here, sentence for sentence. The build stops if a field is missing here or
   // if the Spanish Terms or Privacy Policy has a different number of sections, paragraphs or list items.
   // Button and menu names are the app's own Spanish labels (the app's i18n/es/ui.json): change them here when a
-  // label changes there. Words printed on the customer's quote stay in English inside <span class="ui-en">...</span>,
-  // because those papers are still printed in English.
+  // label changes there. The line printed on a Free quote is quoted as the English paper prints it, inside
+  // <span class="ui-en">...</span> (a quote in Spanish prints "Hecho con QuoteLedger").
   es: {
     // Shown on the Spanish app page only. Delete this one line when the app's Spanish version is out.
-    appLanguageNote: 'La aplicación de las tiendas está en inglés y en español (se elige en Ajustes &rsaquo; Language / Idioma). Las cotizaciones y facturas para sus clientes se imprimen por ahora en inglés, y la versión web gratuita está solo en inglés.',
+    appLanguageNote: 'La aplicación de las tiendas está en inglés y en español (se elige en Ajustes &rsaquo; Language / Idioma). Cada cotización y cada factura para sus clientes puede ir en inglés o en español: tiene su propio selector de idioma, aparte del idioma de las pantallas. La versión web gratuita también está en los dos idiomas.',
     tagline: 'Estimación de trabajos, cotizaciones, firmas y facturas para contratistas (antes Job Pricer).',
     listing: {
       subtitle: 'Cotizaciones, firmas, facturas',
@@ -245,7 +245,7 @@ SUS DATOS, SU TELÉFONO
 
 INGLÉS Y ESPAÑOL
 • QuoteLedger saldrá en inglés y en español
-• El plan: trabajar en un idioma y entregar a su cliente una cotización o una factura en el otro
+• Trabaje en un idioma y entregue a su cliente una cotización o una factura en el otro: cada cotización y cada factura tiene su propio selector de idioma
 
 PLAN FREE Y PLAN PRO
 • Plan Free: 3 cotizaciones nuevas cada mes con las herramientas de estimación y de croquis, el catálogo y su lista de clientes. Las cotizaciones son un PDF básico con una pequeña línea "Made with QuoteLedger"
