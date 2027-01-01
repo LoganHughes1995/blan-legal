@@ -54,7 +54,7 @@
     },
     /* A phone has no room for the machine and the meter, or the machine and the rungs being changed, so the drawing folds up. The buttons stay. */
     fold: function (f) { this.stage.classList.toggle('fold', f); this.foldBtn.textContent = f ? 'Show the machine' : 'Hide the machine'; this.foldBtn.setAttribute('aria-expanded', String(!f)); },
-    squeeze: function () { if (this.hw || !this.scene) return; var tall = root.innerHeight, tight = root.innerWidth < 900 && tall > root.innerWidth && (tall < 740 && (this.cur === 'circuit' || !!this.slow) || tall < 960 && !!this.ed); if (tight && !this.auto && !this.stage.classList.contains('fold')) { this.auto = 1; this.fold(true); } else if (!tight && this.auto) { this.auto = 0; this.fold(false); } },
+    squeeze: function () { if (this.hw || !this.scene) return; var tall = root.innerHeight, tight = root.innerWidth < 900 && tall > root.innerWidth && (tall < 740 && (this.cur === 'circuit' || !!this.slow || RO.grow > 1.2 || RO.grow > 1 && tall < 620) || tall < 960 && !!this.ed); if (tight && !this.auto && !this.stage.classList.contains('fold')) { this.auto = 1; this.fold(true); } else if (!tight && this.auto) { this.auto = 0; this.fold(false); } },
     setHold: function (on) { this.held = on; this.holdBtn.setAttribute('aria-pressed', String(on)); if (this.scene) this.scene.setHold(on); else if (!on) { var c = this.circ; this.o.spec.ops.forEach(function (p) { if (p.kind === 'push') c.act[p.id] = 0; }); } if (on) UI.toast('A button you tap now stays pushed until you tap it again.'); this.paint(true); },
     /* What would be lost, or walked away from, by leaving right now. Nothing when it is fine to just go. */
     guard: function () {

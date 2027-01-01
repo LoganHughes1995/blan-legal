@@ -30,8 +30,8 @@
     render: function () {
       var me = this, c = this.o.c(), net = c.net, page = this.o.page && this.o.page(); UI.clear(this.el); this.items = []; this.pts = {}; this.last = {}; this.net = net;
       net.rows.forEach(function (row, i) {
-        if (page && row.spec.page !== page) return; var r = row.spec, z = me.sizeList(r.e), W = Math.max(z.w + 44, (me.o.width || me.el.clientWidth || 360) - 12), H = z.up + z.dn + 6, y = z.up + 4;
-        var g = s('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, class: 'circsvg' });
+        if (page && row.spec.page !== page) return; var r = row.spec, z = me.sizeList(r.e), grow = RO.grow || 1, W = Math.max(z.w + 44, ((me.o.width || me.el.clientWidth || 360) - 12) / grow), H = z.up + z.dn + 6, y = z.up + 4;
+        var g = s('svg', { width: Math.round(W * grow), height: Math.round(H * grow), viewBox: '0 0 ' + W + ' ' + H, class: 'circsvg' });
         g.appendChild(s('path', { class: 'rail', d: 'M22 0V' + H + 'M' + (W - 22) + ' 0V' + H })); me.series(g, r.e, 22, y, W - 22, net);
         me.point(g, r.from, 22, y); me.point(g, r.to, W - 22, y); g.appendChild(s('text', { x: 28, y: 12, class: 'railn' }, r.from)); g.appendChild(s('text', { x: W - 28, y: 12, class: 'railn end' }, r.to));
         me.el.appendChild(h('div', { class: 'crow', 'data-row': i }, h('div', { class: 'crown' }, h('b', null, String(i + 1)), ' ' + r.note + (r.tag ? ' ' : ''), r.tag ? h('code', null, r.tag) : null), h('div', { class: 'rscroll', tabindex: '0', role: 'group', 'aria-label': 'Row ' + (i + 1) + ', ' + r.note }, g)));
