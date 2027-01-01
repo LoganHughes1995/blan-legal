@@ -25,13 +25,18 @@
     var io = RO.pack({ tags: RO.ioTags(), rungs: [] }).tags; return RO.unpack({ tags: io.concat(q.tags), rungs: q.rungs });
   }
   function text(s, n) { return typeof s === 'string' ? s.replace(/[\u0000-\u001f\u007f\u2028\u2029\u202a-\u202e\u2066-\u2069]/g, ' ').trim().slice(0, n) : ''; }
+  function unzip(t) { try { return root.LZString.decompressFromEncodedURIComponent(t); } catch (e) { return null; } }
+  function whole(j) { try { return !!JSON.parse(j); } catch (e) { return false; } }
   /* Reads a short code, a long code, or the inside of a file. Returns what it is or throws a plain sentence. */
   RO.readShare = function (raw) {
     var s = String(raw == null ? '' : raw).trim(), d;
     if (!s) throw new Error('There is nothing to read yet.');
     if (s.length > MAX_IN) throw new Error('That is too big to be a RungOut program.');
     var m = /RUNGOUT1\.([A-Za-z0-9+\-$]+)/.exec(s);
-    if (m) { var j = null; try { j = root.LZString.decompressFromEncodedURIComponent(m[1]); } catch (e) { j = null; } if (!j) throw new Error('That code is damaged or only part of it was copied.'); if (j.length > MAX_OUT) throw new Error('That is too big to be a RungOut program.'); s = j; }
+    if (m) {
+      var j = unzip(m[1]), tail = s.slice(m.index + 9).split(/[\s>]+/), k; /* Some mail and message apps break a long code over lines, or start each line with a mark. Put it back together a piece at a time. */
+      if (!whole(j)) { for (k = 1; k < tail.length && /^[A-Za-z0-9+\-$]+$/.test(tail[k]); k++); for (var stop = Math.max(1, k - 40); !whole(j) && k > stop; k--) j = unzip(tail.slice(0, k).join('')); }
+      if (!j) throw new Error('That code is damaged or only part of it was copied.'); if (j.length > MAX_OUT) throw new Error('That is too big to be a RungOut program.'); s = j; }
     else if (s[0] !== '{') { var q = /RUNG[-\s]*([0-9A-Za-z]{5})\b/i.exec(s), c = RO.readCode(q ? q[1] : s); if (!c) throw new Error('That is not a RungOut code. Check it for a typo.'); if (c.away) throw new Error('That code is good, but its fault is only in the RungOut app. Open it there.'); return { kind: 'fault', list: c.list, pos: c.pos, item: c.item }; }
     try { d = JSON.parse(s); } catch (e) { throw new Error('That code is damaged or only part of it was copied.'); }
     if (!d || typeof d !== 'object' || d.v !== 1) throw new Error('That was made by a different version of RungOut.');

@@ -40,7 +40,7 @@
   CELL.program = function () { return RO.program(RO.ioTags().concat(CELL.tags), CELL.rungs); };
   CELL.should = ['Tap Start: the horn sounds for two seconds, then the conveyor, the turntable and the slide run.', 'In Auto, each part that reaches the photo eye is pushed off into the bin. The conveyor waits while it does.',
     'The white light comes on at three parts. The blue button clears the count.', 'Green lights when running, red when stopped, blue light in Auto, amber flashing when the E-stop is in or an overload is tripped.',
-    'With the cell stopped and the switch in Hand, the yellow button runs the turntable backward.', 'Stop or the E-stop stops everything, and nothing starts again until Start is tapped.'];
+    'With the cell stopped and the switch in Hand, the yellow button runs the turntable backward.', 'Stop, the E-stop or a tripped overload stops everything, and nothing starts again until Start is tapped.'];
 
   /* ---------- checkout: run the cell like an operator and say the first thing that is wrong ---------- */
   CELL.check = function (r) {
@@ -91,6 +91,15 @@
     m.estop = 0; if (sees(function () { return m.cyl > 0.05 || m.m1.v > 5 || Math.abs(m.axis.v) > 5; }, 2500)) return 'Something moves by itself when the E-stop is pulled out.';
     tap('PB_Start'); if (!sees(function () { return m.axis.on && m.axis.pos() > 390; }, 14000)) return 'The slide does not go again after an E-stop.';
     if (m.m1.ol || m.m2.ol) return 'An overload tripped.';
+    /* Trip each overload while the cell runs. One that was taken out of the program to get going again has to be caught here. */
+    var two = [['m1', 'conveyor'], ['m2', 'turntable']], k, w; function still() { return Math.abs(m.m1.v) < 5 && Math.abs(m.m2.v) < 5 && Math.abs(m.axis.v) < 5; }
+    for (k = 0; k < 2; k++) {
+      w = 'With the ' + two[k][1] + ' overload tripped, '; r.restart(); r.run(300); tap('PB_Start'); if (!sees(function () { return m.m1.v > 50 && m.m2.v > 100 && Math.abs(m.axis.v) > 50; }, 8000)) return 'It does not start again after a stop.';
+      m[two[k][0]].ol = 1; r.run(1500); if (!still() || lit('LT_Green')) return w + 'the rest of the cell keeps running.';
+      if (!sees(function () { return lit('LT_Amber'); }, 1200)) return w + 'the amber light does not flash.';
+      tap('PB_Start'); r.run(2600); if (!still() || lit('LT_Green')) return w + 'Start still runs the cell.';
+      m[two[k][0]].ol = 0; r.run(2800); if (!still() || lit('LT_Green')) return 'It starts again by itself when the overload is reset.';
+    }
     return null;
   };
 
