@@ -253,6 +253,38 @@
     tip: 'A rung with only this on it is a good spot for a comment.',
     ex: [['Switch:BOOL'], 'XIC(Switch)NOP()', 'The rung goes true and nothing happens.'] });
 
+  /* Other words people look these up by. Signs are listed on their own. */
+  var ALSO = {
+    XIC: 'normally open no contact n.o. input switch button sensor start stop seal in', XIO: 'normally closed nc contact n.c. not input switch button sensor', OTE: 'coil relay light motor start stop seal in output', OTL: 'latching set hold remember keep', OTU: 'unlatching reset clear drop',
+    ONS: 'oneshot pulse edge trigger single scan', OSR: 'oneshot pulse edge trigger single scan', OSF: 'oneshot pulse edge trigger single scan',
+    TON: 'timer on delay on tmr wait flash flasher blink stopwatch', TOF: 'timer off delay off tmr', RTO: 'retentive timer tmr hours run time total stopwatch', CTU: 'counter up count parts', CTD: 'counter down count', RES: 'reset timer counter zero',
+    EQU: '= == equals same as compare', NEQ: '<> != ≠ not equal different compare', GRT: '> greater more bigger than above compare', GEQ: '>= ≥ greater than or equal more bigger at least above compare', LES: '< less smaller than below under compare', LEQ: '<= ≤ less than or equal smaller at most below under compare', LIM: 'limit between range window compare inside',
+    MOV: 'move copy store set value load write', ADD: '+ plus sum math', SUB: '- − minus subtract take away math', MUL: '* × x times multiply math', DIV: '/ ÷ divide divided math', CLR: 'clear zero reset',
+    MSO: 'servo motor enable', MSF: 'servo motor disable', MAH: 'servo homing home zero', MAJ: 'servo jogging jog', MAM: 'servo motor position', MAS: 'servo stop motion halt', MAFR: 'servo fault reset clear'
+  };
+  function flat(s) { return ' ' + String(s).toLowerCase().replace(/[-_/.,;:"'()\u2010-\u2015]+/g, ' ').replace(/\s+/g, ' ').trim() + ' '; }
+  /* A word also finds its plural and the other way around. */
+  function root1(w) { return w.length > 3 && /[^s]s$/.test(w) ? w.slice(0, -1) : w; }
+  /* True when every word that was typed starts a word in the text. */
+  function hasAll(text, q) { var t = flat(text); return flat(q).trim().split(' ').filter(function (w) { return !/^(a|an|the|of)$/.test(w); }).every(function (w) { return t.indexOf(' ' + w) >= 0 || t.indexOf(' ' + root1(w) + ' ') >= 0; }); }
+  /* One letter wrong, missing, extra or swapped with the next. */
+  function near(a, b) {
+    if (Math.abs(a.length - b.length) > 1) return false; var i = 0; while (i < a.length && a[i] === b[i]) i++;
+    return a.slice(i + 1) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i) || a.slice(i) === b.slice(i + 1) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+  }
+  /* The instructions that match what somebody typed: a sign, then names and everyday words, then the full text, then a near miss. */
+  RO.findIns = function (q) {
+    q = String(q).trim().toLowerCase(); var all = Object.keys(I); if (!q) return all; function pick(fn) { return all.filter(function (k) { return fn(k, k + ' ' + I[k].name + ' ' + (/^Timers/.test(I[k].cat) ? '' : I[k].cat) + ' ' + (ALSO[k] || ''), I[k].what + ' ' + I[k].plain); }); }
+    if (!/[a-z0-9]/.test(q)) return pick(function (k) { return (' ' + (ALSO[k] || '') + ' ').indexOf(' ' + q.replace(/\s+/g, '') + ' ') >= 0; });
+    if (!flat(q).trim()) return []; var L = all.filter(function (k) { return k.toLowerCase() === q; }); if (L.length) return L;
+    L = pick(function (k, a) { return hasAll(a, q); }); if (!L.length) L = pick(function (k, a, b) { return hasAll(a + ' ' + b, q); });
+    if (!L.length && /\s/.test(q)) { var w = flat(q).trim().split(' '); if (w.every(function (x) { return I[x.toUpperCase()]; })) L = w.map(function (x) { return x.toUpperCase(); }).filter(function (x, i, A) { return A.indexOf(x) === i; }); }
+    if (!L.length) L = pick(function (k, a) { var t = flat(a).trim().split(' '); return flat(q).trim().split(' ').every(function (x) { return x.length < 4 ? (' ' + t.join(' ')).indexOf(' ' + x) >= 0 : t.some(function (y) { return y.length > 3 && near(root1(x), root1(y)); }); }); });
+    return L;
+  };
+  RO.isBranchWord = function (q) { return !!flat(q).trim() && hasAll('branch two ways through or parallel side by side seal in around either ' + RO.BRANCH_PLAIN, q); };
+  /* A tag by its name or what it is for, in any order: "start button" and "pb start" both find PB_Start. */
+  RO.tagHit = function (text, q) { var t = flat(text), raw = String(text).toLowerCase(), s = String(q).trim().toLowerCase(); return !s || raw.indexOf(s) >= 0 || flat(q).trim().split(' ').every(function (w) { return t.indexOf(root1(w)) >= 0; }); };
   RO.CATS = ['Bits', 'Timers and counters', 'Compare', 'Move and math', 'Motion', 'Other'];
   /* One plain line each, for someone who has never seen a ladder. "On" for a rung means power can get to that point. */
   var PLAIN = {

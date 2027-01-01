@@ -1,7 +1,7 @@
 /* RungOut: the screens around the workbench. Copyright (c) 2026 BLAN Services, LLC. All rights reserved. */
 (function (root) {
   'use strict';
-  var RO = root.RO, UI = RO.UI, h = UI.h, S = RO.Store, VERSION = '1.2.0', TERMS_VERSION = 3, bench = null, main = document.getElementById('main'), PUBL = 'BLAN Services, LLC · Canton, North Carolina · blanservicesllc@blanservicesllc.com';
+  var RO = root.RO, UI = RO.UI, h = UI.h, S = RO.Store, VERSION = '1.2.1', TERMS_VERSION = 3, bench = null, main = document.getElementById('main'), PUBL = 'BLAN Services, LLC · Canton, North Carolina · blanservicesllc@blanservicesllc.com';
   RO.VERSION = VERSION;
   function $(i) { return document.getElementById(i); }
   function go(r) { mine = 1; if (root.location.hash === '#' + r) { mine = 0; route(); } else root.location.hash = r; }
@@ -87,7 +87,7 @@
   /* ---------- library ---------- */
   function library() {
     var q = h('input', { type: 'search', class: 'search', placeholder: 'Search the instructions', 'aria-label': 'Search the instructions', autocomplete: 'off' }), box = h('div', { class: 'sect' });
-    function paint() { var t = q.value.trim().toLowerCase(), n = 0; UI.clear(box); RO.CATS.forEach(function (c) { var L = Object.keys(RO.INS).filter(function (k) { var d = RO.INS[k]; return d.cat === c && (!t || (k + ' ' + d.name + ' ' + d.what + ' ' + d.plain).toLowerCase().indexOf(t) >= 0); }); if (!L.length) return; n += L.length; box.appendChild(h('h3', null, c)); L.forEach(function (k) { box.appendChild(h('button', { type: 'button', class: 'card lib', 'data-ins': k, onclick: function () { go('lib/' + k); } }, RO.symbol(k), h('span', { class: 't' }, h('span', { class: 'n' }, k + ' ', h('small', null, RO.INS[k].name)), h('span', { class: 'b' }, RO.INS[k].plain)))); }); }); if (!n) box.appendChild(h('p', { class: 'muted' }, 'Nothing matches that.')); }
+    function paint() { var t = q.value.trim(), n = 0, hit = RO.findIns(t); UI.clear(box); if (t && RO.isBranchWord(t)) { n++; box.appendChild(h('h3', null, 'Branch')); box.appendChild(h('p', { 'data-branch': '1' }, RO.BRANCH_PLAIN + ' It is not an instruction. You add one from the + on a rung in Create.')); } RO.CATS.forEach(function (c) { var L = hit.filter(function (k) { return RO.INS[k].cat === c; }); if (!L.length) return; n += L.length; box.appendChild(h('h3', null, c)); L.forEach(function (k) { box.appendChild(h('button', { type: 'button', class: 'card lib', 'data-ins': k, onclick: function () { go('lib/' + k); } }, RO.symbol(k), h('span', { class: 't' }, h('span', { class: 'n' }, k + ' ', h('small', null, RO.INS[k].name)), h('span', { class: 'b' }, RO.INS[k].plain)))); }); }); if (!n) box.appendChild(h('p', { class: 'muted' }, 'Nothing matches that.')); }
     UI.search(q, paint); paint(); view('library', [h('h2', null, 'Element library'), h('p', { class: 'muted' }, 'Everything you can put on a rung. Tap one to see it work.'), q, box]);
   }
   var demo = null;

@@ -62,7 +62,7 @@
           var def = RO.INS && RO.INS[m[1]];
           if (!def) throw new Error('Unknown instruction ' + m[1]);
           var a = def.args.length ? m[2].split(',') : [];
-          if (a.length !== def.args.length || (!def.args.length && m[2])) throw new Error(m[1] + ' needs ' + def.args.length + ' operands');
+          if (a.length !== def.args.length || (!def.args.length && m[2])) throw new Error(m[1] + (def.args.length === 1 ? /^(TIMER|COUNTER)$/.test(def.args[0].t) ? ' takes only its tag in the brackets. The preset is set on the tag' : ' takes one tag in the brackets' : ' needs ' + def.args.length + ' things in the brackets'));
           a.forEach(function (x) { if (x !== '?' && !REF.test(x) && !NUM.test(x)) throw new Error('Bad operand "' + x.slice(0, 24) + '"'); });
           out.push({ op: m[1], a: a }); i += m[0].length;
         }
@@ -221,9 +221,16 @@
   /* Rungs where another instruction of the same kind already owns this timer or counter. */
   function owners(p, n, it) { var out = []; p.rungs.forEach(function (r, i) { each(r.e, function (x) { if (!x.br && x !== it && OWNS[x.op] && OWNS[x.op] === OWNS[it.op] && x.a[0] === n && out.indexOf(i) < 0) out.push(i); }); }); return out; }
   var MOST = 2147483647;
-  function tooBig(v) { return v > MOST || v < -MOST - 1 ? 'That is too big. The most it can hold is ' + MOST + '.' : ''; }
+  /* What is wrong with a number for a tag of this type, or nothing. Times are typed in milliseconds, and people type 2.5 for two and a half seconds. */
+  function tooBig(v, t) {
+    if (t === 'REAL') return Math.abs(v) > 3.4028235e38 ? 'That is too big for a REAL.' : '';
+    if (v % 1) return t === 'TIMER' && v > 0 ? 'Use whole milliseconds. ' + v + ' seconds is ' + Math.round(v * 1000) + '.' : 'Use a whole number here.';
+    return v > MOST || v < -MOST - 1 ? 'That is too big. The most it can hold is ' + MOST + '.' : '';
+  }
+  /* What is wrong with a new tag name, or nothing. Real controllers turn down two underscores in a row and one at the end. */
+  function badName(n) { return !NAME.test(n) ? 'Use letters, numbers and underscores. Start with a letter. 24 at most.' : /__|_$/.test(n) ? 'A name cannot end with an underscore or have two in a row.' : ''; }
   /* A number the way people type one: 3000, 3,000 and 3 000 are the same. NaN when it is not a number. */
-  function readNum(t) { t = String(t).trim().replace(/\u2212/g, '-'); if (/^-?\d{1,3}(?:([, \u00a0\u202f])\d{3})(?:\1\d{3})*(?:\.\d*)?$/.test(t)) t = t.replace(/[, \u00a0\u202f]/g, ''); return /^-?(\d+\.?\d*|\.\d+)(e[+-]?\d{1,3})?$/i.test(t) ? Number(t) || 0 : NaN; }
+  function readNum(t) { t = String(t).trim().replace(/\u2212/g, '-'); if (/^-?\d{1,3}(?:([, \u00a0\u202f])\d{3})(?:\1\d{3})*(?:\.\d*)?$/.test(t)) t = t.replace(/[, \u00a0\u202f]/g, ''); t = t.replace(/^\+(?=[\d.])/, ''); return /^-?(\d+\.?\d*|\.\d+)(e[+-]?\d{1,3})?$/i.test(t) ? Number(t) || 0 : NaN; }
   function zeroPreset(t) { return t === 'TIMER' ? 'With a preset of 0 this timer is done right away.' : 'With a preset of 0 this counter is done before it counts anything.'; }
   function verify(p) {
     var err = [], warn = [], ctl = new Controller(p, null), coils = {}, users = {};
@@ -263,6 +270,6 @@
     return out;
   }
 
-  Object.assign(RO, { Controller: Controller, TYPES: TYPES, LIMITS: LIMITS, NAME_RE: NAME, NUM_RE: NUM, parseRung: parseRung, rungText: rungText, eachIns: each, program: program, pack: pack, unpack: unpack, cloneProgram: clone, verify: verify, owners: owners, tooBig: tooBig, readNum: readNum, zeroPreset: zeroPreset, refFits: fits, crossRef: crossRef, toInt: toInt, endsInOutput: endsInOutput });
+  Object.assign(RO, { Controller: Controller, TYPES: TYPES, LIMITS: LIMITS, NAME_RE: NAME, NUM_RE: NUM, parseRung: parseRung, rungText: rungText, eachIns: each, program: program, pack: pack, unpack: unpack, cloneProgram: clone, verify: verify, owners: owners, tooBig: tooBig, badName: badName, readNum: readNum, zeroPreset: zeroPreset, refFits: fits, crossRef: crossRef, toInt: toInt, endsInOutput: endsInOutput });
   if (typeof module !== 'undefined') module.exports = RO;
 })(typeof window !== 'undefined' ? window : globalThis);
