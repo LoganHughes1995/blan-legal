@@ -201,4 +201,8 @@ app's terms version so people are asked to accept again.
 When only an app's privacy policy changes, set `privacyDate` in its app file instead; the privacy page uses it and the terms keep
 `effectiveDate`.
 
+When the shared privacy wording in `build.mjs` changes (every app's policy at once), set `privacyDate` in `company.json` to
+the day it goes live. Each privacy page shows the later of that date and the app's own, and the terms are not touched.
+Recopy the pages into each app, as above.
+
 Not legal advice: have a North Carolina attorney review these pages before the apps go on sale.
