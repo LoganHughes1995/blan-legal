@@ -1,7 +1,7 @@
 /* RungOut: the screens around the workbench. Copyright (c) 2026 BLAN Services, LLC. All rights reserved. */
 (function (root) {
   'use strict';
-  var RO = root.RO, UI = RO.UI, h = UI.h, S = RO.Store, VERSION = '1.2.1', TERMS_VERSION = 3, bench = null, main = document.getElementById('main'), PUBL = 'BLAN Services, LLC · Canton, North Carolina · blanservicesllc@blanservicesllc.com';
+  var RO = root.RO, UI = RO.UI, h = UI.h, S = RO.Store, VERSION = '1.2.2', TERMS_VERSION = 3, bench = null, main = document.getElementById('main'), PUBL = 'BLAN Services, LLC · Canton, North Carolina · blanservicesllc@blanservicesllc.com';
   RO.VERSION = VERSION;
   function $(i) { return document.getElementById(i); }
   function go(r) { mine = 1; if (root.location.hash === '#' + r) { mine = 0; route(); } else root.location.hash = r; }
@@ -12,7 +12,8 @@
   function tabs(t) { Array.prototype.forEach.call(document.querySelectorAll('nav.tabs button'), function (b) { if (b.getAttribute('data-go') === t) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }); }
   function openBench(o) { o.home = function () { swap('home'); }; UI.closeSheet(true); if (bench) bench.close(); UI.clear(main); document.body.classList.add('benchview'); bench = RO.bench = new RO.Bench(o); main.appendChild(bench.el); bench.tab(bench.cur); if (o.from) bench.goOn(); bench.stow(); return bench; }
   function head(t, sub) { return [btn('‹ Home', function () { go('home'); }, 'link'), h('div', null, h('h2', null, t), sub ? h('p', { class: 'muted' }, sub) : null)]; }
-  function theme() { var t = S.d.set.theme; if (t === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', t); }
+  var GROW = { std: 1, large: 1.15, xl: 1.3 };
+  function theme() { var z = S.d.set.text, doc = document.documentElement; if (!Object.prototype.hasOwnProperty.call(GROW, z)) z = S.d.set.text = 'std'; RO.grow = GROW[z]; if (z === 'std') doc.removeAttribute('data-text'); else doc.setAttribute('data-text', z); var t = S.d.set.theme; if (t === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', t); }
 
   /* ---------- home ---------- */
   function done(list) { return list.filter(function (c) { return S.d.best[c.id]; }).length; }
@@ -123,7 +124,7 @@
   /* ---------- more ---------- */
   function more() {
     function opt(label, key, vals) { return h('div', { class: 'opt' }, h('span', null, label), h('div', { class: 'row tight' }, vals.map(function (v) { return btn(v[1], function () { S.d.set[key] = v[0]; S.save(); theme(); more(); }, 'chip', { 'aria-pressed': String(S.d.set[key] === v[0]), 'data-set': key + '-' + v[0] }); }))); }
-    view('more', [h('h2', null, 'More'), h('div', { class: 'sect' }, h('h3', null, 'Settings'), opt('Instruction names', 'names', [['code', 'Short codes'], ['plain', 'Plain words']]), opt('Green power flow', 'flow', [[1, 'On'], [0, 'Off']]), opt('Colors', 'theme', [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']])),
+    view('more', [h('h2', null, 'More'), h('div', { class: 'sect' }, h('h3', null, 'Settings'), opt('Instruction names', 'names', [['code', 'Short codes'], ['plain', 'Plain words']]), opt('Green power flow', 'flow', [[1, 'On'], [0, 'Off']]), opt('Colors', 'theme', [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']]), opt('Text size', 'text', [['std', 'Standard'], ['large', 'Large'], ['xl', 'Extra large']])),
       h('div', { class: 'sect' }, h('h3', null, 'Help'), h('div', { class: 'row' }, btn('New to ladder logic?', function () { go('learn'); }))), h('div', { class: 'sect' }, h('h3', null, 'Before you work on the real thing'), h('p', { class: 'safe' }, RO.SAFE)),
       h('div', { class: 'sect' }, h('h3', null, 'About'), h('p', { class: 'muted' }, 'RungOut ' + VERSION + ', the free website version. Your scores and settings stay in this browser. The controller, the machine and the wiring are made up for training and behave like common ones. It is not made by, tied to or approved by any controller maker.'), h('div', { class: 'row' }, btn('Open source notices', function () { UI.sheet('Open source notices', [h('p', null, 'RungOut includes lz-string by pieroxy.'), h('iframe', { src: 'notices.html', title: 'The licences', class: 'notices' })]); }), btn('Erase my progress', function () { UI.ask('Erase everything?', 'Your RungOut scores and settings in this browser are gone for good.', 'Erase it', function () { S.erase(); theme(); more(); UI.toast('Erased.'); }); }, '', { 'data-do': 'erase' }))), foot()]);
   }

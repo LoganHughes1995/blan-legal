@@ -71,8 +71,8 @@
     },
     redraw: function (i) { var old = this.rungs[i].el, n = this.drawRung(this.prog.rungs[i], i); this.el.replaceChild(n, old); this.update(i); },
     drawRung: function (r, i) {
-      var me = this, b = this.measure(r.e), R = { items: [], i: i }, inner = this.width - 46, w = Math.max(b.w + 8, inner), y = b.up + 6, H = b.up + b.dn + 12, k = this.o.edit ? 1 : Math.max(.8, Math.min(1, inner / w)), over = w * k > inner + 1;
-      var svg = s('svg', { width: Math.round(w * k), height: Math.round(H * k), viewBox: '0 0 ' + w + ' ' + H, class: 'rungsvg' }); this.R = R; R.svg = svg;
+      var me = this, b = this.measure(r.e), R = { items: [], i: i }, grow = RO.grow || 1, inner = (this.width - 46) / grow, w = Math.max(b.w + 8, inner), y = b.up + 6, H = b.up + b.dn + 12, k = this.o.edit ? 1 : Math.max(.8, Math.min(1, inner / w)), over = w * k > inner + 1;
+      var svg = s('svg', { width: Math.round(w * k * grow), height: Math.round(H * k * grow), viewBox: '0 0 ' + w + ' ' + H, class: 'rungsvg' }); this.R = R; R.svg = svg;
       svg.appendChild(s('path', { class: 'rail', d: 'M2 0V' + H + 'M' + (w - 2) + ' 0V' + H }));
       /* outputs sit against the right side */
       var at = r.e.length; while (at > 0 && (r.e[at - 1].br ? RO.endsInOutput([r.e[at - 1]]) : RO.INS[r.e[at - 1].op].kind === 'out')) at--;

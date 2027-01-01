@@ -3,7 +3,7 @@
 (function (root) {
   'use strict';
   var RO = root.RO = root.RO || {}, KEY = 'rungout.v1', S = RO.Store = {}, D;
-  function blank() { return { terms: 0, set: { names: 'code', flow: 1, theme: 'auto' }, best: {}, saves: [], cur: null, job: null, myst: { n: 0, best: 0, last: [] }, seen: {} }; }
+  function blank() { return { terms: 0, set: { names: 'code', flow: 1, theme: 'auto', text: 'std' }, best: {}, saves: [], cur: null, job: null, myst: { n: 0, best: 0, last: [] }, seen: {} }; }
   function isNum(v) { return typeof v === 'number' && isFinite(v); }
   function count(v, top) { return isNum(v) && v >= 0 ? Math.min(top, Math.floor(v)) : 0; }
   S.load = function () {
