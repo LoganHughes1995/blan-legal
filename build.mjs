@@ -237,23 +237,32 @@ ${a.terms.thirdParty || ''}
 }
 
 // ---------------------------------------------------------------- privacy
+// company.json privacyDate is the date of the last change to the shared privacy wording below. Each privacy page shows
+// whichever is later: that date or the app's own (privacyDate, else effectiveDate).
+const privacyDateOf = a => [a.privacyDate ?? a.effectiveDate ?? C.effectiveDate, C.privacyDate].filter(Boolean)
+  .sort((x, y) => new Date(y) - new Date(x))[0];
+// Store rules (App Store 5.1.1(i), Google Play User Data): the policy itself must say that the services receiving data
+// protect it as well as this policy does, and how long data is kept, how to delete it and how to withdraw consent.
+const deleteUrl = `${C.publicBaseUrl}/delete-data/`;
 function privacy(a, copy = false) {
   const P = a.privacy;
   const s = [];
   s.push(`<h1>${a.name} Privacy Policy</h1>
-<p class="muted">Effective ${a.privacyDate ?? a.effectiveDate ?? C.effectiveDate}. Published by ${C.name}. Public copy: <a href="${url(a.slug, 'privacy')}">${url(a.slug, 'privacy')}</a></p>
+<p class="muted">Effective ${privacyDateOf(a)}. Published by ${C.name}. Public copy: <a href="${url(a.slug, 'privacy')}">${url(a.slug, 'privacy')}</a></p>
 <div class="box"><b>The short version:</b> ${P.summary}</div>`);
   s.push(`<h2>1. Information we collect</h2>${P.collect}`);
   s.push(`<h2>2. Information saved on your device</h2>${P.device}
 <p>That information stays in the App's storage on your device. We cannot see it, back it up or recover it. Deleting the App (or clearing the website's data in your browser) deletes it.</p>`);
   s.push(`<h2>3. Device permissions</h2>${P.permissions?.length ? list(P.permissions) + '<p>You can say no to, or later turn off, any permission in your device settings; the rest of the App keeps working.</p>' : '<p>The App does not ask for access to your location, contacts, camera, microphone or photos.</p>'}`);
   s.push(`<h2>4. Services that receive information</h2>
-${P.thirdParties?.length ? list(P.thirdParties) : ''}
+${P.thirdParties?.length ? list(P.thirdParties) + `<p>We share information only with the services named in this section, and only for the purposes described here. We use only services that are required, by their terms with us or with Apple or Google, or by their own published privacy policies, to give that information the same or equal protection as this policy and as Apple's and Google's rules require.</p>` : ''}
 <p>Apple, Google and our web host (GitHub Pages) deliver the App and, like any online service, may log technical information such as your IP address under their own privacy policies. We do not receive it.</p>
 ${P.ads || P.counting || '<p>The App contains <b>no advertising, analytics, tracking or data-broker software</b>, and we do not sell or share your personal information, or use it for targeted advertising.</p>'}`);
   s.push(`<h2>5. Children</h2>${P.children || `<p>${a.name} is not directed to children under 13, and we do not knowingly collect personal information from anyone, including children. If you believe a child has sent us personal information, contact us and we will delete it.</p>`}`);
   s.push(`<h2>6. Your choices and rights</h2>
 <p>${P.rights ?? 'Because we do not keep personal information about you, you control your data directly on your device as described above. Depending on where you live (for example California, other U.S. states, or the EU/UK), you may have rights to know, access, correct or delete personal information and to opt out of its sale or sharing; we honor those requests, and since we hold none, the answer will normally be that there is nothing to provide. Email us to make a request.'} ${P.ads ? 'You can stop personalized ads at any time as described in section 4.' : P.counting ? 'You can turn off the anonymous counting as described in section 1; the App also honors Global Privacy Control.' : 'The App does not respond to "Do Not Track" signals because it does not track you.'}</p>`);
+  s[s.length - 1] += `
+<p><b>How long we keep information, and how to delete it.</b> Information saved on your device stays there until you delete it or the App (section 2). A service named in section 4 keeps what it receives only as long as that section says, or as long as it needs to for the purpose described there; records the law requires us to keep, such as tax records, are kept as long as the law requires. To delete your data, or to have us ask a service to delete what it holds, follow the steps at <a href="${deleteUrl}">${C.domain}/delete-data</a> or email us; we confirm and complete requests within 30 days. You can withdraw a permission or consent at any time as described in sections 3 and 4, or by emailing us; that does not undo anything done before you withdrew it.</p>`;
   s.push(`<h2>7. Security</h2><p>Information on your device is protected by your device's own security, such as its screen lock and encryption. Connections the App makes are encrypted (HTTPS). No method of storage or transmission is perfectly secure.</p>`);
   s.push(`<h2>8. Changes</h2><p>If this policy changes, the new version will be posted in the App and at the public address above with a new effective date. If a change would let us collect information we do not collect today, we will update this policy and ask for your consent first where the law requires it.</p>${a.es ? `
 <p><b>Language.</b> This policy is written in English. We may provide a translation for your convenience. If a translation and the English version differ in any way, the English version governs.</p>` : ''}`);
@@ -551,7 +560,7 @@ function privacyEs(app, copy = false) {
   const notice = noticeEs(english, `${a.name} Privacy Policy`);
   const s = [];
   s.push(`<h1>Política de privacidad de ${a.name}</h1>
-<p class="muted">Vigente desde el ${dateEs(a.privacyDate ?? a.effectiveDate ?? C.effectiveDate)}. Publicada por ${C.name}. Copia pública: <a href="${esUrl(a.slug, 'privacy.html')}">${esUrl(a.slug, 'privacy.html')}</a></p>
+<p class="muted">Vigente desde el ${dateEs(privacyDateOf(a))}. Publicada por ${C.name}. Copia pública: <a href="${esUrl(a.slug, 'privacy.html')}">${esUrl(a.slug, 'privacy.html')}</a></p>
 ${notice}
 <div class="box"><b>En resumen:</b> ${P.summary}</div>`);
   s.push(`<h2>1. Información que recopilamos</h2>${P.collect}`);
@@ -559,12 +568,14 @@ ${notice}
 <p>Esa información permanece en el almacenamiento de la Aplicación en su dispositivo. Nosotros no podemos verla, hacerle una copia de seguridad ni recuperarla. Eliminar la Aplicación (o borrar los datos del sitio web en su navegador) la elimina.</p>`);
   s.push(`<h2>3. Permisos del dispositivo</h2>${P.permissions?.length ? list(P.permissions) + '<p>Usted puede rechazar cualquier permiso, o desactivarlo más adelante, en la configuración de su dispositivo; el resto de la Aplicación sigue funcionando.</p>' : '<p>La Aplicación no pide acceso a su ubicación, sus contactos, su cámara, su micrófono ni sus fotos.</p>'}`);
   s.push(`<h2>4. Servicios que reciben información</h2>
-${P.thirdParties?.length ? list(P.thirdParties) : ''}
+${P.thirdParties?.length ? list(P.thirdParties) + `<p>Compartimos información solo con los servicios nombrados en esta sección, y solo para los fines que aquí se describen. Usamos solo servicios que están obligados, por sus condiciones con nosotros o con Apple o Google, o por sus propias políticas de privacidad publicadas, a dar a esa información la misma protección que esta política, o una equivalente, y la que exigen las reglas de Apple y de Google.</p>` : ''}
 <p>Apple, Google y nuestro proveedor de alojamiento web (GitHub Pages) entregan la Aplicación y, como cualquier servicio en línea, pueden registrar información técnica, como su dirección IP, conforme a sus propias políticas de privacidad. Nosotros no la recibimos.</p>
 ${P.ads || P.counting || '<p>La Aplicación <b>no contiene software de publicidad, de análisis, de rastreo ni de corredores de datos</b>, y no vendemos ni compartimos su información personal, ni la usamos para publicidad dirigida.</p>'}`);
   s.push(`<h2>5. Niños</h2>${P.children || `<p>${a.name} no está dirigida a niños menores de 13 años, y no recopilamos a sabiendas información personal de nadie, incluidos los niños. Si usted cree que un niño nos ha enviado información personal, comuníquese con nosotros y la eliminaremos.</p>`}`);
   s.push(`<h2>6. Sus opciones y derechos</h2>
 <p>${P.rights ?? 'Como no conservamos información personal sobre usted, usted controla sus datos directamente en su dispositivo, como se describe arriba. Según el lugar donde viva (por ejemplo, California, otros estados de EE. UU., o la UE o el Reino Unido), usted puede tener derecho a conocer, consultar, corregir o eliminar información personal y a oponerse a su venta o a que se comparta; atendemos esas solicitudes y, como no tenemos ninguna, la respuesta normalmente será que no hay nada que entregar. Escríbanos por correo electrónico para hacer una solicitud.'} ${P.ads ? 'Usted puede dejar de recibir anuncios personalizados en cualquier momento, como se describe en la sección 4.' : P.counting ? 'Usted puede desactivar el conteo anónimo como se describe en la sección 1; la Aplicación también respeta Global Privacy Control.' : 'La Aplicación no responde a las señales de "Do Not Track" (no rastrear) porque no lo rastrea a usted.'}</p>`);
+  s[s.length - 1] += `
+<p><b>Cuánto tiempo conservamos la información y cómo eliminarla.</b> La información guardada en su dispositivo permanece allí hasta que usted la elimina o elimina la Aplicación (sección 2). Un servicio nombrado en la sección 4 conserva lo que recibe solo durante el tiempo que indica esa sección, o durante el tiempo que necesita para el fin que allí se describe; los registros que la ley nos obliga a conservar, como los registros fiscales, se conservan durante el tiempo que exige la ley. Para eliminar sus datos, o para que pidamos a un servicio que elimine lo que conserva, siga los pasos en <a href="${deleteUrl}">${C.domain}/delete-data</a> (página en inglés) o escríbanos; confirmamos y completamos las solicitudes en un plazo de 30 días. Usted puede retirar un permiso o un consentimiento en cualquier momento, como se describe en las secciones 3 y 4, o escribiéndonos; eso no deshace nada de lo hecho antes de retirarlo.</p>`;
   s.push(`<h2>7. Seguridad</h2><p>La información en su dispositivo está protegida por la seguridad propia del dispositivo, como el bloqueo de pantalla y el cifrado. Las conexiones que hace la Aplicación están cifradas (HTTPS). Ningún método de almacenamiento o de transmisión es perfectamente seguro.</p>`);
   s.push(`<h2>8. Cambios</h2><p>Si esta política cambia, la nueva versión se publicará en la Aplicación y en la dirección pública indicada arriba con una nueva fecha de vigencia. Si un cambio nos permitiera recopilar información que hoy no recopilamos, actualizaremos esta política y primero le pediremos su consentimiento cuando la ley lo exija.</p>
 <p><b>Idioma.</b> Esta política está escrita en inglés. Podemos ofrecer una traducción para su comodidad. Si una traducción y la versión en inglés difieren en algo, rige la versión en inglés.</p>`);
