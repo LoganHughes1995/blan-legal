@@ -879,12 +879,14 @@ function ideasPage() {
 // Games: played in the browser for now. Each one has its own card on /games/ and a mention on the home page.
 const GAMES = [{
   slug: 'cratepit', name: 'CratePit', sub: 'A 3D falling-crates puzzle',
-  blurb: 'Drop crates into the pit and fill a whole layer with no holes to make it vanish. There are no levels, just one question: how long can your run last?',
-  daily: 'A new pit every day, with its own shape and its own goal. One day it might be a donut with gold crates to clear, the next a long trench with a blueprint to fill. Everyone gets the same pit and the same crates, with one try a day. Share your result and see who can beat it.',
+  blurb: 'Drop crates into the pit and fill a whole layer with no holes to make it vanish. There are no levels, just one question: how long can your run last? Not in a hurry? Pick no rush, and each crate waits until you drop it.',
+  daily: 'A new pit every day, with its own shape and its own goal. One day it might be a donut with gold crates to clear, the next a long trench with a blueprint to fill. Everyone gets the same pit and the same crates, with one try a day. When you finish, see how many of that day\'s other players you beat.',
   how: 'On a phone, drag to move, tap to spin and swipe down to drop. With a mouse, drag a crate where you want it and let go to drop it, or click to spin. The shadow shows where each crate will land, and you can undo as often as you like: the first two are free, then each one costs a bit more of your score.',
   play: '/cratepit/', page: '/cratepit/', hosted: true,
-  privacy: 'CratePit has no accounts, ads or cookies. Your best run, daily pit and settings are saved on your device.',
-  counting: 'CratePit counts visits and daily pit scores anonymously, so we can see how many people play. Once a day it sends the date you first played and today\'s date, and when you finish a daily pit it sends that score with the layers cleared and crates placed. No name, account or device ID goes with it. The totals are kept by Supabase, our database host, which, like any web host, may log technical information such as your IP address. To opt out, open the game once with ?nocount at the end of its address, or turn on Global Privacy Control in your browser.',
+  // Filmed from the real game: assets/clips/<slug>.mp4 (silent, loops) and <slug>.jpg (the still shown until it plays, or if it can't).
+  clip: 'A crate drops into the last gap, the whole layer vanishes, and the crates above come down.',
+  privacy: 'CratePit has no accounts, ads or cookies. Your best runs, daily pit and settings are saved on your device.',
+  counting: 'CratePit counts visits and daily pit scores anonymously, so we can see how many people play. Once a day it sends the date you first played and today\'s date, and when you finish a daily pit it sends that score with the layers cleared and crates placed, and shows you how many of that day\'s other scores you beat. Nobody sees anyone else\'s score. No name, account or device ID goes with it. The totals are kept by Supabase, our database host, which, like any web host, may log technical information such as your IP address. To opt out, open the game once with ?nocount at the end of its address (a daily score is then only compared, not kept), or turn on Global Privacy Control in your browser.',
 }, {
   slug: 'mashheads', name: 'Mash Heads', sub: 'Guess the mixed-up character', status: 'Free to play in your browser',
   blurb: 'Everyone gets a secret character that is a mash-up of two things, like a Raccoon Game Warden. Take turns asking yes or no questions, cross off the ones it can\'t be, and make your guess. First to win 3 rounds takes the match.',
@@ -895,15 +897,31 @@ const GAMES = [{
 }];
 const HOSTED = GAMES.filter(g => g.hosted);
 const gameIcon = (g, size) => `<img class="appicon" src="/icons/${g.slug}.png" width="${size}" height="${size}" alt="${esc(g.name)} icon">`;
+// The clip plays by itself, silently, only while it is on screen. It stays a still picture with a Play button when the
+// device asks for less motion or less data, or won't start a video; with no JavaScript the browser's own controls show.
+const clip = g => `<div class="clip"><video src="/clips/${g.slug}.mp4" poster="/clips/${g.slug}.jpg" width="540" height="646" muted loop playsinline preload="none" controls aria-label="${esc(`A short silent clip of ${g.name}. ${g.clip}`)}"><img src="/clips/${g.slug}.jpg" width="540" height="646" alt="${esc(g.clip)}"></video><button type="button" class="clipbtn" hidden>Play clip</button></div>`;
+const CLIP_JS = `<style>.clip{position:relative;max-width:340px;margin:0 auto 16px}.clip video{display:block;width:100%;height:auto;aspect-ratio:540/646;border-radius:14px;background:#17251d}.clipbtn{position:absolute;right:10px;bottom:10px;min-height:44px;padding:8px 14px;border:0;border-radius:10px;background:rgba(15,25,20,.82);color:#fff;font:inherit;font-size:14px;font-weight:600;line-height:1.2;cursor:pointer}.clipbtn[hidden]{display:none}
+@media (max-width:760px){.clipside{display:contents}.clip{order:-1;width:100%;max-width:300px;margin-bottom:8px}}</style>
+<script>(function(){document.querySelectorAll('.clip').forEach(function(c){
+var v=c.querySelector('video'),b=c.querySelector('button'),n=navigator.connection,seen=false,
+hold=!!(n&&n.saveData)||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+if(!v.play)return;v.muted=true;v.controls=false;b.hidden=false;
+function label(){b.textContent=v.paused?'Play clip':'Pause clip';}
+function go(){var p=v.play();if(p&&p.catch)p.catch(label);}
+v.addEventListener('play',label);v.addEventListener('pause',label);label();
+b.addEventListener('click',function(){if(v.paused){hold=false;go();}else{hold=true;v.pause();}});
+if(!('IntersectionObserver' in window))return;
+new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;if(!seen)v.pause();else if(!hold)go();},{threshold:.35}).observe(v);
+});})();</script>`;
 function gamesPage() {
   const cards = GAMES.map(g => `<li class="card appfeat" id="game-${g.slug}"><div class="afhead">${gameIcon(g, 72)}
 <div><h3>${esc(g.name)}</h3><p class="sub">${esc(g.sub)}</p><p class="muted">${g.hosted ? 'Free to play in your browser' : esc(g.status)}</p></div>${g.hosted ? '' : `<span class="pill">${g.play ? 'App coming soon' : 'Coming soon'}</span>`}</div>
 <div class="afbody"><div><p>${esc(g.blurb)}</p>${g.daily ? `<p><b>Daily pit:</b> ${esc(g.daily)}</p>` : ''}<p>${esc(g.how)}</p>${g.sets ? `<p><b>Sets:</b> ${esc(g.sets)}</p>` : ''}
 ${g.play ? `<p class="actions"><a class="btn" href="${g.play}">Play ${esc(g.name)}</a></p>` : ''}${g.page ? `<p class="muted">${g.hosted ? '' : `<a href="${g.page}">Details and support</a> &middot; `}<a href="${g.page}terms.html">Terms of Use</a> &middot; <a href="${g.page}privacy.html">Privacy Policy</a></p>` : ''}</div>
-<ul class="hl"><li>${esc(g.privacy)}</li>${g.counting ? '<li>Visits and daily scores are counted anonymously. See the <a href="' + g.page + 'privacy.html">Privacy Policy</a>.</li>' : ''}${g.play && !g.hosted ? '<li>Plays on iPhone, iPad, Android and computer browsers.</li>' : ''}${g.hosted ? '<li>Works on iPhone, iPad, Android and computer browsers. On a phone, add it to your home screen to play it like an app.</li>' : ''}</ul></div></li>`).join('\n');
+${g.clip ? `<div class="clipside">${clip(g)}` : ''}<ul class="hl"><li>${esc(g.privacy)}</li>${g.counting ? '<li>Visits and daily scores are counted anonymously. See the <a href="' + g.page + 'privacy.html">Privacy Policy</a>.</li>' : ''}${g.play && !g.hosted ? '<li>Plays on iPhone, iPad, Android and computer browsers.</li>' : ''}${g.hosted ? '<li>Works on iPhone, iPad, Android and computer browsers. On a phone, add it to your home screen to play it like an app.</li>' : ''}</ul>${g.clip ? '</div>' : ''}</div></li>`).join('\n');
   const body = `<h1>Games</h1>
 <p class="lead">Something to play when the work is done.</p>
-<ul class="appfeats">${cards}</ul>
+<ul class="appfeats">${cards}</ul>${CLIP_JS}
 <p class="ideanote"><b>More to come.</b> We're working on more games. Have one you'd like to see, or found a bug? ${mail('Game idea', 'Email us')}.</p>`;
   return sitePage(`Games - ${C.shortName}`, body, `Games from ${C.name}: ${GAMES.map(g => g.name).join(', ')}.`, 'games/');
 }
@@ -1019,6 +1037,7 @@ write(join(out, 'reviews', 'index.html'), reviewsPage());
 write(join(out, 'games', 'index.html'), gamesPage());
 // Each game is a finished copy from its own repository in assets/games/<slug>, published as docs/<slug>/.
 for (const g of HOSTED) cpSync(join(root, 'assets', 'games', g.slug), join(out, g.slug), { recursive: true });
+for (const g of GAMES.filter(g => g.clip)) { mkdirSync(join(out, 'clips'), { recursive: true }); for (const x of ['mp4', 'jpg']) copyFileSync(join(root, 'assets', 'clips', `${g.slug}.${x}`), join(out, 'clips', `${g.slug}.${x}`)); }
 for (const g of GAMES) { mkdirSync(join(out, 'icons'), { recursive: true }); copyFileSync(join(root, 'assets', 'icons', `${g.slug}.png`), join(out, 'icons', `${g.slug}.png`)); }
 // The free web version of QuoteLedger (see README).
 cpSync(join(root, 'assets', 'web', 'quoteledger-try'), join(out, 'quoteledger', 'try'), { recursive: true });

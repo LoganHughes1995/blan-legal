@@ -4,7 +4,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Crate Pit">
-<meta name="theme-color" content="#121d17"><meta name="cratepit-version" content="2026-12-29.3"><title>Crate Pit: free 3D falling-crates puzzle with a new daily pit</title>
+<meta name="theme-color" content="#121d17"><meta name="cratepit-version" content="2027-01-02.2"><title>Crate Pit: free 3D falling-crates puzzle with a new daily pit</title>
 <meta name="description" content="Drop crates into the pit and fill whole layers to vanish them. Play free in your browser, with a new daily pit every day: a new shape, a new goal, the same for everyone, one try.">
 <link rel="canonical" href="https://blanservicesllc.com/cratepit/"><meta property="og:title" content="Crate Pit"><meta property="og:type" content="website"><meta property="og:url" content="https://blanservicesllc.com/cratepit/">
 <meta property="og:description" content="A free 3D falling-crates puzzle with a new daily pit every day. New shape, new goal, same for everyone, one try."><link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="icons/favicon-48.png" sizes="48x48" type="image/png">
@@ -89,6 +89,8 @@ body.hand-left .padrow #drop{order:-1}
 #msg .stats{font-size:15px;line-height:1.6;margin:0 0 18px;max-width:320px}
 .endrow{display:flex;flex-wrap:wrap;gap:10px;width:min(280px,100%)}.endrow button{flex:1 1 100%}#msg #again,#msg #homeend{flex:1 1 40%;order:1;padding-left:8px;padding-right:8px;white-space:nowrap}#dailyend{order:2}.endrow button,#dailystart{min-height:52px;font-size:17px;padding:6px 22px 11px;border-radius:14px}
 #endtip{font-size:14px;line-height:1.45;margin:0 0 14px;max-width:320px;opacity:.92}#msg pre{font:inherit;font-size:17px;line-height:1.25;letter-spacing:1px;margin:10px 0}
+#rank{margin:0 0 10px;padding:8px 14px;max-width:320px;box-sizing:border-box;font-size:16px;font-weight:700;line-height:1.35;color:var(--lamp);border:1.5px solid #4d6d5a;border-radius:12px;background:rgba(12,21,16,.6)}
+.modes{display:flex;gap:8px;width:min(300px,100%);margin:2px 0 12px}.modes button{flex:1;min-height:48px;font-size:15px;color:var(--cream);background:var(--moss);box-shadow:inset 0 0 0 1.5px #4d6d5a}.modes small{display:block;font-size:12px;font-weight:600;margin-top:2px}.modes button[aria-pressed=true]{color:#2b2109;background:linear-gradient(#ffe3a3,#f3bf55);box-shadow:inset 0 0 0 1.5px #ffeec4,inset 0 -4px 0 #b87f22}
 #dailystart{margin-top:10px}#start .small{font-size:13px;margin:8px 0 0;opacity:.85}
 #game{cursor:grab}#game.dragging{cursor:grabbing}
 .formouse{display:none}@media(hover:hover) and (pointer:fine){.formouse{display:block}.fortouch{display:none}}
@@ -115,9 +117,10 @@ body.hand-left .padrow #drop{order:-1}
 .g{color:#1f7f3c}.y{color:#8a6800}.r{color:#c0301f}
 #start .g{color:var(--clean)}#start .y{color:var(--pocket)}#start .r{color:#ff8a7a}
 @media(max-width:374px){#ptext{font-size:10px;gap:4px;padding:0 7px}#ptext b{font-size:12px}#s-score{font-size:16px!important}}
-@media(max-height:700px){#start h2 br{display:none}#start{padding:10px 16px}#dailystart{margin-top:4px}}
+@media(max-height:700px){.modes{margin-bottom:8px}.modes button{min-height:44px;font-size:14px;padding:3px 3px 6px}#rank{font-size:14.5px;padding:6px 12px;margin-bottom:8px}#start h2 br{display:none}#start{padding:10px 16px}#dailystart{margin-top:4px}.homelink .lg{display:none}.homelink .sm{display:inline}}
 @media(max-height:700px){#msg{padding:10px 16px}#msg h2{font-size:36px;margin-bottom:4px}#final{font-size:18px;margin-bottom:4px}#msg .stats{font-size:14px;line-height:1.45;margin-bottom:10px}#msg pre{font-size:15px;margin:6px 0}#msg .bylink{margin-top:8px}#brief{padding:10px 16px}#brief h2{font-size:36px;margin-bottom:8px}#briefg{margin:10px 0 6px}#briefs{margin-bottom:12px}}
-@media(max-height:640px){#start p{font-size:14px;margin-bottom:8px}#start h2{font-size:38px;margin-bottom:10px}#start .homelink{left:2px;top:2px}.homelink .lg{display:none}.homelink .sm{display:inline}}
+@media(max-height:640px){#start p{font-size:14px;margin-bottom:8px}#start h2{font-size:38px;margin-bottom:10px}#start .homelink{left:2px;top:2px}}
+@media(max-height:580px){#start p{font-size:13px;line-height:1.38;margin-bottom:5px}#start #undoline{display:none}#start h2{margin-bottom:6px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.pop{animation:none!important}}
 </style><meta property="og:image" content="https://blanservicesllc.com/share/blan-share.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="BLAN Services, LLC logo"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://blanservicesllc.com/share/blan-share.png"><meta name="twitter:image:alt" content="BLAN Services, LLC logo"></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-spin" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v4.5h-4.5"/></symbol><symbol id="i-fliplr" viewBox="0 0 24 24"><path d="M3 8h17l-4-4M21 16H4l4 4"/></symbol><symbol id="i-flipfb" viewBox="0 0 24 24"><path d="M8 21V4L4 8M16 3v17l4-4"/></symbol><symbol id="i-rotate" viewBox="0 0 24 24"><path d="M12 6l5 2.7v5.6L12 17l-5-2.7V8.700zM7 8.700l5 2.700 5-2.700M12 11.400V17M3 17c2 3 5.500 4.500 9 4.500s7-1.500 9-4.500M21 21v-4h-4"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 4L3.500 8.500 8 13M4 8.500h10a5.500 5.500 0 0 1 0 11H8"/></symbol><symbol id="i-restart" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.600-5.900M4 3v4.500h4.500"/></symbol><symbol id="i-view" viewBox="0 0 24 24"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.500l12 7.500-12 7.500z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol><symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3v12M6.500 10l5.500 5.500 5.500-5.500M4 21h16"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol><symbol id="i-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="i-u" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></symbol><symbol id="i-d" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8.500 15C6.500 13.500 5.500 11.700 5.500 9.500a6.500 6.500 0 0 1 13 0c0 2.200-1 4-3 5.500z"/></symbol></svg>
@@ -144,9 +147,10 @@ body.hand-left .padrow #drop{order:-1}
 <p>Shadow shows the landing: <b class="g">green</b> clean, <b class="y">yellow</b> pocket, <b class="r">red</b> sealed void.</p>
 <p>Fill a whole layer and it vanishes. <span id="lesson"></span>How long can your run last?</p>
 <p id="undoline">Undo any time: <b>the first 2 are free</b>.</p>
+<div class="modes" role="group" aria-label="Do crates fall or wait?"><button id="modetimed" aria-pressed="true">Timed<small>crates fall</small></button><button id="modenorush" aria-pressed="false">No rush<small>crates wait</small></button></div>
 <p class="go">Press Start below, or play today's pit:</p><button id="dailystart">Daily pit</button><p class="small" id="todayis">Same pit for everyone. One try a day.</p><p class="small legal">By playing you agree to the <a href="https://blanservicesllc.com/cratepit/terms.html" target="_blank" rel="noopener">Terms of Use</a> and <a href="https://blanservicesllc.com/cratepit/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p></div>
 <div id="brief"><p id="briefn"></p><h2 id="brieft"></h2><div id="briefp"></div><p id="briefg"></p><p class="small" id="briefs"></p><div class="endrow"><button class="primary" id="briefgo">Start</button><button id="briefhome">Main screen</button></div></div>
-<div id="msg"><h2 id="msgtitle">Pit full!</h2><p id="final"></p><div class="stats" id="finalstats"></div><p id="endtip"></p><div class="endrow"><button class="primary" id="share" style="display:none">Share result</button><button class="primary" id="again">Play again</button><button id="dailyend">Daily pit</button><button id="homeend">Main screen</button></div><a class="bylink" href="https://blanservicesllc.com/">‹ BLAN Services home</a></div></div>
+<div id="msg"><h2 id="msgtitle">Pit full!</h2><p id="final"></p><p id="rank" role="status" style="display:none"></p><div class="stats" id="finalstats"></div><p id="endtip"></p><div class="endrow"><button class="primary" id="share" style="display:none">Share result</button><button class="primary" id="again">Play again</button><button id="dailyend">Daily pit</button><button id="homeend">Main screen</button></div><a class="bylink" href="https://blanservicesllc.com/">‹ BLAN Services home</a></div></div>
 <div class="pad">
 <div class="padrow"><button id="spin"><svg class="i" aria-hidden="true"><use href="#i-spin"/></svg><span>Spin</span></button><button id="fliplr"><svg class="i" aria-hidden="true"><use href="#i-fliplr"/></svg><span>Flip L/R</span></button>
 <button id="flipfb"><svg class="i" aria-hidden="true"><use href="#i-flipfb"/></svg><span>Flip F/B</span></button><button id="rotate"><svg class="i" aria-hidden="true"><use href="#i-rotate"/></svg><span>Rotate view</span></button></div>
@@ -163,7 +167,9 @@ body.hand-left .padrow #drop{order:-1}
 <div class="help"><b>With a mouse:</b> press on the pit, drag the crate where you want it and let go to drop it. Click to spin. Changed your mind? Right-click or press Esc before you let go and the crate goes back where you picked it up. Keys: arrows move, Space drops, R spins, F and G flip, C rotates the view, U undoes, P pauses.</div><div class="help" style="margin-top:8px"><b>On the pit, by touch:</b> tap to spin · swipe down to drop · pinch to zoom. Shadow = landing spot: <b class="g">green</b> clean, <b class="y">yellow</b> fillable pocket, <b class="r">red</b> sealed void. Drag on the pit to move, or use the on-screen buttons: Left / Right in the bottom corners, Back/Front down the side, DROP on your hand side (swap with the left/right-hand setting below). Fill a whole layer and it vanishes, so the working field stays on the same plane. The number on a crate is its layer height; crates deeper in the pit look darker. The little top-down map top-left shows your fullest layer: <b class="r">red squares</b> are the holes still needed (only holes reachable from above; sealed voids are ignored). Tap the minimap to expand it (pauses); Menu can switch it to iso red-voids or off. Tap the lightbulb for tips. Flip L/R tips the crate sideways; Flip F/B tips it forward/back — spin, flips and Rotate view pause the fall briefly so you can grasp the new orientation. Pause just pauses (no instructions) so you can bounce between Iso/Top and Rotate view to inspect the pit. There are no levels: it's a longest-run game, and the drop only creeps faster the more layers you clear. In Top view, dragging left/right/up/down always moves that way on screen, whatever corner orientation you're in. <b>Undo:</b> undo as often as you like. The first 2 are free, then each one costs a growing share of your score (5%, 10%, 15%, up to 50%). Undo takes back the last crate you placed (score, layers and streak go back too) and drops it again from the top — it works while playing and while paused. <b>Restart</b> starts a fresh run with 2 new free undos.</div>
 <div class="help" style="margin-top:8px"><b>Streaks:</b> back-to-back <b class="g">green</b> landings build a clean streak — bonus points each time the crate also lands low in the pit (within a layer of the lowest spot), and clearing a layer with a streak going multiplies the layer points. Yellow, or a green landing high on a tower, holds your streak, red breaks it.</div>
 <div class="help" style="margin-top:8px"><b>Daily pit:</b> a new shape and a new goal every day, the same for everyone, and one try. Hit the goal with crates to spare for bonus points. Solid ground in the middle of a pit is no wall: keep pushing and the crate goes across. Leave whenever you like: your progress is saved until midnight. Undos work until the last crate lands, and cost the same for everyone.</div>
+<div class="help" style="margin-top:8px"><b>No rush:</b> for endless runs. Crates stay at the top until you drop them, so think as long as you like. It keeps its own best score. The daily pit is always timed, the same for everyone. When you finish it, you see how many of that day's other players you beat.</div>
 <div class="sheetrow"><button id="view2">View: Iso</button><button id="rotate2">Rotate view</button></div>
+<div class="toggles"><button id="norushbtn">Endless runs: Timed, crates fall</button></div>
 <div class="toggles"><button id="handbtn">Right-hand controls</button></div>
 <div class="toggles"><button id="minimodebtn">Minimap: Fullest layer</button></div>
 <div class="toggles"><button id="soundbtn">Sound: Off</button><button id="vibebtn">Vibrate: Off</button></div>
@@ -203,7 +209,12 @@ const FREE_UNDOS=2;
 let undoUsed=0,undoStack=[],openIdx=0; // undo is unlimited; after the free ones each costs a growing share of the score // longest-run game: no levels
 let corner=0; // which corner the iso view looks from, 0..3
 let userZoom=1,panX=0,panY=0; // pinch/button zoom on top of the fit-to-screen scale
-let best=+localStorage.getItem('cratepit2-best')||0; // namespaced: testing this copy never touches the original's best
+/* No rush: endless runs where a crate waits at the top until it is dropped. wantNoRush is
+   the player's choice, noRush the run being played. Each way keeps its own best score,
+   since a crate that never falls always earns its full drop points. Dailies are timed. */
+let wantNoRush=localStorage.getItem('cratepit2-norush')==='1',noRush=false;
+const bestKey=()=>noRush?'cratepit2-best-norush':'cratepit2-best',readBest=()=>+localStorage.getItem(bestKey())||0;
+let best=readBest(); // namespaced: testing this copy never touches the original's best
 let bestAtStart=best,streak=0,bestStreak=0,locks=0,bag=[],lastDrawn=null,particles=[];
 let soundOn=localStorage.getItem('cratepit2-sound')==='1';
 let vibeOn=localStorage.getItem('cratepit2-vibe')==='1';
@@ -225,7 +236,7 @@ const OPEN_QUEUE=[0,0,0,0,0,1,0,1,1,0,1,0]; // shape indexes: Single/Pair only
    vanished a layer (or already had a score that needs one); from then on a run
    opens at a real pace, on a floor that is different every time. */
 let learning=false,replayLesson=false,openQueue=[];
-function hasLearned(){return recall('cratepit-learned')===1||best>=150;}
+function hasLearned(){return recall('cratepit-learned')===1||+localStorage.getItem('cratepit2-best')>=150;}
 /* A floor that is full except for gaps cut in the shapes of the given crates,
    so there is always a way to clear it with exactly those. In a small pit where
    they can't all fit, the last ones go without a gap. */
@@ -476,7 +487,7 @@ function lock(){
  // Endless longest run: no levels, the drop just creeps faster as layers
  // clear (and very slightly the longer the run goes).
  dropMs=speedFor(); // easy-start curve: slow -> current by layer 2-3 -> original deep
- if(!daily&&score>best){best=score;localStorage.setItem('cratepit2-best',best)}
+ if(!daily&&score>best){best=score;localStorage.setItem(bestKey(),best)}
  updateHint();
  if(daily){
    daily.marks+=cleared>1&&daily.goal==='double'?'D':cleared?'L':kind[0];
@@ -504,12 +515,12 @@ const END_TIPS=['Rotate the view before you drop: holes behind tall stacks show 
  'Pause freezes the fall. Look around the pit from every side, then carry on.'];
 if(mouseFirst)END_TIPS.push('Changed your mind while dragging? Right-click or press Esc and the crate goes back.');
 function endTip(){
- const i=(recall('cratepit-tip')||0)%END_TIPS.length;store('cratepit-tip',i+1);
+ let i=(recall('cratepit-tip')||0)%END_TIPS.length;if(noRush&&/^Pause/.test(END_TIPS[i]))i=0;store('cratepit-tip',i+1);
  $('endtip').innerHTML='<b>Tip:</b> '+(learning&&lines===0?'Fill the 5 holes in the floor first: one full layer and it vanishes.':bestStreak<2&&locks>8?'Aim for a green shadow. Yellow leaves a pocket, red seals a hole you can\'t reach.':END_TIPS[i]);
 }
 function gameOver(){
  if(daily){finishDaily(false);return;}
- $('msgtitle').textContent='Pit full!';$('again').textContent='Play again';$('homeend').style.display='';$('share').style.display='none';$('dailyend').style.display='';dailyLabels();
+ $('msgtitle').textContent='Pit full!';$('again').textContent='Play again';$('homeend').style.display='';$('share').style.display='none';$('dailyend').style.display='';$('rank').style.display='none';dailyLabels();
  over=true;$('wrap').classList.add('is-over');$('banner').classList.remove('show');updateHint();
  const newBest=score>bestAtStart&&bestAtStart>0;
  $('final').textContent=(newBest?'New best! ':'')+'Score '+score;
@@ -519,7 +530,7 @@ function gameOver(){
  const need=AREA-fullest;
  const soClose=lines>0&&need>0&&need<=6?'So close! Your fullest layer needed only <b>'+need+' more space'+(need===1?'':'s')+'</b>!<br>':'';
  const toBest=bestAtStart>score?' · <b>'+(bestAtStart-score)+' pts</b> from your best':'';
- $('finalstats').innerHTML='Best <b>'+best+'</b> · Layers cleared <b>'+lines+'</b><br>'+
+ $('finalstats').innerHTML=(noRush?'No-rush best':'Best')+' <b>'+best+'</b> · Layers cleared <b>'+lines+'</b><br>'+
    'Run lasted <b>'+fmtTime(runMs)+'</b> · Best clean streak <b>×'+bestStreak+'</b><br>'+
    'Pit filled <b>'+pitPct+'%</b> · Fullest layer <b>'+layerPct+'%</b>'+toBest+'<br>'+soClose.replace(/<br>$/,'');
  endTip();$('msg').style.display='flex';sfx('over');buzz([60,50,60]);sync();
@@ -535,7 +546,7 @@ function freshTurns(){if(tempPaused){clearTempPause();paused=false;setPause('Pau
    the new orientation before the crate falls again. Pressing Resume ends it
    early; a manual pause or the instructions sheet is never overridden. */
 function tempPause(ms){
- if(!started||over||sheetOpen||tipsOpen)return;
+ if(!started||over||sheetOpen||tipsOpen||noRush)return; // in no rush there is no fall to hold
  if(paused&&!tempPaused)return;
  clearTempPause(); // every turn gets its full pause, however often it is pressed
  tempPaused=true;paused=true;acc=0;setPause('Resume');
@@ -551,6 +562,7 @@ function startGame(){
  updateHint();draw();
 }
 function restart(startNow){
+ noRush=!daily&&wantNoRush;best=readBest();
  setPit(daily?daily.rows:null);learning=!daily&&(replayLesson||!hasLearned());if(startNow!==false)replayLesson=false;
  bag=[];lastDrawn=null;grid=daily?daily.grid.map(l=>l.map(r=>r.slice())):openingGrid();score=0;lines=0;locks=0;dropMs=speedFor();openIdx=0;acc=0;undoUsed=0;undoStack=[];over=false;nextShape=null;runMs=0;
  streak=0;bestStreak=0;particles=[];slabs=[];bestAtStart=best;$('wrap').classList.remove('is-over');
@@ -1027,6 +1039,23 @@ function askRestart(){
  if(!started||over){restart();return;}
  ask('Restart this run?','Are you sure you want to restart? You\'ll lose this run and its score of <b>'+score+'</b>.','Restart','Keep playing',()=>restart());
 }
+/* Timed or no rush. The choice is kept for next time; a run never changes halfway,
+   because the two have separate best scores. */
+function applyNoRush(){
+ $('modetimed').setAttribute('aria-pressed',String(!wantNoRush));$('modenorush').setAttribute('aria-pressed',String(wantNoRush));
+ $('norushbtn').textContent='Endless runs: '+(wantNoRush?'No rush, crates wait':'Timed, crates fall');
+}
+function setNoRush(on){
+ if(on===wantNoRush)return;
+ wantNoRush=on;localStorage.setItem('cratepit2-norush',on?'1':'0');applyNoRush();
+ if(!daily&&!started){noRush=on;best=bestAtStart=readBest();sync();}
+}
+$('modetimed').onclick=()=>setNoRush(false);$('modenorush').onclick=()=>setNoRush(true);
+$('norushbtn').onclick=()=>{
+ const on=!wantNoRush,run=!daily&&started&&!over,go=()=>{setNoRush(on);if(run)restart();};
+ if(run&&locks>0)ask(on?'Switch to no rush?':'Switch to timed?','That starts a new run. You\'ll lose this run and its score of <b>'+score+'</b>.','Switch','Keep playing',go);else go();
+};
+applyNoRush();
 /* Back to the main screen from anywhere; a game in progress asks first. */
 function goHome(){if(sheetOpen)setSheet(false);leaveDaily(false);}
 function askQuit(){
@@ -1252,6 +1281,7 @@ function loop(tsNow){
  if(!started||paused||over)return;
  runMs+=dt; // longest-run clock, only while actually playing
  if(Math.floor(runMs/1000)!==loop._sec){loop._sec=Math.floor(runMs/1000);sync();}
+ if(noRush)return; // no rush: the crate waits for the player
  acc+=dt;
  const interval=dropMs*((learning||daily&&daily.old)&&locks<5?1.25:1); // a new player's first crates fall extra gently
  if(acc>=interval){acc=0;stepDown();}
@@ -1415,14 +1445,14 @@ function savedDaily(){const s=recall('cratepit-daily');return s&&s.day===dayNum(
 function saveDaily(done){
  if(daily.practice)return;
  const ix=s=>s?SHAPES.indexOf(s):-1;
- store('cratepit-daily',{v:daily.old?undefined:2,day:daily.day,done:!!done,won:daily.won,marks:daily.marks,grid,score,lines,streak,bestStreak,locks,runMs,openIdx,undoUsed,
+ store('cratepit-daily',{v:daily.old?undefined:2,day:daily.day,done:!!done,won:daily.won,marks:daily.marks,grid,score,lines,streak,bestStreak,locks,runMs,openIdx,undoUsed,sent:daily.sent,
    next:ix(nextShape),shape:piece?ix(piece.shape):-1});
 }
 function goDaily(){
  const s=savedDaily();
  daily=makeDaily(s?s.day:dayNum(),s&&!s.v);restart(false); // a pit begun before the update is finished as it was
  if(s){
-   daily.marks=s.marks;daily.won=s.won;grid=s.grid;score=s.score;lines=s.lines;streak=s.streak;bestStreak=s.bestStreak;locks=s.locks;runMs=s.runMs;undoUsed=s.undoUsed??Math.max(0,3-(s.undos??3)); // saved by the 3-undo version
+   daily.marks=s.marks;daily.won=s.won;daily.sent=s.sent;grid=s.grid;score=s.score;lines=s.lines;streak=s.streak;bestStreak=s.bestStreak;locks=s.locks;runMs=s.runMs;undoUsed=s.undoUsed??Math.max(0,3-(s.undos??3)); // saved by the 3-undo version
    dropMs=speedFor();
    if(s.done){started=true;$('wrap').classList.remove('not-started');piece=null;nextShape=null;over=true;showDailyResult();draw();return;}
    nextShape=SHAPES[s.shape];openIdx=s.openIdx-(s.next<0?0:1);spawn();
@@ -1461,8 +1491,7 @@ function finishDaily(won){
  if(!daily.practice){
    const w=recall('cratepit-dailystreak');
    store('cratepit-dailystreak',{last:daily.day,days:w&&w.last===daily.day-1?w.days+1:1});
-   saveDaily(true);
-   send('cp_daily',{p_day:daily.day,p_score:Math.min(score,10000),p_layers:Math.min(lines,10),p_crates:Math.max(1,locks)});
+   daily.sent=false;saveDaily(true); // showRank() sends it
  }
  sfx(won||daily.old&&locks>=daily.n?'clear':'over');buzz(won?[50,60,50,60,90]:[60,50,60]);if(won)spawnParticles(50);
  showDailyResult();draw();
@@ -1483,7 +1512,37 @@ function showDailyResult(){
    (days>1&&!daily.practice?'<br><b>'+days+' days</b> in a row':'')+'<pre>'+marksGrid()+'</pre>'+(daily.practice?'':'New pit in <b>'+untilTomorrow()+'</b>');
  $('share').textContent='Share result';$('share').style.display=daily.practice?'none':'';$('dailyend').style.display='none';$('homeend').style.display='';$('again').textContent=daily.practice?'Try it again':'Play endless';
  if(daily.old)endTip();else $('endtip').textContent='';
- $('msg').style.display='flex';setPause('Pause');
+ $('msg').style.display='flex';setPause('Pause');showRank();
+}
+/* How the day's score did against everyone else who finished that pit. The server only
+   answers with three totals. others leaves this player out, and every line says just
+   what those totals say: with nobody else there, it says so. */
+function rankLine(others,beat,tied){
+ if(!others)return'You\'re the first one done today. Look back later to see how others did.';
+ if(others===1)return beat?'You beat the only other player so far today.':tied?'You tied with the only other player so far today.':'One other player has finished today, with a higher score.';
+ if(beat===others)return'Top score so far! You beat '+(others===2?'both':'all '+others)+' other players today.';
+ if(!beat&&!tied)return others+' other players have finished today, '+(others===2?'both':'all')+' with higher scores.';
+ return'You beat '+beat+' of '+others+' other players today'+(tied?', and tied with '+tied:'')+'.';
+}
+function markSent(d,sent){
+ d.sent=sent;const s=recall('cratepit-daily');
+ if(s&&s.day===d.day){s.sent=sent;store('cratepit-daily',s);}
+}
+let rankTurn=0;
+async function showRank(){
+ const d=daily,turn=++rankTurn,say=t=>{$('rank').textContent=t;$('rank').style.display=t?'':'none';};
+ if(d.practice||!online())return say('');
+ if(navigator.globalPrivacyControl)return say('Your browser asks sites not to track you, so this score stays on your device and isn\'t ranked.');
+ say('Checking how others did today…');
+ const s=Math.min(score,10000),body={p_day:d.day,p_score:s,p_layers:Math.min(lines,10),p_crates:Math.max(1,locks)};
+ if(d.sent===false&&counting()){ // once per day; marked first, so closing the game now can't send it twice
+   markSent(d,true);
+   d.sending=send('cp_daily',body).then(ok=>{d.sending=null;if(!ok)markSent(d,false);});
+ }
+ if(d.sending)await d.sending;
+ const r=await askRank(d.day,s,d.sent!==false);
+ if(turn!==rankTurn||daily!==d||!over)return;
+ say(r?rankLine(r.others,r.beat,r.tied):'Couldn\'t check how others did. Open today\'s pit again once you\'re online.');
 }
 async function shareDaily(){
  const text='Crate Pit Daily #'+daily.num+(daily.old?'':': '+daily.name+'\n'+daily.line+'\n'+(daily.won?'Goal met':'Missed it'))+'\nScore '+score+' · '+lines+' layer'+(lines===1?'':'s')+'\n'+marksGrid()+'\nhttps://blanservicesllc.com/cratepit/';
@@ -1506,10 +1565,20 @@ $('share').onclick=shareDaily;
 const STATS={url:'https://smqbuzqtnemlcqmiwhzr.supabase.co',key:'sb_publishable_YfIAqFmM6emjOUQ9ukSH9Q_04eWyed_'}; // Supabase project URL and publishable key (safe to be public)
 const noCount=new URLSearchParams(location.search).has('nocount')||recall('cratepit-nocount')===1;
 if(noCount)store('cratepit-nocount',1);
-const counting=()=>!!(STATS.url&&STATS.key)&&!noCount&&location.protocol!=='file:'&&!navigator.webdriver&&!navigator.globalPrivacyControl;
+const online=()=>!!(STATS.url&&STATS.key)&&location.protocol!=='file:';
+const counting=()=>online()&&!noCount&&!navigator.webdriver&&!navigator.globalPrivacyControl;
+const post=(fn,body)=>fetch(STATS.url+'/rest/v1/rpc/'+fn,{method:'POST',keepalive:true,headers:{apikey:STATS.key,'Content-Type':'application/json'},body:JSON.stringify(body)});
 function send(fn,body){
  if(!counting())return Promise.resolve(false);
- return fetch(STATS.url+'/rest/v1/rpc/'+fn,{method:'POST',keepalive:true,headers:{apikey:STATS.key,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>r.ok,()=>false);
+ return post(fn,body).then(r=>r.ok,()=>false);
+}
+/* Only reads, and keeps nothing, so a device left out of the counts may ask too.
+   mine: this score is already among the day's, so it is left out of the totals. */
+async function askRank(day,s,mine){
+ try{
+   const r=await post('cp_rank',{p_day:day,p_score:s,p_mine:mine}),t=r.ok?await r.json():null;
+   return t&&[t.others,t.beat,t.tied].every(n=>Number.isInteger(n)&&n>=0)?t:null;
+ }catch(e){return null;}
 }
 let visitBusy=false;
 async function countVisit(){
@@ -1520,7 +1589,7 @@ async function countVisit(){
  visitBusy=false;
 }
 $('countnote').textContent=noCount?'This device is not counted in visit totals.':counting()?'Visits and daily scores are counted anonymously: no name, account or device ID.':'';
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(!daily)dailyLabels();countVisit();}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(!daily)dailyLabels();else if(over)showRank();countVisit();}});
 countVisit();
 if(document.fonts)document.fonts.load('20px "Saira Stencil One"').then(()=>draw()).catch(()=>{});
 updateViewButtons();restart(false);
