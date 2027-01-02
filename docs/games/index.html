@@ -99,18 +99,22 @@ details{border:1px solid var(--rule);border-radius:10px;padding:8px 14px;margin:
 <div><h3>Mash Heads</h3><p class="sub">Guess the mixed-up character</p><p class="muted">Free to play in your browser</p></div><span class="pill">App coming soon</span></div>
 <div class="afbody"><div><p>Everyone gets a secret character that is a mash-up of two things, like a Raccoon Game Warden. Take turns asking yes or no questions, cross off the ones it can't be, and make your guess. First to win 3 rounds takes the match.</p><p>Here, you play a match against the computer. The app will let you play on two phones or pass one back and forth, with no signal needed.</p><p><b>Sets:</b> You get the free Backwoods set here. The app has ten sets of 36 characters. The other nine each get one free game, then one unlock opens all of them.</p>
 <p class="actions"><a class="btn" href="/mashheads/play/">Play Mash Heads</a></p><p class="muted"><a href="/mashheads/">Details and support</a> &middot; <a href="/mashheads/terms.html">Terms of Use</a> &middot; <a href="/mashheads/privacy.html">Privacy Policy</a></p></div>
-<ul class="hl"><li>Mash Heads collects no personal information from children or anyone else. The game is saved only on your device. No ads, analytics, tracking, chat or accounts.</li><li>Plays on iPhone, iPad, Android and computer browsers.</li></ul></div></li></ul><style>.clip{position:relative;max-width:340px;margin:0 auto 16px}.clip video{display:block;width:100%;height:auto;aspect-ratio:540/646;border-radius:14px;background:#17251d}.clipbtn{position:absolute;right:10px;top:10px;min-height:44px;padding:8px 14px;border:0;border-radius:10px;background:rgba(15,25,20,.82);color:#fff;font:inherit;font-size:14px;font-weight:600;line-height:1.2;cursor:pointer}.clipbtn[hidden]{display:none}
+<ul class="hl"><li>Mash Heads collects no personal information from children or anyone else. The game is saved only on your device. No ads, analytics, tracking, chat or accounts.</li><li>Plays on iPhone, iPad, Android and computer browsers.</li></ul></div></li></ul><style>.clip{position:relative;max-width:340px;margin:0 auto 16px}.clip video{display:block;width:100%;height:auto;aspect-ratio:540/646;border-radius:14px;background:#17251d}.clipbtn{position:absolute;right:10px;top:10px;min-height:44px;padding:8px 14px;border:0;border-radius:10px;background:rgba(15,25,20,.82);color:#fff;font:inherit;font-size:14px;font-weight:600;line-height:1.2;cursor:pointer}.clipbtn[hidden]{display:none}.clipbtn.big{right:auto;left:50%;top:50%;transform:translate(-50%,-50%);padding:14px 22px;font-size:17px;border:2px solid #fff;border-radius:999px;white-space:nowrap}.clipbtn.big:before{content:"";display:inline-block;margin-right:10px;border-left:13px solid;border-top:8px solid transparent;border-bottom:8px solid transparent;vertical-align:-2px}
 @media (max-width:760px){.clipside{display:contents}.clip{order:-1;width:100%;max-width:300px;margin-bottom:8px}}</style>
 <script>(function(){document.querySelectorAll('.clip').forEach(function(c){
-var v=c.querySelector('video'),b=c.querySelector('button'),n=navigator.connection,seen=false,
+var v=c.querySelector('video'),b=c.querySelector('button'),n=navigator.connection,seen=false,ran=false,stuck=!('IntersectionObserver' in window),
 hold=!!(n&&n.saveData)||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
-if(!v.play)return;v.muted=true;v.controls=false;b.hidden=false;
-function label(){b.textContent=v.paused?'Play clip':'Pause clip';}
-function go(){var p=v.play();if(p&&p.catch)p.catch(label);}
+if(!v.play)return;v.muted=true;v.controls=false;b.classList.add('big');
+function label(){b.textContent=v.paused?'Play clip':'Pause clip';b.hidden=!ran&&!hold&&!stuck;}
+function go(){var p=v.play();if(p&&p.catch)p.catch(function(e){if(e.name!=='AbortError')stuck=true;label();});}
+function again(){if(seen&&!hold&&!document.hidden&&v.paused)go();}
 v.addEventListener('play',label);v.addEventListener('pause',label);label();
+v.addEventListener('playing',function(){ran=true;stuck=false;b.classList.remove('big');label();});
 b.addEventListener('click',function(){if(v.paused){hold=false;go();}else{hold=true;v.pause();}});
-if(!('IntersectionObserver' in window))return;
-new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;if(!seen)v.pause();else if(!hold)go();},{threshold:.35}).observe(v);
+if(stuck)return;
+if(!hold){v.autoplay=true;v.preload='auto';}
+new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;if(!seen)v.pause();else again();},{threshold:.35}).observe(v);
+document.addEventListener('visibilitychange',again);window.addEventListener('pageshow',again);v.addEventListener('canplay',again);
 });})();</script>
 <p class="ideanote"><b>More to come.</b> We're working on more games. Have one you'd like to see, or found a bug? <a href="mailto:blanservicesllc@blanservicesllc.com?subject=Game%20idea">Email us</a>.</p><p class="muted sitelinks"><a href="/">Home</a> &middot; <a href="/#apps">Apps</a> &middot; <a href="/games/">Games</a> &middot; <a href="/custom-tools/">Custom tools</a> &middot; <a href="/ideas/">Share an app idea</a> &middot; <a href="/reviews/">Leave a review</a> &middot; <a href="/support/">Support</a> &middot; <a href="/privacy/">Website privacy</a> &middot; <a href="/client-privacy/">Client privacy</a> &middot; <a href="/delete-data/">Delete your data</a> &middot; <a href="mailto:blanservicesllc@blanservicesllc.com">blanservicesllc@blanservicesllc.com</a></p>
 <p class="muted">BLAN Services, LLC &middot; Canton, North Carolina</p>
