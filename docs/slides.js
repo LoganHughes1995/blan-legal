@@ -44,7 +44,7 @@
   function clipSync() {
     if (!clip) return;
     var i = at();
-    if (!clip.src && (i === clipAt || i === clipAt - 1)) { clip.src = clip.getAttribute('data-src'); clip.preload = 'auto'; }
+    if (!clip.src && clipWanted() && (i === clipAt || i === clipAt - 1)) { clip.src = clip.getAttribute('data-src'); clip.preload = 'auto'; }
     if (i === clipAt && seen && !document.hidden && clipWanted()) {
       if (clip.paused) { var p = clip.play(); if (p && p.catch) p.catch(function (e) { if (e.name !== 'AbortError') clipStuck = true; clipLabel(); }); }
     } else {

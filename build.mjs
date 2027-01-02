@@ -674,8 +674,12 @@ function logoBlock() {
 const DECK_JS = readFileSync(join(root, 'assets', 'slides.js'), 'utf8');
 const DECK_JS_VER = createHash('sha256').update(DECK_JS).digest('hex').slice(0, 10);
 const DECK_CSS = readFileSync(join(root, 'assets', 'slides.css'), 'utf8').trim();
-const deckItems = () => [...featured.map(a => ({ slug: a.slug, name: a.name, href: `/${a.slug}/`, go: `See ${a.name}` })),
-  ...GAMES.map(g => ({ slug: g.slug, name: g.name, href: g.play, go: `Play ${g.name}`, clip: g.clip }))].filter(d => SLIDES[d.slug]);
+// Apps in their usual order, then games; a game with a slideSpot takes that place in the lineup instead (2 = second).
+const deckItems = () => {
+  const items = featured.map(a => ({ slug: a.slug, name: a.name, href: `/${a.slug}/`, go: `See ${a.name}` }));
+  for (const g of GAMES) items.splice(g.slideSpot ? g.slideSpot - 1 : items.length, 0, { slug: g.slug, name: g.name, href: g.play, go: `Play ${g.name}`, clip: g.clip });
+  return items.filter(d => SLIDES[d.slug]);
+};
 // The Play / Pause button on a gameplay clip: big and centered while the clip is still a picture, small once it has run.
 const CLIP_BTN_CSS = `.clipbtn{position:absolute;right:10px;top:10px;min-height:44px;padding:8px 14px;border:0;border-radius:10px;background:rgba(15,25,20,.82);color:#fff;font:inherit;font-size:14px;font-weight:600;line-height:1.2;cursor:pointer}.clipbtn[hidden]{display:none}.clipbtn.big{right:auto;left:50%;top:50%;transform:translate(-50%,-50%);padding:14px 22px;font-size:17px;border:2px solid #fff;border-radius:999px;white-space:nowrap}.clipbtn.big:before{content:"";display:inline-block;margin-right:10px;border-left:13px solid;border-top:8px solid transparent;border-bottom:8px solid transparent;vertical-align:-2px}`;
 function deckBlock() {
@@ -881,7 +885,7 @@ function ideasPage() {
 
 // Games: played in the browser for now. Each one has its own card on /games/ and a mention on the home page.
 const GAMES = [{
-  slug: 'cratepit', name: 'CratePit', sub: 'A 3D falling-crates puzzle',
+  slug: 'cratepit', name: 'CratePit', sub: 'A 3D falling-crates puzzle', slideSpot: 2,
   blurb: 'Drop crates into the pit and fill a whole layer with no holes to make it vanish. There are no levels, just one question: how long can your run last? Not in a hurry? Pick no rush, and each crate waits until you drop it.',
   daily: 'A new pit every day, with its own shape and its own goal. One day it might be a donut with gold crates to clear, the next a long trench with a blueprint to fill. Everyone gets the same pit and the same crates, with one try a day. When you finish, see how many of that day\'s other players you beat.',
   how: 'On a phone, drag to move, tap to spin and swipe down to drop. With a mouse, drag a crate where you want it and let go to drop it, or click to spin. The shadow shows where each crate will land, and you can undo as often as you like: the first two are free, then each one costs a bit more of your score.',
