@@ -1,5 +1,7 @@
 // Rolling slides on the home page. Without this script the slides still show and swipe; this adds the
-// automatic rolling (with no sliding motion for people who turned on Reduce Motion), the buttons and the wrap from the last slide back to the first. It stores and sends nothing.
+// automatic rolling (with no sliding motion for people who turned on Reduce Motion), the buttons and the wrap from the last slide back to the first.
+// A slide with a gameplay clip starts as a still picture; the clip is fetched when the slides get next to it, plays while
+// its slide is showing, and the slide waits for it to run through once. It stores and sends nothing.
 (function () {
   var deck = document.getElementById('deck');
   if (!deck) return;
@@ -25,9 +27,37 @@
   function prev() { if (at() <= 0) jump(n); go(at() - 1); }
   function label() { count.textContent = (at() % n + 1) + ' / ' + n; }
 
+  // The gameplay clip. Left alone it follows the slides' own Play / Pause; it waits for a press of its button when the
+  // device asks for less motion or less data, or won't start a video by itself (an iPhone in Low Power Mode).
+  var clip = track.querySelector('.slide-clip'), clipBtn = null, clipAt = -1, clipWant = null, clipStuck = false;
+  function clipOn() { return !!clip && !clip.paused && clip.readyState > 2; }
+  function clipWanted() {
+    var net = navigator.connection;
+    return clipWant === null ? playing && !calm.matches && !(net && net.saveData) : clipWant;
+  }
+  function clipLabel() {
+    var ran = clip.classList.contains('on');
+    clipBtn.textContent = clip.paused ? 'Play clip' : 'Pause clip';
+    clipBtn.classList.toggle('big', !ran);
+    clipBtn.hidden = !ran && !clipStuck && clipWanted();
+  }
+  function clipSync() {
+    if (!clip) return;
+    var i = at();
+    if (!clip.src && (i === clipAt || i === clipAt - 1)) { clip.src = clip.getAttribute('data-src'); clip.preload = 'auto'; }
+    if (i === clipAt && seen && !document.hidden && clipWanted()) {
+      if (clip.paused) { var p = clip.play(); if (p && p.catch) p.catch(function (e) { if (e.name !== 'AbortError') clipStuck = true; clipLabel(); }); }
+    } else {
+      if (!clip.paused) clip.pause();
+      if (i !== clipAt && clip.currentTime) clip.currentTime = 0;
+    }
+    clipLabel();
+  }
+
   function arm() {
     clearTimeout(timer);
-    if (playing && !hover && !focus && !touching && seen && !document.hidden) timer = setTimeout(function () { next(); arm(); }, HOLD);
+    clipSync();
+    if (playing && !hover && !focus && !touching && seen && !document.hidden) timer = setTimeout(function () { next(); arm(); }, clipOn() && at() === clipAt ? Math.max(HOLD, (clip.duration - clip.currentTime) * 1000 || 0) : HOLD);
   }
   function setPlaying(on) {
     playing = on;
@@ -43,12 +73,12 @@
   }, { passive: true });
   deck.querySelector('[data-deck="prev"]').addEventListener('click', function () { prev(); arm(); });
   deck.querySelector('[data-deck="next"]').addEventListener('click', function () { next(); arm(); });
-  playBtn.addEventListener('click', function () { setPlaying(!playing); });
+  playBtn.addEventListener('click', function () { clipWant = null; setPlaying(!playing); });
 
   // Hold still only while the mouse is on a slide's button, or someone is touching or tabbing through a slide.
   // Not for the whole slide: it fills so much of the page that the mouse is nearly always on it.
   track.addEventListener('pointerover', function (e) {
-    var on = e.pointerType === 'mouse' && !!e.target.closest('.slide-go');
+    var on = e.pointerType === 'mouse' && !!e.target.closest('.slide-go,.clipbtn');
     if (on !== hover) { hover = on; arm(); }
   });
   track.addEventListener('pointerleave', function () { hover = false; arm(); });
@@ -58,6 +88,16 @@
   track.addEventListener('focusout', function () { focus = false; arm(); });
   document.addEventListener('visibilitychange', arm);
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; arm(); }, { threshold: 0.4 }).observe(track);
+
+  if (clip && clip.play) {
+    clipAt = Array.prototype.indexOf.call(track.children, clip.closest('.slide'));
+    clipBtn = clip.parentNode.querySelector('.clipbtn');
+    clip.muted = true;
+    clip.addEventListener('playing', function () { clip.classList.add('on'); clipStuck = false; clipLabel(); arm(); });
+    clip.addEventListener('pause', clipLabel);
+    clipBtn.addEventListener('click', function () { clipWant = clip.paused; arm(); });
+    window.addEventListener('pageshow', arm);
+  } else clip = null;
 
   // Keep the same slide in view when the window or phone is turned.
   var here = 0, w = width();

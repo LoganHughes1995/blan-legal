@@ -675,20 +675,23 @@ const DECK_JS = readFileSync(join(root, 'assets', 'slides.js'), 'utf8');
 const DECK_JS_VER = createHash('sha256').update(DECK_JS).digest('hex').slice(0, 10);
 const DECK_CSS = readFileSync(join(root, 'assets', 'slides.css'), 'utf8').trim();
 const deckItems = () => [...featured.map(a => ({ slug: a.slug, name: a.name, href: `/${a.slug}/`, go: `See ${a.name}` })),
-  ...GAMES.map(g => ({ slug: g.slug, name: g.name, href: g.play, go: `Play ${g.name}` }))].filter(d => SLIDES[d.slug]);
+  ...GAMES.map(g => ({ slug: g.slug, name: g.name, href: g.play, go: `Play ${g.name}`, clip: g.clip }))].filter(d => SLIDES[d.slug]);
+// The Play / Pause button on a gameplay clip: big and centered while the clip is still a picture, small once it has run.
+const CLIP_BTN_CSS = `.clipbtn{position:absolute;right:10px;top:10px;min-height:44px;padding:8px 14px;border:0;border-radius:10px;background:rgba(15,25,20,.82);color:#fff;font:inherit;font-size:14px;font-weight:600;line-height:1.2;cursor:pointer}.clipbtn[hidden]{display:none}.clipbtn.big{right:auto;left:50%;top:50%;transform:translate(-50%,-50%);padding:14px 22px;font-size:17px;border:2px solid #fff;border-radius:999px;white-space:nowrap}.clipbtn.big:before{content:"";display:inline-block;margin-right:10px;border-left:13px solid;border-top:8px solid transparent;border-bottom:8px solid transparent;vertical-align:-2px}`;
 function deckBlock() {
   const slides = deckItems().map((d, i) => {
     const s = SLIDES[d.slug];
+    const shot = `<img class="slide-shot" src="/slides/${d.slug}.webp" width="830" height="980" alt="${esc(s.alt)}"${i ? ' loading="lazy"' : ''}>`;
     return `<li class="slide" style="--sbg:${s.bg};--sac:${s.accent}"><div>
 <p class="slide-app"><img class="appicon" src="/icons/${d.slug}.png" width="46" height="46" alt=""><span>${esc(d.name)}<span class="slide-tag">${esc(s.tag)}</span></span></p>
 <h3>${esc(s.title)}</h3>
 <ul class="slide-points">${s.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
 <ul class="slide-stats">${s.stats.map(([n, l]) => `<li><b>${esc(n)}</b> ${esc(l)}</li>`).join('')}</ul>
 <a class="slide-go" href="${d.href}">${esc(d.go)}</a></div>
-<img class="slide-shot" src="/slides/${d.slug}.webp" width="830" height="980" alt="${esc(s.alt)}"${i ? ' loading="lazy"' : ''}></li>`;
+${d.clip ? `<div class="slide-media">${shot}<video class="slide-clip" data-src="/clips/${d.slug}.mp4" muted loop playsinline preload="none" aria-label="${esc(`A short silent clip of ${d.name}. ${d.clip}`)}"></video><button type="button" class="clipbtn big" hidden>Play clip</button></div>` : shot}</li>`;
   }).join('\n');
   const btn = (act, label, d) => `<button type="button" data-deck="${act}" aria-label="${label}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg></button>`;
-  return `<style>${DECK_CSS}</style>
+  return `<style>${DECK_CSS}${deckItems().some(d => d.clip) ? '\n' + CLIP_BTN_CSS : ''}</style>
 <section class="deck" id="deck" aria-label="A look at each app">
 <ul class="deck-track" tabindex="0" aria-label="App slides">${slides}</ul>
 <div class="deck-bar" hidden>${btn('prev', 'Previous slide', 'M15 5l-7 7 7 7')}${btn('play', 'Pause the slides', 'M9 5v14M15 5v14')}${btn('next', 'Next slide', 'M9 5l7 7-7 7')}<span class="deck-count"></span></div>
@@ -897,21 +900,26 @@ const GAMES = [{
 }];
 const HOSTED = GAMES.filter(g => g.hosted);
 const gameIcon = (g, size) => `<img class="appicon" src="/icons/${g.slug}.png" width="${size}" height="${size}" alt="${esc(g.name)} icon">`;
-// The clip plays by itself, silently, only while it is on screen. It stays a still picture with a Play button when the
-// device asks for less motion or less data, or won't start a video; with no JavaScript the browser's own controls show.
+// The clip plays by itself, silently, only while it is on screen, and picks up again when the visitor comes back to the
+// page. It stays a still picture with a big Play button when the device asks for less motion or less data, or won't start
+// a video (an iPhone in Low Power Mode); with no JavaScript the browser's own controls show.
 const clip = g => `<div class="clip"><video src="/clips/${g.slug}.mp4" poster="/clips/${g.slug}.jpg" width="540" height="646" muted loop playsinline preload="none" controls aria-label="${esc(`A short silent clip of ${g.name}. ${g.clip}`)}"><img src="/clips/${g.slug}.jpg" width="540" height="646" alt="${esc(g.clip)}"></video><button type="button" class="clipbtn" hidden>Play clip</button></div>`;
-const CLIP_JS = `<style>.clip{position:relative;max-width:340px;margin:0 auto 16px}.clip video{display:block;width:100%;height:auto;aspect-ratio:540/646;border-radius:14px;background:#17251d}.clipbtn{position:absolute;right:10px;top:10px;min-height:44px;padding:8px 14px;border:0;border-radius:10px;background:rgba(15,25,20,.82);color:#fff;font:inherit;font-size:14px;font-weight:600;line-height:1.2;cursor:pointer}.clipbtn[hidden]{display:none}
+const CLIP_JS = `<style>.clip{position:relative;max-width:340px;margin:0 auto 16px}.clip video{display:block;width:100%;height:auto;aspect-ratio:540/646;border-radius:14px;background:#17251d}${CLIP_BTN_CSS}
 @media (max-width:760px){.clipside{display:contents}.clip{order:-1;width:100%;max-width:300px;margin-bottom:8px}}</style>
 <script>(function(){document.querySelectorAll('.clip').forEach(function(c){
-var v=c.querySelector('video'),b=c.querySelector('button'),n=navigator.connection,seen=false,
+var v=c.querySelector('video'),b=c.querySelector('button'),n=navigator.connection,seen=false,ran=false,stuck=!('IntersectionObserver' in window),
 hold=!!(n&&n.saveData)||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
-if(!v.play)return;v.muted=true;v.controls=false;b.hidden=false;
-function label(){b.textContent=v.paused?'Play clip':'Pause clip';}
-function go(){var p=v.play();if(p&&p.catch)p.catch(label);}
+if(!v.play)return;v.muted=true;v.controls=false;b.classList.add('big');
+function label(){b.textContent=v.paused?'Play clip':'Pause clip';b.hidden=!ran&&!hold&&!stuck;}
+function go(){var p=v.play();if(p&&p.catch)p.catch(function(e){if(e.name!=='AbortError')stuck=true;label();});}
+function again(){if(seen&&!hold&&!document.hidden&&v.paused)go();}
 v.addEventListener('play',label);v.addEventListener('pause',label);label();
+v.addEventListener('playing',function(){ran=true;stuck=false;b.classList.remove('big');label();});
 b.addEventListener('click',function(){if(v.paused){hold=false;go();}else{hold=true;v.pause();}});
-if(!('IntersectionObserver' in window))return;
-new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;if(!seen)v.pause();else if(!hold)go();},{threshold:.35}).observe(v);
+if(stuck)return;
+if(!hold){v.autoplay=true;v.preload='auto';}
+new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;if(!seen)v.pause();else again();},{threshold:.35}).observe(v);
+document.addEventListener('visibilitychange',again);window.addEventListener('pageshow',again);v.addEventListener('canplay',again);
 });})();</script>`;
 function gamesPage() {
   const cards = GAMES.map(g => `<li class="card appfeat" id="game-${g.slug}"><div class="afhead">${gameIcon(g, 72)}
